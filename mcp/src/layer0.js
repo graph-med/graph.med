@@ -67,23 +67,24 @@ export class Layer0 {
     return typeof url === 'string' && url.startsWith(this.base);
   }
 
-  // One Layer 0 file, parsed. Refuses any URL outside the base.
-  async get(url) {
+  // One Layer 0 file, parsed — or, with `text`, as it is (the inline view's
+  // page). Refuses any URL outside the base.
+  async get(url, { text = false } = {}) {
     if (!this.inBase(url)) throw new InputError(`outside the base ${this.base}: ${url}`);
     const hit = this.cache.get(url);
     if (hit && this.now() - hit.at < TTL_MS) return hit.promise;
-    const promise = this.read(url);
+    const promise = this.read(url, text);
     this.cache.set(url, { at: this.now(), promise });
     promise.catch(() => this.cache.delete(url));
     return promise;
   }
 
   // One file read, retried as RETRY_DELAYS_MS and RETRY_WITHIN allow.
-  async read(url) {
+  async read(url, text = false) {
     for (let retry = 0; ; retry++) {
       if (this.requests !== undefined) this.requests++;
       this.onFetch(url);
-      const r = await this.attempt(url);
+      const r = await this.attempt(url, text);
       if (!r.failure) return r.file;
       const attempts = `${retry + 1} attempt${retry ? 's' : ''}`;
       if (retry === RETRY_DELAYS_MS.length || this.requests >= RETRY_WITHIN) throw new Error(`GET ${url}: ${r.failure} (${attempts})`);
@@ -93,11 +94,12 @@ export class Layer0 {
   }
 
   // One request: {file}, the parsed file, or {failure} where a retry may
-  // help — a 5xx, a network error; a 404 and every other answer throw.
-  async attempt(url) {
+  // help — a 5xx, a network error; a 404 and every other answer throw. With
+  // `text`, the file as it is.
+  async attempt(url, text = false) {
     let res;
     try {
-      res = await this.fetchImpl(url, { headers: { accept: 'application/json' } });
+      res = await this.fetchImpl(url, { headers: { accept: text ? 'text/html' : 'application/json' } });
     } catch (err) {
       return { failure: `network error: ${err.message}` };
     }
@@ -108,7 +110,7 @@ export class Layer0 {
     }
     if (!res.ok) throw new Error(`GET ${url}: HTTP ${res.status}`);
     try {
-      return { file: await res.json() };
+      return { file: await (text ? res.text() : res.json()) };
     } catch (err) {
       if (err instanceof SyntaxError) throw err;
       return { failure: `network error: ${err.message}` };
@@ -125,6 +127,13 @@ export class Layer0 {
     }
     this.root.commit = index.commit;
     return index;
+  }
+
+  // The inline view's page as index.json lists it ({url, sha256}), or null
+  // when the site publishes none (card #278).
+  async app() {
+    const app = (await this.index()).mcp_app;
+    return app && this.inBase(app.url) && /^[0-9a-f]{64}$/.test(app.sha256) ? app : null;
   }
 
   // An entity id from an id or a URL under the base (page or JSON). The id
