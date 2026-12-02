@@ -277,11 +277,16 @@ the pull request the only place it is named. Edges go one per
 file to `data/edges/<hash8>.md`: frontmatter `id`, `type: edge`, `from`,
 `kind`, `to`, then the properties; the id is `bundle.edge_id(from, kind, to,
 discriminator)` (`tools/bundle.py`) — script it, never hand-compute.
+A new file's body and the directories' `index.md` are generated: write the
+frontmatter only, then run `uv run tools/generate.py`, as after every change
+to `data/` (`CLAUDE.md`, "Checks").
 
 **linking** — edits existing entities or adds edges under spec §11: every change
 `modelling` or sourced, search before minting, nothing inherited, no review
 status written; a concept relabelled keeps its id and takes running-text
-case like one minted.
+case like one minted. Edit frontmatter only, then run
+`uv run tools/generate.py`: a body names its targets, so a relabelled entity
+changes the bodies of the files that link to it.
 
 **schema** — changes `schema/schema.yaml` and `tools/validate.py` together and
 leaves the data valid.

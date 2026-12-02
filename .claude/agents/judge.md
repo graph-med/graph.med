@@ -30,6 +30,10 @@ git diff --name-only origin/main...HEAD -- data/
 git diff origin/main...HEAD -- data/
 ```
 
+A file's frontmatter, between its two lines `---`, is the entity; the body under
+it and every `index.md` are generated from frontmatter by `tools/generate.py`
+and checked by the validator. They are no subjects: read the frontmatter.
+
 The subjects of a run are every claim, statement and edge the diff adds or
 changes; every entry the diff adds or changes under a source's
 `grading_scheme` (asked question 1, against the method table it quotes) or

@@ -58,8 +58,10 @@ are immutable (spec §7), whenever a statement was linked to one.
   entities it refers to, which make the pool's graph visible to an OKF consumer
   (§6.1, §6.4), with words that name the relation (an edge's kind). It is never
   authored, never part of the canonical form or any hash, and the validator
-  checks that it equals the generator's output. It stays empty until the
-  generator exists (#439).
+  checks that it equals the generator's output, `tools/generate.py` (#439). It
+  writes the index file of every directory too (§8), each entity by its label:
+  `okf index` titles an entry by `title` or the file name, which the pool's
+  entities do not carry.
 - **`data/index.md` declares the bundle** (§8.1): `okf_version: "0.3"`, a title,
   a description and the licence. `data/README.md` has no frontmatter, so OKF does
   not count it as a concept (§3.2), and it stays.
