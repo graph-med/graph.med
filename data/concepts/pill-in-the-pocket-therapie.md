@@ -11,3 +11,7 @@ label: "\"pill-in-the-pocket\"-Therapie"
 facet: intervention
 source: modelling
 ---
+
+# "pill-in-the-pocket"-Therapie
+
+concept `concepts/pill-in-the-pocket-therapie`

@@ -9,3 +9,7 @@ label: "schweres ARDS"
 facet: patient_state
 source: modelling
 ---
+
+# schweres ARDS
+
+concept `concepts/schweres-ards`

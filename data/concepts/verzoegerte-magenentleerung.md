@@ -6,3 +6,7 @@ label: verzögerte Magenentleerung
 facet: outcome
 source: modelling
 ---
+
+# verzögerte Magenentleerung
+
+concept `concepts/verzoegerte-magenentleerung`

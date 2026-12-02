@@ -6,3 +6,7 @@ label: postoperative Pankreasfistel
 facet: outcome
 source: modelling
 ---
+
+# postoperative Pankreasfistel
+
+concept `concepts/postoperative-pankreasfistel`

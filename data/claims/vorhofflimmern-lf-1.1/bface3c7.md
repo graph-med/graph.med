@@ -13,3 +13,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=42
   quote: "Bei der Behandlung mit Phenprocoumon muss allerdings auf eine qualitativ"
 ---
+
+# Bei der Behandlung mit Phenprocoumon muss allerdings auf eine qualitativ hochwertige Einstellung mit einer hohen TTR geachtet werden.
+
+claim `claims/vorhofflimmern-lf-1.1/bface3c7`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

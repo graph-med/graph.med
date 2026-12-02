@@ -10,3 +10,7 @@ label: "ischämische Schlaganfälle"
 facet: outcome
 source: modelling
 ---
+
+# ischämische Schlaganfälle
+
+concept `concepts/ischaemische-schlaganfaelle`

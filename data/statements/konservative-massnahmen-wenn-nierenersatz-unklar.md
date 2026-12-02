@@ -14,3 +14,11 @@ slots:
   condition: [concepts/nicht-lebensbedrohliche-veraenderungen, concepts/unklarheit-ob-nierenersatztherapie-zu-erwarten]
 source: modelling
 ---
+
+# Bei nicht-lebensbedrohlichen Veränderungen und Unklarheit, ob eine Nierenersatztherapie zu erwarten ist, werden konservative Maßnahmen zur Vermeidung eines Nierenersatzverfahrens unter regelmäßiger Reevaluation durchgeführt.
+
+statement `statements/konservative-massnahmen-wenn-nierenersatz-unklar`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [konservative Maßnahmen, regelmäßige Reevaluation](../concepts/konservative-massnahmen-zur-vermeidung-nierenersatzverfahren.md)
+- slots.condition: [nicht-lebensbedrohliche Veränderungen](../concepts/nicht-lebensbedrohliche-veraenderungen.md), [Unklarheit, ob eine Nierenersatztherapie zu erwarten ist](../concepts/unklarheit-ob-nierenersatztherapie-zu-erwarten.md)

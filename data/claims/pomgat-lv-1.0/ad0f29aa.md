@@ -15,3 +15,9 @@ source:
   at: sources/pomgat-lv-1.0#page=41
   quote: Risikofaktoren nach Apfel 1999 [93] gelten weibliches Geschlecht, Nichtraucher,
 ---
+
+# Als Risikofaktoren nach Apfel 1999 gelten weibliches Geschlecht, Nichtraucher, PONV oder Reiseübelkeit in der Anamnese sowie postoperativer Opioidbedarf; zusätzlich können Inhalationsanästhesie oder abdominalchirurgische Eingriffe auch als Risikofaktoren betrachtet werden.
+
+claim `claims/pomgat-lv-1.0/ad0f29aa`
+
+- source: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)

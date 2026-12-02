@@ -16,3 +16,9 @@ source:
 provenance:
   definition: modelling
 ---
+
+# Prävention der Sepsis
+
+concept `concepts/praevention-der-sepsis`
+
+- source: [S3 Sepsis 2025](../sources/sepsis-lf-4.0.md)

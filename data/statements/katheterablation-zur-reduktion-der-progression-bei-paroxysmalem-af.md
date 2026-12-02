@@ -12,3 +12,10 @@ slots:
   action: concepts/katheterablation
 source: modelling
 ---
+
+# Patient\*innen mit paroxysmalem AF und Indikation zu einer rhythmuskontrollierenden Therapie eine Katheterablation empfehlen, um die Progression zu persistierendem AF zu reduzieren.
+
+statement `statements/katheterablation-zur-reduktion-der-progression-bei-paroxysmalem-af`
+
+- slots.population: [paroxysmales AF mit Indikation zur Rhythmuskontrolle](../concepts/paroxysmales-vorhofflimmern-mit-indikation-zu-einer-rhythmuskontrollierenden-therapie.md)
+- slots.action: [Katheterablation](../concepts/katheterablation.md)

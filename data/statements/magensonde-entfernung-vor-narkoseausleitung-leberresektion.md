@@ -9,3 +9,10 @@ slots:
   action: concepts/magensondenentfernung-vor-narkoseausleitung
 source: modelling
 ---
+
+# Bei elektiven Leberresektionen soll eine intraoperativ eingelegte Magensonde vor Narkoseausleitung gezogen werden.
+
+statement `statements/magensonde-entfernung-vor-narkoseausleitung-leberresektion`
+
+- slots.population: [elektive Leberresektion](../concepts/elektive-leberresektion.md)
+- slots.action: [Magensonde vor Narkoseausleitung ziehen](../concepts/magensondenentfernung-vor-narkoseausleitung.md)

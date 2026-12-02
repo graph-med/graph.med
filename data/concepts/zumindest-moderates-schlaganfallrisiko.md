@@ -10,3 +10,7 @@ label: "zumindest moderates Schlaganfallrisiko"
 facet: patient_state
 source: modelling
 ---
+
+# zumindest moderates Schlaganfallrisiko
+
+concept `concepts/zumindest-moderates-schlaganfallrisiko`

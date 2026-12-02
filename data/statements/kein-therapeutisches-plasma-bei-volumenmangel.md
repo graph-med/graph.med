@@ -13,3 +13,11 @@ slots:
   condition: [concepts/volumenmangel]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock therapeutisches Plasma nicht zur Behandlung eines Volumenmangels.
+
+statement `statements/kein-therapeutisches-plasma-bei-volumenmangel`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [therapeutisches Plasma](../concepts/therapeutisches-plasma.md)
+- slots.condition: [Volumenmangel](../concepts/volumenmangel.md)

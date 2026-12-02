@@ -7,3 +7,7 @@ label: "periphervenöse Applikation von Vasopressoren"
 facet: intervention
 source: modelling
 ---
+
+# periphervenöse Applikation von Vasopressoren
+
+concept `concepts/periphervenoese-applikation-von-vasopressoren`

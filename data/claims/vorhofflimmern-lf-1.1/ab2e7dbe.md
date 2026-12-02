@@ -15,3 +15,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=12
   quote: "Eine definitive Diagnose muss allerdings weiterhin durch ein EKG bestätigt werden"
 ---
+
+# Eine definitive Diagnose muss allerdings weiterhin durch ein EKG bestätigt werden, bevor therapeutische Entscheidungen getroffen werden.
+
+claim `claims/vorhofflimmern-lf-1.1/ab2e7dbe`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

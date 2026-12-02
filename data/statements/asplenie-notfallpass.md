@@ -10,3 +10,10 @@ slots:
   action: concepts/notfallpass
 source: modelling
 ---
+
+# Bei Patienten mit Asplenie wird empfohlen, sie mit einem entsprechenden Notfallpass auszustatten.
+
+statement `statements/asplenie-notfallpass`
+
+- slots.population: [Asplenie](../concepts/asplenie.md)
+- slots.action: [Notfallpass](../concepts/notfallpass.md)

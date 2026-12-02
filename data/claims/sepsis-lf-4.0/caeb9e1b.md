@@ -27,3 +27,13 @@ provenance:
     - {at: "sources/sepsis-lf-4.0#page=148", quote: "> 95 % der Stimmberechtigten"}
   consensus_share: {at: "sources/sepsis-lf-4.0#page=23", quote: "Konsensstärke: 100 %"}
 ---
+
+# Ein septischer Schock ist definiert als eine trotz adäquater Volumentherapie persistierende arterielle Hypotension mit der Notwendigkeit einer Therapie mit Vasopressoren, um einen mittleren arteriellen Blutdruck von ≥ 65 mmHg zu erreichen. Gleichzeitig muss der Laktatwert im Blut \> 2 mmol/l betragen.
+
+claim `claims/sepsis-lf-4.0/caeb9e1b`
+
+- combination.of: [Ein septischer Schock ist definiert als eine trotz adäquater Volumentherapie persistierende arterielle Hypotension mit der Notwendigkeit einer Therapie mit Vasopressoren, um einen mittleren arteriellen Blutdruck von ≥ 65 mmHg zu erreichen.](34d9ed4b.md), [Gleichzeitig muss der Laktatwert im Blut \> 2 mmol/l betragen.](9bcf0f2d.md)
+- combination.source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

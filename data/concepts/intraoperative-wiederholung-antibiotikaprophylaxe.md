@@ -7,3 +7,7 @@ short_label: "intraoperative Wiederholung (Antibiotikum)"
 facet: intervention
 source: modelling
 ---
+
+# intraoperative Wiederholung der Antibiotikaprophylaxe (nach Halbwertzeit oder bei starkem Blutverlust)
+
+concept `concepts/intraoperative-wiederholung-antibiotikaprophylaxe`

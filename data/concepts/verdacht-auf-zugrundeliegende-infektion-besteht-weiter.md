@@ -9,3 +9,7 @@ short_label: "Infektionsverdacht besteht weiter"
 facet: patient_state
 source: modelling
 ---
+
+# Verdacht auf eine zugrundeliegende Infektion besteht weiter
+
+concept `concepts/verdacht-auf-zugrundeliegende-infektion-besteht-weiter`

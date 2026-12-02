@@ -6,3 +6,7 @@ label: Neostigmin
 facet: medication
 source: modelling
 ---
+
+# Neostigmin
+
+concept `concepts/neostigmin`

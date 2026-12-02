@@ -10,3 +10,10 @@ slots:
   action: concepts/antibiotika-standby-prophylaxe
 source: modelling
 ---
+
+# Bei Patienten mit Asplenie wird empfohlen, sie mit einer Antibiotika-Standby Prophylaxe auszustatten.
+
+statement `statements/asplenie-antibiotika-standby-prophylaxe`
+
+- slots.population: [Asplenie](../concepts/asplenie.md)
+- slots.action: [Antibiotika-Standby Prophylaxe](../concepts/antibiotika-standby-prophylaxe.md)

@@ -20,3 +20,7 @@ lang: de
 rationale: Die kardiovaskuläre Mortalität ist eine Mortalität, auf die Todesfälle kardiovaskulärer Ursache begrenzt („Kardiovaskuläre
   Mortalität“, 2.3, S. 18; „CV-Tod“, 6.1, S. 49; „Gesamtmortalität“, 2.3, und „Mortalität“, 6.1).
 ---
+
+# kardiovaskuläre Mortalität — broader → Mortalität
+
+[kardiovaskuläre Mortalität](../concepts/kardiovaskulaere-mortalitaet.md) broader [Mortalität](../concepts/mortalitaet.md).

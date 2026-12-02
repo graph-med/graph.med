@@ -9,3 +9,7 @@ label: "medikamentöse antiarrhythmische Therapie"
 facet: medication
 source: modelling
 ---
+
+# medikamentöse antiarrhythmische Therapie
+
+concept `concepts/medikamentoese-antiarrhythmische-therapie`

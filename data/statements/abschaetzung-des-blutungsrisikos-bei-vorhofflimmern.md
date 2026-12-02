@@ -11,3 +11,10 @@ slots:
   action: concepts/abschaetzung-des-blutungsrisikos
 source: modelling
 ---
+
+# Abschätzung des Blutungsrisikos bei Patient\*innen mit AF (z.B. mit dem HAS-BLED-Score), um identifizierte Risikofaktoren für Blutungen bestmöglich zu minimieren.
+
+statement `statements/abschaetzung-des-blutungsrisikos-bei-vorhofflimmern`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Abschätzung des Blutungsrisikos](../concepts/abschaetzung-des-blutungsrisikos.md)

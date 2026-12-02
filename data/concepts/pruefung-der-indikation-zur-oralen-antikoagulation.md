@@ -10,3 +10,7 @@ short_label: "Prüfung der OAK-Indikation"
 facet: intervention
 source: modelling
 ---
+
+# Prüfung der Indikation für eine orale Antikoagulation
+
+concept `concepts/pruefung-der-indikation-zur-oralen-antikoagulation`

@@ -11,3 +11,7 @@ short_label: "nicht für Rhythmuskontrolle infrage kommend"
 facet: patient_state
 source: modelling
 ---
+
+# nicht für eine Rhythmuskontrolle infrage kommend
+
+concept `concepts/nicht-fuer-eine-rhythmuskontrolle-infrage-kommend`

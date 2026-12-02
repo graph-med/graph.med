@@ -8,3 +8,7 @@ label: "Asplenie"
 facet: patient_state
 source: modelling
 ---
+
+# Asplenie
+
+concept `concepts/asplenie`

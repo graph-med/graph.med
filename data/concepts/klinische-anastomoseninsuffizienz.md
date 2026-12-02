@@ -6,3 +6,7 @@ label: klinische Anastomoseninsuffizienz
 facet: outcome
 source: modelling
 ---
+
+# klinische Anastomoseninsuffizienz
+
+concept `concepts/klinische-anastomoseninsuffizienz`

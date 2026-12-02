@@ -9,3 +9,10 @@ slots:
   action: concepts/abdominelle-drainage
 source: modelling
 ---
+
+# Bei unkomplizierten Leberresektionen wird keine prophylaktische Drainage eingelegt.
+
+statement `statements/keine-drainage-unkomplizierte-leberresektion`
+
+- slots.population: [unkomplizierte Leberresektion](../concepts/leberresektion-unkompliziert.md)
+- slots.action: [intraabdominelle Drainage](../concepts/abdominelle-drainage.md)

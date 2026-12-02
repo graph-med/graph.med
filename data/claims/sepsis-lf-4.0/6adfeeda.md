@@ -13,3 +13,9 @@ source:
   at: sources/sepsis-lf-4.0#page=138
   quote: "Antibiotikaprophylaxe Amoxicillin/Clavulansäure (bessere Wirksamkeit bei H. influenzae) empfohlen"
 ---
+
+# in dem auch … eine stand by – Antibiotikaprophylaxe Amoxicillin/Clavulansäure (bessere Wirksamkeit bei H. influenzae) empfohlen wird.
+
+claim `claims/sepsis-lf-4.0/6adfeeda`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

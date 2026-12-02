@@ -7,3 +7,7 @@ short_label: "mPOM"
 facet: intervention
 source: modelling
 ---
+
+# multimodales perioperatives Managementkonzept (mPOM)
+
+concept `concepts/mpom`

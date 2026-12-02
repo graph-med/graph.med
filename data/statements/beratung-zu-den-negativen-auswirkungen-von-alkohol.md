@@ -11,3 +11,10 @@ slots:
   action: concepts/beratung-zu-den-negativen-auswirkungen-von-alkohol-auf-den-verlauf-des-af
 source: modelling
 ---
+
+# Patient\*innen mit AF hinsichtlich des Konsums von Alkohol zu den negativen Auswirkungen auf den Verlauf des AF beraten.
+
+statement `statements/beratung-zu-den-negativen-auswirkungen-von-alkohol`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Beratung zu negativen Auswirkungen von Alkohol](../concepts/beratung-zu-den-negativen-auswirkungen-von-alkohol-auf-den-verlauf-des-af.md)

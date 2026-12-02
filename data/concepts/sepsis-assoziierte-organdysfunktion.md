@@ -8,3 +8,7 @@ label: "Sepsis-assoziierte Organdysfunktion"
 facet: patient_state
 source: modelling
 ---
+
+# Sepsis-assoziierte Organdysfunktion
+
+concept `concepts/sepsis-assoziierte-organdysfunktion`

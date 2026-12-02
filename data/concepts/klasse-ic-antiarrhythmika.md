@@ -9,3 +9,7 @@ label: "Klasse IC-Antiarrhythmika"
 facet: medication
 source: modelling
 ---
+
+# Klasse IC-Antiarrhythmika
+
+concept `concepts/klasse-ic-antiarrhythmika`

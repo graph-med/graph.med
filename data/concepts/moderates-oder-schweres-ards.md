@@ -9,3 +9,7 @@ label: "moderates oder schweres ARDS"
 facet: patient_state
 source: modelling
 ---
+
+# moderates oder schweres ARDS
+
+concept `concepts/moderates-oder-schweres-ards`

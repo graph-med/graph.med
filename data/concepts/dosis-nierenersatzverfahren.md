@@ -9,3 +9,7 @@ label: "Dosis eines Nierenersatzverfahrens"
 facet: finding
 source: modelling
 ---
+
+# Dosis eines Nierenersatzverfahrens
+
+concept `concepts/dosis-nierenersatzverfahren`

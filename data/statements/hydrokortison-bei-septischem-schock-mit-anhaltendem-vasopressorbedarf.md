@@ -10,3 +10,11 @@ slots:
   condition: [concepts/anhaltender-vasopressorbedarf, concepts/ausreichende-volumengabe]
 source: modelling
 ---
+
+# Hydrokortison mit oder ohne Fludrokortison bei Patienten mit septischem Schock mit anhaltendem Vasopressorbedarf trotz ausreichender Volumengabe.
+
+statement `statements/hydrokortison-bei-septischem-schock-mit-anhaltendem-vasopressorbedarf`
+
+- slots.population: [septischer Schock](../concepts/septischer-schock.md)
+- slots.action: [Hydrokortison mit oder ohne Fludrokortison](../concepts/hydrokortison-mit-oder-ohne-fludrokortison.md)
+- slots.condition: [anhaltender Vasopressorbedarf](../concepts/anhaltender-vasopressorbedarf.md), [ausreichende Volumengabe](../concepts/ausreichende-volumengabe.md)

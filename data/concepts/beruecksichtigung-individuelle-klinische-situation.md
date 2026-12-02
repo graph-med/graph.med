@@ -9,3 +9,7 @@ short_label: "individuelle klinische Situation bei Verfahrenswahl"
 facet: intervention
 source: modelling
 ---
+
+# Berücksichtigung der individuellen klinischen Situation bei der Auswahl des Verfahrens
+
+concept `concepts/beruecksichtigung-individuelle-klinische-situation`

@@ -8,3 +8,7 @@ label: "Lungenembolie (LAE)"
 facet: outcome
 source: modelling
 ---
+
+# Lungenembolie (LAE)
+
+concept `concepts/lungenembolie`

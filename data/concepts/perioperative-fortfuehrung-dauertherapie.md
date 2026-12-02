@@ -7,3 +7,7 @@ short_label: "perioperative Fortführung"
 facet: intervention
 source: modelling
 ---
+
+# perioperative Fortführung einer bestehenden Dauertherapie
+
+concept `concepts/perioperative-fortfuehrung-dauertherapie`

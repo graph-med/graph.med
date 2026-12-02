@@ -6,3 +6,7 @@ label: Gastrektomie
 facet: procedure
 source: modelling
 ---
+
+# Gastrektomie
+
+concept `concepts/gastrektomie`

@@ -11,3 +11,7 @@ short_label: "Diagnostik und Therapie von Begleiterkrankungen"
 facet: intervention
 source: modelling
 ---
+
+# Diagnostik und Therapie von Begleiterkrankungen wie Adipositas, arterielle Hypertonie, Diabetes mellitus, Herzinsuffizienz und schlafbezogene Atmungsstörungen
+
+concept `concepts/diagnostik-und-therapie-von-begleiterkrankungen`

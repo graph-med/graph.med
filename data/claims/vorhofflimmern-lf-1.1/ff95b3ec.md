@@ -16,3 +16,10 @@ source:
 provenance:
   direction: {at: sources/vorhofflimmern-lf-1.1#page=39, quote: "ein erhöhter Risiko-Score in der Regel nicht zu einem Verzicht einer oralen Antikoagulation führt"}
 ---
+
+# Da keine vergleichenden Studien zwischen den einzelnen Instrumenten vorliegen, spricht die Leitliniengruppe insgesamt einen abgeschwächten Empfehlungsgrad aus und betont ausdrücklich, dass aufgrund der moderaten Vorhersagegenauigkeit der zur Verfügung stehenden "Blutungs"-Scores ein erhöhter Risiko-Score in der Regel nicht zu einem Verzicht einer oralen Antikoagulation führt.
+
+claim `claims/vorhofflimmern-lf-1.1/ff95b3ec`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.direction: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

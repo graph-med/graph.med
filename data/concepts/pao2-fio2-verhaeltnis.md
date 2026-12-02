@@ -8,3 +8,7 @@ label: "PaO2/FiO2-Verhältnis"
 facet: finding
 source: modelling
 ---
+
+# PaO2/FiO2-Verhältnis
+
+concept `concepts/pao2-fio2-verhaeltnis`

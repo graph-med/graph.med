@@ -11,3 +11,7 @@ label: "shared decision making"
 facet: intervention
 source: modelling
 ---
+
+# shared decision making
+
+concept `concepts/shared-decision-making`

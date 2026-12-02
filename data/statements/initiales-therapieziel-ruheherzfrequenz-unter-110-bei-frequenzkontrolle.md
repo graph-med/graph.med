@@ -12,3 +12,10 @@ slots:
   action: concepts/ruheherzfrequenz-unter-110-schlaegen-minute-mit-symptomfreiheit
 source: modelling
 ---
+
+# Bei Patient\*innen mit AF unter frequenzkontrollierender Therapie eine Ruheherzfrequenz von unter 110 Schlägen / Minute mit Symptomfreiheit als initiales Therapieziel anstreben.
+
+statement `statements/initiales-therapieziel-ruheherzfrequenz-unter-110-bei-frequenzkontrolle`
+
+- slots.population: [Patient\*innen unter frequenzkontrollierender Therapie](../concepts/patientinnen-mit-af-unter-frequenzkontrollierender-therapie.md)
+- slots.action: [Ruheherzfrequenz unter 110/min mit Symptomfreiheit](../concepts/ruheherzfrequenz-unter-110-schlaegen-minute-mit-symptomfreiheit.md)

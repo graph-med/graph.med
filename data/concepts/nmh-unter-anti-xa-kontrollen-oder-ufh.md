@@ -8,3 +8,7 @@ short_label: "NMH unter anti-Xa-Kontrollen oder UFH"
 facet: medication
 source: modelling
 ---
+
+# niedermolekulares Heparin (NMH) unter engmaschigen anti-Xa Kontrollen oder unfraktioniertes Heparin (UFH)
+
+concept `concepts/nmh-unter-anti-xa-kontrollen-oder-ufh`

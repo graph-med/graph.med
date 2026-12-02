@@ -13,3 +13,10 @@ slots:
   action: concepts/strukturiertes-training
 source: modelling
 ---
+
+# Besonders Patient\*innen mit paroxysmalem AF sowie Angst vor körperlicher Aktivität ein strukturiertes Training (z.B. Herzsportgruppe) empfehlen.
+
+statement `statements/strukturiertes-training-bei-angst-vor-koerperlicher-aktivitaet`
+
+- slots.population: [paroxysmales AF mit Angst vor körperlicher Aktivität](../concepts/paroxysmales-vorhofflimmern-mit-angst-vor-koerperlicher-aktivitaet.md)
+- slots.action: [strukturiertes Training](../concepts/strukturiertes-training.md)

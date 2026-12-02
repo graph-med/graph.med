@@ -9,3 +9,7 @@ label: "metabolische Toleranz"
 facet: patient_state
 source: modelling
 ---
+
+# metabolische Toleranz
+
+concept `concepts/metabolische-toleranz`

@@ -6,3 +6,7 @@ label: mediane Laparotomie
 facet: procedure
 source: modelling
 ---
+
+# mediane Laparotomie
+
+concept `concepts/mediane-laparotomie`

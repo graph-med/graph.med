@@ -9,3 +9,7 @@ label: "hohes Risiko für eine Pilzinfektion"
 facet: patient_state
 source: modelling
 ---
+
+# hohes Risiko für eine Pilzinfektion
+
+concept `concepts/hohes-risiko-fuer-eine-pilzinfektion`

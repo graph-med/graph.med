@@ -11,3 +11,7 @@ short_label: "generelles Screening auf Vorhofflimmern mit Geräten"
 facet: intervention
 source: modelling
 ---
+
+# generelles Screening auf Vorhofflimmern mit Geräten, die ein kontinuierliches Monitoring ermöglichen
+
+concept `concepts/generelles-screening-auf-vorhofflimmern-mit-geraeten-zum-kontinuierlichen-monitoring`

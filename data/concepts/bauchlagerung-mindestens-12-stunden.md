@@ -9,3 +9,7 @@ short_label: "Bauchlagerung ≥ 12 Stunden, vorzugsweise 16 Stunden"
 facet: intervention
 source: modelling
 ---
+
+# Bauchlagerung über mindestens 12 Stunden, vorzugsweise 16 Stunden
+
+concept `concepts/bauchlagerung-mindestens-12-stunden`

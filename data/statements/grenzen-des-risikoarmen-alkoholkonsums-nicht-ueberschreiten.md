@@ -13,3 +13,10 @@ slots:
   action: concepts/risikoarmer-alkoholkonsum
 source: modelling
 ---
+
+# Empfehlen, die Grenzen des „risikoarmen Alkoholkonsums“ nicht zu überschreiten.
+
+statement `statements/grenzen-des-risikoarmen-alkoholkonsums-nicht-ueberschreiten`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [risikoarmer Alkoholkonsum](../concepts/risikoarmer-alkoholkonsum.md)

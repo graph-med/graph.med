@@ -20,3 +20,12 @@ provenance:
     - {at: sources/sepsis-lf-4.0#page=148, quote: "> 95 % der Stimmberechtigten"}
   consensus_share: {at: sources/sepsis-lf-4.0#page=107, quote: "Konsensstärke: 100 %"}
 ---
+
+# \< 7.0 g/dl
+
+claim `claims/sepsis-lf-4.0/fe8b3cac`
+
+- threshold.quantity: [Hb-Wert](../../concepts/hb-wert.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

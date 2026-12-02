@@ -9,3 +9,7 @@ label: "Hospitalisierung"
 facet: outcome
 source: modelling
 ---
+
+# Hospitalisierung
+
+concept `concepts/hospitalisierung`

@@ -13,3 +13,10 @@ slots:
   action: concepts/screening-fragen-im-anamnesegespraech-oder-standardisierte-frageboegen
 source: modelling
 ---
+
+# Screening-Fragen im Anamnesegespräch oder standardisierte Fragebögen einsetzen.
+
+statement `statements/screening-fragen-im-anamnesegespraech-oder-standardisierte-frageboegen`
+
+- slots.population: [erstdiagnostiziertes Vorhofflimmern](../concepts/erstdiagnostiziertes-vorhofflimmern.md)
+- slots.action: [Screening-Fragen oder standardisierte Fragebögen](../concepts/screening-fragen-im-anamnesegespraech-oder-standardisierte-frageboegen.md)

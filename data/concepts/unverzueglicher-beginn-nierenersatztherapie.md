@@ -7,3 +7,7 @@ label: "unverzüglicher Beginn einer Nierenersatztherapie"
 facet: intervention
 source: modelling
 ---
+
+# unverzüglicher Beginn einer Nierenersatztherapie
+
+concept `concepts/unverzueglicher-beginn-nierenersatztherapie`

@@ -10,3 +10,7 @@ label: "elektive Kardioversion"
 facet: intervention
 source: modelling
 ---
+
+# elektive Kardioversion
+
+concept `concepts/elektive-kardioversion`

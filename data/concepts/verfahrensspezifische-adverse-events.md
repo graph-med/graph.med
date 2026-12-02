@@ -6,3 +6,7 @@ label: verfahrensspezifische Adverse Events
 facet: outcome
 source: modelling
 ---
+
+# verfahrensspezifische Adverse Events
+
+concept `concepts/verfahrensspezifische-adverse-events`

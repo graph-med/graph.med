@@ -8,3 +8,7 @@ definition: Der Eingriff wird laparoskopisch oder robotisch-assistiert durchgef√
   trennt, bekommt einen weiteren Wert, keine Umdeutung dieses.
 source: modelling
 ---
+
+# minimalinvasiv
+
+concept `concepts/minimalinvasiv`

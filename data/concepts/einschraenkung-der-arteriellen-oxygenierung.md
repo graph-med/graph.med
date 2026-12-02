@@ -10,3 +10,7 @@ short_label: "eingeschränkte Oxygenierung (PaO2/FiO2 < 150 mmHg)"
 facet: patient_state
 source: modelling
 ---
+
+# Einschränkung der arteriellen Oxygenierung (PaO2/FiO2 \< 150 mmHg)
+
+concept `concepts/einschraenkung-der-arteriellen-oxygenierung`

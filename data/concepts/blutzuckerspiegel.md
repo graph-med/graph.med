@@ -9,3 +9,7 @@ label: "Blutzuckerspiegel"
 facet: finding
 source: modelling
 ---
+
+# Blutzuckerspiegel
+
+concept `concepts/blutzuckerspiegel`

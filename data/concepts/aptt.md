@@ -7,3 +7,7 @@ label: "APTT"
 facet: finding
 source: modelling
 ---
+
+# APTT
+
+concept `concepts/aptt`

@@ -11,3 +11,7 @@ short_label: "kontinuierliche hochvolumige Hämofiltration"
 facet: intervention
 source: modelling
 ---
+
+# kontinuierliche hochvolumige (high-volume) Hämofiltration
+
+concept `concepts/kontinuierliche-hochvolumige-haemofiltration`

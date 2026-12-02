@@ -9,3 +9,7 @@ label: "Einsatz des CHA2DS2-VA-Scores"
 facet: intervention
 source: modelling
 ---
+
+# Einsatz des CHA2DS2-VA-Scores
+
+concept `concepts/einsatz-des-cha2ds2-va-scores`

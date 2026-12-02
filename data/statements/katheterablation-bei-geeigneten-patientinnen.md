@@ -14,3 +14,10 @@ slots:
   action: concepts/katheterablation
 source: modelling
 ---
+
+# Bei geeigneten Patient\*innen eine Katheterablation des AF durchführen.
+
+statement `statements/katheterablation-bei-geeigneten-patientinnen`
+
+- slots.population: [schwere Herzinsuffizienz](../concepts/schwere-herzinsuffizienz.md)
+- slots.action: [Katheterablation](../concepts/katheterablation.md)

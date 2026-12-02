@@ -19,3 +19,9 @@ provenance:
   definition:
     - {at: sources/vorhofflimmern-lf-1.1#page=10, quote: "Optimierung der Versorgung von Patient*innen mit AF"}
 ---
+
+# bei Vorhofflimmern
+
+concept `concepts/bei-vorhofflimmern`
+
+- provenance.definition: [S3 Vorhofflimmern 2025](../sources/vorhofflimmern-lf-1.1.md)

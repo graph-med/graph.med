@@ -12,3 +12,7 @@ label: "schwere Thrombozytopenie"
 facet: patient_state
 source: modelling
 ---
+
+# schwere Thrombozytopenie
+
+concept `concepts/schwere-thrombozytopenie`

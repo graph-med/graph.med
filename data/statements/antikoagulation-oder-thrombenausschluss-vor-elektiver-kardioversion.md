@@ -15,3 +15,11 @@ slots:
   condition: [concepts/elektive-kardioversion]
 source: modelling
 ---
+
+# Vor elektiver Kardioversion (medikamentös oder elektrisch) eine 3-wöchige ununterbrochene orale Antikoagulation oder einen Thrombenausschluss mittels transösophagealem Ultraschall durchführen; eine Ausnahme stellen Patient\*innen mit AF \<24h und geringem thromboembolischem Risiko dar.
+
+statement `statements/antikoagulation-oder-thrombenausschluss-vor-elektiver-kardioversion`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [3-wöchige Antikoagulation oder transösophagealer Ultraschall](../concepts/3-woechige-orale-antikoagulation-oder-thrombenausschluss-mittels-tee.md)
+- slots.condition: [elektive Kardioversion](../concepts/elektive-kardioversion.md)

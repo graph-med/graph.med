@@ -9,3 +9,7 @@ short_label: "Nierenersatz nur durch Intensivmediziner/Nephrologen"
 facet: intervention
 source: modelling
 ---
+
+# Indizierung und Durchführung extrakorporaler Nierenersatzverfahren auf Intensivstationen ausschließlich durch Fachärzte mit der Zusatzbezeichnung „Intensivmedizin“ und/oder Nephrologen
+
+concept `concepts/nierenersatzverfahren-durch-intensivmediziner-oder-nephrologen`

@@ -8,3 +8,7 @@ label: "zeitnahe weitere Diagnostik"
 facet: intervention
 source: modelling
 ---
+
+# zeitnahe weitere Diagnostik
+
+concept `concepts/zeitnahe-weitere-diagnostik`

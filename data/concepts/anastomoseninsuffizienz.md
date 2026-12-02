@@ -6,3 +6,7 @@ label: Anastomoseninsuffizienz
 facet: outcome
 source: modelling
 ---
+
+# Anastomoseninsuffizienz
+
+concept `concepts/anastomoseninsuffizienz`

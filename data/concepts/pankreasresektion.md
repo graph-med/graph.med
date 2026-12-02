@@ -6,3 +6,7 @@ label: Pankreasresektion
 facet: procedure
 source: modelling
 ---
+
+# Pankreasresektion
+
+concept `concepts/pankreasresektion`

@@ -10,3 +10,7 @@ short_label: "hochgradig eingeschränkte Niere/hoher Vasopressorbedarf"
 facet: patient_state
 source: modelling
 ---
+
+# hochgradig eingeschränkte Nierenfunktion und/oder septischer Schock mit hohem Vasopressorbedarf
+
+concept `concepts/hochgradig-eingeschraenkte-nierenfunktion-und-oder-septischer-schock-mit-hohem-vasopressorbedarf`

@@ -8,3 +8,7 @@ short_label: "Hinweis auf PICS im Entlassbericht"
 facet: intervention
 source: modelling
 ---
+
+# Hinweis im Entlassbericht auf die Möglichkeit der Entwicklung eines Post-Intensive-Care-Syndrom (PICS)
+
+concept `concepts/hinweis-auf-pics-im-entlassbericht`

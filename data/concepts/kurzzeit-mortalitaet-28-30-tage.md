@@ -7,3 +7,7 @@ label: "Kurzzeit-Mortalität (28-30 Tage)"
 facet: outcome
 source: modelling
 ---
+
+# Kurzzeit-Mortalität (28-30 Tage)
+
+concept `concepts/kurzzeit-mortalitaet-28-30-tage`

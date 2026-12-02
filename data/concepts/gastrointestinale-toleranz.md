@@ -8,3 +8,7 @@ label: "gastrointestinale Toleranz"
 facet: patient_state
 source: modelling
 ---
+
+# gastrointestinale Toleranz
+
+concept `concepts/gastrointestinale-toleranz`

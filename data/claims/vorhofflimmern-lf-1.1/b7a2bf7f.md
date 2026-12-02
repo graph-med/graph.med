@@ -20,3 +20,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=88
   quote: "Prävention und Behandlung von perioperativem Vorhofflimmern (POAF)"
 ---
+
+# Abbildung 9: Prävention und Behandlung von perioperativem Vorhofflimmern (POAF).
+
+claim `claims/vorhofflimmern-lf-1.1/b7a2bf7f`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

@@ -9,3 +9,7 @@ label: "invasive Beatmung"
 facet: intervention
 source: modelling
 ---
+
+# invasive Beatmung
+
+concept `concepts/invasive-beatmung`

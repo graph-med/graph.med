@@ -13,3 +13,11 @@ slots:
   condition: [concepts/haemodynamisch-instabil]
 source: modelling
 ---
+
+# Hämodynamisch instabile Patient\*innen mit AF unmittelbar elektrisch, nicht pharmakologisch kardiovertieren.
+
+statement `statements/unmittelbare-elektrische-kardioversion-bei-haemodynamischer-instabilitaet`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [elektrische Kardioversion](../concepts/elektrische-kardioversion.md)
+- slots.condition: [hämodynamisch instabil](../concepts/haemodynamisch-instabil.md)

@@ -7,3 +7,7 @@ label: "intravenöse Immunglobuline"
 facet: medication
 source: modelling
 ---
+
+# intravenöse Immunglobuline
+
+concept `concepts/intravenoese-immunglobuline`

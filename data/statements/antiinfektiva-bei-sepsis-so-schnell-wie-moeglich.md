@@ -10,3 +10,10 @@ slots:
   action: concepts/intravenoese-antiinfektiva-so-schnell-wie-moeglich
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis intravenöse Antiinfektiva so schnell wie möglich verabreichen.
+
+statement `statements/antiinfektiva-bei-sepsis-so-schnell-wie-moeglich`
+
+- slots.population: [Sepsis](../concepts/sepsis.md)
+- slots.action: [intravenöse Antiinfektiva so schnell wie möglich](../concepts/intravenoese-antiinfektiva-so-schnell-wie-moeglich.md)

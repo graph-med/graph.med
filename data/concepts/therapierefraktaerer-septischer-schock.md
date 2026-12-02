@@ -9,3 +9,7 @@ label: therapierefraktärer septischer Schock
 facet: patient_state
 source: modelling
 ---
+
+# therapierefraktärer septischer Schock
+
+concept `concepts/therapierefraktaerer-septischer-schock`

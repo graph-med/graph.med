@@ -12,3 +12,7 @@ short_label: "langanhaltend persistierendes AF, dilatierter linker Vorhof"
 facet: patient_state
 source: modelling
 ---
+
+# langanhaltend persistierendes AF sowie dilatierter linker Vorhof
+
+concept `concepts/langanhaltend-persistierendes-af-sowie-dilatierter-linker-vorhof`

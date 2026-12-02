@@ -14,3 +14,7 @@ label: "Katheterablation"
 facet: intervention
 source: modelling
 ---
+
+# Katheterablation
+
+concept `concepts/katheterablation`

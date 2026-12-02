@@ -25,3 +25,7 @@ rationale: 'Empfehlung 4.6 (S. 63) ergänzt Vasopressin, „wenn mit Noradrenali
 lang: de
 as_of: '2026-10-22'
 ---
+
+# Vasopressin ergänzen, wenn Noradrenalin nicht ausreicht — follows → Noradrenalin als Vasopressor erster Wahl
+
+[Vasopressin ergänzen, wenn Noradrenalin nicht ausreicht](../statements/vasopressin-ergaenzen-septischer-schock.md) follows [Noradrenalin als Vasopressor erster Wahl](../statements/noradrenalin-vasopressor-erster-wahl.md).

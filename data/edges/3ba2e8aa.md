@@ -15,3 +15,7 @@ rationale: 'Empfehlungen 6.7 (S. 57) und 7.1 (S. 71): 6.7 lässt bei asymptomati
   Ruheherzfrequenz von unter 110 Schlägen / Minute mit Symptomfreiheit“. Die eine wählt die Strategie für ihre Gruppe, die
   andere gibt allen unter ihr das Ziel; kein Ergebnis von 6.7 löst 7.1 aus, keine ersetzt die andere.'
 ---
+
+# Initial: Ruheherzfrequenz unter 110/min mit Symptomfreiheit — complements → Frequenzkontrolle anstelle einer Rhythmuskontrolle
+
+[Initial: Ruheherzfrequenz unter 110/min mit Symptomfreiheit](../statements/initiales-therapieziel-ruheherzfrequenz-unter-110-bei-frequenzkontrolle.md) complements [Frequenzkontrolle anstelle einer Rhythmuskontrolle](../statements/frequenzkontrolle-anstelle-einer-rhythmuskontrolle.md).

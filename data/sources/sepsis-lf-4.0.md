@@ -185,3 +185,7 @@ outline:   # every numbered entry of the table of contents (pp. 13–16), physic
   - {section: "15", title: "Verabschiedung durch die Vorstände der herausgebenden Fachgesellschaften/Organisationen", page: 149}
   - {section: "16", title: "Gültigkeitsdauer und Aktualisierungsverfahren", page: 151}
 ---
+
+# S3-Leitlinie: Sepsis – Prävention, Diagnose, Therapie und Nachsorge – Update 2025
+
+source `sources/sepsis-lf-4.0`

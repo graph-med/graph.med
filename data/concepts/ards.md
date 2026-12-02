@@ -11,3 +11,7 @@ label: "ARDS"
 facet: patient_state
 source: modelling
 ---
+
+# ARDS
+
+concept `concepts/ards`

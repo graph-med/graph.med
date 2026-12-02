@@ -9,3 +9,7 @@ short_label: "Analgesie und Sedierung nach DAS-Leitlinie"
 facet: intervention
 source: modelling
 ---
+
+# Analgesie und Sedierung nach den Empfehlungen der DAS-Leitlinie
+
+concept `concepts/analgesie-und-sedierung-nach-das-leitlinie`

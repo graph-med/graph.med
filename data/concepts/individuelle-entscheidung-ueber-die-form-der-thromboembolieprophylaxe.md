@@ -10,3 +10,7 @@ short_label: "individuelle Wahl der Thromboembolieprävention"
 facet: intervention
 source: modelling
 ---
+
+# individuelle Entscheidung über die Form der Prävention thromboembolischer Ereignisse
+
+concept `concepts/individuelle-entscheidung-ueber-die-form-der-thromboembolieprophylaxe`

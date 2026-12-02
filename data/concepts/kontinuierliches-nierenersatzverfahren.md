@@ -8,3 +8,7 @@ label: "kontinuierliches Nierenersatzverfahren"
 facet: intervention
 source: modelling
 ---
+
+# kontinuierliches Nierenersatzverfahren
+
+concept `concepts/kontinuierliches-nierenersatzverfahren`

@@ -9,3 +9,10 @@ slots:
   action: concepts/perioperative-glukokortikoidgabe
 source: modelling
 ---
+
+# In der Pankreas- und Leberchirurgie kann eine perioperative Glukokortikoidgabe erwogen werden.
+
+statement `statements/glukokortikoid-pankreas-leberchirurgie`
+
+- slots.population: [Pankreas- und Leberchirurgie](../concepts/pankreas-und-leberchirurgie.md)
+- slots.action: [perioperative Glukokortikoidgabe](../concepts/perioperative-glukokortikoidgabe.md)

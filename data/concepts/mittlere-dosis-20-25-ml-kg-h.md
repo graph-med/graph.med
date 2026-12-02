@@ -8,3 +8,7 @@ short_label: "mittlere Dosis von 20-25 ml/kg/h"
 facet: intervention
 source: modelling
 ---
+
+# mittlere Dosis von 20-25 ml/kg/h über die geplante Behandlungsdauer
+
+concept `concepts/mittlere-dosis-20-25-ml-kg-h`

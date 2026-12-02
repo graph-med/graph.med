@@ -12,3 +12,7 @@ lang: de
 rationale: 'R: das Management von OAK — für Eingriffe mit einem minimalen oder niedrigen Blutungsrisiko „muss die DOAK-Therapie
   nicht oder nur kurzzeitig unterbrochen werden“.'
 ---
+
+# Für chirurgische oder interventionelle Eingriffe, die mit einem minimalen oder niedrigen Blutungsrisiko assoziiert sind, muss die DOAK-Therapie nicht oder nur kurzzeitig unterbrochen werden. — refines → Bei Patient\*innen unter oraler Antikoagulation soll bei geplanten operativen und interventionellen Eingriffen das Management von OAK gemäß dem in Abb. 7 dargestellten Schema erfolgen.
+
+[Für chirurgische oder interventionelle Eingriffe, die mit einem minimalen oder niedrigen Blutungsrisiko assoziiert sind, muss die DOAK-Therapie nicht oder nur kurzzeitig unterbrochen werden.](../claims/vorhofflimmern-lf-1.1/dcea1cb2.md) refines [Bei Patient\*innen unter oraler Antikoagulation soll bei geplanten operativen und interventionellen Eingriffen das Management von OAK gemäß dem in Abb. 7 dargestellten Schema erfolgen.](../claims/vorhofflimmern-lf-1.1/f18014e6.md).

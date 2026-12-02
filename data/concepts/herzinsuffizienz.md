@@ -9,3 +9,7 @@ label: "Herzinsuffizienz"
 facet: patient_state
 source: modelling
 ---
+
+# Herzinsuffizienz
+
+concept `concepts/herzinsuffizienz`

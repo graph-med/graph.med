@@ -6,3 +6,7 @@ label: Gastrektomie oder Magenteilresektion
 facet: procedure
 source: modelling
 ---
+
+# Gastrektomie oder Magenteilresektion
+
+concept `concepts/gastrektomie-oder-magenteilresektion`

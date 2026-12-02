@@ -9,3 +9,7 @@ label: "Hirnblutungen"
 facet: outcome
 source: modelling
 ---
+
+# Hirnblutungen
+
+concept `concepts/hirnblutungen`

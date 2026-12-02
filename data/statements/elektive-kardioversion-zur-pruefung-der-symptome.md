@@ -12,3 +12,11 @@ slots:
   condition: [concepts/haemodynamisch-stabil]
 source: modelling
 ---
+
+# Bei hämodynamisch stabilen Patient\*innen mit AF eine elektive Kardioversion einsetzen, um zu verifizieren, ob Symptome (z. B. Dyspnoe, Leistungsminderung) durch AF verursacht werden.
+
+statement `statements/elektive-kardioversion-zur-pruefung-der-symptome`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [elektive Kardioversion](../concepts/elektive-kardioversion.md)
+- slots.condition: [hämodynamisch stabil](../concepts/haemodynamisch-stabil.md)

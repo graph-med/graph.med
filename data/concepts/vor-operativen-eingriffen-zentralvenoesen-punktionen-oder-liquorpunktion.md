@@ -8,3 +8,7 @@ short_label: "vor OP, zentralvenöser Punktion oder Liquorpunktion"
 facet: procedure
 source: modelling
 ---
+
+# vor operativen Eingriffen, zentralvenösen Punktionen bzw. Zugängen oder Liquorpunktion
+
+concept `concepts/vor-operativen-eingriffen-zentralvenoesen-punktionen-oder-liquorpunktion`

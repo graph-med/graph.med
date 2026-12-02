@@ -14,3 +14,11 @@ slots:
   condition: [concepts/geplante-operative-und-interventionelle-eingriffe]
 source: modelling
 ---
+
+# Bei Patient\*innen unter oraler Antikoagulation bei geplanten operativen und interventionellen Eingriffen nach dem in Abb. 6 dargestellten Algorithmus vorgehen.
+
+statement `statements/oak-management-nach-algorithmus-bei-geplanten-eingriffen`
+
+- slots.population: [Patient\*innen unter oraler Antikoagulation](../concepts/patientinnen-unter-oraler-antikoagulation.md)
+- slots.action: [Management von OAK](../concepts/management-von-oak.md)
+- slots.condition: [geplante Eingriffe](../concepts/geplante-operative-und-interventionelle-eingriffe.md)

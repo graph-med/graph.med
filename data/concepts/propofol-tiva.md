@@ -7,3 +7,7 @@ short_label: "Propofol-TIVA"
 facet: intervention
 source: modelling
 ---
+
+# Propofol-basierte totalintravenöse Anästhesie (TIVA)
+
+concept `concepts/propofol-tiva`

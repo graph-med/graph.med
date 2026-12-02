@@ -8,3 +8,7 @@ short_label: "Ausrichtung nach Fokus, MRE-Besiedlung und Anamnese"
 facet: intervention
 source: modelling
 ---
+
+# Ausrichtung der antiinfektiven Therapie nach dem vermuteten Infektionsfokus, MRE-Besiedlung und Anamnese
+
+concept `concepts/ausrichtung-antiinfektiver-therapie-nach-fokus-mre-besiedlung-anamnese`

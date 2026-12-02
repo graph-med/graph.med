@@ -15,3 +15,7 @@ label: "Kardioversion"
 facet: intervention
 source: modelling
 ---
+
+# Kardioversion
+
+concept `concepts/kardioversion`

@@ -10,3 +10,10 @@ slots:
   action: concepts/periphervenoese-applikation-von-vasopressoren
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird vorgeschlagen, Vasopressoren auch periphervenös zu applizieren, um den MAP auf ≥ 65 mmHg anzuheben, und nicht auf die Anlage eines ZVK zu warten.
+
+statement `statements/vasopressoren-periphervenoes`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [periphervenöse Applikation von Vasopressoren](../concepts/periphervenoese-applikation-von-vasopressoren.md)

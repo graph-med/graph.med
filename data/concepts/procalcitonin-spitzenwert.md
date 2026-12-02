@@ -8,3 +8,7 @@ label: Procalcitonin-Spitzenwert
 facet: finding
 source: modelling
 ---
+
+# Procalcitonin-Spitzenwert
+
+concept `concepts/procalcitonin-spitzenwert`

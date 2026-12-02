@@ -7,3 +7,7 @@ short_label: "Betablocker-Neuansetzen"
 facet: medication
 source: modelling
 ---
+
+# präoperatives Neuansetzen einer Betablockertherapie
+
+concept `concepts/praeoperatives-neuansetzen-betablocker`

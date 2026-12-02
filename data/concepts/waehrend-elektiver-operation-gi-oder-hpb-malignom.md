@@ -14,3 +14,9 @@ provenance:
   definition:
     - {at: sources/pomgat-lv-1.0#page=17, quote: "eines gastrointestinalen oder hepatopankreatobiliären Malignoms einer elektiven"}
 ---
+
+# während einer elektiven Operation eines gastrointestinalen oder hepatopankreatobiliären Malignoms
+
+concept `concepts/waehrend-elektiver-operation-gi-oder-hpb-malignom`
+
+- provenance.definition: [S3 POMGAT 2023](../sources/pomgat-lv-1.0.md)

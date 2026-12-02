@@ -6,3 +6,7 @@ label: Erbrechen
 facet: outcome
 source: modelling
 ---
+
+# Erbrechen
+
+concept `concepts/erbrechen`

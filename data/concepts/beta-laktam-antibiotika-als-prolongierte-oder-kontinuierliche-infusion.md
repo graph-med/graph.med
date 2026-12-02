@@ -8,3 +8,7 @@ short_label: "Beta-Laktame als prolongierte/kontinuierliche Infusion"
 facet: intervention
 source: modelling
 ---
+
+# Beta-Laktam-Antibiotika als prolongierte oder kontinuierliche Infusion (nach initialem Bolus)
+
+concept `concepts/beta-laktam-antibiotika-als-prolongierte-oder-kontinuierliche-infusion`

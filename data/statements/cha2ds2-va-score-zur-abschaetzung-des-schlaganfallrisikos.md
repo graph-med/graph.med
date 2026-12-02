@@ -11,3 +11,10 @@ slots:
   action: concepts/einsatz-des-cha2ds2-va-scores
 source: modelling
 ---
+
+# Einsatz des CHA2DS2-VA-Scores zur Abschätzung des individuellen Schlaganfallrisikos bei Patient\*innen mit AF.
+
+statement `statements/cha2ds2-va-score-zur-abschaetzung-des-schlaganfallrisikos`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Einsatz des CHA2DS2-VA-Scores](../concepts/einsatz-des-cha2ds2-va-scores.md)

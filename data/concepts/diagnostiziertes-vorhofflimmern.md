@@ -14,3 +14,7 @@ label: "diagnostiziertes Vorhofflimmern"
 facet: patient_state
 source: modelling
 ---
+
+# diagnostiziertes Vorhofflimmern
+
+concept `concepts/diagnostiziertes-vorhofflimmern`

@@ -9,3 +9,10 @@ slots:
   action: concepts/praeoperative-haarentfernung
 source: modelling
 ---
+
+# Auf eine präoperative Haarentfernung soll verzichtet werden.
+
+statement `statements/keine-praeoperative-haarentfernung`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [präoperative Haarentfernung](../concepts/praeoperative-haarentfernung.md)

@@ -10,3 +10,7 @@ short_label: "Blutzucker ≥ 180 mg/dl (≥ 10 mmol/l)"
 facet: finding
 source: modelling
 ---
+
+# oberer Blutzuckerspiegel von ≥ 180 mg/dl (≥ 10 mmol/l)
+
+concept `concepts/oberer-blutzuckerspiegel-ab-180-mg-dl`

@@ -11,3 +11,11 @@ slots:
   condition: [concepts/hypoperfusion]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird empfohlen, Flüssigkeitsgaben nach dem initialen Bolus durch wiederholte Kontrollen des hämodynamischen Status zu begleiten und nur fortzusetzen, wenn weiterhin Zeichen einer Hypoperfusion vorliegen.
+
+statement `statements/fluessigkeitsgaben-nach-bolus-nur-bei-hypoperfusion`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Flüssigkeitsgaben nach dem initialen Bolus](../concepts/fluessigkeitsgaben-nach-dem-initialen-bolus.md)
+- slots.condition: [Hypoperfusion](../concepts/hypoperfusion.md)

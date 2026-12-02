@@ -9,3 +9,7 @@ label: "chronische Nierenerkrankung"
 facet: patient_state
 source: modelling
 ---
+
+# chronische Nierenerkrankung
+
+concept `concepts/chronische-nierenerkrankung`

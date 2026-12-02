@@ -19,3 +19,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=66
   quote: "Patient*innen mit paroxysmalem AF ohne Kontraindikation für die Gabe von Klasse IC Antiarrhythmika"
 ---
+
+# Patient\*innen mit paroxysmalem AF ohne Kontraindikation für die Gabe von Klasse IC Antiarrhythmika und relativ seltenem symptomatischen AF, bei denen die Episoden von AF länger andauern, können - nach Erstgabe mit EKG-Kontrolle, unter ambulanten oder stationären Bedingungen und entsprechender Schulung - bei ausreichender Verträglichkeit den Versuch einer eigenständigen medikamentösen Konversion mittels Einnahme des Medikamentes unternehmen.
+
+claim `claims/vorhofflimmern-lf-1.1/a8cded53`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

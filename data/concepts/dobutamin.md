@@ -7,3 +7,7 @@ label: Dobutamin
 facet: medication
 source: modelling
 ---
+
+# Dobutamin
+
+concept `concepts/dobutamin`

@@ -6,3 +6,7 @@ label: Pankreas- und Leberchirurgie
 facet: procedure
 source: modelling
 ---
+
+# Pankreas- und Leberchirurgie
+
+concept `concepts/pankreas-und-leberchirurgie`

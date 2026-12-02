@@ -17,3 +17,11 @@ source:
   at: sources/sepsis-lf-4.0#page=122
   quote: "Gerinnungsstörung definiert als INR > 1,5 oder Thrombozytenzahl < 50 000/mm3"
 ---
+
+# Gerinnungsstörung definiert als INR \> 1,5 oder Thrombozytenzahl \< 50 000/mm3
+
+claim `claims/sepsis-lf-4.0/ce6ced84`
+
+- combination.of: [INR \> 1,5](2e76f244.md), [Thrombozytenzahl \< 50 000/mm3](38a3dc57.md)
+- combination.source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

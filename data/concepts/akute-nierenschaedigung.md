@@ -11,3 +11,7 @@ label: "akute Nierenschädigung (AKI)"
 facet: patient_state
 source: modelling
 ---
+
+# akute Nierenschädigung (AKI)
+
+concept `concepts/akute-nierenschaedigung`

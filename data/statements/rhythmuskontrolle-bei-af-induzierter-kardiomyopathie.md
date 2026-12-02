@@ -11,3 +11,10 @@ slots:
   action: concepts/rhythmuskontrolle
 source: modelling
 ---
+
+# Bei Patient\*innen mit AF-induzierter Kardiomyopathie die Durchführung einer Rhythmuskontrolle empfehlen.
+
+statement `statements/rhythmuskontrolle-bei-af-induzierter-kardiomyopathie`
+
+- slots.population: [AF-induzierte Kardiomyopathie](../concepts/af-induzierte-kardiomyopathie.md)
+- slots.action: [Rhythmuskontrolle](../concepts/rhythmuskontrolle.md)

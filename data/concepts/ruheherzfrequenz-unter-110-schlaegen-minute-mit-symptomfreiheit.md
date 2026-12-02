@@ -13,3 +13,7 @@ short_label: "Ruheherzfrequenz unter 110/min mit Symptomfreiheit"
 facet: intervention
 source: modelling
 ---
+
+# Ruheherzfrequenz von unter 110 Schlägen / Minute mit Symptomfreiheit
+
+concept `concepts/ruheherzfrequenz-unter-110-schlaegen-minute-mit-symptomfreiheit`

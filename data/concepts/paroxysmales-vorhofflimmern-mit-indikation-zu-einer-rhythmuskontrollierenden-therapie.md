@@ -11,3 +11,7 @@ short_label: "paroxysmales AF mit Indikation zur Rhythmuskontrolle"
 facet: patient_state
 source: modelling
 ---
+
+# paroxysmales Vorhofflimmern mit Indikation zu einer rhythmuskontrollierenden Therapie
+
+concept `concepts/paroxysmales-vorhofflimmern-mit-indikation-zu-einer-rhythmuskontrollierenden-therapie`

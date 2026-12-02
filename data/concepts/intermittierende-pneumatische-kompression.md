@@ -8,3 +8,7 @@ short_label: "IPC als VTE-Prophylaxe"
 facet: intervention
 source: modelling
 ---
+
+# intermittierende pneumatische Kompression als VTE-Prophylaxe
+
+concept `concepts/intermittierende-pneumatische-kompression`

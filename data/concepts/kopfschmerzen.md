@@ -6,3 +6,7 @@ label: Kopfschmerzen
 facet: outcome
 source: modelling
 ---
+
+# Kopfschmerzen
+
+concept `concepts/kopfschmerzen`

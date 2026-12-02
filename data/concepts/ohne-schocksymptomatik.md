@@ -8,3 +8,7 @@ label: "ohne Schocksymptomatik"
 facet: patient_state
 source: modelling
 ---
+
+# ohne Schocksymptomatik
+
+concept `concepts/ohne-schocksymptomatik`

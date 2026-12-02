@@ -8,3 +8,7 @@ short_label: "konservative Maßnahmen, regelmäßige Reevaluation"
 facet: intervention
 source: modelling
 ---
+
+# konservative Maßnahmen zur Vermeidung eines Nierenersatzverfahrens unter regelmäßiger Reevaluation
+
+concept `concepts/konservative-massnahmen-zur-vermeidung-nierenersatzverfahren`

@@ -7,3 +7,7 @@ label: "Fibrinogen"
 facet: finding
 source: modelling
 ---
+
+# Fibrinogen
+
+concept `concepts/fibrinogen`

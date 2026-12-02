@@ -10,3 +10,10 @@ slots:
   action: concepts/rekapillarisierungszeit-zur-beurteilung-der-gewebeperfusion
 source: modelling
 ---
+
+# Bei Patienten mit septischem Schock wird vorgeschlagen, die Rekapillarisierungszeit zur Beurteilung der Gewebeperfusion zu nutzen.
+
+statement `statements/rekapillarisierungszeit-zur-beurteilung-der-gewebeperfusion`
+
+- slots.population: [septischer Schock](../concepts/septischer-schock.md)
+- slots.action: [Rekapillarisierungszeit zur Perfusionsbeurteilung](../concepts/rekapillarisierungszeit-zur-beurteilung-der-gewebeperfusion.md)

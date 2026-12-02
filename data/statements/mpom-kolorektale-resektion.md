@@ -9,3 +9,10 @@ slots:
   action: concepts/mpom
 source: modelling
 ---
+
+# Eine kolorektale Resektion soll eingebettet in ein multimodales perioperatives Managementkonzept (mPOM) stattfinden.
+
+statement `statements/mpom-kolorektale-resektion`
+
+- slots.population: [elektive kolorektale Resektion](../concepts/kolorektale-resektion.md)
+- slots.action: [mPOM](../concepts/mpom.md)

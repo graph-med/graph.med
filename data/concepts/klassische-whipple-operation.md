@@ -7,3 +7,7 @@ short_label: "klassische Whipple-Operation"
 facet: procedure
 source: modelling
 ---
+
+# Pankreaskopfresektion als klassische Whipple-Operation (Pankreatikoduodenektomie)
+
+concept `concepts/klassische-whipple-operation`

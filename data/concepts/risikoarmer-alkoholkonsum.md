@@ -12,3 +12,7 @@ label: "risikoarmer Alkoholkonsum"
 facet: intervention
 source: modelling
 ---
+
+# risikoarmer Alkoholkonsum
+
+concept `concepts/risikoarmer-alkoholkonsum`

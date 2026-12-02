@@ -8,3 +8,7 @@ label: "außerhalb der Intensivstation"
 facet: qualifier
 source: modelling
 ---
+
+# außerhalb der Intensivstation
+
+concept `concepts/ausserhalb-der-intensivstation`

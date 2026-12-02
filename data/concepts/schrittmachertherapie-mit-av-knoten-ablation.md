@@ -11,3 +11,7 @@ label: "Schrittmachertherapie mit AV-Knoten Ablation"
 facet: intervention
 source: modelling
 ---
+
+# Schrittmachertherapie mit AV-Knoten Ablation
+
+concept `concepts/schrittmachertherapie-mit-av-knoten-ablation`

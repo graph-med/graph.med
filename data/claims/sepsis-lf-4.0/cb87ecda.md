@@ -26,3 +26,14 @@ provenance:
   evidence:
     - {at: sources/sepsis-lf-4.0#page=76, quote: "Mortalität:"}
 ---
+
+# Wir empfehlen bei Patienten mit Sepsis oder septischem Schock und moderatem oder schwerem ARDS die Anwendung eines höheren PEEP.
+
+claim `claims/sepsis-lf-4.0/cb87ecda`
+
+- evidence.outcome: [Mortalität](../../concepts/mortalitaet.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.grade: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.evidence: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

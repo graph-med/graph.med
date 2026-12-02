@@ -7,3 +7,7 @@ label: "INR"
 facet: finding
 source: modelling
 ---
+
+# INR
+
+concept `concepts/inr`

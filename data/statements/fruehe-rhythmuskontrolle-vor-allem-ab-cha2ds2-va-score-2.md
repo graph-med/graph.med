@@ -13,3 +13,10 @@ slots:
   action: concepts/fruehe-rhythmuskontrolle
 source: modelling
 ---
+
+# Eine frühe Rhythmuskontrolle unabhängig von Beschwerden vor allem bei Patient\*innen mit AF und relevanten kardiovaskulären Risikofaktoren, höherem Lebensalter oder Komorbiditäten (CHA2DS2-VA-Score ≥ 2) unter Berücksichtigung der absoluten Effekte (vgl. Tabelle 11) empfehlen.
+
+statement `statements/fruehe-rhythmuskontrolle-vor-allem-ab-cha2ds2-va-score-2`
+
+- slots.population: [Patient\*innen mit CHA2DS2-VA-Score ≥ 2](../concepts/patientinnen-mit-cha2ds2-va-score-ab-2.md)
+- slots.action: [frühe Rhythmuskontrolle](../concepts/fruehe-rhythmuskontrolle.md)

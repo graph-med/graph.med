@@ -11,3 +11,7 @@ label: "fortbestehende AF-induzierte Symptomatik"
 facet: patient_state
 source: modelling
 ---
+
+# fortbestehende AF-induzierte Symptomatik
+
+concept `concepts/fortbestehende-af-induzierte-symptomatik`

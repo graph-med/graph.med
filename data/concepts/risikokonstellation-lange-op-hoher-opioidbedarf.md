@@ -12,3 +12,7 @@ short_label: "lange OP, hoher Opioidbedarf erwartet"
 facet: patient_state
 source: modelling
 ---
+
+# Risiko-Konstellation für die perioperative Analgesie: lange OP-Zeit, zu erwartender hoher postoperativer Opioidverbrauch
+
+concept `concepts/risikokonstellation-lange-op-hoher-opioidbedarf`

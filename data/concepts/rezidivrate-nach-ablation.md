@@ -13,3 +13,7 @@ label: "Rezidivrate nach Ablation"
 facet: outcome
 source: modelling
 ---
+
+# Rezidivrate nach Ablation
+
+concept `concepts/rezidivrate-nach-ablation`

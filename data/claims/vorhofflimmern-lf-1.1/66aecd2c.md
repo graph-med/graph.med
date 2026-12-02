@@ -24,3 +24,13 @@ provenance:
   consensus_share: {at: sources/vorhofflimmern-lf-1.1#page=59, quote: "Konsensstärke: 96,6%"}
   verb: {at: sources/vorhofflimmern-lf-1.1#page=59, quote: "Rhythmuskontrolle sollte wenn möglich vermieden werden."}
 ---
+
+# Eine antiarrhythmische Therapie mit Amiodaron zur langfristigen Rhythmuskontrolle sollte wenn möglich vermieden werden.
+
+claim `claims/vorhofflimmern-lf-1.1/66aecd2c`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.grade: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.basis: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.verb: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

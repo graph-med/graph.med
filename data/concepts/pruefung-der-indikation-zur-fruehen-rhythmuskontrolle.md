@@ -11,3 +11,7 @@ short_label: "Indikationsprüfung frühe Rhythmuskontrolle"
 facet: intervention
 source: modelling
 ---
+
+# Prüfung der Indikation zur frühen Rhythmuskontrolle
+
+concept `concepts/pruefung-der-indikation-zur-fruehen-rhythmuskontrolle`

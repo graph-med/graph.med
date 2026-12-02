@@ -11,3 +11,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=87
   quote: "der Stress/Schmerzreduktion"
 ---
+
+# der Stress/Schmerzreduktion.
+
+claim `claims/vorhofflimmern-lf-1.1/cabfde79`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

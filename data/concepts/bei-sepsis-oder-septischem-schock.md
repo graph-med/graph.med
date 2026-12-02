@@ -15,3 +15,9 @@ provenance:
   definition:
     - {at: sources/sepsis-lf-4.0#page=20, quote: "Diese Leitlinie bezieht sich auf erwachsene Patienten mit Sepsis oder septischem Schock."}
 ---
+
+# bei Sepsis oder septischem Schock
+
+concept `concepts/bei-sepsis-oder-septischem-schock`
+
+- provenance.definition: [S3 Sepsis 2025](../sources/sepsis-lf-4.0.md)

@@ -8,3 +8,7 @@ label: "mildes ARDS"
 facet: patient_state
 source: modelling
 ---
+
+# mildes ARDS
+
+concept `concepts/mildes-ards`

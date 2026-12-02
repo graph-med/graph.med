@@ -19,3 +19,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=74
   quote: "Bei Patient*innen mit erhaltener AV-Leitung und AF sollte entweder medikamentös"
 ---
+
+# Bei Patient\*innen mit erhaltener AV-Leitung und AF sollte entweder medikamentös
+
+claim `claims/vorhofflimmern-lf-1.1/cfea3e79`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

@@ -13,3 +13,9 @@ source:
   at: sources/sepsis-lf-4.0#page=104
   quote: "die gastrointestinale Toleranz u.a. anhand von klinisch-abdomineller und/oder bildgebender"
 ---
+
+# die gastrointestinale Toleranz u.a. anhand von klinisch-abdomineller und/oder bildgebender Diagnostik
+
+claim `claims/sepsis-lf-4.0/12d9faec`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

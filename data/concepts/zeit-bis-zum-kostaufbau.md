@@ -6,3 +6,7 @@ label: Zeit bis zum Kostaufbau
 facet: outcome
 source: modelling
 ---
+
+# Zeit bis zum Kostaufbau
+
+concept `concepts/zeit-bis-zum-kostaufbau`

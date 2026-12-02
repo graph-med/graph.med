@@ -9,3 +9,7 @@ short_label: "jährliche Influenza-/COVID-19-Impfung des Personals"
 facet: intervention
 source: modelling
 ---
+
+# jährliche Impfung des medizinischen Personals gegen Influenza und COVID-19
+
+concept `concepts/jaehrliche-impfung-des-medizinischen-personals-gegen-influenza-und-covid-19`

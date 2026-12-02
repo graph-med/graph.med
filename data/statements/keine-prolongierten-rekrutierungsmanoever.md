@@ -10,3 +10,10 @@ slots:
   action: concepts/prolongierte-rekrutierungsmanoever
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock werden keine prolongierten (\> 60 s) Rekrutierungsmanöver durchgeführt.
+
+statement `statements/keine-prolongierten-rekrutierungsmanoever`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [prolongierte (\> 60 s) Rekrutierungsmanöver](../concepts/prolongierte-rekrutierungsmanoever.md)

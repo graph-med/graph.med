@@ -10,3 +10,7 @@ label: Mortalität (30 Tage)
 facet: outcome
 source: modelling
 ---
+
+# Mortalität (30 Tage)
+
+concept `concepts/mortalitaet-nach-30-tagen`

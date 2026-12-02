@@ -12,3 +12,10 @@ slots:
   action: concepts/orale-antikoagulation
 source: modelling
 ---
+
+# Orientierend: bei einem ermittelten CHA2DS2-VA-Score von ≥ 2 eine orale Antikoagulation empfehlen.
+
+statement `statements/orale-antikoagulation-ab-cha2ds2-va-score-2`
+
+- slots.population: [Patient\*innen mit CHA2DS2-VA-Score ≥ 2](../concepts/patientinnen-mit-cha2ds2-va-score-ab-2.md)
+- slots.action: [orale Antikoagulation](../concepts/orale-antikoagulation.md)

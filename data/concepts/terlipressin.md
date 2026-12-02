@@ -7,3 +7,7 @@ label: Terlipressin
 facet: medication
 source: modelling
 ---
+
+# Terlipressin
+
+concept `concepts/terlipressin`

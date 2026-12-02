@@ -11,3 +11,11 @@ slots:
   condition: [concepts/ohne-ards]
 source: modelling
 ---
+
+# Patienten mit Sepsis oder septischem Schock ohne ARDS werden mit einem VT von 6-8 ml/kg IBW beatmet.
+
+statement `statements/ohne-ards-vt-6-8-ml-kg-ibw`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Beatmung mit VT von 6-8 ml/kg IBW](../concepts/vt-6-8-ml-kg-ibw.md)
+- slots.condition: [ohne ARDS](../concepts/ohne-ards.md)

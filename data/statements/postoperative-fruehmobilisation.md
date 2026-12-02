@@ -9,3 +9,10 @@ slots:
   action: concepts/fruehmobilisation
 source: modelling
 ---
+
+# Patienten sollen postoperativ frühmobilisiert werden.
+
+statement `statements/postoperative-fruehmobilisation`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [postoperative Frühmobilisation](../concepts/fruehmobilisation.md)

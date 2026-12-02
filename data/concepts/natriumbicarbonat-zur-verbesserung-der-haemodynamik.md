@@ -8,3 +8,7 @@ short_label: "Natriumbicarbonat allein zur Hämodynamik"
 facet: medication
 source: modelling
 ---
+
+# Natriumbicarbonat alleinig zum Zwecke einer Verbesserung der Hämodynamik
+
+concept `concepts/natriumbicarbonat-zur-verbesserung-der-haemodynamik`

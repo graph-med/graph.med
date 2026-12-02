@@ -6,3 +6,7 @@ label: Empfindungsstörungen
 facet: outcome
 source: modelling
 ---
+
+# Empfindungsstörungen
+
+concept `concepts/empfindungsstoerungen`

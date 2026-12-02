@@ -18,3 +18,10 @@ source:
 provenance:
   direction: {at: sources/vorhofflimmern-lf-1.1#page=58, quote: "nicht empfehlenswert"}
 ---
+
+# Aus Sorge vor proarrhythmischen Nebenwirkungen sind Klasse IC-Antiarrhythmika nicht empfehlenswert bei Patient\*innen mit Z.n. Myokardinfarkt, mittel- bis höhergradig eingeschränkter linksventrikulärer Funktion und/oder ausgeprägter linksventrikulärer Hypertrophie (z.B. Septumdicke \> 14-16mm).
+
+claim `claims/vorhofflimmern-lf-1.1/c66dfa2e`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.direction: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

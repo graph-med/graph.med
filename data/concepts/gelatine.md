@@ -7,3 +7,7 @@ label: Gelatine
 facet: medication
 source: modelling
 ---
+
+# Gelatine
+
+concept `concepts/gelatine`

@@ -10,3 +10,10 @@ slots:
   action: concepts/hydroxyethylstaerke
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird empfohlen, Hydroxyethylstärke zur Flüssigkeitstherapie nicht anzuwenden.
+
+statement `statements/keine-hydroxyethylstaerke-sepsis`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Hydroxyethylstärke](../concepts/hydroxyethylstaerke.md)

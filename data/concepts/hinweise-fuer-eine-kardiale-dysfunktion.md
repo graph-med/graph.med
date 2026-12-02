@@ -9,3 +9,7 @@ label: Hinweise für eine kardiale Dysfunktion
 facet: finding
 source: modelling
 ---
+
+# Hinweise für eine kardiale Dysfunktion
+
+concept `concepts/hinweise-fuer-eine-kardiale-dysfunktion`

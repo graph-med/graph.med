@@ -9,3 +9,10 @@ slots:
   action: concepts/abdominelle-drainage
 source: modelling
 ---
+
+# Bei komplexen Leberresektionen kann eine Drainage eingelegt werden.
+
+statement `statements/drainage-komplexe-leberresektion-optional`
+
+- slots.population: [komplexe Leberresektion](../concepts/leberresektion-komplex.md)
+- slots.action: [intraabdominelle Drainage](../concepts/abdominelle-drainage.md)

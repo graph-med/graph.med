@@ -6,3 +6,7 @@ label: Mortalität
 facet: outcome
 source: modelling
 ---
+
+# Mortalität
+
+concept `concepts/mortalitaet`

@@ -7,3 +7,7 @@ label: "Blutungsrate"
 facet: outcome
 source: modelling
 ---
+
+# Blutungsrate
+
+concept `concepts/blutungsrate`

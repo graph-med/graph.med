@@ -10,3 +10,11 @@ slots:
   condition: [concepts/risikofaktoren-fuer-gastrointestinale-blutungen]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock mit vorliegenden Risikofaktoren für gastrointestinale (GI) Blutungen eine Stressulkusprophylaxe mit Protonenpumpeninhibitoren.
+
+statement `statements/stressulkusprophylaxe-mit-ppi-bei-risikofaktoren-fuer-gi-blutungen`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Stressulkusprophylaxe mit PPI](../concepts/stressulkusprophylaxe-mit-protonenpumpeninhibitoren.md)
+- slots.condition: [Risikofaktoren für GI-Blutungen](../concepts/risikofaktoren-fuer-gastrointestinale-blutungen.md)

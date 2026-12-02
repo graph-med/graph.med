@@ -8,3 +8,7 @@ short_label: "Weaning-Protokoll"
 facet: intervention
 source: modelling
 ---
+
+# Protokoll zur Entwöhnung von der invasiven Beatmung (Weaning-Protokoll)
+
+concept `concepts/weaning-protokoll`

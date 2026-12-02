@@ -11,3 +11,10 @@ slots:
   action: concepts/wahl-des-oralen-antikoagulans
 source: modelling
 ---
+
+# Über die Wahl des oralen Antikoagulans unter Berücksichtigung der individuellen Komorbiditäten, der individuellen Lebensumstände und Anwendungsbeschränkungen entscheiden.
+
+statement `statements/wahl-des-oralen-antikoagulans-nach-individuellen-faktoren`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Wahl des oralen Antikoagulans](../concepts/wahl-des-oralen-antikoagulans.md)

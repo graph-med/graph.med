@@ -16,3 +16,9 @@ source:
   - {at: sources/vorhofflimmern-lf-1.1#page=14, quote: "Klassifikation von Vorhofflimmern"}
   - {at: sources/vorhofflimmern-lf-1.1#page=14, quote: "Erstdiagnostiziert"}
 ---
+
+# erstdiagnostiziertes Vorhofflimmern
+
+concept `concepts/erstdiagnostiziertes-vorhofflimmern`
+
+- source: [S3 Vorhofflimmern 2025](../sources/vorhofflimmern-lf-1.1.md)

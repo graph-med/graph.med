@@ -6,3 +6,7 @@ label: Metoclopramid
 facet: medication
 source: modelling
 ---
+
+# Metoclopramid
+
+concept `concepts/metoclopramid`

@@ -10,3 +10,7 @@ label: "extrakorporale Membranoxygenierung (ECMO)"
 facet: intervention
 source: modelling
 ---
+
+# extrakorporale Membranoxygenierung (ECMO)
+
+concept `concepts/ecmo`

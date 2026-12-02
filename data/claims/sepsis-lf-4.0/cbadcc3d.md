@@ -11,3 +11,9 @@ source:
   at: sources/sepsis-lf-4.0#page=128
   quote: "Behandlungszielen innerhalb von 72 Stunden ab dem Zeitpunkt der Aufnahme auf der Intensivstation"
 ---
+
+# Die Nutzung von Behandlungskonferenzen zur Identifizierung von Patientenverfügungen und von Behandlungszielen innerhalb von 72 Stunden ab dem Zeitpunkt der Aufnahme auf der Intensivstation fördert nachweislich die Kommunikation und die Verständigung zwischen der Familie des Patienten und dem Behandlungsteam, verbessert die Angehörigenzufriedenheit, verringert Stress, Ängste und Depressionen bei den Angehörigen, erleichtert die Entscheidungsfindung zur Sterbebegleitung und verkürzt die Aufenthaltsdauer auf der Intensivstation bei Patienten, die versterben.
+
+claim `claims/sepsis-lf-4.0/cbadcc3d`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

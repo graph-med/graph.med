@@ -11,3 +11,7 @@ lang: de
 rationale: 'Empfehlung 9.1: „Wir empfehlen, dass die Behandlungsziele und die Prognose …“ — der Satz der Empfehlung, den die
   Aussage wiedergibt.'
 ---
+
+# Wir empfehlen, dass die Behandlungsziele und die Prognose mit den Patienten bzw. deren Angehörigen/Betreuern besprochen werden. — supports → Behandlungsziele und Prognose besprechen
+
+[Wir empfehlen, dass die Behandlungsziele und die Prognose mit den Patienten bzw. deren Angehörigen/Betreuern besprochen werden.](../claims/sepsis-lf-4.0/7df6bb0f.md) supports [Behandlungsziele und Prognose besprechen](../statements/behandlungsziele-und-prognose-besprechen.md).

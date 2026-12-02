@@ -10,3 +10,7 @@ short_label: "konservative Therapie ausgeschöpft (inkl. Bauchlagerung)"
 facet: patient_state
 source: modelling
 ---
+
+# Ausschöpfen der konservativen Therapiemaßnahmen, einschließlich der Durchführung einer Bauchlagerung
+
+concept `concepts/ausschoepfen-der-konservativen-therapiemassnahmen`

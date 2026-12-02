@@ -13,3 +13,11 @@ slots:
   condition: [concepts/geplante-operative-und-interventionelle-eingriffe]
 source: modelling
 ---
+
+# Bei Patient\*innen unter oraler Antikoagulation bei geplanten operativen und interventionellen Eingriffen das Management von OAK gemäß dem in Abb. 7 dargestellten Schema durchführen.
+
+statement `statements/oak-management-nach-schema-bei-geplanten-eingriffen`
+
+- slots.population: [Patient\*innen unter oraler Antikoagulation](../concepts/patientinnen-unter-oraler-antikoagulation.md)
+- slots.action: [Management von OAK](../concepts/management-von-oak.md)
+- slots.condition: [geplante Eingriffe](../concepts/geplante-operative-und-interventionelle-eingriffe.md)

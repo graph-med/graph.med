@@ -18,3 +18,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=77
   quote: "liegt nur Evidenz von sehr geringer Aussagesicherheit vor"
 ---
+
+# Zum direkten Vergleich einzelner Wirkstoffe liegt nur Evidenz von sehr geringer Aussagesicherheit vor, aus der sich nicht ableiten lässt, ob einzelne Wirkstoffe anderen überlegen sind.
+
+claim `claims/vorhofflimmern-lf-1.1/9bbf0ba1`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

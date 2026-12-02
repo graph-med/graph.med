@@ -11,3 +11,9 @@ condition: concepts/waehrend-elektiver-operation-gi-oder-hpb-malignom
 rationale: Die mediane Laparotomie ist ein Zugang, der auch bei anderen Operationen gewählt wird; die Leitlinie empfiehlt
   für sie als Zugang einer Operation in ihrem Geltungsbereich (2.1.2).
 ---
+
+# mediane Laparotomie — in scope of → elektive OP Erwachsener wegen GI- oder HPB-Malignom
+
+[mediane Laparotomie](../concepts/mediane-laparotomie.md) in scope of [elektive OP Erwachsener wegen GI- oder HPB-Malignom](../concepts/elektive-operation-gi-oder-hpb-malignom.md).
+
+- condition: [während einer elektiven OP eines GI- oder HPB-Malignoms](../concepts/waehrend-elektiver-operation-gi-oder-hpb-malignom.md)

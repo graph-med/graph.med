@@ -12,3 +12,7 @@ label: "Management von OAK"
 facet: intervention
 source: modelling
 ---
+
+# Management von OAK
+
+concept `concepts/management-von-oak`

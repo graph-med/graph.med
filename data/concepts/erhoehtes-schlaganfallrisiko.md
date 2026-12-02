@@ -13,3 +13,7 @@ label: "erhöhtes Schlaganfallrisiko"
 facet: patient_state
 source: modelling
 ---
+
+# erhöhtes Schlaganfallrisiko
+
+concept `concepts/erhoehtes-schlaganfallrisiko`

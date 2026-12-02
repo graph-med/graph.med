@@ -6,3 +6,7 @@ label: Anastomosenblutung
 facet: outcome
 source: modelling
 ---
+
+# Anastomosenblutung
+
+concept `concepts/anastomosenblutung`

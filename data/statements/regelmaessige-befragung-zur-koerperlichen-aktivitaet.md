@@ -12,3 +12,10 @@ slots:
   action: concepts/regelmaessige-befragung-zum-ausmass-der-koerperlichen-aktivitaet
 source: modelling
 ---
+
+# Patient\*innen mit AF hinsichtlich des Ausmaßes ihrer körperlichen Aktivität regelmäßig befragen.
+
+statement `statements/regelmaessige-befragung-zur-koerperlichen-aktivitaet`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Befragung zur körperlichen Aktivität](../concepts/regelmaessige-befragung-zum-ausmass-der-koerperlichen-aktivitaet.md)

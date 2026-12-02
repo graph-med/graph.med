@@ -13,3 +13,11 @@ slots:
   condition: [concepts/medikamentoese-antiarrhythmische-therapie]
 source: modelling
 ---
+
+# Patient\*innen ohne strukturelle Herzerkrankung im Falle einer medikamentösen antiarrhythmischen Therapie primär ein Klasse IC-Antiarrhythmikum (Flecainid, Propafenon) empfehlen.
+
+statement `statements/primaer-klasse-ic-antiarrhythmikum-ohne-strukturelle-herzerkrankung`
+
+- slots.population: [strukturell herzgesund](../concepts/strukturell-herzgesund.md)
+- slots.action: [Klasse IC-Antiarrhythmika](../concepts/klasse-ic-antiarrhythmika.md)
+- slots.condition: [medikamentöse antiarrhythmische Therapie](../concepts/medikamentoese-antiarrhythmische-therapie.md)

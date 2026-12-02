@@ -11,3 +11,11 @@ slots:
   condition: [concepts/risikokonstellation-lange-op-hoher-opioidbedarf]
 source: modelling
 ---
+
+# Bei minimalinvasiven Eingriffen kann eine Epiduralanalgesie eingesetzt werden, wenn ihr Einsatz aufgrund von Risiko-Konstellationen (lange OP-Zeiten, zu erwartender hoher postoperativer Opioidverbrauch) Erfolg verspricht.
+
+statement `statements/epiduralanalgesie-mic-bei-risikokonstellation`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [Epiduralanalgesie (EA)](../concepts/epiduralanalgesie.md)
+- slots.condition: [lange OP, hoher Opioidbedarf erwartet](../concepts/risikokonstellation-lange-op-hoher-opioidbedarf.md)

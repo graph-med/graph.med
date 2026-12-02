@@ -13,3 +13,10 @@ slots:
   action: concepts/therapieplanung-mit-schlaganfallrisiko-komorbiditaeten-und-rhythmus-oder-frequenzkontrolle
 source: modelling
 ---
+
+# Die Therapieplanung umfasst die Abschätzung des Schlaganfallrisikos, das Erfassen der Komorbiditäten und die Entscheidung über Rhythmus- oder Frequenzkontrolle.
+
+statement `statements/therapieplanung-mit-schlaganfallrisiko-komorbiditaeten-und-rhythmus-oder-frequenzkontrolle`
+
+- slots.population: [erstdiagnostiziertes Vorhofflimmern](../concepts/erstdiagnostiziertes-vorhofflimmern.md)
+- slots.action: [Therapieplanung: Risiko, Komorbiditäten, Rhythmus/Frequenz](../concepts/therapieplanung-mit-schlaganfallrisiko-komorbiditaeten-und-rhythmus-oder-frequenzkontrolle.md)

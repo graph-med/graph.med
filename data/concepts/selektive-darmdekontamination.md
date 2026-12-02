@@ -7,3 +7,7 @@ short_label: "selektive Darmdekontamination (SDD)"
 facet: intervention
 source: modelling
 ---
+
+# perioperative selektive Darmdekontamination (SDD)
+
+concept `concepts/selektive-darmdekontamination`

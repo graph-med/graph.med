@@ -12,3 +12,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=58
   quote: "Hier sieht die Leitliniengruppe im Sinne eines Nutzen-Risiko-Abwägens Ermessensspielraum."
 ---
+
+# Hier sieht die Leitliniengruppe im Sinne eines Nutzen-Risiko-Abwägens Ermessensspielraum.
+
+claim `claims/vorhofflimmern-lf-1.1/ce6ff7c9`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

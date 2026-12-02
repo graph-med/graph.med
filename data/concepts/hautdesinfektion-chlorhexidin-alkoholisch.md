@@ -7,3 +7,7 @@ short_label: "Chlorhexidin-alkoholische Desinfektion"
 facet: intervention
 source: modelling
 ---
+
+# Hautdesinfektion mit Chlorhexidin-haltigen alkoholischen Lösungen
+
+concept `concepts/hautdesinfektion-chlorhexidin-alkoholisch`

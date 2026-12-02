@@ -10,3 +10,7 @@ label: "AF-Progression"
 facet: outcome
 source: modelling
 ---
+
+# AF-Progression
+
+concept `concepts/af-progression`

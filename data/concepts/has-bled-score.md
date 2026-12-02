@@ -10,3 +10,7 @@ label: "HAS-BLED-Score"
 facet: finding
 source: modelling
 ---
+
+# HAS-BLED-Score
+
+concept `concepts/has-bled-score`

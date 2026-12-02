@@ -12,3 +12,7 @@ label: "Dauer der Ablation"
 facet: outcome
 source: modelling
 ---
+
+# Dauer der Ablation
+
+concept `concepts/dauer-der-ablation`

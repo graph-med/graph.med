@@ -7,3 +7,7 @@ short_label: "Dauerkatheter binnen 24 h entfernen"
 facet: intervention
 source: modelling
 ---
+
+# Entfernung des transurethralen Dauerkatheters innerhalb der ersten 24 Stunden postoperativ
+
+concept `concepts/dauerkatheterentfernung-24h`

@@ -8,3 +8,7 @@ label: "Indikation zur Nierenersatztherapie"
 facet: patient_state
 source: modelling
 ---
+
+# Indikation zur Nierenersatztherapie
+
+concept `concepts/indikation-zur-nierenersatztherapie`

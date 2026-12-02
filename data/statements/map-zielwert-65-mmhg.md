@@ -11,3 +11,11 @@ slots:
   condition: [concepts/vasopressorbedarf]
 source: modelling
 ---
+
+# Bei Patienten mit septischem Schock, die Vasopressoren benötigen, wird für den mittleren arteriellen Druck (MAP) ein anfänglicher Zielwert in Höhe von 65 mmHg empfohlen (im Vergleich zu höheren Werten).
+
+statement `statements/map-zielwert-65-mmhg`
+
+- slots.population: [septischer Schock](../concepts/septischer-schock.md)
+- slots.action: [anfänglicher MAP-Zielwert 65 mmHg](../concepts/anfaenglicher-map-zielwert-65-mmhg.md)
+- slots.condition: [Vasopressorbedarf](../concepts/vasopressorbedarf.md)

@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=59
   quote: "ist diese Therapie außerdem im Verlauf kritisch zu prüfen"
 ---
+
+# Gerade im Hinblick auf ein mögliches unter der Therapie mit Amiodaron auftretendes Rezidiv von AF und langfristige Nebenwirkungen ist diese Therapie außerdem im Verlauf kritisch zu prüfen
+
+claim `claims/vorhofflimmern-lf-1.1/bbf5acb5`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

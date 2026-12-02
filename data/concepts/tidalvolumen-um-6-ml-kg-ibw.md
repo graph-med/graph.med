@@ -8,3 +8,7 @@ short_label: "Tidalvolumen um 6 ml/kg IBW (4-8 ml/kg IBW)"
 facet: intervention
 source: modelling
 ---
+
+# Beatmung mit einem Tidalvolumen um 6 ml/kg IBW (4-8ml/kg IBW)
+
+concept `concepts/tidalvolumen-um-6-ml-kg-ibw`

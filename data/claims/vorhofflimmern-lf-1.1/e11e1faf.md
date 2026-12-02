@@ -17,3 +17,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=25
   quote: "Wenn einer dieser Faktoren vorliegt, sollte ein EKG aufgezeichnet werden"
 ---
+
+# Wenn einer dieser Faktoren vorliegt, sollte ein EKG aufgezeichnet werden, um ggfs. AF zu erkennen.
+
+claim `claims/vorhofflimmern-lf-1.1/e11e1faf`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

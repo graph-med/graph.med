@@ -8,3 +8,7 @@ label: "fortbestehende schwere Gasaustauschstörung"
 facet: patient_state
 source: modelling
 ---
+
+# fortbestehende schwere Gasaustauschstörung
+
+concept `concepts/fortbestehende-schwere-gasaustauschstoerung`

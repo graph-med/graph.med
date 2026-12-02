@@ -7,3 +7,7 @@ label: "venöse Thromboembolie (VTE)"
 facet: outcome
 source: modelling
 ---
+
+# venöse Thromboembolie (VTE)
+
+concept `concepts/venoese-thromboembolie`

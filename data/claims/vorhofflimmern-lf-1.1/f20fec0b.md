@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=79
   quote: "Sowohl patientenbezogene und als auch chirurgische Faktoren müssen berücksichtigt werden"
 ---
+
+# Sowohl patientenbezogene und als auch chirurgische Faktoren müssen berücksichtigt werden, wenn entschieden wird, wann orale Antikoagulantien abgesetzt und wieder eingenommen werden sollen.
+
+claim `claims/vorhofflimmern-lf-1.1/f20fec0b`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

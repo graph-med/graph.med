@@ -7,3 +7,7 @@ label: "Stressulkusprophylaxe"
 facet: intervention
 source: modelling
 ---
+
+# Stressulkusprophylaxe
+
+concept `concepts/stressulkusprophylaxe`

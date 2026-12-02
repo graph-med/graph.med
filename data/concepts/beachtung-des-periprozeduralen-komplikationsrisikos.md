@@ -9,3 +9,7 @@ short_label: "periprozedurales Komplikationsrisiko beachten"
 facet: intervention
 source: modelling
 ---
+
+# Beachtung des periprozeduralen Komplikationsrisikos
+
+concept `concepts/beachtung-des-periprozeduralen-komplikationsrisikos`

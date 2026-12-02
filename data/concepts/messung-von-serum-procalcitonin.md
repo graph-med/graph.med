@@ -8,3 +8,7 @@ label: Messung von Serum-Procalcitonin
 facet: intervention
 source: modelling
 ---
+
+# Messung von Serum-Procalcitonin
+
+concept `concepts/messung-von-serum-procalcitonin`

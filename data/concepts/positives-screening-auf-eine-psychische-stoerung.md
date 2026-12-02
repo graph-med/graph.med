@@ -11,3 +11,7 @@ short_label: "positives Screening auf psychische Störung"
 facet: finding
 source: modelling
 ---
+
+# positives Screening auf eine psychische Störung
+
+concept `concepts/positives-screening-auf-eine-psychische-stoerung`

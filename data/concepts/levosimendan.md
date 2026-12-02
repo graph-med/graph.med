@@ -7,3 +7,7 @@ label: Levosimendan
 facet: medication
 source: modelling
 ---
+
+# Levosimendan
+
+concept `concepts/levosimendan`

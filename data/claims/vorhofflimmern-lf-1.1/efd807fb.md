@@ -10,3 +10,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=38
   quote: "Diabetes"
 ---
+
+# Buchstabe: D; Merkmal: Diabetes; Punkt(e): 1
+
+claim `claims/vorhofflimmern-lf-1.1/efd807fb`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

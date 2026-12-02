@@ -8,3 +8,7 @@ short_label: "PEEP nach FiO2/niedrig-PEEP-Tabelle (ARDS-Netzwerk)"
 facet: intervention
 source: modelling
 ---
+
+# orientierende Einstellung des PEEP mit Hilfe der FiO2/niedrig-PEEP Tabelle des ARDS-Netzwerks
+
+concept `concepts/peep-nach-fio2-niedrig-peep-tabelle`

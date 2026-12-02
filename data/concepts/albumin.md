@@ -8,3 +8,7 @@ label: Albumin
 facet: medication
 source: modelling
 ---
+
+# Albumin
+
+concept `concepts/albumin`

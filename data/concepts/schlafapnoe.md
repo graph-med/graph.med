@@ -10,3 +10,7 @@ label: "Schlafapnoe"
 facet: patient_state
 source: modelling
 ---
+
+# Schlafapnoe
+
+concept `concepts/schlafapnoe`

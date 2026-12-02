@@ -12,3 +12,7 @@ short_label: "paroxysmales AF mit Angst vor körperlicher Aktivität"
 facet: patient_state
 source: modelling
 ---
+
+# paroxysmales Vorhofflimmern mit Angst vor körperlicher Aktivität
+
+concept `concepts/paroxysmales-vorhofflimmern-mit-angst-vor-koerperlicher-aktivitaet`

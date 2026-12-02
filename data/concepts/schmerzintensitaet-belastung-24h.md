@@ -7,3 +7,7 @@ short_label: Belastungsschmerz 24 h postoperativ
 facet: outcome
 source: modelling
 ---
+
+# Schmerzintensität bei Belastung (Bewegung) 24 Stunden postoperativ
+
+concept `concepts/schmerzintensitaet-belastung-24h`

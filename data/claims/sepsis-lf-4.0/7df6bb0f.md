@@ -23,3 +23,12 @@ provenance:
     - {at: "sources/sepsis-lf-4.0#page=148", quote: "> 95 % der Stimmberechtigten"}
   consensus_share: {at: "sources/sepsis-lf-4.0#page=127", quote: "Konsensstärke: 100 %"}
 ---
+
+# Wir empfehlen, dass die Behandlungsziele und die Prognose mit den Patienten bzw. deren Angehörigen/Betreuern besprochen werden.
+
+claim `claims/sepsis-lf-4.0/7df6bb0f`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.grade: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

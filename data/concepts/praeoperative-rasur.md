@@ -6,3 +6,7 @@ label: präoperative Rasur
 facet: intervention
 source: modelling
 ---
+
+# präoperative Rasur
+
+concept `concepts/praeoperative-rasur`

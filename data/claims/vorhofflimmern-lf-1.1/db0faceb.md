@@ -27,3 +27,13 @@ provenance:
   consensus_share: {at: sources/vorhofflimmern-lf-1.1#page=35, quote: "Konsensstärke: 100%"}
   verb: {at: sources/vorhofflimmern-lf-1.1#page=35, quote: "empfohlen und soll sich an den jeweiligen Leitlinien orientieren"}
 ---
+
+# Die Diagnostik und Therapie von Begleiterkrankungen wie Adipositas, arterielle Hypertonie, Diabetes mellitus, Herzinsuffizienz, und schlafbezogene Atmungsstörungen wird allen Patientinnen und Patienten mit Vorhofflimmern zur ergänzenden Behandlung des Vorhofflimmerns empfohlen und soll sich an den jeweiligen Leitlinien orientieren (siehe Tabelle 7).
+
+claim `claims/vorhofflimmern-lf-1.1/db0faceb`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.grade: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.basis: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.verb: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

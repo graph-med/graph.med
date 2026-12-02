@@ -9,3 +9,7 @@ label: "systolischer Blutdruck"
 facet: finding
 source: modelling
 ---
+
+# systolischer Blutdruck
+
+concept `concepts/systolischer-blutdruck`

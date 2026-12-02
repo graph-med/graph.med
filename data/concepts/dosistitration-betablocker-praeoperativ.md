@@ -7,3 +7,7 @@ short_label: "präoperative Betablocker-Dosistitration"
 facet: intervention
 source: modelling
 ---
+
+# präoperative Dosistitration der Betablockertherapie nach Herzfrequenz und Blutdruck
+
+concept `concepts/dosistitration-betablocker-praeoperativ`

@@ -8,3 +8,7 @@ short_label: "Echokardiographie: Herzfunktion und Volumenstatus"
 facet: intervention
 source: modelling
 ---
+
+# Echokardiographie zur Beurteilung der Herzfunktion und des Volumenstatus
+
+concept `concepts/echokardiographie-zur-beurteilung-der-herzfunktion-und-des-volumenstatus`

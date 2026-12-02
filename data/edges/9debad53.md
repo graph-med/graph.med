@@ -12,3 +12,7 @@ lang: de
 rationale: '„milder bis moderater akuter hypoxämischer respiratorischer Insuffizienz“ — die Klammer in Empfehlung 5.12 (S.
   84) nennt den Bereich: PaO2/FiO2 100-300.'
 ---
+
+# milde bis moderate akute hypoxämische Insuffizienz — defined by → milder bis moderater akuter hypoxämischer respiratorischer Insuffizienz (PaO2/FiO2 100-300)
+
+[milde bis moderate akute hypoxämische Insuffizienz](../concepts/milde-bis-moderate-akute-hypoxaemische-respiratorische-insuffizienz.md) defined by [milder bis moderater akuter hypoxämischer respiratorischer Insuffizienz (PaO2/FiO2 100-300)](../claims/sepsis-lf-4.0/67979f39.md).

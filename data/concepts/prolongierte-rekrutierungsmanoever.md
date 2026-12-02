@@ -7,3 +7,7 @@ label: "prolongierte (> 60 s) Rekrutierungsmanöver"
 facet: intervention
 source: modelling
 ---
+
+# prolongierte (\> 60 s) Rekrutierungsmanöver
+
+concept `concepts/prolongierte-rekrutierungsmanoever`

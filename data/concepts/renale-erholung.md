@@ -7,3 +7,7 @@ label: "renale Erholung"
 facet: outcome
 source: modelling
 ---
+
+# renale Erholung
+
+concept `concepts/renale-erholung`

@@ -7,3 +7,7 @@ label: "Beginn einer Insulintherapie"
 facet: intervention
 source: modelling
 ---
+
+# Beginn einer Insulintherapie
+
+concept `concepts/beginn-einer-insulintherapie`

@@ -18,3 +18,10 @@ source:
 provenance:
   verb: {at: sources/vorhofflimmern-lf-1.1#page=48, quote: "empfiehlt die Leitliniengruppe"}
 ---
+
+# Patient\*innen mit permanentem AF, bei denen keine weiteren Versuche einer rhythmuskontrollierenden Therapie als sinnvoll erachtet werden, empfiehlt die Leitliniengruppe, diese nach dem Prinzip des „shared decision making“ zu identifizieren
+
+claim `claims/vorhofflimmern-lf-1.1/f2ff5af8`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.verb: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

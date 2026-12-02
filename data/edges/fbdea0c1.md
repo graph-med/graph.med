@@ -14,3 +14,7 @@ lang: de
 rationale: '„seit mindestens zwei Jahren persistierendes Vorhofflimmern“ — Empfehlung 6.7 (S. 57): „bei denen das AF bereits
   seit mindestens zwei Jahren persistiert“.'
 ---
+
+# seit mindestens zwei Jahren persistierendes AF — defined by → seit mindestens zwei Jahren persistiert
+
+[seit mindestens zwei Jahren persistierendes AF](../concepts/seit-mindestens-zwei-jahren-persistierendes-vorhofflimmern.md) defined by [seit mindestens zwei Jahren persistiert](../claims/vorhofflimmern-lf-1.1/455a20be.md).

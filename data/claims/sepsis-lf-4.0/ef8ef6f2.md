@@ -26,3 +26,12 @@ provenance:
     - {at: sources/sepsis-lf-4.0#page=148, quote: "> 95 % der Stimmberechtigten"}
   consensus_share: {at: sources/sepsis-lf-4.0#page=120, quote: "Konsensstärke: 100 %"}
 ---
+
+# oberen Blutzuckerspiegel von ≥ 180 mg/dl (≥ 10 mmol/l)
+
+claim `claims/sepsis-lf-4.0/ef8ef6f2`
+
+- combination.of: [Blutzuckerspiegel von ≥ 180 mg/dl](94a90bfb.md), [≥ 10 mmol/l](1901e68d.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

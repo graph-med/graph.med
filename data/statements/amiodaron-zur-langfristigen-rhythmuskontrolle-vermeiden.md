@@ -12,3 +12,10 @@ slots:
   action: concepts/amiodaron
 source: modelling
 ---
+
+# Eine antiarrhythmische Therapie mit Amiodaron zur langfristigen Rhythmuskontrolle wenn möglich vermeiden.
+
+statement `statements/amiodaron-zur-langfristigen-rhythmuskontrolle-vermeiden`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Amiodaron](../concepts/amiodaron.md)

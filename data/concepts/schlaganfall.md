@@ -11,3 +11,7 @@ label: "Schlaganfall"
 facet: outcome
 source: modelling
 ---
+
+# Schlaganfall
+
+concept `concepts/schlaganfall`

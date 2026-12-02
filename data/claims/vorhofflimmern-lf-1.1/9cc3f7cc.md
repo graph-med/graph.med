@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=30
   quote: "Die Evidenz lässt eine explizite Empfehlung einer kardiologischen Rehabilitation"
 ---
+
+# Die Evidenz lässt eine explizite Empfehlung einer kardiologischen Rehabilitation speziell in der Behandlung von AF allerdings nicht zu.
+
+claim `claims/vorhofflimmern-lf-1.1/9cc3f7cc`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

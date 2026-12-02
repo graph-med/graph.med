@@ -8,3 +8,7 @@ label: "Diabetes mellitus"
 facet: patient_state
 source: modelling
 ---
+
+# Diabetes mellitus
+
+concept `concepts/diabetes-mellitus`

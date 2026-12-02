@@ -11,3 +11,7 @@ label: "hochsymptomatisch"
 facet: patient_state
 source: modelling
 ---
+
+# hochsymptomatisch
+
+concept `concepts/hochsymptomatisch`

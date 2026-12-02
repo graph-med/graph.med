@@ -12,3 +12,9 @@ source:
   at: sources/sepsis-lf-4.0#page=104
   quote: "Die metabolische Toleranz wird dabei insbesondere über die Glukosekonzentration"
 ---
+
+# Die metabolische Toleranz wird dabei insbesondere über die Glukosekonzentration und den resultierenden Insulinbedarf definiert (s. auch Empfehlung 8.13)
+
+claim `claims/sepsis-lf-4.0/4defd0dc`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

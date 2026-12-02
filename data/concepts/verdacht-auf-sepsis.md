@@ -9,3 +9,7 @@ label: Verdacht auf Sepsis
 facet: patient_state
 source: modelling
 ---
+
+# Verdacht auf Sepsis
+
+concept `concepts/verdacht-auf-sepsis`

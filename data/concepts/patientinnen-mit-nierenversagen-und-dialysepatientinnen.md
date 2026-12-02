@@ -10,3 +10,7 @@ short_label: "Nierenversagen und Dialysepatient*innen"
 facet: patient_state
 source: modelling
 ---
+
+# Patient\*innen mit Nierenversagen und Dialysepatient\*innen
+
+concept `concepts/patientinnen-mit-nierenversagen-und-dialysepatientinnen`

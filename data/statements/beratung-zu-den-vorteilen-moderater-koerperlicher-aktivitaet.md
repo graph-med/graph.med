@@ -12,3 +12,10 @@ slots:
   action: concepts/beratung-zu-den-vorteilen-moderater-koerperlicher-aktivitaet
 source: modelling
 ---
+
+# Patient\*innen mit AF zu den Vorteilen moderater körperlicher Aktivität beraten.
+
+statement `statements/beratung-zu-den-vorteilen-moderater-koerperlicher-aktivitaet`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Beratung zu moderater körperlicher Aktivität](../concepts/beratung-zu-den-vorteilen-moderater-koerperlicher-aktivitaet.md)

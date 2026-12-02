@@ -13,3 +13,7 @@ rationale: 'Der Hintergrund zu 2.1 (S. 16, Z. 17–18) nennt für die Diagnose e
   „>30 Sekunden“ und „mindestens 30s“, und verschiedene EKG-Arten, das „Ein- oder Mehr-Kanal-EKG“ und das 12-Kanal- oder 1-Kanal-EKG.
   Keine Angabe ist gewählt.'
 ---
+
+# Die Diagnose “Vorhofflimmern” (AF) erfolgt anhand einer EKG-Dokumentation mittels eines Ein- oder Mehr-Kanal-EKG über eine Dauer von \>30 Sekunden (s. Kapitel 1). — disagrees with → Klinisches Vorhofflimmern: AF im 12-Kanal-EKG oder 1-Kanal-EKG über mindestens 30s
+
+[Die Diagnose “Vorhofflimmern” (AF) erfolgt anhand einer EKG-Dokumentation mittels eines Ein- oder Mehr-Kanal-EKG über eine Dauer von \>30 Sekunden (s. Kapitel 1).](../claims/vorhofflimmern-lf-1.1/a11a0b09.md) disagrees with [Klinisches Vorhofflimmern: AF im 12-Kanal-EKG oder 1-Kanal-EKG über mindestens 30s](../claims/vorhofflimmern-lf-1.1/0bd856d2.md).

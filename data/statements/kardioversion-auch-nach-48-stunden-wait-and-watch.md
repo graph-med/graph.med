@@ -13,3 +13,11 @@ slots:
   condition: [concepts/akut-symptomatisch, concepts/haemodynamisch-stabil]
 source: modelling
 ---
+
+# Bei akutem symptomatischem AF mit hämodynamischer Stabilität eine Kardioversion auch nach 48 Stunden anbieten („wait and watch“-Strategie).
+
+statement `statements/kardioversion-auch-nach-48-stunden-wait-and-watch`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Kardioversion](../concepts/kardioversion.md)
+- slots.condition: [akut symptomatisch](../concepts/akut-symptomatisch.md), [hämodynamisch stabil](../concepts/haemodynamisch-stabil.md)

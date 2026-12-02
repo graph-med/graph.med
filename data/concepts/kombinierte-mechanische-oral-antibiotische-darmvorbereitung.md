@@ -7,3 +7,7 @@ short_label: "mechanisch + oral-antibiotisch"
 facet: intervention
 source: modelling
 ---
+
+# kombinierte mechanische und oral-antibiotische Darmvorbereitung
+
+concept `concepts/kombinierte-mechanische-oral-antibiotische-darmvorbereitung`

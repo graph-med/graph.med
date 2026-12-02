@@ -16,3 +16,11 @@ group_by: [axes/sepsis-population]
 anchor_slot: population
 scope_root: concepts/erwachsene-mit-sepsis-oder-septischem-schock
 ---
+
+# views/sepsis-lf-4.0
+
+view `views/sepsis-lf-4.0`
+
+- filter.sources: [S3 Sepsis 2025](../sources/sepsis-lf-4.0.md)
+- group_by: [Population](../axes/sepsis-population.md)
+- scope_root: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)

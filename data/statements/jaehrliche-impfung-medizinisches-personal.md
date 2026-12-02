@@ -12,3 +12,11 @@ slots:
   outcome: concepts/nosokomiale-respiratorische-infektionen-und-konsekutive-sepsis
 source: modelling
 ---
+
+# Für das medizinische Personal wird die jährliche Impfung gegen Influenza und COVID-19 empfohlen, um Patienten vor nosokomialen respiratorischen Infektionen und konsekutiver Sepsis zu schützen.
+
+statement `statements/jaehrliche-impfung-medizinisches-personal`
+
+- slots.population: [Prävention der Sepsis](../concepts/praevention-der-sepsis.md)
+- slots.action: [jährliche Influenza-/COVID-19-Impfung des Personals](../concepts/jaehrliche-impfung-des-medizinischen-personals-gegen-influenza-und-covid-19.md)
+- slots.outcome: [nosokomiale respiratorische Infektionen und Sepsis](../concepts/nosokomiale-respiratorische-infektionen-und-konsekutive-sepsis.md)

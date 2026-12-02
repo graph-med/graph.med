@@ -12,3 +12,7 @@ label: "Wirkstoffe zur Frequenzkontrolle"
 facet: medication
 source: modelling
 ---
+
+# Wirkstoffe zur Frequenzkontrolle
+
+concept `concepts/wirkstoffe-zur-frequenzkontrolle`

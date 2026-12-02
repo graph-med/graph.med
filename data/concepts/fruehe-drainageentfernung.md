@@ -7,3 +7,7 @@ short_label: "frühe Drainageentfernung (bis Tag 4)"
 facet: intervention
 source: modelling
 ---
+
+# frühe Entfernung der abdominellen Drainage (bis 4. postoperativer Tag)
+
+concept `concepts/fruehe-drainageentfernung`

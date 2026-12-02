@@ -9,3 +9,10 @@ slots:
   action: concepts/kaffeekonsum-ab-aufwachraum
 source: modelling
 ---
+
+# Der postoperative Kaffee-Konsum kann bereits im Aufwachraum begonnen werden.
+
+statement `statements/kaffeekonsum-ab-aufwachraum`
+
+- slots.population: [elektiver abdominaler Tumoreingriff](../concepts/elektiver-abdominalchirurgischer-tumoreingriff.md)
+- slots.action: [Kaffee ab Aufwachraum](../concepts/kaffeekonsum-ab-aufwachraum.md)

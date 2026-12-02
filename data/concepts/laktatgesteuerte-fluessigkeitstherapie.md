@@ -8,3 +8,7 @@ short_label: "laktatgesteuerte Flüssigkeitstherapie"
 facet: intervention
 source: modelling
 ---
+
+# Steuerung der Flüssigkeitstherapie mit dem Ziel, eine erhöhte Laktatkonzentration im Blut zu senken
+
+concept `concepts/laktatgesteuerte-fluessigkeitstherapie`

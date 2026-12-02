@@ -10,3 +10,10 @@ slots:
   action: concepts/magensondenentfernung-vor-narkoseausleitung
 source: modelling
 ---
+
+# Nach Gastrektomie oder Magenteilresektion soll eine intraoperativ eingelegte Magensonde vor Narkoseausleitung gezogen werden.
+
+statement `statements/magensonde-entfernung-vor-narkoseausleitung-magenresektion`
+
+- slots.population: [Gastrektomie oder Magenteilresektion](../concepts/gastrektomie-oder-magenteilresektion.md)
+- slots.action: [Magensonde vor Narkoseausleitung ziehen](../concepts/magensondenentfernung-vor-narkoseausleitung.md)

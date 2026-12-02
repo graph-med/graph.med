@@ -10,3 +10,7 @@ lang: de
 rationale: 'R: das Management von OAK — „Invasivere Eingriffe mit einem hohen Blutungsrisiko können allerdings ein vorübergehendes
   Absetzen der Antikoagulantien-Einnahme erfordern“.'
 ---
+
+# Invasivere Eingriffe mit einem hohen Blutungsrisiko können allerdings ein vorübergehendes Absetzen der Antikoagulantien-Einnahme erfordern. — refines → Bei Patient\*innen unter oraler Antikoagulation soll bei geplanten operativen und interventionellen Eingriffen das Management von OAK gemäß dem in Abb. 7 dargestellten Schema erfolgen.
+
+[Invasivere Eingriffe mit einem hohen Blutungsrisiko können allerdings ein vorübergehendes Absetzen der Antikoagulantien-Einnahme erfordern.](../claims/vorhofflimmern-lf-1.1/03905969.md) refines [Bei Patient\*innen unter oraler Antikoagulation soll bei geplanten operativen und interventionellen Eingriffen das Management von OAK gemäß dem in Abb. 7 dargestellten Schema erfolgen.](../claims/vorhofflimmern-lf-1.1/f18014e6.md).

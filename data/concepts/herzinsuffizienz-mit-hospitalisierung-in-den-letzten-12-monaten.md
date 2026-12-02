@@ -17,3 +17,7 @@ short_label: "≥ 1 herzinsuffizienzbedingte Hosp. in den letzten 12 Monaten"
 facet: patient_state
 source: modelling
 ---
+
+# Herzinsuffizienz mit mindestens einer herzinsuffizienzbedingten Hospitalisierung in den letzten 12 Monaten
+
+concept `concepts/herzinsuffizienz-mit-hospitalisierung-in-den-letzten-12-monaten`

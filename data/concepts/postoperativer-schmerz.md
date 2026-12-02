@@ -6,3 +6,7 @@ label: postoperativer (abdomineller) Schmerz
 facet: outcome
 source: modelling
 ---
+
+# postoperativer (abdomineller) Schmerz
+
+concept `concepts/postoperativer-schmerz`

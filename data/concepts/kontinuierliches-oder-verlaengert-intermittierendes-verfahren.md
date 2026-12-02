@@ -8,3 +8,7 @@ short_label: "kontinuierlich oder verlängert intermittierend"
 facet: intervention
 source: modelling
 ---
+
+# kontinuierliches oder verlängert intermittierendes Verfahren
+
+concept `concepts/kontinuierliches-oder-verlaengert-intermittierendes-verfahren`

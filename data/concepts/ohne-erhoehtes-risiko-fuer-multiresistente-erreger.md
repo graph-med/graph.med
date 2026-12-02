@@ -9,3 +9,7 @@ short_label: "ohne erhöhtes Risiko für MRE"
 facet: patient_state
 source: modelling
 ---
+
+# ohne erhöhtes Risiko für multiresistente Erreger
+
+concept `concepts/ohne-erhoehtes-risiko-fuer-multiresistente-erreger`

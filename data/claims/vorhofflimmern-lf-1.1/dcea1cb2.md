@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=81
   quote: "muss die DOAK-Therapie nicht oder nur kurzzeitig unterbrochen werden"
 ---
+
+# Für chirurgische oder interventionelle Eingriffe, die mit einem minimalen oder niedrigen Blutungsrisiko assoziiert sind, muss die DOAK-Therapie nicht oder nur kurzzeitig unterbrochen werden.
+
+claim `claims/vorhofflimmern-lf-1.1/dcea1cb2`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

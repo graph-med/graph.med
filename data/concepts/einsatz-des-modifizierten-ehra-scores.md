@@ -10,3 +10,7 @@ label: "Einsatz des modifizierten EHRA-Scores"
 facet: intervention
 source: modelling
 ---
+
+# Einsatz des modifizierten EHRA-Scores
+
+concept `concepts/einsatz-des-modifizierten-ehra-scores`

@@ -6,3 +6,7 @@ label: Erythromycin
 facet: medication
 source: modelling
 ---
+
+# Erythromycin
+
+concept `concepts/erythromycin`

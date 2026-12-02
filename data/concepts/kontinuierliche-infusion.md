@@ -8,3 +8,7 @@ label: "kontinuierliche Infusion"
 facet: intervention
 source: modelling
 ---
+
+# kontinuierliche Infusion
+
+concept `concepts/kontinuierliche-infusion`

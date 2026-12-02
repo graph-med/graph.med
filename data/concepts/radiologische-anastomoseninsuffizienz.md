@@ -6,3 +6,7 @@ label: radiologische Anastomoseninsuffizienz
 facet: outcome
 source: modelling
 ---
+
+# radiologische Anastomoseninsuffizienz
+
+concept `concepts/radiologische-anastomoseninsuffizienz`

@@ -10,3 +10,7 @@ label: "12-Kanal-EKG"
 facet: intervention
 source: modelling
 ---
+
+# 12-Kanal-EKG
+
+concept `concepts/12-kanal-ekg`

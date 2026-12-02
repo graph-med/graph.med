@@ -16,3 +16,7 @@ rationale: 'Empfehlungen 8.5 (S. 87) und 5.3 (S. 40): 8.5 lässt „Bei Patient*
   wendet 5.3 auf eine engere Gruppe an; das postoperativ neu aufgetretene AF ist der Zustand der Patient*innen, kein Ergebnis
   der Maßnahme von 5.3.'
 ---
+
+# Indikation zur Antikoagulation prüfen und reevaluieren — specializes → Shared decision making zur Schlaganfallprävention
+
+[Indikation zur Antikoagulation prüfen und reevaluieren](../statements/indikationspruefung-antikoagulation-bei-postoperativ-neu-aufgetretenem-vorhofflimmern.md) specializes [Shared decision making zur Schlaganfallprävention](../statements/shared-decision-making-zur-schlaganfallpraevention.md).

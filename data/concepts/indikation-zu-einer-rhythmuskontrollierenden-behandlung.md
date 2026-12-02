@@ -13,3 +13,7 @@ short_label: "Indikation zur rhythmuskontrollierenden Behandlung"
 facet: patient_state
 source: modelling
 ---
+
+# Indikation zu einer rhythmuskontrollierenden Behandlung
+
+concept `concepts/indikation-zu-einer-rhythmuskontrollierenden-behandlung`

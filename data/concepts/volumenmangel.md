@@ -8,3 +8,7 @@ label: "Volumenmangel"
 facet: patient_state
 source: modelling
 ---
+
+# Volumenmangel
+
+concept `concepts/volumenmangel`

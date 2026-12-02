@@ -12,3 +12,7 @@ short_label: "Ansprechen auf intensivierte Frequenzkontrolle nicht adäquat"
 facet: patient_state
 source: modelling
 ---
+
+# nicht adäquates Ansprechen auf eine intensivierte Frequenzkontrolle
+
+concept `concepts/nicht-adaequates-ansprechen-auf-eine-intensivierte-frequenzkontrolle`

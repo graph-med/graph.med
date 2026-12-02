@@ -8,3 +8,7 @@ label: Antiinfektiva-Empfindlichkeit bekannt
 facet: finding
 source: modelling
 ---
+
+# Antiinfektiva-Empfindlichkeit bekannt
+
+concept `concepts/antiinfektiva-empfindlichkeit-bekannt`

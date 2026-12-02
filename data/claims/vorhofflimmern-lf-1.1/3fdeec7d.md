@@ -13,3 +13,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=44
   quote: "Der Empfehlungsgrad ist begründet durch die sehr niedrige Aussagesicherheit"
 ---
+
+# Der Empfehlungsgrad ist begründet durch die sehr niedrige Aussagesicherheit (Bias Risiko, Indirektheit) der Evidenz.
+
+claim `claims/vorhofflimmern-lf-1.1/3fdeec7d`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

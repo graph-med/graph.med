@@ -13,3 +13,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=18
   quote: "Trotz der geringen Aussagesicherheit erscheint eine starke Empfehlung gerechtfertigt"
 ---
+
+# Trotz der geringen Aussagesicherheit erscheint eine starke Empfehlung gerechtfertigt, da die Effekte sehr groß und die Konfidenzintervalle relativ umschrieben sind.
+
+claim `claims/vorhofflimmern-lf-1.1/a5b35ffe`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

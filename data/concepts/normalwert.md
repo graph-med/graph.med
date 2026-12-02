@@ -9,3 +9,7 @@ label: "Normalwert"
 facet: finding
 source: modelling
 ---
+
+# Normalwert
+
+concept `concepts/normalwert`

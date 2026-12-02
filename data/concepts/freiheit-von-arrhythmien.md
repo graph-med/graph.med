@@ -10,3 +10,7 @@ label: "Freiheit von Arrhythmien"
 facet: outcome
 source: modelling
 ---
+
+# Freiheit von Arrhythmien
+
+concept `concepts/freiheit-von-arrhythmien`

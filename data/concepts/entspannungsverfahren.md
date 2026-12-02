@@ -9,3 +9,7 @@ label: "Entspannungsverfahren"
 facet: intervention
 source: modelling
 ---
+
+# Entspannungsverfahren
+
+concept `concepts/entspannungsverfahren`

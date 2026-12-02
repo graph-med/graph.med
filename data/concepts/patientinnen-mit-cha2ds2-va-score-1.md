@@ -13,3 +13,7 @@ label: "Patient*innen mit CHA2DS2-VA-Score 1"
 facet: patient_state
 source: modelling
 ---
+
+# Patient\*innen mit CHA2DS2-VA-Score 1
+
+concept `concepts/patientinnen-mit-cha2ds2-va-score-1`

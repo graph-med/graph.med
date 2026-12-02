@@ -9,3 +9,10 @@ slots:
   action: concepts/abdominelle-drainage
 source: modelling
 ---
+
+# Nach Pankreasresektion kann eine intraabdominelle Drainage erwogen werden.
+
+statement `statements/drainage-pankreasresektion-optional`
+
+- slots.population: [Pankreasresektion](../concepts/pankreasresektion.md)
+- slots.action: [intraabdominelle Drainage](../concepts/abdominelle-drainage.md)

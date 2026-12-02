@@ -6,3 +6,7 @@ label: operative Revision
 facet: outcome
 source: modelling
 ---
+
+# operative Revision
+
+concept `concepts/operative-revision`

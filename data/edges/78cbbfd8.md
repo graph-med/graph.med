@@ -11,3 +11,7 @@ as_of: '2026-09-25'
 rationale: 'Empfehlung 5.16 setzt „die Durchführung einer Bauchlagerung“ voraus, die 5.14 empfiehlt: die VV-ECMO erst nach
   Ausschöpfen der konservativen Therapie einschließlich der Bauchlagerung.'
 ---
+
+# VV-ECMO nach Ausschöpfen konservativer Therapie — complements → Bauchlagerung bei PaO2/FiO2 \< 150 mmHg
+
+[VV-ECMO nach Ausschöpfen konservativer Therapie](../statements/schweres-ards-vv-ecmo.md) complements [Bauchlagerung bei PaO2/FiO2 \< 150 mmHg](../statements/ards-bauchlagerung.md).

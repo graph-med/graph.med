@@ -20,3 +20,11 @@ provenance:
   basis: {at: sources/vorhofflimmern-lf-1.1#page=35, quote: "EK"}
   consensus_share: {at: sources/vorhofflimmern-lf-1.1#page=35, quote: "Konsensstärke: 100%"}
 ---
+
+# Die Daten über eine Assoziation zwischen einem Cannabis-Konsum und dem Auftreten von Vorhofflimmern sind widersprüchlich.
+
+claim `claims/vorhofflimmern-lf-1.1/8bb8eea8`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.basis: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

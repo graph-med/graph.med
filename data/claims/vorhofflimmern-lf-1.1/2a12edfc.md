@@ -13,3 +13,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=90
   quote: "Die Indikation zu einer Ablation ist daher nach Einschätzung der Leitliniengruppe"
 ---
+
+# Die Indikation zu einer Ablation ist daher nach Einschätzung der Leitliniengruppe mit den Patient\*innen gemeinsam kritisch zu beleuchten.
+
+claim `claims/vorhofflimmern-lf-1.1/2a12edfc`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

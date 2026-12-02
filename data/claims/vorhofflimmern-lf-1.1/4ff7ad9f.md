@@ -15,3 +15,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=51
   quote: "Wenn sich der Verdacht bestätigt, wird eine dauerhafte Rhythmuskontrolle empfohlen"
 ---
+
+# Wenn sich der Verdacht bestätigt, wird eine dauerhafte Rhythmuskontrolle empfohlen.
+
+claim `claims/vorhofflimmern-lf-1.1/4ff7ad9f`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

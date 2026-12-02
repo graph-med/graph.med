@@ -58,3 +58,26 @@ placements:   # concept: parent — each an edge of the pool, grouped by the kin
   concepts/verdacht-auf-eine-infektion: concepts/erwachsene-mit-sepsis-oder-septischem-schock
   concepts/verdacht-auf-sepsis: concepts/erwachsene-mit-sepsis-oder-septischem-schock
 ---
+
+# Population
+
+axis `axes/sepsis-population`
+
+- views.view: [views/sepsis-lf-4.0](../views/sepsis-lf-4.0.md)
+- placements: [ARDS](../concepts/ards.md) → [akute respiratorische Insuffizienz](../concepts/akute-respiratorische-insuffizienz.md)
+- placements: [milde bis moderate akute hypoxämische Insuffizienz](../concepts/milde-bis-moderate-akute-hypoxaemische-respiratorische-insuffizienz.md) → [akute respiratorische Insuffizienz](../concepts/akute-respiratorische-insuffizienz.md)
+- placements: [mildes ARDS](../concepts/mildes-ards.md) → [ARDS](../concepts/ards.md)
+- placements: [moderates oder schweres ARDS](../concepts/moderates-oder-schweres-ards.md) → [ARDS](../concepts/ards.md)
+- placements: [schweres ARDS](../concepts/schweres-ards.md) → [moderates oder schweres ARDS](../concepts/moderates-oder-schweres-ards.md)
+- placements: [therapierefraktärer septischer Schock](../concepts/therapierefraktaerer-septischer-schock.md) → [septischer Schock](../concepts/septischer-schock.md)
+- placements: [akute Nierenschädigung (AKI)](../concepts/akute-nierenschaedigung.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [akute respiratorische Insuffizienz](../concepts/akute-respiratorische-insuffizienz.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [lebensbedrohlich: Flüssigkeit, Säure-Basen, Elektrolyte](../concepts/lebensbedrohliche-veraenderungen-fluessigkeits-saeure-basen-elektrolythaushalt.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [Sepsis](../concepts/sepsis.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [Sepsis-induzierte Hypoperfusion oder septischer Schock](../concepts/sepsis-induzierte-hypoperfusion-oder-septischer-schock.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [septischer Schock](../concepts/septischer-schock.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [Asplenie](../concepts/asplenie.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [Prävention der Sepsis](../concepts/praevention-der-sepsis.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [Sepsis-Überlebende](../concepts/sepsis-ueberlebende.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [Verdacht auf eine Infektion](../concepts/verdacht-auf-eine-infektion.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- placements: [Verdacht auf Sepsis](../concepts/verdacht-auf-sepsis.md) → [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)

@@ -10,3 +10,10 @@ slots:
   action: concepts/unverzueglicher-beginn-nierenersatztherapie
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock und lebensbedrohlichen Veränderungen des Flüssigkeits-, Säure-Basen- oder Elektrolythaushaltes wird unverzüglich mit einer Nierenersatztherapie begonnen.
+
+statement `statements/nierenersatztherapie-unverzueglich-bei-lebensbedrohlichen-veraenderungen`
+
+- slots.population: [lebensbedrohlich: Flüssigkeit, Säure-Basen, Elektrolyte](../concepts/lebensbedrohliche-veraenderungen-fluessigkeits-saeure-basen-elektrolythaushalt.md)
+- slots.action: [unverzüglicher Beginn einer Nierenersatztherapie](../concepts/unverzueglicher-beginn-nierenersatztherapie.md)

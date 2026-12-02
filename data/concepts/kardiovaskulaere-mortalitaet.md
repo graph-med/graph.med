@@ -10,3 +10,7 @@ label: "kardiovaskuläre Mortalität"
 facet: outcome
 source: modelling
 ---
+
+# kardiovaskuläre Mortalität
+
+concept `concepts/kardiovaskulaere-mortalitaet`

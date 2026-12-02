@@ -11,3 +11,10 @@ slots:
   action: concepts/klinische-diagnosestellung-mit-expliziter-exploration-aller-haupt-und-nebensymptome
 source: modelling
 ---
+
+# Bei positivem Screening auf eine psychische Störung eine klinische Diagnosestellung mit expliziter Exploration aller Haupt- und Nebensymptome anstreben.
+
+statement `statements/klinische-diagnosestellung-bei-positivem-screening-auf-eine-psychische-stoerung`
+
+- slots.population: [positives Screening auf psychische Störung](../concepts/positives-screening-auf-eine-psychische-stoerung.md)
+- slots.action: [klinische Diagnosestellung mit expliziter Exploration](../concepts/klinische-diagnosestellung-mit-expliziter-exploration-aller-haupt-und-nebensymptome.md)

@@ -10,3 +10,7 @@ label: "Hypertonie"
 facet: patient_state
 source: modelling
 ---
+
+# Hypertonie
+
+concept `concepts/hypertonie`

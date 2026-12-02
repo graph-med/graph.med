@@ -8,3 +8,7 @@ label: "anhaltender Vasopressorbedarf"
 facet: patient_state
 source: modelling
 ---
+
+# anhaltender Vasopressorbedarf
+
+concept `concepts/anhaltender-vasopressorbedarf`

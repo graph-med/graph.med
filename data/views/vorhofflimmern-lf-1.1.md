@@ -17,3 +17,11 @@ group_by: [axes/vorhofflimmern-population]
 anchor_slot: population
 scope_root: concepts/patientinnen-mit-vorhofflimmern
 ---
+
+# views/vorhofflimmern-lf-1.1
+
+view `views/vorhofflimmern-lf-1.1`
+
+- filter.sources: [S3 Vorhofflimmern 2025](../sources/vorhofflimmern-lf-1.1.md)
+- group_by: [Population](../axes/vorhofflimmern-population.md)
+- scope_root: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)

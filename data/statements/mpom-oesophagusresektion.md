@@ -10,3 +10,10 @@ slots:
   action: concepts/mpom
 source: modelling
 ---
+
+# Eine onkologische Ösophagusresektion sollte im Kontext eines multimodalen perioperativen Managementkonzepts (mPOM) stattfinden.
+
+statement `statements/mpom-oesophagusresektion`
+
+- slots.population: [onkologische Ösophagusresektion](../concepts/onkologische-oesophagusresektion.md)
+- slots.action: [mPOM](../concepts/mpom.md)

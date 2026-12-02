@@ -8,3 +8,7 @@ label: ohne einen zusätzlichen kardiogenen Schock
 facet: patient_state
 source: modelling
 ---
+
+# ohne einen zusätzlichen kardiogenen Schock
+
+concept `concepts/ohne-einen-zusaetzlichen-kardiogenen-schock`

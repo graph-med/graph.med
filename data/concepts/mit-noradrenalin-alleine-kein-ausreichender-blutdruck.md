@@ -9,3 +9,7 @@ short_label: "Blutdruck mit Noradrenalin alleine unzureichend"
 facet: finding
 source: modelling
 ---
+
+# mit Noradrenalin alleine kein ausreichender Blutdruck
+
+concept `concepts/mit-noradrenalin-alleine-kein-ausreichender-blutdruck`

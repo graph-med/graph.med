@@ -7,3 +7,7 @@ short_label: "osmotische Röntgenkontrastmittel"
 facet: medication
 source: modelling
 ---
+
+# osmotisch wirksame Röntgenkontrastmittel (z. B. Gastrografin)
+
+concept `concepts/osmotische-roentgenkontrastmittel`

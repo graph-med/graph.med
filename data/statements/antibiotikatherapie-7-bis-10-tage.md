@@ -11,3 +11,10 @@ slots:
   action: concepts/antibiotikatherapie-von-7-bis-10-tagen
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock ist eine Antibiotikatherapie in der Regel von 7 bis 10 Tagen durchzuführen.
+
+statement `statements/antibiotikatherapie-7-bis-10-tage`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Antibiotikatherapie von 7 bis 10 Tagen](../concepts/antibiotikatherapie-von-7-bis-10-tagen.md)

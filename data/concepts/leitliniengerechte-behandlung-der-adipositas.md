@@ -11,3 +11,7 @@ label: "leitliniengerechte Behandlung der Adipositas"
 facet: intervention
 source: modelling
 ---
+
+# leitliniengerechte Behandlung der Adipositas
+
+concept `concepts/leitliniengerechte-behandlung-der-adipositas`

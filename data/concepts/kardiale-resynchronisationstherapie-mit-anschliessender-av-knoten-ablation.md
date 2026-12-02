@@ -11,3 +11,7 @@ short_label: "CRT mit anschließender AV-Knoten Ablation"
 facet: intervention
 source: modelling
 ---
+
+# kardiale Resynchronisations-Therapie (CRT) mit anschließender AV-Knoten Ablation
+
+concept `concepts/kardiale-resynchronisationstherapie-mit-anschliessender-av-knoten-ablation`

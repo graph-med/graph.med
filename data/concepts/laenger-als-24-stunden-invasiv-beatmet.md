@@ -9,3 +9,7 @@ label: "länger als 24 Stunden invasiv beatmet"
 facet: patient_state
 source: modelling
 ---
+
+# länger als 24 Stunden invasiv beatmet
+
+concept `concepts/laenger-als-24-stunden-invasiv-beatmet`

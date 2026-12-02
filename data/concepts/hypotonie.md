@@ -7,3 +7,7 @@ label: "Hypotonie"
 facet: outcome
 source: modelling
 ---
+
+# Hypotonie
+
+concept `concepts/hypotonie`

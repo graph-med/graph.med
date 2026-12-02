@@ -11,3 +11,7 @@ label: "transthorakale Echokardiographie"
 facet: intervention
 source: modelling
 ---
+
+# transthorakale Echokardiographie
+
+concept `concepts/transthorakale-echokardiographie`

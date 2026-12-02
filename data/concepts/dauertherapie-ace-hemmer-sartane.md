@@ -7,3 +7,7 @@ short_label: "Dauertherapie ACE-Hemmer/Sartane"
 facet: medication
 source: modelling
 ---
+
+# Dauertherapie mit ACE-Hemmern oder Angiotensin-II-Rezeptorblockern (Sartanen)
+
+concept `concepts/dauertherapie-ace-hemmer-sartane`

@@ -12,3 +12,7 @@ short_label: "ohne relevante Blutung oder Thrombozytopenie < 10.000/µl"
 facet: patient_state
 source: modelling
 ---
+
+# ohne relevante Blutung oder schwere Thrombozytopenie (\< 10.000/µl)
+
+concept `concepts/ohne-relevante-blutung-oder-schwere-thrombozytopenie`

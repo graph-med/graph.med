@@ -7,3 +7,7 @@ facet: qualifier   # a value of the access dimension (axes/zugang, spec §4.1): 
 definition: Der Eingriff wird über eine Laparotomie oder Thorakotomie durchgeführt, konventionell offen.
 source: modelling
 ---
+
+# offen
+
+concept `concepts/offen`

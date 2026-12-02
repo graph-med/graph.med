@@ -14,3 +14,11 @@ slots:
   condition: [concepts/fortbestehende-af-induzierte-symptomatik]
 source: modelling
 ---
+
+# Bei fortbestehender AF-induzierter Symptomatik unter frequenzkontrollierender Therapie insbesondere prüfen, ob eine rhythmuserhaltende Therapie in Frage kommt.
+
+statement `statements/pruefung-rhythmuserhaltender-therapie-bei-fortbestehender-symptomatik`
+
+- slots.population: [Patient\*innen unter frequenzkontrollierender Therapie](../concepts/patientinnen-mit-af-unter-frequenzkontrollierender-therapie.md)
+- slots.action: [Prüfung, ob rhythmuserhaltende Therapie in Frage kommt](../concepts/pruefung-ob-eine-rhythmuserhaltende-therapie-in-frage-kommt.md)
+- slots.condition: [fortbestehende AF-induzierte Symptomatik](../concepts/fortbestehende-af-induzierte-symptomatik.md)

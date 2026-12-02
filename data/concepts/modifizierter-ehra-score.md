@@ -11,3 +11,7 @@ label: "modifizierter EHRA-Score"
 facet: finding
 source: modelling
 ---
+
+# modifizierter EHRA-Score
+
+concept `concepts/modifizierter-ehra-score`

@@ -7,3 +7,7 @@ label: Anaphylaxie
 facet: outcome
 source: modelling
 ---
+
+# Anaphylaxie
+
+concept `concepts/anaphylaxie`

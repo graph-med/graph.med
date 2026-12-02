@@ -8,3 +8,7 @@ label: "Unklarheit, ob eine Nierenersatztherapie zu erwarten ist"
 facet: patient_state
 source: modelling
 ---
+
+# Unklarheit, ob eine Nierenersatztherapie zu erwarten ist
+
+concept `concepts/unklarheit-ob-nierenersatztherapie-zu-erwarten`

@@ -6,3 +6,7 @@ label: interkostale Drainage
 facet: intervention
 source: modelling
 ---
+
+# interkostale Drainage
+
+concept `concepts/interkostale-drainage`

@@ -11,3 +11,11 @@ slots:
   condition: [concepts/ohne-erhoehtes-risiko-fuer-multiresistente-erreger]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock ohne erhöhtes Risiko für multiresistente Erreger KEINE routinemäßige, initiale Therapie mit zwei verschiedenen gegen gramnegative Erreger wirksamen Substanzen durchführen.
+
+statement `statements/keine-routinemaessige-double-gram-negative-coverage`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [double gram-negative coverage](../concepts/double-gram-negative-coverage.md)
+- slots.condition: [ohne erhöhtes Risiko für MRE](../concepts/ohne-erhoehtes-risiko-fuer-multiresistente-erreger.md)

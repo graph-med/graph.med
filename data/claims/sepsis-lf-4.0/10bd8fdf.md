@@ -18,3 +18,11 @@ source:
   at: sources/sepsis-lf-4.0#page=29
   quote: "akute Organdysfunktion und/oder eine Verringerung des Blutdrucks sowie eine Erhöhung des"
 ---
+
+# Eine Sepsis-induzierte Hypoperfusion kann sich durch eine akute Organdysfunktion und/oder eine Verringerung des Blutdrucks sowie eine Erhöhung des Serumlaktats manifestieren.
+
+claim `claims/sepsis-lf-4.0/10bd8fdf`
+
+- combination.of: [eine akute Organdysfunktion und/oder eine Verringerung des Blutdrucks](72c17e32.md), [Erhöhung des Serumlaktats](28142480.md)
+- combination.source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

@@ -11,3 +11,11 @@ slots:
   condition: [concepts/laenger-als-24-stunden-invasiv-beatmet]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock, die länger als 24 Stunden invasiv beatmet wurden, wird ein Protokoll zur Entwöhnung von der invasiven Beatmung (Weaning-Protokoll) angewendet.
+
+statement `statements/weaning-protokoll-nach-24-stunden-invasiver-beatmung`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Weaning-Protokoll](../concepts/weaning-protokoll.md)
+- slots.condition: [länger als 24 Stunden invasiv beatmet](../concepts/laenger-als-24-stunden-invasiv-beatmet.md)

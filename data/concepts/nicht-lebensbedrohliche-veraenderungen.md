@@ -8,3 +8,7 @@ label: "nicht-lebensbedrohliche Veränderungen"
 facet: patient_state
 source: modelling
 ---
+
+# nicht-lebensbedrohliche Veränderungen
+
+concept `concepts/nicht-lebensbedrohliche-veraenderungen`

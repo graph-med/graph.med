@@ -12,3 +12,10 @@ slots:
   action: concepts/mindestens-einmaliges-ekg
 source: modelling
 ---
+
+# Um bislang unerkanntes Vorhofflimmern mit hoher Vorhofflimmern-Last zu erkennen, Menschen im Alter ≥75 Jahren und/oder mit erhöhtem Schlaganfallrisiko (siehe Tabelle 6) ein mindestens einmaliges EKG empfehlen.
+
+statement `statements/mindestens-einmaliges-ekg-zum-erkennen-von-vorhofflimmern`
+
+- slots.population: [im Alter ≥75 Jahren und/oder mit erhöhtem Schlaganfallrisiko](../concepts/menschen-im-alter-ab-75-jahren-und-oder-mit-erhoehtem-schlaganfallrisiko.md)
+- slots.action: [mindestens einmaliges EKG](../concepts/mindestens-einmaliges-ekg.md)

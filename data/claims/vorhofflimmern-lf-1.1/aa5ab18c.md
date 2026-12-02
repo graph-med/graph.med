@@ -16,3 +16,10 @@ source:
 provenance:
   verb: {at: sources/vorhofflimmern-lf-1.1#page=39, quote: "kann aber ebenfalls genutzt werden."}
 ---
+
+# Der von NICE favorisierte ORBIT-Score ist nach Einschätzung der Leitliniengruppe in der Versorgung in Deutschland nicht ausreichend bekannt und etabliert, kann aber ebenfalls genutzt werden.
+
+claim `claims/vorhofflimmern-lf-1.1/aa5ab18c`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.verb: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

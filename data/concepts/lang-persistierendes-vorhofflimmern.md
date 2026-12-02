@@ -25,3 +25,9 @@ source:
   - {at: sources/vorhofflimmern-lf-1.1#page=14, quote: "Klassifikation von Vorhofflimmern"}
   - {at: sources/vorhofflimmern-lf-1.1#page=14, quote: "Lang-persistierend"}
 ---
+
+# lang-persistierendes Vorhofflimmern
+
+concept `concepts/lang-persistierendes-vorhofflimmern`
+
+- source: [S3 Vorhofflimmern 2025](../sources/vorhofflimmern-lf-1.1.md)

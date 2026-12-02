@@ -8,3 +8,7 @@ label: "ausreichende Volumengabe"
 facet: intervention
 source: modelling
 ---
+
+# ausreichende Volumengabe
+
+concept `concepts/ausreichende-volumengabe`

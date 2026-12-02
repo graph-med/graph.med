@@ -14,3 +14,10 @@ source:
 provenance:
   direction: {at: sources/sepsis-lf-4.0#page=78, quote: "Empfohlenes Vorgehen zur PEEP-Einstellung"}
 ---
+
+# Inkrementeller PEEP-Trial: Globale Compliance; PEEP ausgehend von 5 mbar in Schritten von 2 mbar erhöhen, solange die Compliance zunimmt. PEEP-Einstellung auf den Wert mit der höchsten globalen Compliance
+
+claim `claims/sepsis-lf-4.0/a8edfc60`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.direction: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

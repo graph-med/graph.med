@@ -20,3 +20,11 @@ source:
 provenance:
   consensus_share: {at: sources/vorhofflimmern-lf-1.1#page=50, quote: "Konsensstärke: 78,6%"}
 ---
+
+# (CHA2DS2-VA Score ≥2)
+
+claim `claims/vorhofflimmern-lf-1.1/fe1efb37`
+
+- threshold.quantity: [CHA2DS2-VA-Score](../../concepts/cha2ds2-va-score.md)
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

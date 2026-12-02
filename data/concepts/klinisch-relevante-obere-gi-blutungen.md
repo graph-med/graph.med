@@ -7,3 +7,7 @@ label: "klinisch relevante obere GI-Blutungen"
 facet: outcome
 source: modelling
 ---
+
+# klinisch relevante obere GI-Blutungen
+
+concept `concepts/klinisch-relevante-obere-gi-blutungen`

@@ -10,3 +10,10 @@ slots:
   action: concepts/kurze-rekrutierungsmanoever-routinemaessig
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock werden kurze (\< 60 s) Rekrutierungsmanöver nicht routinemäßig durchgeführt.
+
+statement `statements/keine-routinemaessigen-kurzen-rekrutierungsmanoever`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [routinemäßige kurze Rekrutierungsmanöver (\< 60 s)](../concepts/kurze-rekrutierungsmanoever-routinemaessig.md)

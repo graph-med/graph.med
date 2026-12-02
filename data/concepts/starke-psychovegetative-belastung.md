@@ -11,3 +11,7 @@ label: "starke psychovegetative Belastung"
 facet: patient_state
 source: modelling
 ---
+
+# starke psychovegetative Belastung
+
+concept `concepts/starke-psychovegetative-belastung`

@@ -11,3 +11,10 @@ slots:
   action: concepts/pruefung-der-indikation-zur-oralen-antikoagulation
 source: modelling
 ---
+
+# Orientierend: bei einem ermittelten CHA2DS2-VA-Score von 1 die Indikation für eine orale Antikoagulation individuell prüfen.
+
+statement `statements/indikationspruefung-orale-antikoagulation-bei-cha2ds2-va-score-1`
+
+- slots.population: [Patient\*innen mit CHA2DS2-VA-Score 1](../concepts/patientinnen-mit-cha2ds2-va-score-1.md)
+- slots.action: [Prüfung der OAK-Indikation](../concepts/pruefung-der-indikation-zur-oralen-antikoagulation.md)

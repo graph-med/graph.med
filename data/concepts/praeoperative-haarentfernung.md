@@ -6,3 +6,7 @@ label: präoperative Haarentfernung
 facet: intervention
 source: modelling
 ---
+
+# präoperative Haarentfernung
+
+concept `concepts/praeoperative-haarentfernung`

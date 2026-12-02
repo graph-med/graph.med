@@ -8,3 +8,7 @@ label: "Nierenersatztherapie"
 facet: intervention
 source: modelling
 ---
+
+# Nierenersatztherapie
+
+concept `concepts/nierenersatztherapie`

@@ -6,3 +6,7 @@ label: GI-II Kriterien
 facet: outcome
 source: modelling
 ---
+
+# GI-II Kriterien
+
+concept `concepts/gi-ii-kriterien`

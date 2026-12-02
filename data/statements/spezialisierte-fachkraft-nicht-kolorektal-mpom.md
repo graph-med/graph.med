@@ -11,3 +11,11 @@ slots:
   condition: [concepts/mpom]
 source: modelling
 ---
+
+# Für Patienten, die sich einer nicht-kolorektalen viszeralonkologischen Resektion im Kontext eines mPOM unterziehen, kann die Betreuung durch eine auf perioperative Interventionen spezialisierte Fachkraft erwogen werden.
+
+statement `statements/spezialisierte-fachkraft-nicht-kolorektal-mpom`
+
+- slots.population: [Ösophagus-, Magen-, Pankreas-, Leberresektion](../concepts/nicht-kolorektale-viszeralonkologische-resektion.md)
+- slots.action: [Begleitung durch spezialisierte Fachkraft](../concepts/begleitung-spezialisierte-fachkraft.md)
+- slots.condition: [mPOM](../concepts/mpom.md)

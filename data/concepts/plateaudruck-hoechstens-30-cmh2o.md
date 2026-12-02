@@ -7,3 +7,7 @@ label: "Plateaudruck (Pplat) ≤ 30 cmH2O halten"
 facet: intervention
 source: modelling
 ---
+
+# Plateaudruck (Pplat) ≤ 30 cmH2O halten
+
+concept `concepts/plateaudruck-hoechstens-30-cmh2o`

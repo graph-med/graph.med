@@ -19,3 +19,11 @@ source:
   at: sources/pomgat-lv-1.0#page=27
   quote: kardiovaskuläre Hochrisikopatienten gelten Patienten mit mindestens zwei klinischen
 ---
+
+# Als kardiovaskuläre Hochrisikopatienten gelten Patienten mit mindestens zwei klinischen Risikofaktoren (nach dem Revised Cardiac Risk Index (RCRI) score: ischämische Herzerkrankung, zerebrovaskuläre Erkrankung, Niereninsuffizienz mit einem Serumkreatinin von \>2mg/dl oder insulinpflichtiger Diabetes mellitus)
+
+claim `claims/pomgat-lv-1.0/ed10bff2`
+
+- combination.of: [ischämische Herzerkrankung](be00943b.md), [zerebrovaskuläre Erkrankung](f7a164a2.md), [Niereninsuffizienz mit einem Serumkreatinin von \>2mg/dl](6059f1ba.md), [insulinpflichtiger Diabetes mellitus](5beed795.md)
+- combination.source: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)
+- source: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)

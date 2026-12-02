@@ -12,3 +12,7 @@ label: "frühe Rhythmuskontrolle"
 facet: intervention
 source: modelling
 ---
+
+# frühe Rhythmuskontrolle
+
+concept `concepts/fruehe-rhythmuskontrolle`

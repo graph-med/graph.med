@@ -8,3 +8,7 @@ short_label: "nichtinvasive Atmungsunterstützung"
 facet: intervention
 source: modelling
 ---
+
+# nichtinvasive Atmungsunterstützung (NIV, CPAP oder HFNO)
+
+concept `concepts/nichtinvasive-atmungsunterstuetzung`

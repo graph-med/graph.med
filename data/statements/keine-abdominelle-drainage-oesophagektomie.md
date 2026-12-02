@@ -9,3 +9,10 @@ slots:
   action: concepts/abdominelle-drainage
 source: modelling
 ---
+
+# Bei transthorakaler Ösophagektomie mit gastraler Rekonstruktion wird keine abdominelle Drainage eingelegt.
+
+statement `statements/keine-abdominelle-drainage-oesophagektomie`
+
+- slots.population: [transthorakale Ösophagektomie](../concepts/transthorakale-oesophagektomie.md)
+- slots.action: [intraabdominelle Drainage](../concepts/abdominelle-drainage.md)

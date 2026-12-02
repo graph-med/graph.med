@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=66
   quote: "Einmalgabe eines Klasse-IC Antiarrhythmikums verwendet (z.B. 200-300mg Flecainid oral)"
 ---
+
+# Es wird bei einer „pill-in-the-pocket“ Therapie die Einmalgabe eines Klasse-IC Antiarrhythmikums verwendet (z.B. 200-300mg Flecainid oral).
+
+claim `claims/vorhofflimmern-lf-1.1/67dd1cde`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

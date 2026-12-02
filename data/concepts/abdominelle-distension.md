@@ -6,3 +6,7 @@ label: abdominelle Distension
 facet: outcome
 source: modelling
 ---
+
+# abdominelle Distension
+
+concept `concepts/abdominelle-distension`

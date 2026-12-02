@@ -8,3 +8,7 @@ label: "pharmakologische VTE-Prophylaxe kontraindiziert"
 facet: patient_state
 source: modelling
 ---
+
+# pharmakologische VTE-Prophylaxe kontraindiziert
+
+concept `concepts/pharmakologische-vte-prophylaxe-kontraindiziert`

@@ -7,3 +7,7 @@ short_label: "PONV-Prophylaxe"
 facet: intervention
 source: modelling
 ---
+
+# PONV-Prophylaxe (Prophylaxe von postoperativer Übelkeit und Erbrechen)
+
+concept `concepts/ponv-prophylaxe`

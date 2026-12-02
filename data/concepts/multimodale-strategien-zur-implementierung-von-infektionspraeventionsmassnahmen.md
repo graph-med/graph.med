@@ -8,3 +8,7 @@ short_label: "multimodale Strategien zur Infektionsprävention"
 facet: intervention
 source: modelling
 ---
+
+# multimodale Strategien zur Implementierung von Infektionspräventionsmaßnahmen
+
+concept `concepts/multimodale-strategien-zur-implementierung-von-infektionspraeventionsmassnahmen`

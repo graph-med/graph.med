@@ -8,3 +8,7 @@ label: "Antibiotika-Standby Prophylaxe"
 facet: intervention
 source: modelling
 ---
+
+# Antibiotika-Standby Prophylaxe
+
+concept `concepts/antibiotika-standby-prophylaxe`

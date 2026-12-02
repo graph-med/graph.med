@@ -10,3 +10,7 @@ short_label: "hochdosiertes Vitamin C, mono oder mit HC und B1"
 facet: medication
 source: modelling
 ---
+
+# hochdosiertes Vitamin C als Monotherapie oder als Kombinationstherapie mit Hydrocortison und hochdosiertem Vitamin B1 (Thiamin)
+
+concept `concepts/hochdosiertes-vitamin-c-als-monotherapie-oder-kombinationstherapie`

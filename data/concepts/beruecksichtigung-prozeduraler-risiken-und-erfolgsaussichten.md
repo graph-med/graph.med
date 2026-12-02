@@ -13,3 +13,7 @@ short_label: "prozedurale Risiken und Erfolgsaussichten berücksichtigen"
 facet: intervention
 source: modelling
 ---
+
+# Berücksichtigung der Zunahme prozeduraler Risiken bei gleichzeitig Abnahme der Erfolgsaussichten
+
+concept `concepts/beruecksichtigung-prozeduraler-risiken-und-erfolgsaussichten`

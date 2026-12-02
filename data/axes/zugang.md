@@ -38,3 +38,14 @@ placements:   # each statement's value (spec §4.1): the axis is an overlay, the
   statements/epiduralanalgesie-mic-bei-risikokonstellation: concepts/minimalinvasiv
   statements/tap-block-mic-kolorektal: concepts/minimalinvasiv
 ---
+
+# Operativer Zugang
+
+axis `axes/zugang`
+
+- values: [offen](../concepts/offen.md), [minimalinvasiv](../concepts/minimalinvasiv.md)
+- views.view: [views/pomgat-lv-1.0](../views/pomgat-lv-1.0.md)
+- placements: [Kontinuierliche Epiduralanalgesie (offene Eingriffe)](../statements/epiduralanalgesie-offene-viszeralchirurgie.md) → [offen](../concepts/offen.md)
+- placements: [Kaugummi anbieten möglich (offene Leberresektion)](../statements/kaugummi-offene-leberresektion.md) → [offen](../concepts/offen.md)
+- placements: [Epiduralanalgesie bei MIC in Risikokonstellation möglich](../statements/epiduralanalgesie-mic-bei-risikokonstellation.md) → [minimalinvasiv](../concepts/minimalinvasiv.md)
+- placements: [TAP-Block statt EA möglich (MIC Kolon/ant. Rektum)](../statements/tap-block-mic-kolorektal.md) → [minimalinvasiv](../concepts/minimalinvasiv.md)

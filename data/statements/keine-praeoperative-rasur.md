@@ -9,3 +9,10 @@ slots:
   action: concepts/praeoperative-rasur
 source: modelling
 ---
+
+# Die präoperative Rasur soll vermieden werden.
+
+statement `statements/keine-praeoperative-rasur`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [präoperative Rasur](../concepts/praeoperative-rasur.md)

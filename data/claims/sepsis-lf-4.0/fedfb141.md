@@ -24,3 +24,12 @@ provenance:
     - {at: sources/sepsis-lf-4.0#page=148, quote: '> 75-95 % der Stimmberechtigten'}
   consensus_share: {at: sources/sepsis-lf-4.0#page=53, quote: 'Konsensstärke: 94 %'}
 ---
+
+# Wir empfehlen bei Patienten mit Sepsis oder septischem Schock eine Antibiotikatherapie in der Regel von 7 bis 10 Tagen durchzuführen.
+
+claim `claims/sepsis-lf-4.0/fedfb141`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.grade: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

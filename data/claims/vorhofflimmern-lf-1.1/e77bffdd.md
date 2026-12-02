@@ -15,3 +15,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=66
   quote: "Bei der Erstgabe sollte dies unter EKG-Überwachung"
 ---
+
+# Bei der Erstgabe sollte dies unter EKG-Überwachung und anschließender Kontrolle des 12-Kanal EKGs erfolgen (siehe Tabelle 13).
+
+claim `claims/vorhofflimmern-lf-1.1/e77bffdd`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

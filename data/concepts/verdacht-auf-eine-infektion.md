@@ -8,3 +8,7 @@ label: "Verdacht auf eine Infektion"
 facet: patient_state
 source: modelling
 ---
+
+# Verdacht auf eine Infektion
+
+concept `concepts/verdacht-auf-eine-infektion`

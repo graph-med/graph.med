@@ -41,3 +41,11 @@ provenance:
   - at: sources/pomgat-lv-1.0#page=42
     quote: "⊕⊝⊝⊝: Patientenzufriedenheit: Kein Effekt"
 ---
+
+# Im Rahmen abdominalchirurgischer Tumoroperationen sollte eine Propofol-basierte totalintravenöse Anästhesie (TIVA) anstelle einer volatilen Anästhesie durchgeführt werden, sofern keine zusätzlichen Antiemetika verabreicht werden.
+
+claim `claims/pomgat-lv-1.0/dcc1bac8`
+
+- source: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)
+- evidence.outcome: [PONV-Risiko](../../concepts/ponv-risiko.md), [schwere Nebenwirkungen (CDC 3-4)](../../concepts/schwere-nebenwirkungen.md), [Patientenzufriedenheit](../../concepts/patientenzufriedenheit.md)
+- provenance.evidence: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)

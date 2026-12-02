@@ -8,3 +8,7 @@ label: balancierte Kristalloide
 facet: medication
 source: modelling
 ---
+
+# balancierte Kristalloide
+
+concept `concepts/balancierte-kristalloide`

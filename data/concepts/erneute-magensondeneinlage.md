@@ -6,3 +6,7 @@ label: erneute Magensondeneinlage
 facet: outcome
 source: modelling
 ---
+
+# erneute Magensondeneinlage
+
+concept `concepts/erneute-magensondeneinlage`

@@ -8,3 +8,7 @@ short_label: "PEEP bettseitig individualisieren"
 facet: intervention
 source: modelling
 ---
+
+# individualisierte Einstellung des PEEP mit bettseitigen Methoden
+
+concept `concepts/individualisierte-peep-einstellung`

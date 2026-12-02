@@ -10,3 +10,7 @@ short_label: "nosokomiale respiratorische Infektionen und Sepsis"
 facet: outcome
 source: modelling
 ---
+
+# nosokomiale respiratorische Infektionen und konsekutive Sepsis
+
+concept `concepts/nosokomiale-respiratorische-infektionen-und-konsekutive-sepsis`

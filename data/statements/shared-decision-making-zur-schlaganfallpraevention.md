@@ -12,3 +12,10 @@ slots:
   action: concepts/shared-decision-making
 source: modelling
 ---
+
+# Patient\*innen mit AF und die behandelnden Ärzt\*innen entscheiden nach dem Prinzip des shared decision making über das therapeutische Vorgehen zur Prävention von Schlaganfällen und anderen thromboembolischen Komplikationen und wägen dabei individuell die ermittelten Risiken aus den beiden Scores und den zu erwartenden Nutzen ab.
+
+statement `statements/shared-decision-making-zur-schlaganfallpraevention`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [shared decision making](../concepts/shared-decision-making.md)

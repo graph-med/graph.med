@@ -7,3 +7,7 @@ label: "diagnostische Genauigkeit"
 facet: outcome
 source: modelling
 ---
+
+# diagnostische Genauigkeit
+
+concept `concepts/diagnostische-genauigkeit`

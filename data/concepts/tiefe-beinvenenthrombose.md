@@ -9,3 +9,7 @@ label: "tiefe Beinvenenthrombose (BVT)"
 facet: outcome
 source: modelling
 ---
+
+# tiefe Beinvenenthrombose (BVT)
+
+concept `concepts/tiefe-beinvenenthrombose`

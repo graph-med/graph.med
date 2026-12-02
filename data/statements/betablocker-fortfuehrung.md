@@ -9,3 +9,10 @@ slots:
   action: concepts/perioperative-fortfuehrung-dauertherapie
 source: modelling
 ---
+
+# Eine bestehende Betablockertherapie soll prä-, peri- und postoperativ weitergeführt werden.
+
+statement `statements/betablocker-fortfuehrung`
+
+- slots.population: [bestehende Betablockertherapie](../concepts/bestehende-betablockertherapie.md)
+- slots.action: [perioperative Fortführung](../concepts/perioperative-fortfuehrung-dauertherapie.md)

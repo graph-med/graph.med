@@ -7,3 +7,7 @@ label: Hydroxyethylstärke
 facet: medication
 source: modelling
 ---
+
+# Hydroxyethylstärke
+
+concept `concepts/hydroxyethylstaerke`

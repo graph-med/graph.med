@@ -6,3 +6,7 @@ label: postoperatives Erbrechen
 facet: outcome
 source: modelling
 ---
+
+# postoperatives Erbrechen
+
+concept `concepts/postoperatives-erbrechen`

@@ -7,3 +7,7 @@ short_label: "Begleitung durch spezialisierte Fachkraft"
 facet: intervention
 source: modelling
 ---
+
+# perioperative Begleitung durch eine auf perioperative Interventionen spezialisierte Fachkraft
+
+concept `concepts/begleitung-spezialisierte-fachkraft`

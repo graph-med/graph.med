@@ -8,3 +8,7 @@ label: "Laktat im Blut"
 facet: finding
 source: modelling
 ---
+
+# Laktat im Blut
+
+concept `concepts/laktat-im-blut`

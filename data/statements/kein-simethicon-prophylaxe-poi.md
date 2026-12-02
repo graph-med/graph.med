@@ -11,3 +11,11 @@ slots:
   outcome: concepts/postoperativer-paralytischer-ileus
 source: modelling
 ---
+
+# Nach gastrointestinalen Tumorresektionen soll Simethicon nicht zur Prophylaxe des postoperativen (paralytischen) Ileus eingesetzt werden.
+
+statement `statements/kein-simethicon-prophylaxe-poi`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [Simethicon](../concepts/simethicon.md)
+- slots.outcome: [postoperativer (paralytischer) Ileus (POI)](../concepts/postoperativer-paralytischer-ileus.md)

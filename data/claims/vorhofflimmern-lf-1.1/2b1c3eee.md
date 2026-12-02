@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=84
   quote: "Umstellung mit niedermolekularem oder unfraktioniertem Heparin generell nicht empfohlen"
 ---
+
+# Bei Patient\*innen, die mit einem DOAK behandelt werden, wird eine präoperative Umstellung mit niedermolekularem oder unfraktioniertem Heparin generell nicht empfohlen.
+
+claim `claims/vorhofflimmern-lf-1.1/2b1c3eee`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

@@ -8,3 +8,7 @@ short_label: "Bauchlagerung früh erwägen, unverzüglich umsetzen"
 facet: intervention
 source: modelling
 ---
+
+# Bauchlagerung frühzeitig erwägen und nach Indikationsstellung unverzüglich umsetzen
+
+concept `concepts/fruehzeitige-bauchlagerung`

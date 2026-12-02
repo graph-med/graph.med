@@ -10,3 +10,7 @@ label: "orale Antikoagulation"
 facet: medication
 source: modelling
 ---
+
+# orale Antikoagulation
+
+concept `concepts/orale-antikoagulation`

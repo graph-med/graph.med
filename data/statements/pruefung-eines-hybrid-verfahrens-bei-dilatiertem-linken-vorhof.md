@@ -13,3 +13,11 @@ slots:
   condition: [concepts/symptomatisch]
 source: modelling
 ---
+
+# Bei symptomatischen Patient\*innen mit langanhaltend persistierendem AF sowie dilatiertem linken Vorhof nach interdisziplinärer Evaluation des Nutzens und der Risiken neben der Katheterablation eine chirurgische Ablation im Sinne eines Hybrid-Verfahrens (epi-/und endokardial) prüfen.
+
+statement `statements/pruefung-eines-hybrid-verfahrens-bei-dilatiertem-linken-vorhof`
+
+- slots.population: [langanhaltend persistierendes AF, dilatierter linker Vorhof](../concepts/langanhaltend-persistierendes-af-sowie-dilatierter-linker-vorhof.md)
+- slots.action: [Prüfung eines Hybrid-Verfahrens](../concepts/pruefung-einer-chirurgischen-ablation-im-sinne-eines-hybrid-verfahrens.md)
+- slots.condition: [symptomatisch](../concepts/symptomatisch.md)

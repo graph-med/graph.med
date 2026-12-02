@@ -13,3 +13,9 @@ source:
   - {at: sources/vorhofflimmern-lf-1.1#page=14, quote: "Klassifikation von Vorhofflimmern"}
   - {at: sources/vorhofflimmern-lf-1.1#page=14, quote: "Paroxysmal"}
 ---
+
+# paroxysmales Vorhofflimmern
+
+concept `concepts/paroxysmales-vorhofflimmern`
+
+- source: [S3 Vorhofflimmern 2025](../sources/vorhofflimmern-lf-1.1.md)

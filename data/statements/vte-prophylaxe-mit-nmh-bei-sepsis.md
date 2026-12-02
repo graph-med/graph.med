@@ -9,3 +9,10 @@ slots:
   action: concepts/vte-prophylaxe-mit-nmh
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock eine pharmakologische Prophylaxe einer venösen Thromboembolie (VTE) mittels niedermolekularen Heparins (NMH).
+
+statement `statements/vte-prophylaxe-mit-nmh-bei-sepsis`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [VTE-Prophylaxe mit NMH](../concepts/vte-prophylaxe-mit-nmh.md)

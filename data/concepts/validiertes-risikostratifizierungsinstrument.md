@@ -6,3 +6,7 @@ label: validiertes Risikostratifizierungsinstrument
 facet: intervention
 source: modelling
 ---
+
+# validiertes Risikostratifizierungsinstrument
+
+concept `concepts/validiertes-risikostratifizierungsinstrument`

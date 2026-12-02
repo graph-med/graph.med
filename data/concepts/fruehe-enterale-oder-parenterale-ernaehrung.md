@@ -9,3 +9,7 @@ short_label: "frühe enterale oder parenterale Ernährung"
 facet: intervention
 source: modelling
 ---
+
+# frühe enterale oder parenterale Ernährung unter Monitoring der gastrointestinalen und metabolischen Toleranz
+
+concept `concepts/fruehe-enterale-oder-parenterale-ernaehrung`

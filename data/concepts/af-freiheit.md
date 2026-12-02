@@ -9,3 +9,7 @@ label: "AF-Freiheit"
 facet: outcome
 source: modelling
 ---
+
+# AF-Freiheit
+
+concept `concepts/af-freiheit`

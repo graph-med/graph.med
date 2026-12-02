@@ -8,3 +8,7 @@ short_label: "Flüssigkeitsgaben nach dem initialen Bolus"
 facet: intervention
 source: modelling
 ---
+
+# Flüssigkeitsgaben nach dem initialen Bolus, begleitet durch wiederholte Kontrollen des hämodynamischen Status
+
+concept `concepts/fluessigkeitsgaben-nach-dem-initialen-bolus`

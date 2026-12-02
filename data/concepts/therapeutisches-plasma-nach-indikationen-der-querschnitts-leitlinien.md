@@ -10,3 +10,7 @@ short_label: "Plasma nach Indikationen der BÄK-Leitlinien"
 facet: intervention
 source: modelling
 ---
+
+# therapeutisches Plasma entsprechend den Indikationen der Querschnitts-Leitlinien der BÄK
+
+concept `concepts/therapeutisches-plasma-nach-indikationen-der-querschnitts-leitlinien`

@@ -6,3 +6,7 @@ label: transthorakale Ösophagektomie
 facet: procedure
 source: modelling
 ---
+
+# transthorakale Ösophagektomie
+
+concept `concepts/transthorakale-oesophagektomie`

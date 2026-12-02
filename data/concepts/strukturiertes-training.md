@@ -9,3 +9,7 @@ label: "strukturiertes Training"
 facet: intervention
 source: modelling
 ---
+
+# strukturiertes Training
+
+concept `concepts/strukturiertes-training`

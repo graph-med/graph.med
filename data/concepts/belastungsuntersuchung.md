@@ -9,3 +9,7 @@ label: "Belastungsuntersuchung"
 facet: intervention
 source: modelling
 ---
+
+# Belastungsuntersuchung
+
+concept `concepts/belastungsuntersuchung`

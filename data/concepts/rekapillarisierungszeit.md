@@ -8,3 +8,7 @@ label: "Rekapillarisierungszeit"
 facet: finding
 source: modelling
 ---
+
+# Rekapillarisierungszeit
+
+concept `concepts/rekapillarisierungszeit`

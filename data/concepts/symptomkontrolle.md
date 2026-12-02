@@ -11,3 +11,7 @@ label: "Symptomkontrolle"
 facet: outcome
 source: modelling
 ---
+
+# Symptomkontrolle
+
+concept `concepts/symptomkontrolle`

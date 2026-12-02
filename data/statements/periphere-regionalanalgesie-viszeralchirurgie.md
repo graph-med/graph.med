@@ -10,3 +10,10 @@ slots:
   action: concepts/peripheres-regionalanalgesieverfahren
 source: modelling
 ---
+
+# Bei onkologisch-viszeralchirurgischen Eingriffen kann ein peripheres Regionalanalgesieverfahren zur perioperativen Analgesie eingesetzt werden.
+
+statement `statements/periphere-regionalanalgesie-viszeralchirurgie`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [peripheres Regionalanalgesieverfahren (PRA)](../concepts/peripheres-regionalanalgesieverfahren.md)

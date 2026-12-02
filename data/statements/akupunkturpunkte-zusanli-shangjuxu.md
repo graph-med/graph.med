@@ -10,3 +10,10 @@ slots:
   action: concepts/akupunkturpunkte-zusanli-shangjuxu
 source: modelling
 ---
+
+# Für die postoperative Akupunktur nach abdominalchirurgischen Eingriffen sollten die Akupunkturpunkte ZuSanLi und ShangJuXu als gering invasive und nebenwirkungsarme Option genutzt werden.
+
+statement `statements/akupunkturpunkte-zusanli-shangjuxu`
+
+- slots.population: [elektiver abdominaler Tumoreingriff](../concepts/elektiver-abdominalchirurgischer-tumoreingriff.md)
+- slots.action: [Punkte ZuSanLi und ShangJuXu](../concepts/akupunkturpunkte-zusanli-shangjuxu.md)

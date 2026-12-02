@@ -8,3 +8,7 @@ short_label: "Stressulkusprophylaxe mit PPI"
 facet: intervention
 source: modelling
 ---
+
+# Stressulkusprophylaxe mit Protonenpumpeninhibitoren
+
+concept `concepts/stressulkusprophylaxe-mit-protonenpumpeninhibitoren`

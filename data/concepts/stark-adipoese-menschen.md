@@ -14,3 +14,7 @@ label: "stark adipöse Menschen"
 facet: patient_state
 source: modelling
 ---
+
+# stark adipöse Menschen
+
+concept `concepts/stark-adipoese-menschen`

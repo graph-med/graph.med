@@ -15,3 +15,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=79
   quote: "Verfahren, bei denen eine mechanische Kompression nicht durchführbar ist"
 ---
+
+# Verfahren, bei denen eine mechanische Kompression nicht durchführbar ist, bergen ein hohes Risiko für schwere Blutungskomplikationen.
+
+claim `claims/vorhofflimmern-lf-1.1/26a0afdc`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

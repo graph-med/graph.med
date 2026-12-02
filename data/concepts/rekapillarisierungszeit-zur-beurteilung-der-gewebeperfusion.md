@@ -8,3 +8,7 @@ short_label: "Rekapillarisierungszeit zur Perfusionsbeurteilung"
 facet: intervention
 source: modelling
 ---
+
+# Rekapillarisierungszeit zur Beurteilung der Gewebeperfusion
+
+concept `concepts/rekapillarisierungszeit-zur-beurteilung-der-gewebeperfusion`

@@ -13,3 +13,10 @@ slots:
   action: concepts/auswahl-und-dosierung-der-zur-frequenzkontrolle-eingesetzten-substanzen
 source: modelling
 ---
+
+# Die Auswahl und Dosierung der zur Frequenzkontrolle eingesetzten Substanzen am Nebenwirkungsspektrum, an den jeweiligen Komorbiditäten und der individuellen Verträglichkeit orientieren.
+
+statement `statements/auswahl-und-dosierung-frequenzkontrollierender-substanzen-nach-individuellen-faktoren`
+
+- slots.population: [Patient\*innen unter frequenzkontrollierender Therapie](../concepts/patientinnen-mit-af-unter-frequenzkontrollierender-therapie.md)
+- slots.action: [Auswahl und Dosierung frequenzkontrollierender Substanzen](../concepts/auswahl-und-dosierung-der-zur-frequenzkontrolle-eingesetzten-substanzen.md)

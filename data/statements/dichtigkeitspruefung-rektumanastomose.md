@@ -10,3 +10,10 @@ slots:
   action: concepts/dichtigkeitspruefung-anastomose
 source: modelling
 ---
+
+# Eine Anastomose zum Rektum wird intraoperativ auf Dichtigkeit überprüft (AirLeak-Test, Methylenblau-Test oder Endoskopie).
+
+statement `statements/dichtigkeitspruefung-rektumanastomose`
+
+- slots.population: [Anastomose zum Rektum](../concepts/rektumanastomose.md)
+- slots.action: [Dichtigkeitsprüfung der Anastomose](../concepts/dichtigkeitspruefung-anastomose.md)

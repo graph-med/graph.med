@@ -18,3 +18,10 @@ source:
   at: sources/sepsis-lf-4.0#page=89
   quote: "Absolute Indikationen: In der Tabelle"
 ---
+
+# Absolute Indikationen: Hyperkaliämie \> 6.0 mmol/l, therapieresistent (ohne NET); Azidose pH \< 7,2, therapieresistent (ohne NET) und durch AKI bedingt; Volumenüberladung Ödeme, pulmonalvenöse Stauung, Therapieresistent (ohne NET); Urämie Klinik, u. a. Bewusstseinsstörungen
+
+claim `claims/sepsis-lf-4.0/eed6b48d`
+
+- combination.of: [Hyperkaliämie: \> 6.0 mmol/l; therapieresistent (ohne NET)](43a162a1.md), [Azidose: pH \< 7,2; therapieresistent (ohne NET) und durch AKI bedingt](f0647559.md), [Volumenüberladung: Ödeme, pulmonalvenöse Stauung; Therapieresistent (ohne NET)](df7bd3d0.md), [Urämie: Klinik; u. a. Bewusstseinsstörungen](1aad3f95.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

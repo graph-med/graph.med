@@ -10,3 +10,10 @@ slots:
   action: concepts/qualitaetssicherungsprogramm-sepsis
 source: modelling
 ---
+
+# Krankenhäusern wird ein Qualitätssicherungsprogramm zum Thema Sepsis empfohlen, einschließlich eines Sepsis-Screenings für akut erkrankte Hochrisikopatienten und Standardarbeitsanweisungen (SOPs) für die Behandlung.
+
+statement `statements/qualitaetssicherungsprogramm-sepsis`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Qualitätssicherungsprogramm zum Thema Sepsis](../concepts/qualitaetssicherungsprogramm-sepsis.md)

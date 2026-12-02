@@ -11,3 +11,7 @@ label: "AF-Rezidiv"
 facet: outcome
 source: modelling
 ---
+
+# AF-Rezidiv
+
+concept `concepts/af-rezidiv`

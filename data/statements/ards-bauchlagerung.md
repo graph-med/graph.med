@@ -11,3 +11,11 @@ slots:
   condition: [concepts/invasive-beatmung, concepts/einschraenkung-der-arteriellen-oxygenierung]
 source: modelling
 ---
+
+# Bei invasiv beatmeten Patienten mit Sepsis oder septischem Schock und ARDS sowie Einschränkung der arteriellen Oxygenierung (PaO2/FiO2 \< 150 mmHg) wird eine Bauchlagerung durchgeführt.
+
+statement `statements/ards-bauchlagerung`
+
+- slots.population: [ARDS](../concepts/ards.md)
+- slots.action: [Bauchlagerung](../concepts/bauchlagerung.md)
+- slots.condition: [invasive Beatmung](../concepts/invasive-beatmung.md), [eingeschränkte Oxygenierung (PaO2/FiO2 \< 150 mmHg)](../concepts/einschraenkung-der-arteriellen-oxygenierung.md)

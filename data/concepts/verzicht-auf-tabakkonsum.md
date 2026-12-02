@@ -9,3 +9,7 @@ label: "Verzicht auf Tabakkonsum"
 facet: intervention
 source: modelling
 ---
+
+# Verzicht auf Tabakkonsum
+
+concept `concepts/verzicht-auf-tabakkonsum`

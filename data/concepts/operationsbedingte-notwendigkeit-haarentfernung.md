@@ -7,3 +7,7 @@ short_label: "Haarentfernung operativ nötig"
 facet: patient_state
 source: modelling
 ---
+
+# operationsbedingte Notwendigkeit zur (Teil-)Haarentfernung
+
+concept `concepts/operationsbedingte-notwendigkeit-haarentfernung`

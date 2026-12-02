@@ -12,3 +12,7 @@ short_label: "Therapieplanung: Risiko, Komorbiditäten, Rhythmus/Frequenz"
 facet: intervention
 source: modelling
 ---
+
+# Therapieplanung mit Abschätzung des Schlaganfallrisikos, Erfassen der Komorbiditäten und Entscheidung über Rhythmus- oder Frequenzkontrolle
+
+concept `concepts/therapieplanung-mit-schlaganfallrisiko-komorbiditaeten-und-rhythmus-oder-frequenzkontrolle`

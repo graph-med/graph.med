@@ -14,3 +14,7 @@ rationale: 'Abschnitt 6.7 definiert das lang-persistierende AF zweimal: „(defi
   persistiert)“ (S. 61, Z. 58–59) und „(definiert als Dauer über 1 Jahr)“ (S. 62, Z. 36). Die eine Grenze schließt 12 Monate
   ein („mindestens“), die andere verlangt mehr als ein Jahr („über“); keine ist gewählt.'
 ---
+
+# lang-persistierendem AF (definiert als AF, das seit mindestens 12 Monaten persistiert) — disagrees with → langanhaltend persistierendem AF (definiert als Dauer über 1 Jahr)
+
+[lang-persistierendem AF (definiert als AF, das seit mindestens 12 Monaten persistiert)](../claims/vorhofflimmern-lf-1.1/267a1e23.md) disagrees with [langanhaltend persistierendem AF (definiert als Dauer über 1 Jahr)](../claims/vorhofflimmern-lf-1.1/18d45496.md).

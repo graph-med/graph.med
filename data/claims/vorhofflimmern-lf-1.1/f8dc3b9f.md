@@ -20,3 +20,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=75
   quote: "Metoprololtartrat"
 ---
+
+# Wirkstoffklasse / Wirkstoff: Beta-Blocker / Metoprololtartrat; Zulassung für Herzrhythmusstörungen: Tachykarde Rhythmusstörungen; Zulassung für Komorbidität: Hypertonie, KHK; Dosierung i. v. akute Therapie / Notfall: bis zu 5 mg i. v. (1 – 2 mg/Min.) max. 10 – 15 mg; Dosierung oral Dauertherapie: 1 – 2 x tgl. 2 Tabl. d.h. 100 – 200 mg; Kontraindikationen (Auswahl): akute/ unbehandelte/ dekompensierte Herzinsuffizienz, bronchiale Hyperreagibilität, Asthma bronchiale
+
+claim `claims/vorhofflimmern-lf-1.1/f8dc3b9f`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

@@ -12,3 +12,7 @@ label: "Adipositas"
 facet: patient_state
 source: modelling
 ---
+
+# Adipositas
+
+concept `concepts/adipositas`

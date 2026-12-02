@@ -9,3 +9,7 @@ short_label: "weitere Probenmaterialien von Infektionsfoci"
 facet: intervention
 source: modelling
 ---
+
+# Gewinnung von weiteren Probenmaterialien von möglichen Infektionsfoci (Abstrich, Punktat, Biopsie etc.)
+
+concept `concepts/gewinnung-weiterer-probenmaterialien-von-infektionsfoci`

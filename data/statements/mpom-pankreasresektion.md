@@ -9,3 +9,10 @@ slots:
   action: concepts/mpom
 source: modelling
 ---
+
+# Eine onkologische Pankreasresektion sollte im Rahmen eines multimodalen perioperativen Managementkonzepts (mPOM) erfolgen.
+
+statement `statements/mpom-pankreasresektion`
+
+- slots.population: [Pankreasresektion](../concepts/pankreasresektion.md)
+- slots.action: [mPOM](../concepts/mpom.md)

@@ -19,3 +19,11 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=11
   quote: "Es ist entweder eine Dokumentation im"
 ---
+
+# Es ist entweder eine Dokumentation im 12-Kanal-EKG oder im Ein- oder Mehrkanal-EKG für 30 Sekunden erforderlich.
+
+claim `claims/vorhofflimmern-lf-1.1/aad6f10f`
+
+- combination.of: [eine Dokumentation im 12-Kanal-EKG](b1d80426.md), [im Ein- oder Mehrkanal-EKG für 30 Sekunden](3ae08e1e.md)
+- combination.source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

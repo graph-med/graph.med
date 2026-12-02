@@ -11,3 +11,7 @@ label: "Zeit seit der AF-Diagnose"
 facet: finding
 source: modelling
 ---
+
+# Zeit seit der AF-Diagnose
+
+concept `concepts/zeit-seit-der-af-diagnose`

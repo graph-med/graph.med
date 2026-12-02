@@ -11,3 +11,7 @@ short_label: "3-wöchige Antikoagulation oder transösophagealer Ultraschall"
 facet: intervention
 source: modelling
 ---
+
+# 3-wöchige ununterbrochene orale Antikoagulation oder Thrombenausschluss mittels transösophagealem Ultraschall
+
+concept `concepts/3-woechige-orale-antikoagulation-oder-thrombenausschluss-mittels-tee`

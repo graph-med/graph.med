@@ -8,3 +8,7 @@ label: "Bilirubin"
 facet: finding
 source: modelling
 ---
+
+# Bilirubin
+
+concept `concepts/bilirubin`

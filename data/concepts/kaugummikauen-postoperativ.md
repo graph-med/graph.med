@@ -6,3 +6,7 @@ label: postoperatives Kaugummikauen
 facet: intervention
 source: modelling
 ---
+
+# postoperatives Kaugummikauen
+
+concept `concepts/kaugummikauen-postoperativ`

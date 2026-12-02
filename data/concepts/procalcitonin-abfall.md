@@ -9,3 +9,7 @@ label: Procalcitonin-Abfall
 facet: finding
 source: modelling
 ---
+
+# Procalcitonin-Abfall
+
+concept `concepts/procalcitonin-abfall`

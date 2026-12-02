@@ -9,3 +9,7 @@ short_label: "Qualitätssicherungsprogramm zum Thema Sepsis"
 facet: intervention
 source: modelling
 ---
+
+# Qualitätssicherungsprogramm zum Thema Sepsis, einschließlich eines Sepsis-Screenings für akut erkrankte Hochrisikopatienten und Standardarbeitsanweisungen (SOPs) für die Behandlung
+
+concept `concepts/qualitaetssicherungsprogramm-sepsis`

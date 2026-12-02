@@ -9,3 +9,10 @@ slots:
   action: concepts/selektive-darmdekontamination
 source: modelling
 ---
+
+# Vor Operationen am oberen Gastrointestinaltrakt kann eine perioperative selektive Darmdekontamination erwogen werden.
+
+statement `statements/selektive-darmdekontamination-oberer-gi-trakt-optional`
+
+- slots.population: [Operation am oberen Gastrointestinaltrakt](../concepts/operation-oberer-gastrointestinaltrakt.md)
+- slots.action: [selektive Darmdekontamination (SDD)](../concepts/selektive-darmdekontamination.md)

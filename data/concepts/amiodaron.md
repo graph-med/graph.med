@@ -8,3 +8,7 @@ label: "Amiodaron"
 facet: medication
 source: modelling
 ---
+
+# Amiodaron
+
+concept `concepts/amiodaron`

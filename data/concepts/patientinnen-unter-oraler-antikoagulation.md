@@ -13,3 +13,7 @@ label: "Patient*innen unter oraler Antikoagulation"
 facet: patient_state
 source: modelling
 ---
+
+# Patient\*innen unter oraler Antikoagulation
+
+concept `concepts/patientinnen-unter-oraler-antikoagulation`

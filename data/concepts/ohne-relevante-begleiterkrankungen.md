@@ -9,3 +9,7 @@ label: "ohne relevante Begleiterkrankungen"
 facet: patient_state
 source: modelling
 ---
+
+# ohne relevante Begleiterkrankungen
+
+concept `concepts/ohne-relevante-begleiterkrankungen`

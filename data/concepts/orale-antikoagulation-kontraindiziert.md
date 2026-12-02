@@ -10,3 +10,7 @@ label: "orale Antikoagulation kontraindiziert"
 facet: patient_state
 source: modelling
 ---
+
+# orale Antikoagulation kontraindiziert
+
+concept `concepts/orale-antikoagulation-kontraindiziert`

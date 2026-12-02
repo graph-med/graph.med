@@ -10,3 +10,11 @@ slots:
   outcome: concepts/postoperativer-paralytischer-ileus
 source: modelling
 ---
+
+# Nach offenen Leberresektionen kann den Patienten Kaugummi angeboten werden.
+
+statement `statements/kaugummi-offene-leberresektion`
+
+- slots.population: [Leberresektion](../concepts/leberresektion.md)
+- slots.action: [postoperatives Kaugummikauen](../concepts/kaugummikauen-postoperativ.md)
+- slots.outcome: [postoperativer (paralytischer) Ileus (POI)](../concepts/postoperativer-paralytischer-ileus.md)

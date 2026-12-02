@@ -9,3 +9,10 @@ slots:
   action: concepts/abdominelle-drainage
 source: modelling
 ---
+
+# Bei elektiven kolorektalen Resektionen wird keine intraabdominelle Drainage eingelegt.
+
+statement `statements/keine-drainage-kolorektale-resektion`
+
+- slots.population: [elektive kolorektale Resektion](../concepts/kolorektale-resektion.md)
+- slots.action: [intraabdominelle Drainage](../concepts/abdominelle-drainage.md)

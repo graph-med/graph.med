@@ -11,3 +11,7 @@ short_label: "Erhebung der Wahrscheinlichkeit einer psychischen Störung"
 facet: intervention
 source: modelling
 ---
+
+# Erhebung der Wahrscheinlichkeit für das Vorliegen einer relevanten psychischen Störung
+
+concept `concepts/erhebung-der-wahrscheinlichkeit-einer-relevanten-psychischen-stoerung`

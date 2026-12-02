@@ -11,3 +11,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=12
   quote: "Die EKG-Charakteristika umfassen unregelmäßige atriale Aktivierung ohne abgrenzbare"
 ---
+
+# Die EKG-Charakteristika umfassen unregelmäßige atriale Aktivierung ohne abgrenzbare, gleichförmige P-Wellen im EKG und in der Regel absolut arrhythmische Herzaktionen.
+
+claim `claims/vorhofflimmern-lf-1.1/9aace7ec`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

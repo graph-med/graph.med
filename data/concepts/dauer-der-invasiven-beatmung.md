@@ -11,3 +11,7 @@ label: "Dauer der invasiven Beatmung"
 facet: finding
 source: modelling
 ---
+
+# Dauer der invasiven Beatmung
+
+concept `concepts/dauer-der-invasiven-beatmung`

@@ -9,3 +9,7 @@ label: Sepsis
 facet: patient_state
 source: modelling
 ---
+
+# Sepsis
+
+concept `concepts/sepsis`

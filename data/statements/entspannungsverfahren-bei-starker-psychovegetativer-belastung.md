@@ -13,3 +13,10 @@ slots:
   action: concepts/entspannungsverfahren
 source: modelling
 ---
+
+# Patient\*innen mit AF mit starker psychovegetativer Belastung Entspannungsverfahren empfehlen.
+
+statement `statements/entspannungsverfahren-bei-starker-psychovegetativer-belastung`
+
+- slots.population: [starke psychovegetative Belastung](../concepts/starke-psychovegetative-belastung.md)
+- slots.action: [Entspannungsverfahren](../concepts/entspannungsverfahren.md)

@@ -8,3 +8,7 @@ short_label: "VTE-Prophylaxe mit NMH"
 facet: intervention
 source: modelling
 ---
+
+# pharmakologische Prophylaxe einer venösen Thromboembolie (VTE) mittels niedermolekularen Heparins (NMH)
+
+concept `concepts/vte-prophylaxe-mit-nmh`

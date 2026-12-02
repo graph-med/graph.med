@@ -10,3 +10,10 @@ slots:
   action: concepts/hinweis-auf-pics-im-entlassbericht
 source: modelling
 ---
+
+# Es wird empfohlen, dass bei Sepsis-Überlebenden im Entlassbericht auf die Möglichkeit der Entwicklung eines Post-Intensive-Care-Syndrom (PICS) hingewiesen wird.
+
+statement `statements/pics-hinweis-im-entlassbericht`
+
+- slots.population: [Sepsis-Überlebende](../concepts/sepsis-ueberlebende.md)
+- slots.action: [Hinweis auf PICS im Entlassbericht](../concepts/hinweis-auf-pics-im-entlassbericht.md)

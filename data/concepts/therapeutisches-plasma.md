@@ -7,3 +7,7 @@ label: "therapeutisches Plasma"
 facet: intervention
 source: modelling
 ---
+
+# therapeutisches Plasma
+
+concept `concepts/therapeutisches-plasma`

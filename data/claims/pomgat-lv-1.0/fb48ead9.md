@@ -69,3 +69,11 @@ source:
   at: sources/pomgat-lv-1.0#page=34
   quote: Prähabilitation mit strukturierten Programmen kann verzichtet werden.
 ---
+
+# Auf eine darüber hinausgehende intensivierte ressourcenaufwändige Prähabilitation mit strukturierten Programmen kann verzichtet werden.
+
+claim `claims/pomgat-lv-1.0/fb48ead9`
+
+- evidence.outcome: [Mortalität](../../concepts/mortalitaet.md), [postoperative Komplikationen](../../concepts/postoperative-komplikationen.md), [postoperative pulmonale Komplikationen](../../concepts/postoperative-pulmonale-komplikationen.md), [Komplikationen (Clavien-Dindo \> 2)](../../concepts/komplikationen-clavien-dindo-ueber-2.md), [postoperative Krankenhausverweildauer](../../concepts/postoperative-krankenhausverweildauer.md), [Verweildauer auf Intensivstation](../../concepts/verweildauer-intensivstation.md), [Gangausdauer](../../concepts/gangausdauer.md), [Lebensqualität](../../concepts/lebensqualitaet.md), [Depression](../../concepts/depression.md), [krankenhausbedingte Angst](../../concepts/krankenhausbedingte-angst.md)
+- provenance.evidence: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)
+- source: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)

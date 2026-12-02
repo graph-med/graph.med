@@ -11,3 +11,7 @@ short_label: "Prüfung eines Hybrid-Verfahrens"
 facet: intervention
 source: modelling
 ---
+
+# Prüfung einer chirurgischen Ablation im Sinne eines Hybrid-Verfahrens
+
+concept `concepts/pruefung-einer-chirurgischen-ablation-im-sinne-eines-hybrid-verfahrens`

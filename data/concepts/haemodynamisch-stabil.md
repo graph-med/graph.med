@@ -13,3 +13,9 @@ facet: patient_state
 source:
   - {at: sources/vorhofflimmern-lf-1.1#page=13, quote: "hämodynamisch stabil"}
 ---
+
+# hämodynamisch stabil
+
+concept `concepts/haemodynamisch-stabil`
+
+- source: [S3 Vorhofflimmern 2025](../sources/vorhofflimmern-lf-1.1.md)

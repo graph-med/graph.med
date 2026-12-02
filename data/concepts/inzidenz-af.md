@@ -12,3 +12,7 @@ label: "Inzidenz AF"
 facet: outcome
 source: modelling
 ---
+
+# Inzidenz AF
+
+concept `concepts/inzidenz-af`

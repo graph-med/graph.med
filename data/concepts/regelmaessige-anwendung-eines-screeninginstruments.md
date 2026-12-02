@@ -8,3 +8,7 @@ short_label: "regelmäßiges Sepsis-Screening"
 facet: intervention
 source: modelling
 ---
+
+# regelmäßige Anwendung eines geeigneten Screeninginstruments, um eine Sepsis frühzeitig zu erkennen
+
+concept `concepts/regelmaessige-anwendung-eines-screeninginstruments`

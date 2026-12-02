@@ -11,3 +11,11 @@ slots:
   condition: [concepts/kontinuierliches-nierenersatzverfahren]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird für ein kontinuierliches Nierenersatzverfahren eine mittlere Dosis von 20-25 ml/kg/h über die geplante Behandlungsdauer verabreicht.
+
+statement `statements/mittlere-dosis-kontinuierliches-nierenersatzverfahren`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [mittlere Dosis von 20-25 ml/kg/h](../concepts/mittlere-dosis-20-25-ml-kg-h.md)
+- slots.condition: [kontinuierliches Nierenersatzverfahren](../concepts/kontinuierliches-nierenersatzverfahren.md)

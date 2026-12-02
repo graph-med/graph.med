@@ -7,3 +7,7 @@ label: "Beginn eines Nierenersatzverfahrens ohne weiteres Zuwarten"
 facet: intervention
 source: modelling
 ---
+
+# Beginn eines Nierenersatzverfahrens ohne weiteres Zuwarten
+
+concept `concepts/beginn-nierenersatzverfahren-ohne-weiteres-zuwarten`

@@ -6,3 +6,7 @@ label: Reintervention
 facet: outcome
 source: modelling
 ---
+
+# Reintervention
+
+concept `concepts/reintervention`

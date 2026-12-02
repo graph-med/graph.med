@@ -11,3 +11,10 @@ slots:
   action: concepts/individuelle-entscheidung-ueber-die-form-der-thromboembolieprophylaxe
 source: modelling
 ---
+
+# Bei Patient\*innen mit Nierenversagen und Dialysepatient\*innen individuell über die Form der Prävention thromboembolischer Ereignisse entscheiden.
+
+statement `statements/individuelle-entscheidung-ueber-thromboembolieprophylaxe-bei-nierenversagen-und-dialyse`
+
+- slots.population: [Nierenversagen und Dialysepatient\*innen](../concepts/patientinnen-mit-nierenversagen-und-dialysepatientinnen.md)
+- slots.action: [individuelle Wahl der Thromboembolieprävention](../concepts/individuelle-entscheidung-ueber-die-form-der-thromboembolieprophylaxe.md)

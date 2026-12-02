@@ -6,3 +6,7 @@ label: Harnwegsinfekt
 facet: outcome
 source: modelling
 ---
+
+# Harnwegsinfekt
+
+concept `concepts/harnwegsinfekt`

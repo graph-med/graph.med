@@ -10,3 +10,7 @@ short_label: "regelmäßige Dosisüberprüfung"
 facet: intervention
 source: modelling
 ---
+
+# regelmäßige Überprüfung der Dosierung der Medikation
+
+concept `concepts/regelmaessige-ueberpruefung-der-dosierung-der-medikation`

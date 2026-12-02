@@ -8,3 +8,7 @@ short_label: "routinemäßige kurze Rekrutierungsmanöver (< 60 s)"
 facet: intervention
 source: modelling
 ---
+
+# routinemäßige Durchführung von kurzen (\< 60 s) Rekrutierungsmanövern
+
+concept `concepts/kurze-rekrutierungsmanoever-routinemaessig`

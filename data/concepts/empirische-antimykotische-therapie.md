@@ -8,3 +8,7 @@ label: "empirische antimykotische Therapie"
 facet: intervention
 source: modelling
 ---
+
+# empirische antimykotische Therapie
+
+concept `concepts/empirische-antimykotische-therapie`

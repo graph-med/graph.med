@@ -12,3 +12,7 @@ short_label: "ausgenommen Infektionen, die längere Therapie erfordern"
 facet: patient_state
 source: modelling
 ---
+
+# ausgenommen Patienten mit Infektionen, die eine längere Therapie erfordern (z. B. S. aureus-Bakteriämie, Endokarditis, Candidämie)
+
+concept `concepts/ausgenommen-infektionen-die-eine-laengere-therapie-erfordern`

@@ -8,3 +8,7 @@ short_label: "physikalisch-chemische Stabilität beachten"
 facet: intervention
 source: modelling
 ---
+
+# Beachtung der physikalisch-chemischen Stabilität des Wirkstoffs
+
+concept `concepts/beachtung-physikalisch-chemische-stabilitaet-des-wirkstoffs`

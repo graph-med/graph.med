@@ -11,3 +11,7 @@ label: "Thromboembolie"
 facet: outcome
 source: modelling
 ---
+
+# Thromboembolie
+
+concept `concepts/thromboembolie`

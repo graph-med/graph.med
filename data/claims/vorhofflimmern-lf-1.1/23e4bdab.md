@@ -24,3 +24,12 @@ provenance:
   basis: {at: sources/vorhofflimmern-lf-1.1#page=66, quote: "EK"}
   consensus_share: {at: sources/vorhofflimmern-lf-1.1#page=66, quote: "Konsensstärke: 100%"}
 ---
+
+# Bei strukturell herzgesunden Patient\*innen kann eine "pill-in-the-pocket"-Therapie mit Klasse-IC Antiarrhythmika zur Konversion von gelegentlich auftretenden symptomatischen AF-Episoden erfolgen.
+
+claim `claims/vorhofflimmern-lf-1.1/23e4bdab`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.grade: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.basis: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

@@ -10,3 +10,7 @@ label: Hypoperfusion
 facet: patient_state
 source: modelling
 ---
+
+# Hypoperfusion
+
+concept `concepts/hypoperfusion`

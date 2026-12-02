@@ -12,3 +12,7 @@ rationale: 'Im Geltungsbereich der Leitlinie sind Patienten mit septischem Schoc
   Schock erwachsen; deshalb eine Geltungskante, kein broader. Er hängt nicht unter der Sepsis: Definition 2 (S. 23) sagt nicht,
   dass ein septischer Schock eine Sepsis ist, und die Empfehlungen nennen beide nebeneinander.'
 ---
+
+# septischer Schock — in scope of → Erwachsene mit Sepsis oder septischem Schock
+
+[septischer Schock](../concepts/septischer-schock.md) in scope of [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md).

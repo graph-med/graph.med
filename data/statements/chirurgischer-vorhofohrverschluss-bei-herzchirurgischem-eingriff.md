@@ -13,3 +13,11 @@ slots:
   condition: [concepts/zumindest-moderates-schlaganfallrisiko]
 source: modelling
 ---
+
+# Bei Patient\*innen mit AF, die sich einem herzchirurgischen Eingriff unterziehen und ein zumindest moderates Schlaganfallrisiko aufweisen, als Ergänzung zur Antikoagulation einen periprozeduralen chirurgischen Verschluss des linken Vorhofohrs empfehlen.
+
+statement `statements/chirurgischer-vorhofohrverschluss-bei-herzchirurgischem-eingriff`
+
+- slots.population: [herzchirurgischer Eingriff](../concepts/herzchirurgischer-eingriff.md)
+- slots.action: [periprozeduraler chirurgischer Vorhofohrverschluss](../concepts/periprozeduraler-chirurgischer-verschluss-des-linken-vorhofohrs.md)
+- slots.condition: [zumindest moderates Schlaganfallrisiko](../concepts/zumindest-moderates-schlaganfallrisiko.md)

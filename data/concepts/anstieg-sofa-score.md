@@ -9,3 +9,7 @@ short_label: "Anstieg des SOFA-Scores"
 facet: finding
 source: modelling
 ---
+
+# Anstieg des Sequential Organ Failure Assessment (SOFA) Score
+
+concept `concepts/anstieg-sofa-score`

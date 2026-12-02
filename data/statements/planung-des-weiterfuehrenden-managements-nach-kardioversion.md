@@ -14,3 +14,11 @@ slots:
   condition: [concepts/kardioversion]
 source: modelling
 ---
+
+# Nach Kardioversion das weiterführende Management planen, da eine Kardioversion darauf abzielt, eine Episode von AF zu beenden.
+
+statement `statements/planung-des-weiterfuehrenden-managements-nach-kardioversion`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Planung des weiterführenden Managements](../concepts/planung-des-weiterfuehrenden-managements.md)
+- slots.condition: [Kardioversion](../concepts/kardioversion.md)

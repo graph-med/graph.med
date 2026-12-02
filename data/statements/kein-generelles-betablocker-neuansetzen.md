@@ -9,3 +9,10 @@ slots:
   action: concepts/praeoperatives-neuansetzen-betablocker
 source: modelling
 ---
+
+# Ein grundsätzliches Neuansetzen einer präoperativen Betablockertherapie sollte nicht erfolgen.
+
+statement `statements/kein-generelles-betablocker-neuansetzen`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [Betablocker-Neuansetzen](../concepts/praeoperatives-neuansetzen-betablocker.md)

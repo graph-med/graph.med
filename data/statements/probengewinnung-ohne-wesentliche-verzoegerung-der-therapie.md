@@ -12,3 +12,11 @@ slots:
   condition: [concepts/gewinnung-weiterer-probenmaterialien-von-infektionsfoci]
 source: modelling
 ---
+
+# Die Gewinnung weiterer Probenmaterialien darf zu keiner wesentlichen zeitlichen Verzögerung der antiinfektiven Therapie führen.
+
+statement `statements/probengewinnung-ohne-wesentliche-verzoegerung-der-therapie`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Verzögerung der antiinfektiven Therapie](../concepts/wesentliche-zeitliche-verzoegerung-der-antiinfektiven-therapie.md)
+- slots.condition: [weitere Probenmaterialien von Infektionsfoci](../concepts/gewinnung-weiterer-probenmaterialien-von-infektionsfoci.md)

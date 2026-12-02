@@ -12,3 +12,7 @@ label: "BMI"
 facet: finding
 source: modelling
 ---
+
+# BMI
+
+concept `concepts/bmi`

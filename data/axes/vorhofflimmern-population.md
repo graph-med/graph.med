@@ -91,3 +91,44 @@ placements:   # concept: parent — each an edge of the pool, grouped by the kin
   concepts/patientinnen-mit-nierenversagen-und-dialysepatientinnen: concepts/patientinnen-mit-vorhofflimmern
   concepts/patientinnen-unter-oraler-antikoagulation: concepts/patientinnen-mit-vorhofflimmern
 ---
+
+# Population
+
+axis `axes/vorhofflimmern-population`
+
+- views.view: [views/vorhofflimmern-lf-1.1](../views/vorhofflimmern-lf-1.1.md)
+- placements: [erstdiagnostiziertes Vorhofflimmern](../concepts/erstdiagnostiziertes-vorhofflimmern.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [paroxysmales Vorhofflimmern](../concepts/paroxysmales-vorhofflimmern.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [persistierendes Vorhofflimmern](../concepts/persistierendes-vorhofflimmern.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [lang-persistierendes Vorhofflimmern](../concepts/lang-persistierendes-vorhofflimmern.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [permanentes Vorhofflimmern](../concepts/permanentes-vorhofflimmern.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [paroxysmales AF mit Angst vor körperlicher Aktivität](../concepts/paroxysmales-vorhofflimmern-mit-angst-vor-koerperlicher-aktivitaet.md) → [paroxysmales Vorhofflimmern](../concepts/paroxysmales-vorhofflimmern.md)
+- placements: [paroxysmales AF mit Indikation zur Rhythmuskontrolle](../concepts/paroxysmales-vorhofflimmern-mit-indikation-zu-einer-rhythmuskontrollierenden-therapie.md) → [paroxysmales Vorhofflimmern](../concepts/paroxysmales-vorhofflimmern.md)
+- placements: [seit mindestens zwei Jahren persistierendes AF](../concepts/seit-mindestens-zwei-jahren-persistierendes-vorhofflimmern.md) → [persistierendes Vorhofflimmern](../concepts/persistierendes-vorhofflimmern.md)
+- placements: [langanhaltend persistierendes AF, dilatierter linker Vorhof](../concepts/langanhaltend-persistierendes-af-sowie-dilatierter-linker-vorhof.md) → [lang-persistierendes Vorhofflimmern](../concepts/lang-persistierendes-vorhofflimmern.md)
+- placements: [perioperatives Vorhofflimmern](../concepts/perioperatives-vorhofflimmern.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [postoperativ neu aufgetretenes Vorhofflimmern](../concepts/postoperativ-neu-aufgetretenes-vorhofflimmern.md) → [perioperatives Vorhofflimmern](../concepts/perioperatives-vorhofflimmern.md)
+- placements: [stark adipöse Menschen](../concepts/stark-adipoese-menschen.md) → [Adipositas](../concepts/adipositas.md)
+- placements: [schwere Herzinsuffizienz](../concepts/schwere-herzinsuffizienz.md) → [Herzinsuffizienz](../concepts/herzinsuffizienz.md)
+- placements: [≥ 1 herzinsuffizienzbedingte Hosp. in den letzten 12 Monaten](../concepts/herzinsuffizienz-mit-hospitalisierung-in-den-letzten-12-monaten.md) → [Herzinsuffizienz](../concepts/herzinsuffizienz.md)
+- placements: [chronische Nierenerkrankung](../concepts/chronische-nierenerkrankung.md) → [Nierenerkrankung](../concepts/nierenerkrankung.md)
+- placements: [körperlich aktiv oder es werden wollend](../concepts/patientinnen-mit-af-die-koerperlich-aktiv-sind-oder-es-werden-wollen.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Patient\*innen unter frequenzkontrollierender Therapie](../concepts/patientinnen-mit-af-unter-frequenzkontrollierender-therapie.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [positives Screening auf psychische Störung](../concepts/positives-screening-auf-eine-psychische-stoerung.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [starke psychovegetative Belastung](../concepts/starke-psychovegetative-belastung.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Patient\*innen mit CHA2DS2-VA-Score ≥ 2](../concepts/patientinnen-mit-cha2ds2-va-score-ab-2.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Patient\*innen mit CHA2DS2-VA-Score 1](../concepts/patientinnen-mit-cha2ds2-va-score-1.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [orale Antikoagulation kontraindiziert](../concepts/orale-antikoagulation-kontraindiziert.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [für einen Vorhofohrverschluss in Frage kommend](../concepts/patientinnen-die-fuer-einen-vorhofohrverschluss-in-frage-kommen.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [herzchirurgischer Eingriff](../concepts/herzchirurgischer-eingriff.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [AF-induzierte Kardiomyopathie](../concepts/af-induzierte-kardiomyopathie.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Indikation zur rhythmuskontrollierenden Behandlung](../concepts/indikation-zu-einer-rhythmuskontrollierenden-behandlung.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [strukturell herzgesund](../concepts/strukturell-herzgesund.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Adipositas](../concepts/adipositas.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Herzinsuffizienz](../concepts/herzinsuffizienz.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [im Alter ≥75 Jahren und/oder mit erhöhtem Schlaganfallrisiko](../concepts/menschen-im-alter-ab-75-jahren-und-oder-mit-erhoehtem-schlaganfallrisiko.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [im generellen Screening auf Vorhofflimmern](../concepts/menschen-im-generellen-screening-auf-vorhofflimmern.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [AF sowie alle, die regelmäßig Zigaretten rauchen](../concepts/patientinnen-mit-af-sowie-alle-patientinnen-die-regelmaessig-zigaretten-rauchen.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Nierenerkrankung](../concepts/nierenerkrankung.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Nierenversagen und Dialysepatient\*innen](../concepts/patientinnen-mit-nierenversagen-und-dialysepatientinnen.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- placements: [Patient\*innen unter oraler Antikoagulation](../concepts/patientinnen-unter-oraler-antikoagulation.md) → [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)

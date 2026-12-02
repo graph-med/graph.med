@@ -12,3 +12,10 @@ slots:
   action: concepts/belastungsuntersuchung
 source: modelling
 ---
+
+# Patient\*innen mit AF, die körperlich aktiv sind oder es werden wollen, eine Belastungsuntersuchung empfehlen, aus der Intensität, Dauer und Art der Aktivität (z. B. Rezept für Bewegung) abgeleitet werden können.
+
+statement `statements/belastungsuntersuchung-bei-koerperlicher-aktivitaet`
+
+- slots.population: [körperlich aktiv oder es werden wollend](../concepts/patientinnen-mit-af-die-koerperlich-aktiv-sind-oder-es-werden-wollen.md)
+- slots.action: [Belastungsuntersuchung](../concepts/belastungsuntersuchung.md)

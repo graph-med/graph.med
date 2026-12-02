@@ -26,3 +26,11 @@ provenance:
     - {at: sources/pomgat-lv-1.0#page=120, quote: "⊕⊕⊕⊝: Gesamtmorbidität: Kein Effekt"}
     - {at: sources/pomgat-lv-1.0#page=120, quote: "⊕⊕⊕⊝: Postoperative Krankenhausverweildauer: Verkürzung durch den Einsatz einer"}
 ---
+
+# Perioperativ können Patienten, die sich einer kolorektalen Resektion im Kontext eines multimodalen perioperativen Managementkonzepts (mPOM) unterziehen, durch eine auf perioperative Interventionen spezialisierte Fachkraft begleitet werden.
+
+claim `claims/pomgat-lv-1.0/c8dce4d6`
+
+- evidence.outcome: [Mortalität](../../concepts/mortalitaet.md), [Gesamtmorbidität](../../concepts/gesamtmorbiditaet.md), [postoperative Krankenhausverweildauer](../../concepts/postoperative-krankenhausverweildauer.md)
+- source: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)
+- provenance.evidence: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)

@@ -14,3 +14,7 @@ label: "perioperatives Vorhofflimmern"
 facet: patient_state
 source: modelling
 ---
+
+# perioperatives Vorhofflimmern
+
+concept `concepts/perioperatives-vorhofflimmern`

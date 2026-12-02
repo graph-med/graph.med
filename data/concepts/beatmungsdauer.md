@@ -9,3 +9,7 @@ label: Beatmungsdauer
 facet: outcome
 source: modelling
 ---
+
+# Beatmungsdauer
+
+concept `concepts/beatmungsdauer`

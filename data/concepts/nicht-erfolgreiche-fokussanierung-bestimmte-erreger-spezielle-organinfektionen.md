@@ -11,3 +11,7 @@ short_label: "erfolglose Fokussanierung, best. Erreger, Organinfektion"
 facet: patient_state
 source: modelling
 ---
+
+# nicht erfolgreiche Fokussanierung, bestimmte Erreger sowie spezielle Organinfektionen
+
+concept `concepts/nicht-erfolgreiche-fokussanierung-bestimmte-erreger-spezielle-organinfektionen`

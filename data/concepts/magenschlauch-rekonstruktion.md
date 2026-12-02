@@ -7,3 +7,7 @@ short_label: "Magenschlauch nach Ösophagektomie"
 facet: procedure
 source: modelling
 ---
+
+# Magenschlauch als Rekonstruktion nach Ösophagektomie
+
+concept `concepts/magenschlauch-rekonstruktion`

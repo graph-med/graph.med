@@ -9,3 +9,7 @@ label: "Gerinnungsstörung"
 facet: patient_state
 source: modelling
 ---
+
+# Gerinnungsstörung
+
+concept `concepts/gerinnungsstoerung`

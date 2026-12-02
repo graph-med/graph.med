@@ -8,3 +8,7 @@ short_label: "inspiratorische Druckdifferenz ≤ 14 cmH2O"
 facet: intervention
 source: modelling
 ---
+
+# inspiratorische Druckdifferenz von ≤ 14 cmH2O anstreben
+
+concept `concepts/inspiratorische-druckdifferenz-hoechstens-14-cmh2o`

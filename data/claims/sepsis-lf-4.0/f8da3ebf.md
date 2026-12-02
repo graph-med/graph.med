@@ -22,3 +22,12 @@ provenance:
     - {at: sources/sepsis-lf-4.0#page=148, quote: "> 95 % der Stimmberechtigten"}
   consensus_share: {at: sources/sepsis-lf-4.0#page=39, quote: "Konsensstärke: 100 %"}
 ---
+
+# Wir schlagen vor, bei einem Verdacht auf eine Sepsis ohne Schocksymptomatik zunächst eine zeitnahe weitere Diagnostik durchzuführen.
+
+claim `claims/sepsis-lf-4.0/f8da3ebf`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.grade: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

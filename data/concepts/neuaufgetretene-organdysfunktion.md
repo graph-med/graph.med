@@ -8,3 +8,7 @@ label: neuaufgetretene Organdysfunktion
 facet: outcome
 source: modelling
 ---
+
+# neuaufgetretene Organdysfunktion
+
+concept `concepts/neuaufgetretene-organdysfunktion`

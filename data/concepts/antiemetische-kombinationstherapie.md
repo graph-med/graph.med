@@ -7,3 +7,7 @@ short_label: "antiemetische Kombinationstherapie"
 facet: medication
 source: modelling
 ---
+
+# Kombinationstherapie aus verschiedenen antiemetischen Medikamentenklassen
+
+concept `concepts/antiemetische-kombinationstherapie`

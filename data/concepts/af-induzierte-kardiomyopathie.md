@@ -11,3 +11,7 @@ label: "AF-induzierte Kardiomyopathie"
 facet: patient_state
 source: modelling
 ---
+
+# AF-induzierte Kardiomyopathie
+
+concept `concepts/af-induzierte-kardiomyopathie`

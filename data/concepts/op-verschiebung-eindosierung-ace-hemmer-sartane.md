@@ -7,3 +7,7 @@ short_label: "OP-Verschiebung zur Eindosierung"
 facet: intervention
 source: modelling
 ---
+
+# Verschiebung der Operation um mindestens eine Woche zur Eindosierung von ACE-Hemmern/Sartanen
+
+concept `concepts/op-verschiebung-eindosierung-ace-hemmer-sartane`

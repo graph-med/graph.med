@@ -7,3 +7,7 @@ label: "Thrombozytentransfusion"
 facet: intervention
 source: modelling
 ---
+
+# Thrombozytentransfusion
+
+concept `concepts/thrombozytentransfusion`

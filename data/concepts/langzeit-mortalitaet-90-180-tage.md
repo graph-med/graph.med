@@ -7,3 +7,7 @@ label: "Langzeit-Mortalität (90-180 Tage)"
 facet: outcome
 source: modelling
 ---
+
+# Langzeit-Mortalität (90-180 Tage)
+
+concept `concepts/langzeit-mortalitaet-90-180-tage`

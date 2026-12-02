@@ -8,3 +8,7 @@ label: "nach hämodynamischer Stabilisierung"
 facet: patient_state
 source: modelling
 ---
+
+# nach hämodynamischer Stabilisierung
+
+concept `concepts/nach-haemodynamischer-stabilisierung`

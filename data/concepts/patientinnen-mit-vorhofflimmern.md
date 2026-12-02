@@ -14,3 +14,9 @@ source:
   - {at: sources/vorhofflimmern-lf-1.1#page=10, quote: "Optimierung der Versorgung von Patient*innen mit AF"}
   - {at: sources/vorhofflimmern-lf-1.1#page=10, quote: "Inzidenz von Vorhofflimmern (AF)"}
 ---
+
+# Patient\*innen mit Vorhofflimmern
+
+concept `concepts/patientinnen-mit-vorhofflimmern`
+
+- source: [S3 Vorhofflimmern 2025](../sources/vorhofflimmern-lf-1.1.md)

@@ -25,3 +25,12 @@ provenance:
   basis: {at: sources/vorhofflimmern-lf-1.1#page=63, quote: "EK"}
   consensus_share: {at: sources/vorhofflimmern-lf-1.1#page=63, quote: "Konsensstärke: 100%"}
 ---
+
+# Hämodynamisch instabile Patient\*innen mit AF sollen unmittelbar elektrisch, nicht pharmakologisch kardiovertiert werden.
+
+claim `claims/vorhofflimmern-lf-1.1/09e4afab`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.grade: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.basis: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

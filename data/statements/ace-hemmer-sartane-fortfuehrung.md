@@ -9,3 +9,10 @@ slots:
   action: concepts/perioperative-fortfuehrung-dauertherapie
 source: modelling
 ---
+
+# Eine Dauertherapie mit ACE-Hemmern oder Sartanen sollte perioperativ fortgesetzt werden.
+
+statement `statements/ace-hemmer-sartane-fortfuehrung`
+
+- slots.population: [Dauertherapie ACE-Hemmer/Sartane](../concepts/dauertherapie-ace-hemmer-sartane.md)
+- slots.action: [perioperative Fortführung](../concepts/perioperative-fortfuehrung-dauertherapie.md)

@@ -20,3 +20,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=19
   quote: "Symptomatik, akute Trigger, körperliche Aktivität/Inaktivität"
 ---
+
+# Anamnese: Symptomatik, akute Trigger, körperliche Aktivität/Inaktivität, Familienanamnese, Medikamenteneinnahme, Rauchen, Alkoholkonsum, Schlaganfall/periphere Embolie in der Vorgeschichte, kardiovaskuläre Risikofaktoren, EHRA-Klassifikation, CHA2DS2-VA Score
+
+claim `claims/vorhofflimmern-lf-1.1/8e8bf3ff`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

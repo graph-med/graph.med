@@ -9,3 +9,7 @@ label: "Alkoholkonsum"
 facet: finding
 source: modelling
 ---
+
+# Alkoholkonsum
+
+concept `concepts/alkoholkonsum`

@@ -11,3 +11,7 @@ label: "herzinsuffizienzbedingte Hospitalisierungen"
 facet: finding
 source: modelling
 ---
+
+# herzinsuffizienzbedingte Hospitalisierungen
+
+concept `concepts/herzinsuffizienzbedingte-hospitalisierungen`

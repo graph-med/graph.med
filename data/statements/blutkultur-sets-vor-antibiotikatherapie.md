@@ -10,3 +10,10 @@ slots:
   action: concepts/entnahme-blutkultur-sets-vor-antibiotikatherapie
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock vor Beginn der Antibiotikatherapie mindestens 2 Blutkultur-Sets entnehmen, auch nach antibiotischer Vorbehandlung.
+
+statement `statements/blutkultur-sets-vor-antibiotikatherapie`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [mind. 2 Blutkultur-Sets vor Antibiotikatherapie](../concepts/entnahme-blutkultur-sets-vor-antibiotikatherapie.md)

@@ -9,3 +9,7 @@ label: "Sepsis-induzierte Hypoperfusion"
 facet: patient_state
 source: modelling
 ---
+
+# Sepsis-induzierte Hypoperfusion
+
+concept `concepts/sepsis-induzierte-hypoperfusion`

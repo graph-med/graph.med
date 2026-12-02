@@ -7,3 +7,7 @@ short_label: "Kaffee ab Aufwachraum"
 facet: intervention
 source: modelling
 ---
+
+# Beginn des Kaffee-Konsums bereits im Aufwachraum
+
+concept `concepts/kaffeekonsum-ab-aufwachraum`

@@ -6,3 +6,7 @@ label: Zeit bis zum ersten Stuhlgang
 facet: outcome
 source: modelling
 ---
+
+# Zeit bis zum ersten Stuhlgang
+
+concept `concepts/zeit-bis-zum-ersten-stuhlgang`

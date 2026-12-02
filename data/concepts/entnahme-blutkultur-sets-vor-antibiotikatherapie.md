@@ -8,3 +8,7 @@ short_label: "mind. 2 Blutkultur-Sets vor Antibiotikatherapie"
 facet: intervention
 source: modelling
 ---
+
+# Entnahme von mindestens 2 Blutkultur-Sets vor Beginn der Antibiotikatherapie
+
+concept `concepts/entnahme-blutkultur-sets-vor-antibiotikatherapie`

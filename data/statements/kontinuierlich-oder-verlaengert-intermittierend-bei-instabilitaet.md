@@ -12,3 +12,11 @@ slots:
   condition: [concepts/haemodynamisch-instabil, concepts/nierenersatztherapie]
 source: modelling
 ---
+
+# Bei hämodynamisch instabilen Patienten mit Sepsis und Nierenersatztherapie bei AKI wird ein kontinuierliches oder verlängert intermittierendes Verfahren eingesetzt.
+
+statement `statements/kontinuierlich-oder-verlaengert-intermittierend-bei-instabilitaet`
+
+- slots.population: [akute Nierenschädigung (AKI)](../concepts/akute-nierenschaedigung.md)
+- slots.action: [kontinuierlich oder verlängert intermittierend](../concepts/kontinuierliches-oder-verlaengert-intermittierendes-verfahren.md)
+- slots.condition: [hämodynamisch instabil](../concepts/haemodynamisch-instabil.md), [Nierenersatztherapie](../concepts/nierenersatztherapie.md)

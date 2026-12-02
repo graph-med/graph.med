@@ -14,3 +14,7 @@ rationale: 'Empfehlung 6.5 (S. 53): die Katheterablation „jüngeren, symptomat
   zu einer rhythmuskontrollierenden Behandlung und das „als Erstlinientherapie“ des Kastens weg: Bild und Kasten nennen zwei
   Gruppen.'
 ---
+
+# Zur Reduktion von AF-Episoden und Krankenhausaufenthalten soll die Katheterablation jüngeren, symptomatischen Patient\*innen ohne relevante Begleiterkrankungen und mit Indikation zu einer rhythmuskontrollierenden Behandlung als Erstlinientherapie empfohlen werden. — disagrees with → Abbildung 3: Empfehlungen zur Indikation einer Rhythmuskontrolle im Überblick. Grün: Hier besteht die Indikation zur Rhythmuskontrolle mit einer „soll“ Empfehlung; gelb: Hier besteht die Indikation zur Rhythmuskontrolle mit einer „sollte“ Empfehlung. Rot: Die Leitliniengruppe empfiehlt dies nicht. AF = Vorhofflimmern.
+
+[Zur Reduktion von AF-Episoden und Krankenhausaufenthalten soll die Katheterablation jüngeren, symptomatischen Patient\*innen ohne relevante Begleiterkrankungen und mit Indikation zu einer rhythmuskontrollierenden Behandlung als Erstlinientherapie empfohlen werden.](../claims/vorhofflimmern-lf-1.1/847a70c8.md) disagrees with [Abbildung 3: Empfehlungen zur Indikation einer Rhythmuskontrolle im Überblick. Grün: Hier besteht die Indikation zur Rhythmuskontrolle mit einer „soll“ Empfehlung; gelb: Hier besteht die Indikation zur Rhythmuskontrolle mit einer „sollte“ Empfehlung. Rot: Die Leitliniengruppe empfiehlt dies nicht. AF = Vorhofflimmern.](../claims/vorhofflimmern-lf-1.1/7486dcad.md).

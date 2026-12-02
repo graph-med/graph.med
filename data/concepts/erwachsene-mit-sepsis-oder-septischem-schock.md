@@ -16,3 +16,9 @@ source:
   - {at: sources/sepsis-lf-4.0#page=20, quote: "Diese Leitlinie bezieht sich auf erwachsene Patienten mit Sepsis oder septischem Schock."}
   - {at: sources/sepsis-lf-4.0#page=19, quote: "Die Leitlinie bezieht sich auf erwachsene (>18 Jahre) Patienten mit Sepsis oder septischem"}
 ---
+
+# erwachsene Patienten mit Sepsis oder septischem Schock
+
+concept `concepts/erwachsene-mit-sepsis-oder-septischem-schock`
+
+- source: [S3 Sepsis 2025](../sources/sepsis-lf-4.0.md)

@@ -7,3 +7,7 @@ short_label: "rein mechanische Darmvorbereitung"
 facet: intervention
 source: modelling
 ---
+
+# rein mechanische präoperative Darmvorbereitung
+
+concept `concepts/mechanische-darmvorbereitung`

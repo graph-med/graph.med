@@ -11,3 +11,10 @@ slots:
   action: concepts/impfung-gemaess-stiko-empfehlungen
 source: modelling
 ---
+
+# Bei Patienten mit Asplenie wird empfohlen, sie gemäß STIKO-Empfehlungen zu impfen.
+
+statement `statements/asplenie-impfung-gemaess-stiko`
+
+- slots.population: [Asplenie](../concepts/asplenie.md)
+- slots.action: [Impfung gemäß STIKO-Empfehlungen](../concepts/impfung-gemaess-stiko-empfehlungen.md)

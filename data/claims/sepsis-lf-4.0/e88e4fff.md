@@ -27,3 +27,15 @@ provenance:
   evidence:
     - {at: "sources/sepsis-lf-4.0#page=69", quote: "Mortalität"}
 ---
+
+# Wir schlagen vor, bei Patienten mit septischem Schock Levosimendan NICHT einzusetzen.
+
+claim `claims/sepsis-lf-4.0/e88e4fff`
+
+- evidence.outcome: [Mortalität](../../concepts/mortalitaet.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.grade: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.direction: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.evidence: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

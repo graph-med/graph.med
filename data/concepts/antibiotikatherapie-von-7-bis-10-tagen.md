@@ -8,3 +8,7 @@ label: Antibiotikatherapie von 7 bis 10 Tagen
 facet: intervention
 source: modelling
 ---
+
+# Antibiotikatherapie von 7 bis 10 Tagen
+
+concept `concepts/antibiotikatherapie-von-7-bis-10-tagen`

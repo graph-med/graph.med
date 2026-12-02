@@ -13,3 +13,7 @@ rationale: 'R: Therapieplanung — „Die Abschätzung von Symptomen, AF-Last so
   verbunden das individuelle Risiko für thromboembolische Ereignisse, insbesondere ischämische Hirninfarkte sind Voraussetzung
   für die weitere Therapieplanung“.'
 ---
+
+# Die Abschätzung von Symptomen, AF-Last sowie Komorbiditäten (siehe Tabelle 4) und damit verbunden das individuelle Risiko für thromboembolische Ereignisse, insbesondere ischämische Hirninfarkte sind Voraussetzung für die weitere Therapieplanung. — refines → Die Therapieplanung soll die Abschätzung des Schlaganfallrisikos, das Erfassen der Komorbiditäten und die Entscheidung über Rhythmus- oder Frequenzkontrolle umfassen.
+
+[Die Abschätzung von Symptomen, AF-Last sowie Komorbiditäten (siehe Tabelle 4) und damit verbunden das individuelle Risiko für thromboembolische Ereignisse, insbesondere ischämische Hirninfarkte sind Voraussetzung für die weitere Therapieplanung.](../claims/vorhofflimmern-lf-1.1/cb77c290.md) refines [Die Therapieplanung soll die Abschätzung des Schlaganfallrisikos, das Erfassen der Komorbiditäten und die Entscheidung über Rhythmus- oder Frequenzkontrolle umfassen.](../claims/vorhofflimmern-lf-1.1/55b66d4f.md).

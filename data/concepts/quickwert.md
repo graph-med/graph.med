@@ -7,3 +7,7 @@ label: "Quickwert"
 facet: finding
 source: modelling
 ---
+
+# Quickwert
+
+concept `concepts/quickwert`

@@ -13,3 +13,7 @@ label: "Vorhofflimmern"
 facet: patient_state
 source: modelling
 ---
+
+# Vorhofflimmern
+
+concept `concepts/vorhofflimmern`

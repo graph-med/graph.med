@@ -8,3 +8,7 @@ short_label: "dynamische Variablen zur Flüssigkeitssteuerung"
 facet: intervention
 source: modelling
 ---
+
+# bevorzugt dynamische gegenüber statischen Variablen zur Steuerung der Flüssigkeitstherapie
+
+concept `concepts/dynamische-variablen-zur-steuerung-der-fluessigkeitstherapie`

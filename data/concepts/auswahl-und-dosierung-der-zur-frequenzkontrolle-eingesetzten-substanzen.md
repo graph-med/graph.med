@@ -11,3 +11,7 @@ short_label: "Auswahl und Dosierung frequenzkontrollierender Substanzen"
 facet: intervention
 source: modelling
 ---
+
+# Auswahl und Dosierung der zur Frequenzkontrolle eingesetzten Substanzen
+
+concept `concepts/auswahl-und-dosierung-der-zur-frequenzkontrolle-eingesetzten-substanzen`

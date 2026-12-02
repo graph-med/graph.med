@@ -10,3 +10,10 @@ slots:
   action: concepts/praeoperative-lebensstilmassnahmen
 source: modelling
 ---
+
+# Erhaltung und Verbesserung körperlicher Aktivität, ausgewogene Ernährung und Nikotin-/Alkoholverzicht vor einer Tumoroperation sind als internationaler Standard anzusehen.
+
+statement `statements/praeoperative-lebensstilmassnahmen-standard`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [präoperative Lebensstilmaßnahmen](../concepts/praeoperative-lebensstilmassnahmen.md)

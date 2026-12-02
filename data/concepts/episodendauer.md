@@ -13,3 +13,7 @@ label: "Episodendauer"
 facet: finding
 source: modelling
 ---
+
+# Episodendauer
+
+concept `concepts/episodendauer`

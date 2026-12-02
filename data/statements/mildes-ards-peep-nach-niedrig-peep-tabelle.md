@@ -10,3 +10,10 @@ slots:
   action: concepts/peep-nach-fio2-niedrig-peep-tabelle
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock und mildem ARDS wird eine orientierende Einstellung des PEEP mit Hilfe der FiO2/niedrig-PEEP Tabelle des ARDS-Netzwerks erwogen.
+
+statement `statements/mildes-ards-peep-nach-niedrig-peep-tabelle`
+
+- slots.population: [mildes ARDS](../concepts/mildes-ards.md)
+- slots.action: [PEEP nach FiO2/niedrig-PEEP-Tabelle (ARDS-Netzwerk)](../concepts/peep-nach-fio2-niedrig-peep-tabelle.md)

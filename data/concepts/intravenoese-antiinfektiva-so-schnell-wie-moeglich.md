@@ -8,3 +8,7 @@ short_label: "intravenöse Antiinfektiva so schnell wie möglich"
 facet: intervention
 source: modelling
 ---
+
+# Verabreichung von intravenösen Antiinfektiva so schnell wie möglich
+
+concept `concepts/intravenoese-antiinfektiva-so-schnell-wie-moeglich`

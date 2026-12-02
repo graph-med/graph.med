@@ -11,3 +11,10 @@ slots:
   action: concepts/ausrichtung-antiinfektiver-therapie-nach-fokus-mre-besiedlung-anamnese
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock die antiinfektive Therapie nach dem vermuteten Infektionsfokus, MRE-Besiedlung und Anamnese ausrichten.
+
+statement `statements/antiinfektive-therapie-nach-fokus-mre-besiedlung-und-anamnese`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Ausrichtung nach Fokus, MRE-Besiedlung und Anamnese](../concepts/ausrichtung-antiinfektiver-therapie-nach-fokus-mre-besiedlung-anamnese.md)

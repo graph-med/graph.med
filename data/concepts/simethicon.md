@@ -6,3 +6,7 @@ label: Simethicon
 facet: medication
 source: modelling
 ---
+
+# Simethicon
+
+concept `concepts/simethicon`

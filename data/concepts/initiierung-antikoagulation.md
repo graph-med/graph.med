@@ -10,3 +10,7 @@ label: "Initiierung Antikoagulation"
 facet: outcome
 source: modelling
 ---
+
+# Initiierung Antikoagulation
+
+concept `concepts/initiierung-antikoagulation`

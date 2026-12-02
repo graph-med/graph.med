@@ -6,3 +6,7 @@ label: postoperativer (paralytischer) Ileus (POI)
 facet: outcome
 source: modelling
 ---
+
+# postoperativer (paralytischer) Ileus (POI)
+
+concept `concepts/postoperativer-paralytischer-ileus`

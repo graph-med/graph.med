@@ -9,3 +9,7 @@ label: "Frequenzkontrolle"
 facet: intervention
 source: modelling
 ---
+
+# Frequenzkontrolle
+
+concept `concepts/frequenzkontrolle`

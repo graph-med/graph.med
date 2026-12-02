@@ -8,3 +8,7 @@ short_label: "initiale Therapie mit einem oder mehreren Antibiotika"
 facet: intervention
 source: modelling
 ---
+
+# initiale antiinfektive Therapie mit einem Antibiotikum oder mehreren Antibiotika, um alle wesentlichen Bakterien zu erfassen
+
+concept `concepts/initiale-antiinfektive-therapie-mit-einem-oder-mehreren-antibiotika`

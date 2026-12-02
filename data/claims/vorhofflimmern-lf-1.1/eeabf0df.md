@@ -31,3 +31,12 @@ provenance:
     - {at: sources/vorhofflimmern-lf-1.1#page=79, quote: "DOAK: Leitlinienadaptation"}
     - {at: sources/vorhofflimmern-lf-1.1#page=79, quote: "⊕⊝⊝⊝"}
 ---
+
+# Bei Patient\*innen unter oraler Antikoagulation soll bei geplanten operativen und interventionellen Eingriffen nach dem in Abb. 6 dargestellten Algorithmus vorgegangen werden.
+
+claim `claims/vorhofflimmern-lf-1.1/eeabf0df`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.grade: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.evidence: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

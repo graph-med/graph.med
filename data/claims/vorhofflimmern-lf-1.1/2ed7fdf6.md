@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=73
   quote: "Die AV-Knoten-Ablation erfolgt in der Regel einige Wochen nach Schrittmacherimplantation"
 ---
+
+# Die AV-Knoten-Ablation erfolgt in der Regel einige Wochen nach Schrittmacherimplantation und stellt eine definitive Strategie dar, Patient\*innen sind danach dauerhaft schrittmacherabhängig.
+
+claim `claims/vorhofflimmern-lf-1.1/2ed7fdf6`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

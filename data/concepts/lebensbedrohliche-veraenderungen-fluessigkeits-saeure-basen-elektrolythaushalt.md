@@ -12,3 +12,7 @@ short_label: "lebensbedrohlich: Flüssigkeit, Säure-Basen, Elektrolyte"
 facet: patient_state
 source: modelling
 ---
+
+# lebensbedrohliche Veränderungen des Flüssigkeits-, Säure-Basen- oder Elektrolythaushaltes
+
+concept `concepts/lebensbedrohliche-veraenderungen-fluessigkeits-saeure-basen-elektrolythaushalt`

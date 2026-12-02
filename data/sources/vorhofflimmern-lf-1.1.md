@@ -206,3 +206,7 @@ outline:   # the 84 numbered entries of the table of contents (pp. 7–9), physi
   - {section: "8.9", title: "Schlafapnoe", page: 90}
   - {section: "8.10", title: "Leistungssport", page: 90}
 ---
+
+# S3-Leitlinie Vorhofflimmern
+
+source `sources/vorhofflimmern-lf-1.1`

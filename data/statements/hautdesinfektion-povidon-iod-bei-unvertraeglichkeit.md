@@ -11,3 +11,11 @@ slots:
   condition: [concepts/unvertraeglichkeit-kontraindikation-chlorhexidin]
 source: modelling
 ---
+
+# Bei Unverträglichkeit oder Kontraindikationen gegenüber Chlorhexidin kann die Hautdesinfektion mit Povidon-Iod-haltigen Lösungen erwogen werden.
+
+statement `statements/hautdesinfektion-povidon-iod-bei-unvertraeglichkeit`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [Povidon-Iod-Desinfektion](../concepts/hautdesinfektion-povidon-iod.md)
+- slots.condition: [Chlorhexidin-Unverträglichkeit](../concepts/unvertraeglichkeit-kontraindikation-chlorhexidin.md)

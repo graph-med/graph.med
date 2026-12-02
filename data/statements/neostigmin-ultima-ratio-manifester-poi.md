@@ -11,3 +11,11 @@ slots:
   condition: [concepts/klinisch-manifester-postoperativer-ileus]
 source: modelling
 ---
+
+# Neostigmin kann als Ultima ratio zur Therapie des klinisch manifesten postoperativen (paralytischen) Ileus angewendet werden.
+
+statement `statements/neostigmin-ultima-ratio-manifester-poi`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [Neostigmin](../concepts/neostigmin.md)
+- slots.condition: [klinisch manifester POI](../concepts/klinisch-manifester-postoperativer-ileus.md)

@@ -8,3 +8,7 @@ label: "Sepsis-induzierte Hypoperfusion oder septischer Schock"
 facet: patient_state
 source: modelling
 ---
+
+# Sepsis-induzierte Hypoperfusion oder septischer Schock
+
+concept `concepts/sepsis-induzierte-hypoperfusion-oder-septischer-schock`

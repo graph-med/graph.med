@@ -11,3 +11,10 @@ slots:
   action: concepts/multimodale-strategien-zur-implementierung-von-infektionspraeventionsmassnahmen
 source: modelling
 ---
+
+# Es wird empfohlen, multimodale Strategien zur Implementierung von Infektionspräventionsmaßnahmen (z. B. bei intravasalen Kathetern) einzusetzen.
+
+statement `statements/multimodale-strategien-zur-infektionspraevention`
+
+- slots.population: [Prävention der Sepsis](../concepts/praevention-der-sepsis.md)
+- slots.action: [multimodale Strategien zur Infektionsprävention](../concepts/multimodale-strategien-zur-implementierung-von-infektionspraeventionsmassnahmen.md)

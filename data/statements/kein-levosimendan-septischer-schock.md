@@ -9,3 +9,10 @@ slots:
   action: concepts/levosimendan
 source: modelling
 ---
+
+# Bei Patienten mit septischem Schock wird vorgeschlagen, Levosimendan nicht einzusetzen.
+
+statement `statements/kein-levosimendan-septischer-schock`
+
+- slots.population: [septischer Schock](../concepts/septischer-schock.md)
+- slots.action: [Levosimendan](../concepts/levosimendan.md)

@@ -12,3 +12,7 @@ short_label: "Hb < 4,34 mmol/L (< 7.0 g/dl) oder physiologische Kriterien"
 facet: finding
 source: modelling
 ---
+
+# Hb-Wert von \< 4,34 mmol/L (\< 7.0 g/dl) oder Vorliegen physiologischer Transfusionskriterien
+
+concept `concepts/hb-wert-unter-4-34-mmol-l-oder-physiologische-transfusionskriterien`

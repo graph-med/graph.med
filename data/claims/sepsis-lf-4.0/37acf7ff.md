@@ -12,3 +12,9 @@ source:
   at: sources/sepsis-lf-4.0#page=59
   quote: "Plasmaalbuminspiegel bei der Therapieentscheidung berücksichtigt werden sollte"
 ---
+
+# Zusätzlich wurde in der Studie von Caironi et al. der Grenzwert von 30 g/l in der Interventionsgruppe angestrebt, weswegen der Plasmaalbuminspiegel bei der Therapieentscheidung berücksichtigt werden sollte.
+
+claim `claims/sepsis-lf-4.0/37acf7ff`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

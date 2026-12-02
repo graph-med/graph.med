@@ -10,3 +10,7 @@ label: "akut symptomatisch"
 facet: patient_state
 source: modelling
 ---
+
+# akut symptomatisch
+
+concept `concepts/akut-symptomatisch`

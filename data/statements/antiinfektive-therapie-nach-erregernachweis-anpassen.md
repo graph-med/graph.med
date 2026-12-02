@@ -15,3 +15,11 @@ slots:
   condition: [concepts/plausibler-erregernachweis, concepts/antiinfektiva-empfindlichkeit-bekannt]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock ist die antiinfektive Therapie anzupassen, sobald ein plausibler Erregernachweis geführt werden konnte und die Antiinfektiva-Empfindlichkeit bekannt ist.
+
+statement `statements/antiinfektive-therapie-nach-erregernachweis-anpassen`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Anpassung der antiinfektiven Therapie](../concepts/anpassung-der-antiinfektiven-therapie.md)
+- slots.condition: [plausibler Erregernachweis](../concepts/plausibler-erregernachweis.md), [Antiinfektiva-Empfindlichkeit bekannt](../concepts/antiinfektiva-empfindlichkeit-bekannt.md)

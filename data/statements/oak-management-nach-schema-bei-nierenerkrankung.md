@@ -13,3 +13,11 @@ slots:
   condition: [concepts/nierenerkrankung, concepts/geplante-operative-und-interventionelle-eingriffe]
 source: modelling
 ---
+
+# Bei Patient\*innen mit Nierenerkrankung unter oraler Antikoagulation bei geplanten operativen und interventionellen Eingriffen das Management von OAK gemäß dem in Abb.8 dargestellten Schema durchführen.
+
+statement `statements/oak-management-nach-schema-bei-nierenerkrankung`
+
+- slots.population: [Patient\*innen unter oraler Antikoagulation](../concepts/patientinnen-unter-oraler-antikoagulation.md)
+- slots.action: [Management von OAK](../concepts/management-von-oak.md)
+- slots.condition: [Nierenerkrankung](../concepts/nierenerkrankung.md), [geplante Eingriffe](../concepts/geplante-operative-und-interventionelle-eingriffe.md)

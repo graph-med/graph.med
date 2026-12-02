@@ -10,3 +10,7 @@ label: "TTR (time in therapeutic range)"
 facet: finding
 source: modelling
 ---
+
+# TTR (time in therapeutic range)
+
+concept `concepts/ttr`

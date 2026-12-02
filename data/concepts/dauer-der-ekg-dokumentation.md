@@ -11,3 +11,7 @@ label: "Dauer der EKG-Dokumentation"
 facet: finding
 source: modelling
 ---
+
+# Dauer der EKG-Dokumentation
+
+concept `concepts/dauer-der-ekg-dokumentation`

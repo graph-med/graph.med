@@ -6,3 +6,7 @@ label: Pankreaskopfresektion
 facet: procedure
 source: modelling
 ---
+
+# Pankreaskopfresektion
+
+concept `concepts/pankreaskopfresektion`

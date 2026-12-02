@@ -7,3 +7,7 @@ label: "Hypoglykämie"
 facet: outcome
 source: modelling
 ---
+
+# Hypoglykämie
+
+concept `concepts/hypoglykaemie`

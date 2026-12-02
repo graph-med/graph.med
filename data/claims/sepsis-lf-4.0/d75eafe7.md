@@ -28,3 +28,13 @@ provenance:
     - {at: sources/sepsis-lf-4.0#page=86, quote: "Evidenzgrad: 1"}
     - {at: sources/sepsis-lf-4.0#page=147, quote: "nach GRADE und Oxford 2011 gekennzeichnet."}
 ---
+
+# Wir empfehlen, bei invasiv beatmeten Patienten mit Sepsis oder septischem Schock und ARDS sowie Einschränkung der arteriellen Oxygenierung (PaO2/FiO2 \< 150 mmHg) eine Bauchlagerung durchzuführen.
+
+claim `claims/sepsis-lf-4.0/d75eafe7`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.grade: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.evidence: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

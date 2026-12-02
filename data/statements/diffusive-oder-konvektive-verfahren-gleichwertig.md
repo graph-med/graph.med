@@ -11,3 +11,11 @@ slots:
   condition: [concepts/indikation-zur-nierenersatztherapie]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis und Indikation zur Nierenersatztherapie werden diffusive Nierenersatzverfahren oder konvektive Verfahren bzw. eine Kombination aus diffusiven und konvektiven Verfahren gleichwertig eingesetzt.
+
+statement `statements/diffusive-oder-konvektive-verfahren-gleichwertig`
+
+- slots.population: [Sepsis](../concepts/sepsis.md)
+- slots.action: [diffusive, konvektive oder kombinierte Verfahren](../concepts/diffusive-oder-konvektive-verfahren.md)
+- slots.condition: [Indikation zur Nierenersatztherapie](../concepts/indikation-zur-nierenersatztherapie.md)

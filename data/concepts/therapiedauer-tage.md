@@ -10,3 +10,7 @@ facet: outcome
 definition: Dauer der antiinfektiven Therapie, in Tagen.
 source: modelling
 ---
+
+# Therapiedauer (Tage)
+
+concept `concepts/therapiedauer-tage`

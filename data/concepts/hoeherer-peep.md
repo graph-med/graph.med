@@ -7,3 +7,7 @@ label: "Anwendung eines höheren PEEP"
 facet: intervention
 source: modelling
 ---
+
+# Anwendung eines höheren PEEP
+
+concept `concepts/hoeherer-peep`

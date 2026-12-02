@@ -6,3 +6,7 @@ label: Kosten
 facet: outcome
 source: modelling
 ---
+
+# Kosten
+
+concept `concepts/kosten`

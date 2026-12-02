@@ -7,3 +7,7 @@ label: "Hydrokortison mit oder ohne Fludrokortison"
 facet: medication
 source: modelling
 ---
+
+# Hydrokortison mit oder ohne Fludrokortison
+
+concept `concepts/hydrokortison-mit-oder-ohne-fludrokortison`

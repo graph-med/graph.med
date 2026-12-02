@@ -6,3 +6,7 @@ label: Gangausdauer
 facet: outcome
 source: modelling
 ---
+
+# Gangausdauer
+
+concept `concepts/gangausdauer`

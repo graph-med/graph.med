@@ -12,3 +12,10 @@ slots:
   action: concepts/pruefung-der-indikation-zur-fruehen-rhythmuskontrolle
 source: modelling
 ---
+
+# Bei allen Patient\*innen mit neu diagnostiziertem AF die Indikation zur frühen Rhythmuskontrolle prüfen.
+
+statement `statements/pruefung-der-indikation-zur-fruehen-rhythmuskontrolle-bei-neu-diagnostiziertem-af`
+
+- slots.population: [erstdiagnostiziertes Vorhofflimmern](../concepts/erstdiagnostiziertes-vorhofflimmern.md)
+- slots.action: [Indikationsprüfung frühe Rhythmuskontrolle](../concepts/pruefung-der-indikation-zur-fruehen-rhythmuskontrolle.md)

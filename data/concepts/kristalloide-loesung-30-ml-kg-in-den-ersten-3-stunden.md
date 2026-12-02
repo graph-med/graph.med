@@ -8,3 +8,7 @@ short_label: "30 mL/kg kristalloide Lösung in den ersten 3 Stunden"
 facet: intervention
 source: modelling
 ---
+
+# intravenöse kristalloide Lösung, als Richtwert 30 mL/kg innerhalb der ersten 3 Stunden
+
+concept `concepts/kristalloide-loesung-30-ml-kg-in-den-ersten-3-stunden`

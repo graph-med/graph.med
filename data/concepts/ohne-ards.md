@@ -8,3 +8,7 @@ label: "ohne ARDS"
 facet: patient_state
 source: modelling
 ---
+
+# ohne ARDS
+
+concept `concepts/ohne-ards`

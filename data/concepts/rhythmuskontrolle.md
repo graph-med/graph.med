@@ -10,3 +10,7 @@ label: "Rhythmuskontrolle"
 facet: intervention
 source: modelling
 ---
+
+# Rhythmuskontrolle
+
+concept `concepts/rhythmuskontrolle`

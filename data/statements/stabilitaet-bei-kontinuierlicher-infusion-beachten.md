@@ -11,3 +11,11 @@ slots:
   condition: [concepts/kontinuierliche-infusion]
 source: modelling
 ---
+
+# Bei einer kontinuierlichen Infusion auf die physikalisch-chemische Stabilität des Wirkstoffs achten.
+
+statement `statements/stabilitaet-bei-kontinuierlicher-infusion-beachten`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [physikalisch-chemische Stabilität beachten](../concepts/beachtung-physikalisch-chemische-stabilitaet-des-wirkstoffs.md)
+- slots.condition: [kontinuierliche Infusion](../concepts/kontinuierliche-infusion.md)

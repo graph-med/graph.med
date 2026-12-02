@@ -7,3 +7,7 @@ short_label: "ICG-Fluoreszenzangiographie"
 facet: intervention
 source: modelling
 ---
+
+# Fluoreszenzangiographie mit Indocyaningrün (ICG)
+
+concept `concepts/fluoreszenzangiographie-icg`

@@ -6,3 +6,7 @@ label: zervikale Drainage
 facet: intervention
 source: modelling
 ---
+
+# zervikale Drainage
+
+concept `concepts/zervikale-drainage`

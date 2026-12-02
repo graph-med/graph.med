@@ -11,3 +11,10 @@ slots:
   action: concepts/therapeutisches-plasma-nach-indikationen-der-querschnitts-leitlinien
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird therapeutisches Plasma ausschließlich entsprechend den Indikationen der Querschnitts-Leitlinien der BÄK eingesetzt.
+
+statement `statements/therapeutisches-plasma-nach-indikationen-der-querschnitts-leitlinien`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Plasma nach Indikationen der BÄK-Leitlinien](../concepts/therapeutisches-plasma-nach-indikationen-der-querschnitts-leitlinien.md)

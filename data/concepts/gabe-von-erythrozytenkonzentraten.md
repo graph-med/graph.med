@@ -7,3 +7,7 @@ label: "Gabe von Erythrozytenkonzentraten"
 facet: intervention
 source: modelling
 ---
+
+# Gabe von Erythrozytenkonzentraten
+
+concept `concepts/gabe-von-erythrozytenkonzentraten`

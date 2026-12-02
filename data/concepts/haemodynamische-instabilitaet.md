@@ -8,3 +8,7 @@ label: "hämodynamische Instabilität"
 facet: outcome
 source: modelling
 ---
+
+# hämodynamische Instabilität
+
+concept `concepts/haemodynamische-instabilitaet`

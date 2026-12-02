@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=78
   quote: "weshalb ein Abgleich mit fachspezifischen Leitlinien"
 ---
+
+# Es ist jedoch unmöglich, alle Empfehlung zu berücksichtigen, weshalb ein Abgleich mit fachspezifischen Leitlinien
+
+claim `claims/vorhofflimmern-lf-1.1/caa891fe`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

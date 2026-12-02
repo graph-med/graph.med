@@ -6,3 +6,7 @@ label: Depression
 facet: outcome
 source: modelling
 ---
+
+# Depression
+
+concept `concepts/depression`

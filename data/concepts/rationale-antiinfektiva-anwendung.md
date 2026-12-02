@@ -7,3 +7,7 @@ label: "rationale Antiinfektiva-Anwendung"
 facet: outcome
 source: modelling
 ---
+
+# rationale Antiinfektiva-Anwendung
+
+concept `concepts/rationale-antiinfektiva-anwendung`

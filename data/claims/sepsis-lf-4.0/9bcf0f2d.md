@@ -20,3 +20,12 @@ provenance:
     - {at: "sources/sepsis-lf-4.0#page=148", quote: "> 95 % der Stimmberechtigten"}
   consensus_share: {at: "sources/sepsis-lf-4.0#page=23", quote: "Konsensstärke: 100 %"}
 ---
+
+# Gleichzeitig muss der Laktatwert im Blut \> 2 mmol/l betragen.
+
+claim `claims/sepsis-lf-4.0/9bcf0f2d`
+
+- threshold.quantity: [Laktat im Blut](../../concepts/laktat-im-blut.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

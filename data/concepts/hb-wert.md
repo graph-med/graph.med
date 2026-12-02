@@ -8,3 +8,7 @@ label: "Hb-Wert"
 facet: finding
 source: modelling
 ---
+
+# Hb-Wert
+
+concept `concepts/hb-wert`

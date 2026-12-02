@@ -8,3 +8,7 @@ short_label: "Behandlungsziele und Prognose besprechen"
 facet: intervention
 source: modelling
 ---
+
+# Besprechung der Behandlungsziele und der Prognose mit den Patienten bzw. deren Angehörigen/Betreuern
+
+concept `concepts/besprechung-der-behandlungsziele-und-der-prognose`

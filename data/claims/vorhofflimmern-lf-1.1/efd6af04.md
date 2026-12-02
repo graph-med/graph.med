@@ -36,3 +36,14 @@ provenance:
     - {at: sources/vorhofflimmern-lf-1.1#page=24, quote: "Initiierung Antikoagulation:"}
     - {at: sources/vorhofflimmern-lf-1.1#page=24, quote: "Blutungen:"}
 ---
+
+# Um bislang unerkanntes Vorhofflimmern mit hoher Vorhofflimmern-Last zu erkennen, sollte Menschen im Alter ≥75 Jahren und/oder mit erhöhtem Schlaganfallrisiko (siehe Tabelle 6) ein mindestens einmaliges EKG empfohlen werden.
+
+claim `claims/vorhofflimmern-lf-1.1/efd6af04`
+
+- evidence.outcome: [ischämische Schlaganfälle](../../concepts/ischaemische-schlaganfaelle.md), [Detektion von Vorhofflimmern](../../concepts/detektion-von-vorhofflimmern.md), [Initiierung Antikoagulation](../../concepts/initiierung-antikoagulation.md), [Blutungsrate](../../concepts/blutungsrate.md)
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.grade: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.verb: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.evidence: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

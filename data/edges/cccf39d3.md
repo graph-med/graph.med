@@ -12,3 +12,7 @@ rationale: Box 7.4 nennt „Herzinsuffizienz mit mindestens einer herzinsuffizie
   ist das engste Konzept, dessen Sonderfall sie ist; das Konzept nennt keine Form des Vorhofflimmerns. Das „permanenten AF“
   der Box (Z. 54) steht im Wortlaut ihrer Empfehlung, nicht auf diesem Pfad.
 ---
+
+# ≥ 1 herzinsuffizienzbedingte Hosp. in den letzten 12 Monaten — broader → Herzinsuffizienz
+
+[≥ 1 herzinsuffizienzbedingte Hosp. in den letzten 12 Monaten](../concepts/herzinsuffizienz-mit-hospitalisierung-in-den-letzten-12-monaten.md) broader [Herzinsuffizienz](../concepts/herzinsuffizienz.md).

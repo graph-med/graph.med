@@ -8,3 +8,7 @@ label: "antimykotische Therapie"
 facet: intervention
 source: modelling
 ---
+
+# antimykotische Therapie
+
+concept `concepts/antimykotische-therapie`

@@ -7,3 +7,7 @@ short_label: Ruheschmerz 24 h postoperativ
 facet: outcome
 source: modelling
 ---
+
+# Schmerzintensität in Ruhe 24 Stunden postoperativ
+
+concept `concepts/schmerzintensitaet-ruhe-24h`

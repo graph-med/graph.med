@@ -9,3 +9,7 @@ short_label: "Verzögerung der antiinfektiven Therapie"
 facet: intervention
 source: modelling
 ---
+
+# wesentliche zeitliche Verzögerung der antiinfektiven Therapie
+
+concept `concepts/wesentliche-zeitliche-verzoegerung-der-antiinfektiven-therapie`

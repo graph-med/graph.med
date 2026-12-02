@@ -6,3 +6,7 @@ label: Pneumonie
 facet: outcome
 source: modelling
 ---
+
+# Pneumonie
+
+concept `concepts/pneumonie`

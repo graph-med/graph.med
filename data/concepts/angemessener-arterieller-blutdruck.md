@@ -8,3 +8,7 @@ label: angemessener arterieller Blutdruck
 facet: finding
 source: modelling
 ---
+
+# angemessener arterieller Blutdruck
+
+concept `concepts/angemessener-arterieller-blutdruck`

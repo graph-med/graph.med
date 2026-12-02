@@ -10,3 +10,7 @@ label: septischer Schock
 facet: patient_state
 source: modelling
 ---
+
+# septischer Schock
+
+concept `concepts/septischer-schock`

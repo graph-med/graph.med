@@ -10,3 +10,10 @@ slots:
   action: concepts/kontinuierliche-hochvolumige-haemofiltration
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird keine kontinuierliche hochvolumige (high-volume) Hämofiltration angewendet.
+
+statement `statements/keine-hochvolumige-haemofiltration`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [kontinuierliche hochvolumige Hämofiltration](../concepts/kontinuierliche-hochvolumige-haemofiltration.md)

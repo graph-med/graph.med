@@ -11,3 +11,7 @@ label: "Nierenerkrankung"
 facet: patient_state
 source: modelling
 ---
+
+# Nierenerkrankung
+
+concept `concepts/nierenerkrankung`

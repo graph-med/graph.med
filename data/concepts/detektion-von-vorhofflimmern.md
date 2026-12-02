@@ -9,3 +9,7 @@ label: "Detektion von Vorhofflimmern"
 facet: outcome
 source: modelling
 ---
+
+# Detektion von Vorhofflimmern
+
+concept `concepts/detektion-von-vorhofflimmern`

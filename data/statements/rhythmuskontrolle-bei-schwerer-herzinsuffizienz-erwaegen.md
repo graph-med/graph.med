@@ -12,3 +12,10 @@ slots:
   action: concepts/rhythmuskontrolle
 source: modelling
 ---
+
+# Bei Patient\*innen mit schwerer Herzinsuffizienz eine rhythmuskontrollierende Therapie neben einer leitliniengerechten Herzinsuffizienz-Therapie erwägen.
+
+statement `statements/rhythmuskontrolle-bei-schwerer-herzinsuffizienz-erwaegen`
+
+- slots.population: [schwere Herzinsuffizienz](../concepts/schwere-herzinsuffizienz.md)
+- slots.action: [Rhythmuskontrolle](../concepts/rhythmuskontrolle.md)

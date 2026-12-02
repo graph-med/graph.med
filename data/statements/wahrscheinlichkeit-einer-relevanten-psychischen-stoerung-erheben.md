@@ -12,3 +12,10 @@ slots:
   action: concepts/erhebung-der-wahrscheinlichkeit-einer-relevanten-psychischen-stoerung
 source: modelling
 ---
+
+# Die Wahrscheinlichkeit für das Vorliegen einer relevanten psychischen Störung (z. B. Depression, Angststörung, posttraumatische Belastungsstörung, Schizophrenie, bipolare Störung) erheben.
+
+statement `statements/wahrscheinlichkeit-einer-relevanten-psychischen-stoerung-erheben`
+
+- slots.population: [erstdiagnostiziertes Vorhofflimmern](../concepts/erstdiagnostiziertes-vorhofflimmern.md)
+- slots.action: [Erhebung der Wahrscheinlichkeit einer psychischen Störung](../concepts/erhebung-der-wahrscheinlichkeit-einer-relevanten-psychischen-stoerung.md)

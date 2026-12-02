@@ -13,3 +13,9 @@ source:
   at: sources/sepsis-lf-4.0#page=94
   quote: "Eine CRRT soll unter idealen Bedingungen 24 Stunden pro Tag unterbrechungsfrei laufen."
 ---
+
+# Eine CRRT soll unter idealen Bedingungen 24 Stunden pro Tag unterbrechungsfrei laufen.
+
+claim `claims/sepsis-lf-4.0/e2d0dbcf`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

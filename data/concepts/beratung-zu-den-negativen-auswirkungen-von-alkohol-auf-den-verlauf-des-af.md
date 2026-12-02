@@ -10,3 +10,7 @@ short_label: "Beratung zu negativen Auswirkungen von Alkohol"
 facet: intervention
 source: modelling
 ---
+
+# Beratung zu den negativen Auswirkungen des Alkoholkonsums auf den Verlauf des AF
+
+concept `concepts/beratung-zu-den-negativen-auswirkungen-von-alkohol-auf-den-verlauf-des-af`

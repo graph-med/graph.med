@@ -9,3 +9,7 @@ label: "Vasopressorbedarf"
 facet: patient_state
 source: modelling
 ---
+
+# Vasopressorbedarf
+
+concept `concepts/vasopressorbedarf`

@@ -9,3 +9,7 @@ label: "Beratung über eine Katheterablation"
 facet: intervention
 source: modelling
 ---
+
+# Beratung über eine Katheterablation
+
+concept `concepts/beratung-ueber-eine-katheterablation`

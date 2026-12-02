@@ -9,3 +9,7 @@ short_label: "diffusive, konvektive oder kombinierte Verfahren"
 facet: intervention
 source: modelling
 ---
+
+# diffusive Nierenersatzverfahren oder konvektive Verfahren bzw. eine Kombination aus diffusiven und konvektiven Verfahren
+
+concept `concepts/diffusive-oder-konvektive-verfahren`

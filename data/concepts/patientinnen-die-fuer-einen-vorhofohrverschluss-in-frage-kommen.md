@@ -10,3 +10,7 @@ short_label: "für einen Vorhofohrverschluss in Frage kommend"
 facet: patient_state
 source: modelling
 ---
+
+# Patient\*innen, die für einen Vorhofohrverschluss in Frage kommen
+
+concept `concepts/patientinnen-die-fuer-einen-vorhofohrverschluss-in-frage-kommen`

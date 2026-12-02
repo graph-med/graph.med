@@ -11,3 +11,7 @@ as_of: '2026-10-11'
 lang: de
 rationale: 'R: ununterbrochene orale Antikoagulation — bei DOAK „ununterbrochen in adäquater Dosierung“.'
 ---
+
+# Wichtig ist hierbei, dass die 3-wöchige orale Antikoagulation ununterbrochen in adäquater Dosierung bei direkten oralen Antikoagulanzien (DOAK) — refines → Vor elektiver Kardioversion (medikamentös oder elektrisch) soll eine 3-wöchige ununterbrochene orale Antikoagulation oder ein Thrombenausschluss mittels transösophagealem Ultraschall erfolgen.
+
+[Wichtig ist hierbei, dass die 3-wöchige orale Antikoagulation ununterbrochen in adäquater Dosierung bei direkten oralen Antikoagulanzien (DOAK)](../claims/vorhofflimmern-lf-1.1/dfe8c592.md) refines [Vor elektiver Kardioversion (medikamentös oder elektrisch) soll eine 3-wöchige ununterbrochene orale Antikoagulation oder ein Thrombenausschluss mittels transösophagealem Ultraschall erfolgen.](../claims/vorhofflimmern-lf-1.1/2c0f14f0.md).

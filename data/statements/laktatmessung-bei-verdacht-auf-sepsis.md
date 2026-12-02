@@ -10,3 +10,10 @@ slots:
   action: concepts/messung-des-laktats-im-blut
 source: modelling
 ---
+
+# Bei Erwachsenen mit Verdacht auf Sepsis wird empfohlen, eine Messung des Laktats im Blut durchzuführen.
+
+statement `statements/laktatmessung-bei-verdacht-auf-sepsis`
+
+- slots.population: [Verdacht auf Sepsis](../concepts/verdacht-auf-sepsis.md)
+- slots.action: [Messung des Laktats im Blut](../concepts/messung-des-laktats-im-blut.md)

@@ -10,3 +10,10 @@ slots:
   action: concepts/festlegung-der-behandlungsziele-innerhalb-von-72-stunden
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird vorgeschlagen, die Behandlungsziele möglichst früh (innerhalb von 72 Stunden) festzulegen.
+
+statement `statements/behandlungsziele-frueh-festlegen`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Behandlungsziele innerhalb von 72 Stunden festlegen](../concepts/festlegung-der-behandlungsziele-innerhalb-von-72-stunden.md)

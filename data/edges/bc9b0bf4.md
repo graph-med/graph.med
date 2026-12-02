@@ -11,3 +11,7 @@ rationale: Die Anastomose nach Kolon- oder Rektumresektion ist eine Situation na
   von ihr; deshalb kein broader. Die Leitlinie behandelt sie unter den kolorektalen Resektionen (6.2.2), und dort steht sie
   im Geltungsbereich der Leitlinie.
 ---
+
+# Anastomose nach Rektum- oder Kolonresektion — in scope of → elektive kolorektale Resektion
+
+[Anastomose nach Rektum- oder Kolonresektion](../concepts/kolorektale-anastomose.md) in scope of [elektive kolorektale Resektion](../concepts/kolorektale-resektion.md).

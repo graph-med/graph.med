@@ -6,3 +6,7 @@ label: präoperative Darmvorbereitung
 facet: intervention
 source: modelling
 ---
+
+# präoperative Darmvorbereitung
+
+concept `concepts/praeoperative-darmvorbereitung`

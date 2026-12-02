@@ -7,3 +7,7 @@ short_label: "bestehende Statintherapie"
 facet: medication
 source: modelling
 ---
+
+# bereits präoperativ indizierte und begonnene Statin-Therapie
+
+concept `concepts/bestehende-statintherapie`

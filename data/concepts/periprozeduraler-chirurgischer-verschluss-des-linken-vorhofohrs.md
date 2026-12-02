@@ -10,3 +10,7 @@ short_label: "periprozeduraler chirurgischer Vorhofohrverschluss"
 facet: intervention
 source: modelling
 ---
+
+# periprozeduraler chirurgischer Verschluss des linken Vorhofohrs
+
+concept `concepts/periprozeduraler-chirurgischer-verschluss-des-linken-vorhofohrs`

@@ -6,3 +6,7 @@ label: pulmonale Infekte
 facet: outcome
 source: modelling
 ---
+
+# pulmonale Infekte
+
+concept `concepts/pulmonale-infekte`

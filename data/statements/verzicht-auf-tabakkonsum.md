@@ -13,3 +13,10 @@ slots:
   action: concepts/verzicht-auf-tabakkonsum
 source: modelling
 ---
+
+# Patient\*innen mit AF sowie allen Patient\*innen, die regelmäßig Zigaretten rauchen, empfehlen, auf Tabakkonsum zu verzichten.
+
+statement `statements/verzicht-auf-tabakkonsum`
+
+- slots.population: [AF sowie alle, die regelmäßig Zigaretten rauchen](../concepts/patientinnen-mit-af-sowie-alle-patientinnen-die-regelmaessig-zigaretten-rauchen.md)
+- slots.action: [Verzicht auf Tabakkonsum](../concepts/verzicht-auf-tabakkonsum.md)

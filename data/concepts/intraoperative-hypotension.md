@@ -6,3 +6,7 @@ label: intraoperativer Blutdruckabfall
 facet: outcome
 source: modelling
 ---
+
+# intraoperativer Blutdruckabfall
+
+concept `concepts/intraoperative-hypotension`

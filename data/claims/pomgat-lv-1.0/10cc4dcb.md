@@ -15,3 +15,9 @@ source:
   at: sources/pomgat-lv-1.0#page=72
   quote: Die Perfusion der Anastomose soll nach Rektum- und Kolonresektionen überprüft
 ---
+
+# Die Perfusion der Anastomose soll nach Rektum- und Kolonresektionen überprüft werden.
+
+claim `claims/pomgat-lv-1.0/10cc4dcb`
+
+- source: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)

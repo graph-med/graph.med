@@ -8,3 +8,7 @@ short_label: "unverzüglicher Beginn von Behandlung und Stabilisierung"
 facet: intervention
 source: modelling
 ---
+
+# unverzüglicher Beginn der Behandlung und der hämodynamischen Stabilisierung
+
+concept `concepts/unverzueglicher-beginn-der-behandlung-und-haemodynamischen-stabilisierung`

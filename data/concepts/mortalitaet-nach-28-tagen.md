@@ -9,3 +9,7 @@ label: Mortalität (28-Tage)
 facet: outcome
 source: modelling
 ---
+
+# Mortalität (28-Tage)
+
+concept `concepts/mortalitaet-nach-28-tagen`

@@ -8,3 +8,7 @@ label: Noradrenalin
 facet: medication
 source: modelling
 ---
+
+# Noradrenalin
+
+concept `concepts/noradrenalin`

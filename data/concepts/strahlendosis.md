@@ -10,3 +10,7 @@ label: "Strahlendosis"
 facet: outcome
 source: modelling
 ---
+
+# Strahlendosis
+
+concept `concepts/strahlendosis`

@@ -10,3 +10,7 @@ short_label: "Diagnosestellung durch ärztliche Interpretation eines EKGs"
 facet: intervention
 source: modelling
 ---
+
+# Diagnosestellung durch ärztliche Interpretation eines EKGs von ausreichender Qualität
+
+concept `concepts/diagnosestellung-durch-aerztliche-interpretation-eines-ekgs`

@@ -10,3 +10,7 @@ short_label: "interdisziplinäre Indikationsprüfung im Zentrum"
 facet: intervention
 source: modelling
 ---
+
+# interdisziplinäre Prüfung der Indikation zum Vorhofohrverschluss in einem Zentrum mit entsprechender Expertise
+
+concept `concepts/interdisziplinaere-indikationspruefung-zum-vorhofohrverschluss-im-zentrum`

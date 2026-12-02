@@ -28,3 +28,11 @@ source:
   at: sources/pomgat-lv-1.0#page=109
   quote: Nach abdominellen und thorakalen Eingriffen kann auf eine Atemtherapie in Form
 ---
+
+# Nach abdominellen und thorakalen Eingriffen kann auf eine Atemtherapie in Form einer Incentive-Spirometrie als alleinige Maßnahme zur Vermeidung postoperativer pulmonaler Komplikationen verzichtet werden.
+
+claim `claims/pomgat-lv-1.0/65bb0fcd`
+
+- evidence.outcome: [postoperative pulmonale Komplikationen](../../concepts/postoperative-pulmonale-komplikationen.md), [Mortalität](../../concepts/mortalitaet.md), [postoperative Krankenhausverweildauer](../../concepts/postoperative-krankenhausverweildauer.md)
+- provenance.evidence: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)
+- source: [S3 POMGAT 2023](../../sources/pomgat-lv-1.0.md)

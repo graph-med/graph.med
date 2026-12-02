@@ -6,3 +6,7 @@ label: postoperative Akupunktur
 facet: intervention
 source: modelling
 ---
+
+# postoperative Akupunktur
+
+concept `concepts/akupunktur-postoperativ`

@@ -6,3 +6,7 @@ label: "Magensondenreinsertionsrate"
 facet: outcome
 source: modelling
 ---
+
+# Magensondenreinsertionsrate
+
+concept `concepts/magensondenreinsertionsrate`

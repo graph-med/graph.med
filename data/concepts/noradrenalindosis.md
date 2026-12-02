@@ -10,3 +10,7 @@ label: Noradrenalindosis
 facet: finding
 source: modelling
 ---
+
+# Noradrenalindosis
+
+concept `concepts/noradrenalindosis`

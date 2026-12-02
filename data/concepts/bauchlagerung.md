@@ -8,3 +8,7 @@ label: "Bauchlagerung"
 facet: intervention
 source: modelling
 ---
+
+# Bauchlagerung
+
+concept `concepts/bauchlagerung`

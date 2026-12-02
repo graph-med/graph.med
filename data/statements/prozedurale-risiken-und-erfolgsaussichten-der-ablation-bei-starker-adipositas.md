@@ -13,3 +13,11 @@ slots:
   condition: [concepts/katheterablation]
 source: modelling
 ---
+
+# Bei stark adipösen Menschen (BMI \> 35 kg/m2) mit Vorhofflimmern bei der Indikationsstellung für eine invasive Therapie (Ablation) die Zunahme prozeduraler Risiken bei gleichzeitig Abnahme der Erfolgsaussichten berücksichtigen.
+
+statement `statements/prozedurale-risiken-und-erfolgsaussichten-der-ablation-bei-starker-adipositas`
+
+- slots.population: [stark adipöse Menschen](../concepts/stark-adipoese-menschen.md)
+- slots.action: [prozedurale Risiken und Erfolgsaussichten berücksichtigen](../concepts/beruecksichtigung-prozeduraler-risiken-und-erfolgsaussichten.md)
+- slots.condition: [Katheterablation](../concepts/katheterablation.md)

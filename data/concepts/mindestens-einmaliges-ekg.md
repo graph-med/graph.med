@@ -9,3 +9,7 @@ label: "mindestens einmaliges EKG"
 facet: intervention
 source: modelling
 ---
+
+# mindestens einmaliges EKG
+
+concept `concepts/mindestens-einmaliges-ekg`

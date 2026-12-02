@@ -6,3 +6,7 @@ label: Patientenzufriedenheit
 facet: outcome
 source: modelling
 ---
+
+# Patientenzufriedenheit
+
+concept `concepts/patientenzufriedenheit`

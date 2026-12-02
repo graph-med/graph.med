@@ -16,3 +16,11 @@ group_by: [axes/pomgat-population, axes/phase]
 anchor_slot: population
 scope_root: concepts/elektive-operation-gi-oder-hpb-malignom
 ---
+
+# views/pomgat-lv-1.0
+
+view `views/pomgat-lv-1.0`
+
+- filter.sources: [S3 POMGAT 2023](../sources/pomgat-lv-1.0.md)
+- group_by: [Population](../axes/pomgat-population.md), [Phase](../axes/phase.md)
+- scope_root: [elektive OP Erwachsener wegen GI- oder HPB-Malignom](../concepts/elektive-operation-gi-oder-hpb-malignom.md)

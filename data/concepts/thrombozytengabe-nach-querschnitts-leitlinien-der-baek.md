@@ -9,3 +9,7 @@ short_label: "Thrombozytengabe nach Querschnitts-Leitlinien der BÄK"
 facet: intervention
 source: modelling
 ---
+
+# Gabe von Thrombozyten nach Vorgaben der „Querschnitts-Leitlinien zur Therapie mit Blutkomponenten und Plasmaderivaten“ der BÄK
+
+concept `concepts/thrombozytengabe-nach-querschnitts-leitlinien-der-baek`

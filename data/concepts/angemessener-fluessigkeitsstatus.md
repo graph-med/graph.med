@@ -7,3 +7,7 @@ label: angemessener Flüssigkeitsstatus
 facet: patient_state
 source: modelling
 ---
+
+# angemessener Flüssigkeitsstatus
+
+concept `concepts/angemessener-fluessigkeitsstatus`

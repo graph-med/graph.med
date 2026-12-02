@@ -7,3 +7,7 @@ label: "Transfusionen"
 facet: outcome
 source: modelling
 ---
+
+# Transfusionen
+
+concept `concepts/transfusionen`

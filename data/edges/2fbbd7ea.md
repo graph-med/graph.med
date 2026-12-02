@@ -10,3 +10,7 @@ rationale: 'L: „β-Blocker zur Herzfrequenzsenkung NICHT routinemäßig“ —
 lang: de
 as_of: '2026-09-25'
 ---
+
+# Zur Therapie von supraventrikulären Arrhythmien ist die Gabe kurzwirksamer Betablocker weiterhin eine Option. — limits → Wir empfehlen bei Patienten mit septischem Schock β-Blocker zur Herzfrequenzsenkung NICHT routinemäßig anzuwenden.
+
+[Zur Therapie von supraventrikulären Arrhythmien ist die Gabe kurzwirksamer Betablocker weiterhin eine Option.](../claims/sepsis-lf-4.0/2615315c.md) limits [Wir empfehlen bei Patienten mit septischem Schock β-Blocker zur Herzfrequenzsenkung NICHT routinemäßig anzuwenden.](../claims/sepsis-lf-4.0/71e26f41.md).

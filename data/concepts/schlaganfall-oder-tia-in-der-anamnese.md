@@ -10,3 +10,7 @@ label: "Schlaganfall oder TIA in der Anamnese"
 facet: patient_state
 source: modelling
 ---
+
+# Schlaganfall oder TIA in der Anamnese
+
+concept `concepts/schlaganfall-oder-tia-in-der-anamnese`

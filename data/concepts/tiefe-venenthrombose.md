@@ -8,3 +8,7 @@ label: "tiefe Venenthrombose (TVT)"
 facet: outcome
 source: modelling
 ---
+
+# tiefe Venenthrombose (TVT)
+
+concept `concepts/tiefe-venenthrombose`

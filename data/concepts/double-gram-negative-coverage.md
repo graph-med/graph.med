@@ -8,3 +8,7 @@ short_label: "double gram-negative coverage"
 facet: intervention
 source: modelling
 ---
+
+# routinemäßige, initiale Therapie mit zwei verschiedenen gegen gramnegative Erreger wirksamen Substanzen („double gram-negative coverage“)
+
+concept `concepts/double-gram-negative-coverage`

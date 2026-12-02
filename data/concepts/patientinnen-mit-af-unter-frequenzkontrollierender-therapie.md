@@ -12,3 +12,7 @@ short_label: "Patient*innen unter frequenzkontrollierender Therapie"
 facet: patient_state
 source: modelling
 ---
+
+# Patient\*innen mit AF unter frequenzkontrollierender Therapie
+
+concept `concepts/patientinnen-mit-af-unter-frequenzkontrollierender-therapie`

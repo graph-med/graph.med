@@ -13,3 +13,7 @@ short_label: "geplante Eingriffe"
 facet: procedure
 source: modelling
 ---
+
+# geplante operative und interventionelle Eingriffe
+
+concept `concepts/geplante-operative-und-interventionelle-eingriffe`

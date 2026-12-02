@@ -11,3 +11,7 @@ short_label: "AF sowie alle, die regelmäßig Zigaretten rauchen"
 facet: patient_state
 source: modelling
 ---
+
+# Patient\*innen mit AF sowie alle Patient\*innen, die regelmäßig Zigaretten rauchen
+
+concept `concepts/patientinnen-mit-af-sowie-alle-patientinnen-die-regelmaessig-zigaretten-rauchen`

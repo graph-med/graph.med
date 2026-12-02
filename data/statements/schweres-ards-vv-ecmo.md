@@ -11,3 +11,11 @@ slots:
   condition: [concepts/ausschoepfen-der-konservativen-therapiemassnahmen, concepts/fortbestehende-schwere-gasaustauschstoerung]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock und schwerem ARDS wird der Einsatz einer veno-venösen ECMO nur nach Ausschöpfen der konservativen Therapiemaßnahmen, einschließlich der Durchführung einer Bauchlagerung, und bei fortbestehender schwerer Gasaustauschstörung erwogen.
+
+statement `statements/schweres-ards-vv-ecmo`
+
+- slots.population: [schweres ARDS](../concepts/schweres-ards.md)
+- slots.action: [veno-venöse ECMO](../concepts/vv-ecmo.md)
+- slots.condition: [konservative Therapie ausgeschöpft (inkl. Bauchlagerung)](../concepts/ausschoepfen-der-konservativen-therapiemassnahmen.md), [fortbestehende schwere Gasaustauschstörung](../concepts/fortbestehende-schwere-gasaustauschstoerung.md)

@@ -7,3 +7,7 @@ short_label: "Risikostratifizierung besprechen"
 facet: intervention
 source: modelling
 ---
+
+# Besprechung der Ergebnisse der Risikostratifizierung mit dem Patienten
+
+concept `concepts/besprechung-risikostratifizierung`

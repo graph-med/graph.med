@@ -14,3 +14,11 @@ slots:
   condition: [concepts/fortbestehende-af-induzierte-symptomatik]
 source: modelling
 ---
+
+# Bei fortbestehender AF-induzierter Symptomatik unter frequenzkontrollierender Therapie eine niedrigere Herzfrequenz (\<80 Schläge/min) anstreben.
+
+statement `statements/niedrigere-herzfrequenz-unter-80-bei-fortbestehender-symptomatik`
+
+- slots.population: [Patient\*innen unter frequenzkontrollierender Therapie](../concepts/patientinnen-mit-af-unter-frequenzkontrollierender-therapie.md)
+- slots.action: [niedrigere Herzfrequenz (\<80 Schläge/min)](../concepts/niedrigere-herzfrequenz-unter-80-schlaege-min.md)
+- slots.condition: [fortbestehende AF-induzierte Symptomatik](../concepts/fortbestehende-af-induzierte-symptomatik.md)

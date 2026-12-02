@@ -14,3 +14,10 @@ slots:
   action: concepts/beachtung-des-periprozeduralen-komplikationsrisikos
 source: modelling
 ---
+
+# Das periprozedurale Komplikationsrisiko beachten.
+
+statement `statements/periprozedurales-komplikationsrisiko-beim-vorhofohrverschluss-beachten`
+
+- slots.population: [orale Antikoagulation kontraindiziert](../concepts/orale-antikoagulation-kontraindiziert.md)
+- slots.action: [periprozedurales Komplikationsrisiko beachten](../concepts/beachtung-des-periprozeduralen-komplikationsrisikos.md)

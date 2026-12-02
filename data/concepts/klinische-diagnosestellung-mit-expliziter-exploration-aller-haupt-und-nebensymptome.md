@@ -11,3 +11,7 @@ short_label: "klinische Diagnosestellung mit expliziter Exploration"
 facet: intervention
 source: modelling
 ---
+
+# klinische Diagnosestellung mit expliziter Exploration aller Haupt- und Nebensymptome
+
+concept `concepts/klinische-diagnosestellung-mit-expliziter-exploration-aller-haupt-und-nebensymptome`

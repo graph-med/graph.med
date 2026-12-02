@@ -8,3 +8,7 @@ short_label: "früh unterstützende Beatmung mit Spontanatmung"
 facet: intervention
 source: modelling
 ---
+
+# frühzeitig (innerhalb der ersten 48 Stunden nach Intubation) unterstützende Beatmung zur Ermöglichung von Spontanatmung
+
+concept `concepts/fruehe-unterstuetzende-beatmung-spontanatmung`

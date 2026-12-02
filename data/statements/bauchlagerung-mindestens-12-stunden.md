@@ -10,3 +10,10 @@ slots:
   action: concepts/bauchlagerung-mindestens-12-stunden
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird eine Bauchlagerung über mindestens 12 Stunden, vorzugsweise 16 Stunden, durchgeführt.
+
+statement `statements/bauchlagerung-mindestens-12-stunden`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Bauchlagerung ≥ 12 Stunden, vorzugsweise 16 Stunden](../concepts/bauchlagerung-mindestens-12-stunden.md)

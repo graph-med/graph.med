@@ -9,3 +9,10 @@ slots:
   action: concepts/hautdesinfektion-chlorhexidin-alkoholisch
 source: modelling
 ---
+
+# Vor dem Hautschnitt sollte eine Desinfektion mit Chlorhexidin-haltigen alkoholischen Lösungen vorgenommen werden.
+
+statement `statements/hautdesinfektion-chlorhexidin-alkoholisch`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [Chlorhexidin-alkoholische Desinfektion](../concepts/hautdesinfektion-chlorhexidin-alkoholisch.md)

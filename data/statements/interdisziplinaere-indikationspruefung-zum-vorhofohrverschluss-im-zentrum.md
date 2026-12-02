@@ -12,3 +12,10 @@ slots:
   action: concepts/interdisziplinaere-indikationspruefung-zum-vorhofohrverschluss-im-zentrum
 source: modelling
 ---
+
+# Die Indikation zum Vorhofohrverschluss ausgehend vom CHA2DS2-VA-Score für die Patient\*innen, die für diese Prozedur in Frage kommen, interdisziplinär in einem Zentrum mit entsprechender Expertise prüfen.
+
+statement `statements/interdisziplinaere-indikationspruefung-zum-vorhofohrverschluss-im-zentrum`
+
+- slots.population: [für einen Vorhofohrverschluss in Frage kommend](../concepts/patientinnen-die-fuer-einen-vorhofohrverschluss-in-frage-kommen.md)
+- slots.action: [interdisziplinäre Indikationsprüfung im Zentrum](../concepts/interdisziplinaere-indikationspruefung-zum-vorhofohrverschluss-im-zentrum.md)

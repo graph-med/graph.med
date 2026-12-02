@@ -10,3 +10,7 @@ definition: Eine Kolonresektion oder eine (tiefe) anteriore Rektumresektion, gle
   gehören nicht dazu.
 source: modelling
 ---
+
+# Kolonresektion oder (tiefe) anteriore Rektumresektion
+
+concept `concepts/kolonresektion-oder-anteriore-rektumresektion`

@@ -12,3 +12,11 @@ slots:
   outcome: concepts/rationale-antiinfektiva-anwendung
 source: modelling
 ---
+
+# Es wird empfohlen, im Krankenhaus ein Antimicrobial Stewardship (AMS)-Programm zu implementieren, zur Sicherung einer rationalen Antiinfektiva-Anwendung.
+
+statement `statements/ams-programm-im-krankenhaus`
+
+- slots.population: [Prävention der Sepsis](../concepts/praevention-der-sepsis.md)
+- slots.action: [Antimicrobial Stewardship (AMS)-Programm](../concepts/antimicrobial-stewardship-programm.md)
+- slots.outcome: [rationale Antiinfektiva-Anwendung](../concepts/rationale-antiinfektiva-anwendung.md)

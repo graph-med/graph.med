@@ -7,3 +7,7 @@ label: "Filterstandzeiten"
 facet: outcome
 source: modelling
 ---
+
+# Filterstandzeiten
+
+concept `concepts/filterstandzeiten`

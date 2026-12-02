@@ -6,3 +6,7 @@ label: postoperatives Galleleck
 facet: outcome
 source: modelling
 ---
+
+# postoperatives Galleleck
+
+concept `concepts/galleleck`

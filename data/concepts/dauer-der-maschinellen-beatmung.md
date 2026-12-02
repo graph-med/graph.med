@@ -10,3 +10,7 @@ label: "Dauer der maschinellen Beatmung"
 facet: finding
 source: modelling
 ---
+
+# Dauer der maschinellen Beatmung
+
+concept `concepts/dauer-der-maschinellen-beatmung`

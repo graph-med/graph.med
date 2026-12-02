@@ -12,3 +12,10 @@ slots:
   action: concepts/diagnosestellung-durch-aerztliche-interpretation-eines-ekgs
 source: modelling
 ---
+
+# Bei Vorhofflimmern die Diagnose durch ärztliche Interpretation eines EKGs von ausreichender Qualität stellen.
+
+statement `statements/diagnosestellung-durch-aerztliche-interpretation-eines-ekgs`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Diagnosestellung durch ärztliche Interpretation eines EKGs](../concepts/diagnosestellung-durch-aerztliche-interpretation-eines-ekgs.md)

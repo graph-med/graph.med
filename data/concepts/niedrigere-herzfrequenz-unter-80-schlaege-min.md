@@ -10,3 +10,7 @@ label: "niedrigere Herzfrequenz (<80 Schläge/min)"
 facet: intervention
 source: modelling
 ---
+
+# niedrigere Herzfrequenz (\<80 Schläge/min)
+
+concept `concepts/niedrigere-herzfrequenz-unter-80-schlaege-min`

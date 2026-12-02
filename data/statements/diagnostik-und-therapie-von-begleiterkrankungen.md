@@ -12,3 +12,10 @@ slots:
   action: concepts/diagnostik-und-therapie-von-begleiterkrankungen
 source: modelling
 ---
+
+# Allen Patientinnen und Patienten mit Vorhofflimmern die Diagnostik und Therapie von Begleiterkrankungen wie Adipositas, arterielle Hypertonie, Diabetes mellitus, Herzinsuffizienz und schlafbezogene Atmungsstörungen zur ergänzenden Behandlung des Vorhofflimmerns empfehlen, orientiert an den jeweiligen Leitlinien (siehe Tabelle 7).
+
+statement `statements/diagnostik-und-therapie-von-begleiterkrankungen`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [Diagnostik und Therapie von Begleiterkrankungen](../concepts/diagnostik-und-therapie-von-begleiterkrankungen.md)

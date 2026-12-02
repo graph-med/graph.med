@@ -11,3 +11,10 @@ slots:
   action: concepts/nierenersatzverfahren-durch-intensivmediziner-oder-nephrologen
 source: modelling
 ---
+
+# Extrakorporale Nierenersatzverfahren werden auf Intensivstationen ausschließlich durch Fachärzte mit der Zusatzbezeichnung „Intensivmedizin“ und/oder Nephrologen indiziert und durchgeführt.
+
+statement `statements/nierenersatzverfahren-nur-durch-intensivmediziner-oder-nephrologen`
+
+- slots.population: [akute Nierenschädigung (AKI)](../concepts/akute-nierenschaedigung.md)
+- slots.action: [Nierenersatz nur durch Intensivmediziner/Nephrologen](../concepts/nierenersatzverfahren-durch-intensivmediziner-oder-nephrologen.md)

@@ -12,3 +12,7 @@ short_label: "körperlich aktiv oder es werden wollend"
 facet: patient_state
 source: modelling
 ---
+
+# Patient\*innen mit AF, die körperlich aktiv sind oder es werden wollen
+
+concept `concepts/patientinnen-mit-af-die-koerperlich-aktiv-sind-oder-es-werden-wollen`

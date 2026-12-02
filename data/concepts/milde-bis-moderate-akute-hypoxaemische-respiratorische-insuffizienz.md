@@ -10,3 +10,7 @@ short_label: "milde bis moderate akute hypoxämische Insuffizienz"
 facet: patient_state
 source: modelling
 ---
+
+# milde bis moderate akute hypoxämische respiratorische Insuffizienz (PaO2/FiO2 100-300)
+
+concept `concepts/milde-bis-moderate-akute-hypoxaemische-respiratorische-insuffizienz`

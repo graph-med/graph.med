@@ -8,7 +8,9 @@ rules a document schema cannot state because they span files:
 
   - every file under data/ is an Open Knowledge Format v0.3 concept whose frontmatter is one
     entity (ADR-0011; tools/bundle.py reads it): no key twice, no unquoted YAML 1.1 boolean;
-    the bundle is conformant by the OKF tool `okf validate`, where it is installed (#440);
+    the bundle is conformant by the OKF tool (`okf validate`) and clean by its lint (`okf lint`),
+    where it is installed (#440); every body and index file is what tools/generate.py writes from the
+    frontmatter, and data/index.md declares okf_version "0.3", a title, a description and a licence;
   - every id is unique and equals the file's path below data/ without `.md`;
   - an edge's id is edges/<first 8 hex of sha256("<from>|<kind>|<to>|<discriminator>")>;
   - every entity reference in the data resolves (terminology codes excepted), each entry
@@ -155,23 +157,50 @@ NOT_ENTITIES = {"README.md", "index.md", "log.md"}   # in the bundle, but no ent
 
 
 def check_okf(require: bool) -> tuple[list[str], str]:
-    """OKF v0.3 conformance of data/, by the OKF tool `okf` (ADR-0011; pinned in tools/okf-version, installed by
-    tools/install-okf.sh). Its errors are errors here; its warnings and notes are counted. Where it is not installed,
-    a note — or an error with --require-okf."""
+    """OKF v0.3 conformance and health of data/, by the OKF tool `okf` (ADR-0011; pinned in tools/okf-version,
+    installed by tools/install-okf.sh): `okf validate` (conformance, OKF §11.1, reserved names, frontmatter) and
+    `okf lint` (links resolve, every concept linked or listed, bodies headed). An error of either, or any
+    warning of the lint, is an error here; validate's warnings and both tools' notes are counted. Where the tool
+    is not installed, a note — or an error with --require-okf."""
     import shutil
     local = ROOT / ".tools" / "bin" / "okf"   # where tools/install-okf.sh puts the pinned version
     exe = str(local) if local.exists() else shutil.which("okf")
     if exe is None:
         msg = "the OKF tool `okf` is not installed (tools/install-okf.sh): OKF conformance not checked"
         return ([msg] if require else []), ("" if require else "note: " + msg)
-    run = subprocess.run([exe, "validate", str(ROOT / "data")], capture_output=True, text=True)
-    lines = (run.stdout + run.stderr).strip().splitlines()
-    # Its warnings and notes (recommended OKF fields, un-prefixed keys) are many and expected until #439: only the
-    # errors and the summary are shown; `.tools/bin/okf validate data` prints them all.
-    shown = "\n".join(l for l in lines if not l.startswith(("[warning]", "[info]")) and l.strip())
-    if run.returncode != 0:
-        return [f"okf validate data/ failed (exit {run.returncode}):\n{shown}"], ""
-    return [], f"okf validate data/: {shown}" if shown else "okf validate data/: conformant"
+    errors, notes = [], []
+    for command in ("validate", "lint"):
+        run = subprocess.run([exe, command, str(ROOT / "data")], capture_output=True, text=True)
+        lines = [l for l in (run.stdout + run.stderr).strip().splitlines() if l.strip()]
+        # validate's warnings (OKF's recommended `title`, `description` and `generated`, which the pool's entities
+        # do not carry; the README.md files, no concepts) and both tools' notes (keys without the `x-` prefix;
+        # no `verified` events) are expected and many: only the rest is shown, `.tools/bin/okf <command> data`
+        # prints them all.
+        quiet = ("[warning]", "[info]") if command == "validate" else ("[info]",)
+        shown = "\n".join(l.replace(str(ROOT) + "/", "") for l in lines if not l.lstrip().startswith(quiet))
+        if run.returncode != 0:
+            errors.append(f"okf {command} data/ failed (exit {run.returncode}):\n{shown}")
+        else:
+            notes.append(f"okf {command} data/: {shown}" if shown else f"okf {command} data/: clean")
+    return errors, "\n".join(notes)
+
+
+def check_generated() -> list[str]:
+    """Every body and index file is what tools/generate.py writes (ADR-0011): derived from the frontmatter, never
+    edited by hand; and the bundle root's index file declares the OKF version (OKF §8.1)."""
+    import generate
+    errors = [f"{p.relative_to(ROOT)}: not as tools/generate.py writes it (run it)" for p in generate.stale()]
+    root_index = ROOT / "data" / "index.md"
+    try:
+        meta = read(root_index) if root_index.exists() else {}
+    except (yaml.YAMLError, FrontmatterError) as exc:
+        return errors + [f"data/index.md: frontmatter error: {exc}"]
+    if meta.get("okf_version") != "0.3":
+        errors.append("data/index.md: the bundle root declares okf_version \"0.3\" (OKF §8.1)")
+    for key in ("title", "description", "license"):
+        if not meta.get(key):
+            errors.append(f"data/index.md: the bundle root has no {key} (OKF §8.1)")
+    return errors
 
 
 def load(path: Path):
@@ -313,6 +342,8 @@ def main(argv=None) -> int:
     errors += okf_errors
     if okf_note:
         print(okf_note)
+    if not any("frontmatter error" in e for e in errors):   # the generator reads every file's frontmatter
+        errors += check_generated()
     errors += check_axes(schema, ids, entities, broader, scope)
     errors += check_scope_edges(broader, scope)
     errors += check_definitions(ids, entities, defined_by, disagree)

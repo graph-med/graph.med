@@ -8,3 +8,7 @@ label: "Notfallpass"
 facet: intervention
 source: modelling
 ---
+
+# Notfallpass
+
+concept `concepts/notfallpass`

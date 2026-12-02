@@ -13,3 +13,9 @@ source: modelling
 provenance:
   definition: {at: "sources/sepsis-lf-4.0#page=138", quote: "Daher sollte bei Patienten, die eine Sepsis oder septischen Schock überlebt haben,"}
 ---
+
+# Sepsis-Überlebende
+
+concept `concepts/sepsis-ueberlebende`
+
+- provenance.definition: [S3 Sepsis 2025](../sources/sepsis-lf-4.0.md)

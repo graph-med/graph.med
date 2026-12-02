@@ -8,3 +8,7 @@ label: "Abschätzung des Blutungsrisikos"
 facet: intervention
 source: modelling
 ---
+
+# Abschätzung des Blutungsrisikos
+
+concept `concepts/abschaetzung-des-blutungsrisikos`

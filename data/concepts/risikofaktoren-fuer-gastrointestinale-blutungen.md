@@ -9,3 +9,7 @@ short_label: "Risikofaktoren für GI-Blutungen"
 facet: patient_state
 source: modelling
 ---
+
+# Risikofaktoren für gastrointestinale (GI) Blutungen
+
+concept `concepts/risikofaktoren-fuer-gastrointestinale-blutungen`

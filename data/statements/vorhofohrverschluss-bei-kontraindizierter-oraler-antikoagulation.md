@@ -11,3 +11,10 @@ slots:
   action: concepts/vorhofohrverschluss
 source: modelling
 ---
+
+# Den Vorhofohrverschluss als Option bei Patient\*innen mit AF erwägen, bei denen eine orale Antikoagulation kontraindiziert ist.
+
+statement `statements/vorhofohrverschluss-bei-kontraindizierter-oraler-antikoagulation`
+
+- slots.population: [orale Antikoagulation kontraindiziert](../concepts/orale-antikoagulation-kontraindiziert.md)
+- slots.action: [Vorhofohrverschluss](../concepts/vorhofohrverschluss.md)

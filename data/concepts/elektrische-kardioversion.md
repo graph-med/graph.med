@@ -11,3 +11,7 @@ label: "elektrische Kardioversion"
 facet: intervention
 source: modelling
 ---
+
+# elektrische Kardioversion
+
+concept `concepts/elektrische-kardioversion`

@@ -10,3 +10,10 @@ slots:
   action: concepts/balancierte-kristalloide
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock werden balancierte Kristalloide als Flüssigkeitstherapie der ersten Wahl empfohlen.
+
+statement `statements/balancierte-kristalloide-erste-wahl-sepsis`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [balancierte Kristalloide](../concepts/balancierte-kristalloide.md)

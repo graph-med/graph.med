@@ -7,3 +7,7 @@ short_label: "Daikenchuto"
 facet: medication
 source: modelling
 ---
+
+# Daikenchuto (traditionell-japanische Phytotherapie)
+
+concept `concepts/daikenchuto`

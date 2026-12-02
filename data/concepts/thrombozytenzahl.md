@@ -7,3 +7,7 @@ label: "Thrombozytenzahl"
 facet: finding
 source: modelling
 ---
+
+# Thrombozytenzahl
+
+concept `concepts/thrombozytenzahl`

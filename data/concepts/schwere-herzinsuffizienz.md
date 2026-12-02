@@ -11,3 +11,7 @@ label: "schwere Herzinsuffizienz"
 facet: patient_state
 source: modelling
 ---
+
+# schwere Herzinsuffizienz
+
+concept `concepts/schwere-herzinsuffizienz`

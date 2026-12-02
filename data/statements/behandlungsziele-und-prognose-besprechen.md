@@ -12,3 +12,10 @@ slots:
   action: concepts/besprechung-der-behandlungsziele-und-der-prognose
 source: modelling
 ---
+
+# Es wird empfohlen, dass die Behandlungsziele und die Prognose mit den Patienten bzw. deren Angehörigen/Betreuern besprochen werden.
+
+statement `statements/behandlungsziele-und-prognose-besprechen`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Behandlungsziele und Prognose besprechen](../concepts/besprechung-der-behandlungsziele-und-der-prognose.md)

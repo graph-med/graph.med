@@ -14,3 +14,7 @@ rationale: 'Empfehlung 6.6 gilt Patient*innen mit paroxysmalem AF „und Indikat
   sollte, ob eine rhythmuserhaltende Therapie in Frage kommt“ (S. 72, Z. 12–13); ihre Begründung (S. 72, Z. 39–40): „alternativ
   auch die Indikation zu einer rhythmuskontrollierenden Therapie zu prüfen ist“.'
 ---
+
+# Katheterablation, um die Progression zu reduzieren — follows → Insbesondere prüfen: rhythmuserhaltende Therapie in Frage?
+
+[Katheterablation, um die Progression zu reduzieren](../statements/katheterablation-zur-reduktion-der-progression-bei-paroxysmalem-af.md) follows [Insbesondere prüfen: rhythmuserhaltende Therapie in Frage?](../statements/pruefung-rhythmuserhaltender-therapie-bei-fortbestehender-symptomatik.md).

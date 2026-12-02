@@ -188,3 +188,7 @@ outline:   # the complete table of contents (pp. 2–5), physical page = printed
   - {section: "11", title: "Tabellenverzeichnis", page: 125}
   - {section: "12", title: "Literaturverzeichnis", page: 125}
 ---
+
+# S3-Leitlinie Perioperatives Management bei gastrointestinalen Tumoren (POMGAT)
+
+source `sources/pomgat-lv-1.0`

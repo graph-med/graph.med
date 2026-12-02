@@ -9,3 +9,7 @@ label: "herzchirurgischer Eingriff"
 facet: procedure
 source: modelling
 ---
+
+# herzchirurgischer Eingriff
+
+concept `concepts/herzchirurgischer-eingriff`

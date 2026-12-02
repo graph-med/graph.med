@@ -6,3 +6,7 @@ label: Bauchbinde
 facet: intervention
 source: modelling
 ---
+
+# Bauchbinde
+
+concept `concepts/bauchbinde`

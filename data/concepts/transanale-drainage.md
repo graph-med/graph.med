@@ -6,3 +6,7 @@ label: endoluminale (transanale) Drainage
 facet: intervention
 source: modelling
 ---
+
+# endoluminale (transanale) Drainage
+
+concept `concepts/transanale-drainage`

@@ -7,3 +7,7 @@ short_label: "strukturierte Prähabilitation"
 facet: intervention
 source: modelling
 ---
+
+# intensivierte, ressourcenaufwändige Prähabilitation mit strukturierten Programmen
+
+concept `concepts/strukturierte-praehabilitation`

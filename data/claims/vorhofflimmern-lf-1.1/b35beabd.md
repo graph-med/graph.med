@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=85
   quote: "kann dies mit Vitamin K"
 ---
+
+# Bei dringenden operativen Eingriffen, die ein Aufheben der VKA Wirkung erfordern, kann dies mit Vitamin K
+
+claim `claims/vorhofflimmern-lf-1.1/b35beabd`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

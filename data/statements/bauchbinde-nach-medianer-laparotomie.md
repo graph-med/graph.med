@@ -10,3 +10,11 @@ slots:
   outcome: concepts/postoperativer-schmerz
 source: modelling
 ---
+
+# Nach medianer Laparotomie kann eine Bauchbinde zur Schmerzreduktion angelegt werden.
+
+statement `statements/bauchbinde-nach-medianer-laparotomie`
+
+- slots.population: [mediane Laparotomie](../concepts/mediane-laparotomie.md)
+- slots.action: [Bauchbinde](../concepts/bauchbinde.md)
+- slots.outcome: [postoperativer (abdomineller) Schmerz](../concepts/postoperativer-schmerz.md)

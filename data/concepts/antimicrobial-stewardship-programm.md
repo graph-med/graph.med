@@ -12,3 +12,9 @@ source: modelling
 provenance:
   definition: {at: "sources/sepsis-lf-4.0#page=135", quote: "Empfehlung zur Implementierung eines Antibiotic Stewardship (ABS) bzw. Antimicrobial Stewardship"}
 ---
+
+# Antimicrobial Stewardship (AMS)-Programm
+
+concept `concepts/antimicrobial-stewardship-programm`
+
+- provenance.definition: [S3 Sepsis 2025](../sources/sepsis-lf-4.0.md)

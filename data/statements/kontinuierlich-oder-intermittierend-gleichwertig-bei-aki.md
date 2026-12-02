@@ -11,3 +11,11 @@ slots:
   condition: [concepts/nierenersatztherapie]
 source: modelling
 ---
+
+# Zur Nierenersatztherapie der AKI bei Patienten mit Sepsis können kontinuierliche oder intermittierende Verfahren gleichwertig eingesetzt werden.
+
+statement `statements/kontinuierlich-oder-intermittierend-gleichwertig-bei-aki`
+
+- slots.population: [akute Nierenschädigung (AKI)](../concepts/akute-nierenschaedigung.md)
+- slots.action: [kontinuierliche oder intermittierende Verfahren](../concepts/kontinuierliche-oder-intermittierende-verfahren.md)
+- slots.condition: [Nierenersatztherapie](../concepts/nierenersatztherapie.md)

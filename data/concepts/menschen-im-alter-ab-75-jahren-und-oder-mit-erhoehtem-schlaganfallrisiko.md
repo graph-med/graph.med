@@ -13,3 +13,7 @@ short_label: "im Alter ≥75 Jahren und/oder mit erhöhtem Schlaganfallrisiko"
 facet: patient_state
 source: modelling
 ---
+
+# Menschen im Alter ≥75 Jahren und/oder mit erhöhtem Schlaganfallrisiko
+
+concept `concepts/menschen-im-alter-ab-75-jahren-und-oder-mit-erhoehtem-schlaganfallrisiko`

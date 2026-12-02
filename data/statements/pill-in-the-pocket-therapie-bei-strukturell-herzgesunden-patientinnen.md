@@ -14,3 +14,11 @@ slots:
   condition: [concepts/symptomatisch]
 source: modelling
 ---
+
+# Bei strukturell herzgesunden Patient\*innen eine "pill-in-the-pocket"-Therapie mit Klasse-IC Antiarrhythmika zur Konversion von gelegentlich auftretenden symptomatischen AF-Episoden durchführen.
+
+statement `statements/pill-in-the-pocket-therapie-bei-strukturell-herzgesunden-patientinnen`
+
+- slots.population: [strukturell herzgesund](../concepts/strukturell-herzgesund.md)
+- slots.action: ["pill-in-the-pocket"-Therapie](../concepts/pill-in-the-pocket-therapie.md)
+- slots.condition: [symptomatisch](../concepts/symptomatisch.md)

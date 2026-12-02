@@ -7,3 +7,7 @@ short_label: "Harnableitung bis 3. postoperativer Tag"
 facet: intervention
 source: modelling
 ---
+
+# verlängerte transurethrale Harnableitung bis zum 3. postoperativen Tag
+
+concept `concepts/verlaengerte-harnableitung-bis-pod3`

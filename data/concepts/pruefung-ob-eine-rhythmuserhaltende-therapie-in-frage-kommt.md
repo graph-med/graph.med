@@ -12,3 +12,7 @@ short_label: "Prüfung, ob rhythmuserhaltende Therapie in Frage kommt"
 facet: intervention
 source: modelling
 ---
+
+# Prüfung, ob eine rhythmuserhaltende Therapie in Frage kommt
+
+concept `concepts/pruefung-ob-eine-rhythmuserhaltende-therapie-in-frage-kommt`

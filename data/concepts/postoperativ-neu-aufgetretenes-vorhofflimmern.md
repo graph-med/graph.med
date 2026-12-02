@@ -15,3 +15,7 @@ label: "postoperativ neu aufgetretenes Vorhofflimmern"
 facet: patient_state
 source: modelling
 ---
+
+# postoperativ neu aufgetretenes Vorhofflimmern
+
+concept `concepts/postoperativ-neu-aufgetretenes-vorhofflimmern`

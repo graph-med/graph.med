@@ -14,3 +14,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=73
   quote: "ergibt sich mit der geringen Aussagesicherheit der Evidenz der abgeschwächte"
 ---
+
+# Da zur Frequenzkontrolle bei diesen Patient\*innen keine Alternativen zur Verfügung stehen und andererseits nur begrenzte Daten vorliegen, ergibt sich mit der geringen Aussagesicherheit der Evidenz der abgeschwächte Empfehlungsgrad.
+
+claim `claims/vorhofflimmern-lf-1.1/74cdcc0c`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

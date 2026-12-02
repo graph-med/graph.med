@@ -12,3 +12,10 @@ slots:
   action: concepts/transthorakale-echokardiographie
 source: modelling
 ---
+
+# Alle Patient\*innen mit neu diagnostiziertem AF erhalten eine transthorakale Echokardiographie.
+
+statement `statements/transthorakale-echokardiographie-bei-neu-diagnostiziertem-vorhofflimmern`
+
+- slots.population: [erstdiagnostiziertes Vorhofflimmern](../concepts/erstdiagnostiziertes-vorhofflimmern.md)
+- slots.action: [transthorakale Echokardiographie](../concepts/transthorakale-echokardiographie.md)

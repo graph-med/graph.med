@@ -13,3 +13,10 @@ slots:
   action: concepts/12-kanal-ekg
 source: modelling
 ---
+
+# Bei Patient\*innen mit diagnostiziertem AF ein 12-Kanal-EKG schreiben.
+
+statement `statements/12-kanal-ekg-bei-diagnostiziertem-vorhofflimmern`
+
+- slots.population: [Patient\*innen mit Vorhofflimmern](../concepts/patientinnen-mit-vorhofflimmern.md)
+- slots.action: [12-Kanal-EKG](../concepts/12-kanal-ekg.md)

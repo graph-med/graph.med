@@ -10,3 +10,7 @@ label: "Therapie von perioperativem Vorhofflimmern"
 facet: intervention
 source: modelling
 ---
+
+# Therapie von perioperativem Vorhofflimmern
+
+concept `concepts/therapie-von-perioperativem-vorhofflimmern`

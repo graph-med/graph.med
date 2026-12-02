@@ -7,3 +7,7 @@ label: adäquate Fokuskontrolle erreicht
 facet: patient_state
 source: modelling
 ---
+
+# adäquate Fokuskontrolle erreicht
+
+concept `concepts/adaequate-fokuskontrolle-erreicht`

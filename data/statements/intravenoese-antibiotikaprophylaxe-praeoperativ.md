@@ -10,3 +10,10 @@ slots:
   action: concepts/intravenoese-perioperative-antibiotikaprophylaxe
 source: modelling
 ---
+
+# Bei der Resektion gastrointestinaler Tumoren soll präoperativ (60 Minuten bis kurz vor der Inzision) eine intravenöse perioperative Antibiotikaprophylaxe durchgeführt werden.
+
+statement `statements/intravenoese-antibiotikaprophylaxe-praeoperativ`
+
+- slots.population: [Operation eines gastrointestinalen Tumors](../concepts/gastrointestinale-tumoroperation.md)
+- slots.action: [i.v. Antibiotikaprophylaxe vor Inzision](../concepts/intravenoese-perioperative-antibiotikaprophylaxe.md)

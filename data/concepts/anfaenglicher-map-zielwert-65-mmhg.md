@@ -8,3 +8,7 @@ short_label: "anfänglicher MAP-Zielwert 65 mmHg"
 facet: intervention
 source: modelling
 ---
+
+# anfänglicher Zielwert für den mittleren arteriellen Druck (MAP) in Höhe von 65 mmHg
+
+concept `concepts/anfaenglicher-map-zielwert-65-mmhg`

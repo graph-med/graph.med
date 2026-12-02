@@ -8,3 +8,7 @@ label: Serum-Procalcitonin
 facet: finding
 source: modelling
 ---
+
+# Serum-Procalcitonin
+
+concept `concepts/serum-procalcitonin`

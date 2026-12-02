@@ -14,3 +14,10 @@ source:
   at: sources/sepsis-lf-4.0#page=99
   quote: "Hochvolumen Dosis (in der Literatur als high-volume CRRT beschrieben): > 50 ml/kg/h Filtratmenge"
 ---
+
+# Hochvolumen Dosis (in der Literatur als high-volume CRRT beschrieben): \> 50 ml/kg/h Filtratmenge/Dialysatmenge plus Ultrafiltratmenge.
+
+claim `claims/sepsis-lf-4.0/8adebbe2`
+
+- threshold.quantity: [Dosis eines Nierenersatzverfahrens](../../concepts/dosis-nierenersatzverfahren.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

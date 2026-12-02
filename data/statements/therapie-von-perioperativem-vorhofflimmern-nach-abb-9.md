@@ -13,3 +13,10 @@ slots:
   action: concepts/therapie-von-perioperativem-vorhofflimmern
 source: modelling
 ---
+
+# Die Therapie von perioperativem Vorhofflimmern nach dem in Abb. 9 dargestellten Algorithmus durchführen.
+
+statement `statements/therapie-von-perioperativem-vorhofflimmern-nach-abb-9`
+
+- slots.population: [perioperatives Vorhofflimmern](../concepts/perioperatives-vorhofflimmern.md)
+- slots.action: [Therapie von perioperativem Vorhofflimmern](../concepts/therapie-von-perioperativem-vorhofflimmern.md)

@@ -8,3 +8,7 @@ label: β-Blocker
 facet: medication
 source: modelling
 ---
+
+# β-Blocker
+
+concept `concepts/beta-blocker`

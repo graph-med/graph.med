@@ -14,3 +14,11 @@ slots:
   condition: [concepts/nicht-erfolgreiche-fokussanierung-bestimmte-erreger-spezielle-organinfektionen]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock ist die Therapiedauer bei nicht erfolgreicher Fokussanierung, bei bestimmten Erregern sowie speziellen Organinfektionen zu verlängern.
+
+statement `statements/therapiedauer-verlaengern`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Verlängerung der Therapiedauer](../concepts/verlaengerung-der-therapiedauer.md)
+- slots.condition: [erfolglose Fokussanierung, best. Erreger, Organinfektion](../concepts/nicht-erfolgreiche-fokussanierung-bestimmte-erreger-spezielle-organinfektionen.md)

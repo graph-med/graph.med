@@ -10,3 +10,10 @@ slots:
   action: concepts/individualisierte-peep-einstellung
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock und moderatem oder schwerem ARDS wird die Einstellung des PEEP mit Hilfe einer bettseitigen Methode (Tabelle 5) individualisiert.
+
+statement `statements/moderates-oder-schweres-ards-peep-individualisieren`
+
+- slots.population: [moderates oder schweres ARDS](../concepts/moderates-oder-schweres-ards.md)
+- slots.action: [PEEP bettseitig individualisieren](../concepts/individualisierte-peep-einstellung.md)

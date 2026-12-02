@@ -9,3 +9,7 @@ label: "Wahl des oralen Antikoagulans"
 facet: intervention
 source: modelling
 ---
+
+# Wahl des oralen Antikoagulans
+
+concept `concepts/wahl-des-oralen-antikoagulans`

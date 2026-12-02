@@ -11,3 +11,7 @@ label: "AF <24h"
 facet: patient_state
 source: modelling
 ---
+
+# AF \<24h
+
+concept `concepts/af-unter-24-h`

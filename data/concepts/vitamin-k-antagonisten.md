@@ -10,3 +10,7 @@ label: "Vitamin-K-Antagonisten (VKA)"
 facet: medication
 source: modelling
 ---
+
+# Vitamin-K-Antagonisten (VKA)
+
+concept `concepts/vitamin-k-antagonisten`

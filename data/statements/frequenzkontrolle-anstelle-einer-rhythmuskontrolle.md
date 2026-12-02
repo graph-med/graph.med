@@ -15,3 +15,11 @@ slots:
   condition: [concepts/asymptomatisch, concepts/dilatierte-vorhoefe]
 source: modelling
 ---
+
+# Bei asymptomatischen Patient\*innen, bei denen das AF bereits seit mindestens zwei Jahren persistiert und dilatierte Vorhöfe bestehen, anstelle einer Rhythmuskontrolle eine Frequenzkontrolle (\< 110 Schläge/min) erfolgen lassen.
+
+statement `statements/frequenzkontrolle-anstelle-einer-rhythmuskontrolle`
+
+- slots.population: [seit mindestens zwei Jahren persistierendes AF](../concepts/seit-mindestens-zwei-jahren-persistierendes-vorhofflimmern.md)
+- slots.action: [Frequenzkontrolle](../concepts/frequenzkontrolle.md)
+- slots.condition: [asymptomatisch](../concepts/asymptomatisch.md), [dilatierte Vorhöfe](../concepts/dilatierte-vorhoefe.md)

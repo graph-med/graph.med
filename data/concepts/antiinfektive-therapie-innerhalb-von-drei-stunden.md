@@ -8,3 +8,7 @@ short_label: "antiinfektive Therapie innerhalb von drei Stunden"
 facet: intervention
 source: modelling
 ---
+
+# Verabreichung der antiinfektiven Therapie innerhalb von drei Stunden
+
+concept `concepts/antiinfektive-therapie-innerhalb-von-drei-stunden`

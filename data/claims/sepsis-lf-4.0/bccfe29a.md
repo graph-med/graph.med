@@ -11,3 +11,9 @@ source:
   at: sources/sepsis-lf-4.0#page=36
   quote: "Insbesondere bei kardialer Dysfunktion im septischen Schock sind transthorakale Echokardiographie"
 ---
+
+# Insbesondere bei kardialer Dysfunktion im septischen Schock sind transthorakale Echokardiographie (TTE) und transösophageale Echokardiographie (TEE) essentieller Bestandteil der Diagnostik.
+
+claim `claims/sepsis-lf-4.0/bccfe29a`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

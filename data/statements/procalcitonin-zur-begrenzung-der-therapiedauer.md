@@ -18,3 +18,12 @@ slots:
   outcome: concepts/therapiedauer-tage
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock ist Serum-Procalcitonin zu messen, um die Dauer der antiinfektiven Therapie zu begrenzen, sofern eine adäquate Fokuskontrolle erreicht wurde; ausgenommen sind Patienten mit Infektionen, die eine längere Therapie erfordern (z. B. S. aureus-Bakteriämie, Endokarditis, Candidämie).
+
+statement `statements/procalcitonin-zur-begrenzung-der-therapiedauer`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Messung von Serum-Procalcitonin](../concepts/messung-von-serum-procalcitonin.md)
+- slots.condition: [adäquate Fokuskontrolle erreicht](../concepts/adaequate-fokuskontrolle-erreicht.md), [ausgenommen Infektionen, die längere Therapie erfordern](../concepts/ausgenommen-infektionen-die-eine-laengere-therapie-erfordern.md)
+- slots.outcome: [Therapiedauer (Tage)](../concepts/therapiedauer-tage.md)

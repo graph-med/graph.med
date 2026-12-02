@@ -11,3 +11,7 @@ short_label: "Befragung zur körperlichen Aktivität"
 facet: intervention
 source: modelling
 ---
+
+# regelmäßige Befragung zum Ausmaß der körperlichen Aktivität
+
+concept `concepts/regelmaessige-befragung-zum-ausmass-der-koerperlichen-aktivitaet`

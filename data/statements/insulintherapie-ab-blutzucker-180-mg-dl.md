@@ -10,3 +10,11 @@ slots:
   condition: [concepts/oberer-blutzuckerspiegel-ab-180-mg-dl]
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock der Beginn einer Insulintherapie bei einem oberen Blutzuckerspiegel von ≥ 180 mg/dl (≥ 10 mmol/l).
+
+statement `statements/insulintherapie-ab-blutzucker-180-mg-dl`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Beginn einer Insulintherapie](../concepts/beginn-einer-insulintherapie.md)
+- slots.condition: [Blutzucker ≥ 180 mg/dl (≥ 10 mmol/l)](../concepts/oberer-blutzuckerspiegel-ab-180-mg-dl.md)

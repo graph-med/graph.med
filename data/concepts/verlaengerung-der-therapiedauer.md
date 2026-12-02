@@ -7,3 +7,7 @@ label: Verlängerung der Therapiedauer
 facet: intervention
 source: modelling
 ---
+
+# Verlängerung der Therapiedauer
+
+concept `concepts/verlaengerung-der-therapiedauer`

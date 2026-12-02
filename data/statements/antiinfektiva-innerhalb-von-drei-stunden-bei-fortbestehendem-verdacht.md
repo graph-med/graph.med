@@ -13,3 +13,11 @@ slots:
   condition: [concepts/ohne-schocksymptomatik, concepts/verdacht-auf-zugrundeliegende-infektion-besteht-weiter]
 source: modelling
 ---
+
+# Bei Verdacht auf eine Sepsis ohne Schocksymptomatik die antiinfektive Therapie innerhalb von drei Stunden verabreichen, falls der Verdacht auf eine zugrundeliegende Infektion weiter besteht.
+
+statement `statements/antiinfektiva-innerhalb-von-drei-stunden-bei-fortbestehendem-verdacht`
+
+- slots.population: [Verdacht auf Sepsis](../concepts/verdacht-auf-sepsis.md)
+- slots.action: [antiinfektive Therapie innerhalb von drei Stunden](../concepts/antiinfektive-therapie-innerhalb-von-drei-stunden.md)
+- slots.condition: [ohne Schocksymptomatik](../concepts/ohne-schocksymptomatik.md), [Infektionsverdacht besteht weiter](../concepts/verdacht-auf-zugrundeliegende-infektion-besteht-weiter.md)

@@ -15,3 +15,11 @@ slots:
   condition: [concepts/hochsymptomatisch]
 source: modelling
 ---
+
+# Patient\*innen mit hochsymptomatischem permanenten AF und Herzinsuffizienz mit mindestens einer herzinsuffizienzbedingten Hospitalisierung in den letzten 12 Monaten zur Symptomkontrolle und Prognoseverbesserung eine kardiale Resynchronisations-Therapie (CRT) mit anschließender AV-Knoten Ablation empfehlen.
+
+statement `statements/crt-mit-anschliessender-av-knoten-ablation-bei-herzinsuffizienz-mit-hospitalisierung`
+
+- slots.population: [≥ 1 herzinsuffizienzbedingte Hosp. in den letzten 12 Monaten](../concepts/herzinsuffizienz-mit-hospitalisierung-in-den-letzten-12-monaten.md)
+- slots.action: [CRT mit anschließender AV-Knoten Ablation](../concepts/kardiale-resynchronisationstherapie-mit-anschliessender-av-knoten-ablation.md)
+- slots.condition: [hochsymptomatisch](../concepts/hochsymptomatisch.md)

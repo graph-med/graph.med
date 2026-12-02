@@ -8,3 +8,7 @@ short_label: "Antiinfektiva idealerweise innerhalb einer Stunde"
 facet: intervention
 source: modelling
 ---
+
+# Verabreichung von intravenösen Antiinfektiva idealerweise innerhalb einer Stunde
+
+concept `concepts/intravenoese-antiinfektiva-idealerweise-innerhalb-einer-stunde`

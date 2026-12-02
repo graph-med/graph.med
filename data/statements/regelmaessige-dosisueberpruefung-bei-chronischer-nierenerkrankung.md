@@ -11,3 +11,10 @@ slots:
   action: concepts/regelmaessige-ueberpruefung-der-dosierung-der-medikation
 source: modelling
 ---
+
+# Bei Patient\*innen mit chronischer Nierenerkrankung die Dosierung der Medikation, insbesondere der oralen Antikoagulanzien, regelmäßig überprüfen.
+
+statement `statements/regelmaessige-dosisueberpruefung-bei-chronischer-nierenerkrankung`
+
+- slots.population: [chronische Nierenerkrankung](../concepts/chronische-nierenerkrankung.md)
+- slots.action: [regelmäßige Dosisüberprüfung](../concepts/regelmaessige-ueberpruefung-der-dosierung-der-medikation.md)

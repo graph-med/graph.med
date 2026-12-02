@@ -11,3 +11,7 @@ label: "strukturell herzgesund"
 facet: patient_state
 source: modelling
 ---
+
+# strukturell herzgesund
+
+concept `concepts/strukturell-herzgesund`

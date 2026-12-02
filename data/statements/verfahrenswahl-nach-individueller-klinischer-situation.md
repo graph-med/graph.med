@@ -12,3 +12,11 @@ slots:
   condition: [concepts/nierenersatztherapie]
 source: modelling
 ---
+
+# Bei der Auswahl des Verfahrens zur Nierenersatztherapie der AKI wird die individuelle klinische Situation des Patienten berücksichtigt, die zu einer Bevorzugung eines kontinuierlichen oder intermittierenden Verfahrens führen kann.
+
+statement `statements/verfahrenswahl-nach-individueller-klinischer-situation`
+
+- slots.population: [akute Nierenschädigung (AKI)](../concepts/akute-nierenschaedigung.md)
+- slots.action: [individuelle klinische Situation bei Verfahrenswahl](../concepts/beruecksichtigung-individuelle-klinische-situation.md)
+- slots.condition: [Nierenersatztherapie](../concepts/nierenersatztherapie.md)

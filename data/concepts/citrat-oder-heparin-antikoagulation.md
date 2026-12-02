@@ -9,3 +9,7 @@ short_label: "regionale Citrat- oder systemische Heparin-Antikoagulation"
 facet: intervention
 source: modelling
 ---
+
+# regionale Citrat-Antikoagulation oder systemische Heparin-Antikoagulation des extrakorporalen Blutkreislaufs
+
+concept `concepts/citrat-oder-heparin-antikoagulation`

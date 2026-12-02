@@ -12,3 +12,10 @@ slots:
   action: concepts/einsatz-des-modifizierten-ehra-scores
 source: modelling
 ---
+
+# Die Schwere der Symptomatik von AF mit dem modifizierten EHRA-Score erheben (siehe Tabelle 5).
+
+statement `statements/schwere-der-symptomatik-mit-dem-modifizierten-ehra-score-erheben`
+
+- slots.population: [erstdiagnostiziertes Vorhofflimmern](../concepts/erstdiagnostiziertes-vorhofflimmern.md)
+- slots.action: [Einsatz des modifizierten EHRA-Scores](../concepts/einsatz-des-modifizierten-ehra-scores.md)

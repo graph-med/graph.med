@@ -12,3 +12,10 @@ slots:
   action: concepts/leitliniengerechte-behandlung-der-adipositas
 source: modelling
 ---
+
+# Adipösen Menschen mit Vorhofflimmern die leitliniengerechte Behandlung der Adipositas empfehlen.
+
+statement `statements/leitliniengerechte-behandlung-der-adipositas-bei-vorhofflimmern`
+
+- slots.population: [Adipositas](../concepts/adipositas.md)
+- slots.action: [leitliniengerechte Behandlung der Adipositas](../concepts/leitliniengerechte-behandlung-der-adipositas.md)

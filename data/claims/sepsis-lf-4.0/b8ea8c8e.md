@@ -12,3 +12,9 @@ source:
   at: sources/sepsis-lf-4.0#page=88
   quote: "Hierbei ist auch darauf zu achten, dass die Nierenersatztherapie kompatibel zu anderen apparativen"
 ---
+
+# Hierbei ist auch darauf zu achten, dass die Nierenersatztherapie kompatibel zu anderen apparativen Organunterstützungssystemen angewendet wird.
+
+claim `claims/sepsis-lf-4.0/b8ea8c8e`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

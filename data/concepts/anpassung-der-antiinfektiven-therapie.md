@@ -7,3 +7,7 @@ label: Anpassung der antiinfektiven Therapie
 facet: intervention
 source: modelling
 ---
+
+# Anpassung der antiinfektiven Therapie
+
+concept `concepts/anpassung-der-antiinfektiven-therapie`

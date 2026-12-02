@@ -15,3 +15,7 @@ label: "AF-Dauer"
 facet: finding
 source: modelling
 ---
+
+# AF-Dauer
+
+concept `concepts/af-dauer`

@@ -10,3 +10,7 @@ label: "schwere Blutungen"
 facet: outcome
 source: modelling
 ---
+
+# schwere Blutungen
+
+concept `concepts/schwere-blutungen`

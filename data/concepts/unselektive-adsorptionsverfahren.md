@@ -7,3 +7,7 @@ label: "unselektive Adsorptionsverfahren"
 facet: intervention
 source: modelling
 ---
+
+# unselektive Adsorptionsverfahren
+
+concept `concepts/unselektive-adsorptionsverfahren`

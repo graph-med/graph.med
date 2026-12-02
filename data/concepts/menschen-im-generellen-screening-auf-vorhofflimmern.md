@@ -13,3 +13,7 @@ short_label: "im generellen Screening auf Vorhofflimmern"
 facet: patient_state
 source: modelling
 ---
+
+# Menschen im generellen Screening auf Vorhofflimmern
+
+concept `concepts/menschen-im-generellen-screening-auf-vorhofflimmern`

@@ -10,3 +10,10 @@ slots:
   action: concepts/hoeherer-peep
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock und moderatem oder schwerem ARDS wird ein höherer PEEP angewendet.
+
+statement `statements/moderates-oder-schweres-ards-hoeherer-peep`
+
+- slots.population: [moderates oder schweres ARDS](../concepts/moderates-oder-schweres-ards.md)
+- slots.action: [Anwendung eines höheren PEEP](../concepts/hoeherer-peep.md)

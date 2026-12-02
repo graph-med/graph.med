@@ -7,3 +7,7 @@ short_label: "klinisch manifester POI"
 facet: patient_state
 source: modelling
 ---
+
+# klinisch manifester postoperativer (paralytischer) Ileus
+
+concept `concepts/klinisch-manifester-postoperativer-ileus`

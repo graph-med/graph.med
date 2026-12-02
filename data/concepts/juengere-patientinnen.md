@@ -9,3 +9,7 @@ label: "jüngere Patient*innen"
 facet: patient_state
 source: modelling
 ---
+
+# jüngere Patient\*innen
+
+concept `concepts/juengere-patientinnen`

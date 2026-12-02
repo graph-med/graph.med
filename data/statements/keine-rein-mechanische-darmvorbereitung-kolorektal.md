@@ -9,3 +9,10 @@ slots:
   action: concepts/mechanische-darmvorbereitung
 source: modelling
 ---
+
+# Vor kolorektalen Operationen soll keine rein mechanische Darmvorbereitung durchgeführt werden.
+
+statement `statements/keine-rein-mechanische-darmvorbereitung-kolorektal`
+
+- slots.population: [elektive kolorektale Resektion](../concepts/kolorektale-resektion.md)
+- slots.action: [rein mechanische Darmvorbereitung](../concepts/mechanische-darmvorbereitung.md)

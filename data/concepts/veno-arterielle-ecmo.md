@@ -8,3 +8,7 @@ label: veno-arterielle ECMO
 facet: intervention
 source: modelling
 ---
+
+# veno-arterielle ECMO
+
+concept `concepts/veno-arterielle-ecmo`

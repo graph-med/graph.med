@@ -6,3 +6,7 @@ label: systemische opioidbasierte Schmerztherapie
 facet: medication
 source: modelling
 ---
+
+# systemische opioidbasierte Schmerztherapie
+
+concept `concepts/systemische-opioidbasierte-schmerztherapie`

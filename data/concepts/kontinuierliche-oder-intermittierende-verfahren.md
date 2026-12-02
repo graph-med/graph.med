@@ -8,3 +8,7 @@ label: "kontinuierliche oder intermittierende Verfahren"
 facet: intervention
 source: modelling
 ---
+
+# kontinuierliche oder intermittierende Verfahren
+
+concept `concepts/kontinuierliche-oder-intermittierende-verfahren`

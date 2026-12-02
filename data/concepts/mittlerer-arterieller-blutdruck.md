@@ -8,3 +8,7 @@ label: "mittlerer arterieller Blutdruck"
 facet: finding
 source: modelling
 ---
+
+# mittlerer arterieller Blutdruck
+
+concept `concepts/mittlerer-arterieller-blutdruck`

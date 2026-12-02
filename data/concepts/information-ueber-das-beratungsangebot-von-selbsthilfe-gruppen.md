@@ -8,3 +8,7 @@ short_label: "Information über Selbsthilfe-Gruppen"
 facet: intervention
 source: modelling
 ---
+
+# Information über das Beratungsangebot von Selbsthilfe-Gruppen
+
+concept `concepts/information-ueber-das-beratungsangebot-von-selbsthilfe-gruppen`

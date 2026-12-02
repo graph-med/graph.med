@@ -11,3 +11,7 @@ label: "Vorhofohrverschluss"
 facet: intervention
 source: modelling
 ---
+
+# Vorhofohrverschluss
+
+concept `concepts/vorhofohrverschluss`

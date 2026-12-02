@@ -8,3 +8,7 @@ label: "niedriges Risiko für eine Pilzinfektion"
 facet: patient_state
 source: modelling
 ---
+
+# niedriges Risiko für eine Pilzinfektion
+
+concept `concepts/niedriges-risiko-fuer-eine-pilzinfektion`

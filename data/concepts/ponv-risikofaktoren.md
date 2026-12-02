@@ -6,3 +6,7 @@ label: Patienten mit Risikofaktoren für PONV
 facet: patient_state
 source: modelling
 ---
+
+# Patienten mit Risikofaktoren für PONV
+
+concept `concepts/ponv-risikofaktoren`

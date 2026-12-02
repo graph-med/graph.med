@@ -28,3 +28,13 @@ provenance:
     - {at: sources/sepsis-lf-4.0#page=86, quote: "Evidenzgrad: 1"}
     - {at: sources/sepsis-lf-4.0#page=147, quote: "nach GRADE und Oxford 2011 gekennzeichnet."}
 ---
+
+# Wir empfehlen bei Patienten mit Sepsis oder septischem Schock eine Bauchlagerung über mindestens 12 Stunden, vorzugsweise 16 Stunden durchzuführen.
+
+claim `claims/sepsis-lf-4.0/6c4a6eff`
+
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.grade: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.evidence: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

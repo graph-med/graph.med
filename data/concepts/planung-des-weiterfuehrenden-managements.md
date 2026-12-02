@@ -9,3 +9,7 @@ label: "Planung des weiterführenden Managements"
 facet: intervention
 source: modelling
 ---
+
+# Planung des weiterführenden Managements
+
+concept `concepts/planung-des-weiterfuehrenden-managements`

@@ -10,3 +10,7 @@ label: Mortalität (90 Tage)
 facet: outcome
 source: modelling
 ---
+
+# Mortalität (90 Tage)
+
+concept `concepts/mortalitaet-nach-90-tagen`

@@ -6,3 +6,7 @@ label: "Toleranz solider Kost"
 facet: outcome
 source: modelling
 ---
+
+# Toleranz solider Kost
+
+concept `concepts/toleranz-solider-kost`

@@ -8,3 +8,7 @@ label: Mortalität (ICU)
 facet: outcome
 source: modelling
 ---
+
+# Mortalität (ICU)
+
+concept `concepts/mortalitaet-intensivstation`

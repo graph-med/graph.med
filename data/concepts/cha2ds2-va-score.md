@@ -14,3 +14,7 @@ label: "CHA2DS2-VA-Score"
 facet: finding
 source: modelling
 ---
+
+# CHA2DS2-VA-Score
+
+concept `concepts/cha2ds2-va-score`

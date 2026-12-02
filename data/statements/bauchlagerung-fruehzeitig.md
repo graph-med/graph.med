@@ -10,3 +10,10 @@ slots:
   action: concepts/fruehzeitige-bauchlagerung
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird die Bauchlagerung frühzeitig erwogen und nach Indikationsstellung unverzüglich umgesetzt.
+
+statement `statements/bauchlagerung-fruehzeitig`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [Bauchlagerung früh erwägen, unverzüglich umsetzen](../concepts/fruehzeitige-bauchlagerung.md)

@@ -11,3 +11,11 @@ slots:
   condition: [concepts/invasive-beatmung]
 source: modelling
 ---
+
+# Bei der invasiven Beatmung von Patienten mit Sepsis oder septischem Schock und akuter respiratorischer Insuffizienz wird der Plateaudruck (Pplat) ≤ 30 cmH2O gehalten.
+
+statement `statements/akute-respiratorische-insuffizienz-plateaudruck-30-cmh2o`
+
+- slots.population: [akute respiratorische Insuffizienz](../concepts/akute-respiratorische-insuffizienz.md)
+- slots.action: [Plateaudruck (Pplat) ≤ 30 cmH2O halten](../concepts/plateaudruck-hoechstens-30-cmh2o.md)
+- slots.condition: [invasive Beatmung](../concepts/invasive-beatmung.md)

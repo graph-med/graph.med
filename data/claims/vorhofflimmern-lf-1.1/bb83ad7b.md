@@ -13,3 +13,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=64
   quote: "durchgehend im INR-Zielbereich bei der Einnahme von"
 ---
+
+# durchgehend im INR-Zielbereich bei der Einnahme von Vitamin-K-Antagonisten erfolgte.
+
+claim `claims/vorhofflimmern-lf-1.1/bb83ad7b`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

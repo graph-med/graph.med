@@ -16,3 +16,7 @@ label: "Patient*innen mit CHA2DS2-VA-Score ≥ 2"
 facet: patient_state
 source: modelling
 ---
+
+# Patient\*innen mit CHA2DS2-VA-Score ≥ 2
+
+concept `concepts/patientinnen-mit-cha2ds2-va-score-ab-2`

@@ -13,3 +13,10 @@ slots:
   action: concepts/pruefung-der-indikation-zur-antikoagulation
 source: modelling
 ---
+
+# Bei Patient\*innen mit postoperativ neu aufgetretenem Vorhofflimmern die Indikation zur Antikoagulation gemäß den Empfehlungen 5.3 und 5.4 auf Basis des CHA2DS2-VA-Scores prüfen und regelmäßig reevaluieren.
+
+statement `statements/indikationspruefung-antikoagulation-bei-postoperativ-neu-aufgetretenem-vorhofflimmern`
+
+- slots.population: [postoperativ neu aufgetretenes Vorhofflimmern](../concepts/postoperativ-neu-aufgetretenes-vorhofflimmern.md)
+- slots.action: [Prüfung der Indikation zur Antikoagulation](../concepts/pruefung-der-indikation-zur-antikoagulation.md)

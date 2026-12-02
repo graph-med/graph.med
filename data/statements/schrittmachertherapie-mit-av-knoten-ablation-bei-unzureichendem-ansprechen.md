@@ -14,3 +14,11 @@ slots:
   condition: [concepts/nicht-adaequates-ansprechen-auf-eine-intensivierte-frequenzkontrolle, concepts/nicht-fuer-eine-rhythmuskontrolle-infrage-kommend]
 source: modelling
 ---
+
+# Patient\*innen, die nicht adäquat auf eine intensivierte Frequenzkontrolle ansprechen und nicht für eine Rhythmuskontrolle infrage kommen, zur Symptomreduktion eine Schrittmachertherapie mit AV-Knoten Ablation empfehlen.
+
+statement `statements/schrittmachertherapie-mit-av-knoten-ablation-bei-unzureichendem-ansprechen`
+
+- slots.population: [Patient\*innen unter frequenzkontrollierender Therapie](../concepts/patientinnen-mit-af-unter-frequenzkontrollierender-therapie.md)
+- slots.action: [Schrittmachertherapie mit AV-Knoten Ablation](../concepts/schrittmachertherapie-mit-av-knoten-ablation.md)
+- slots.condition: [Ansprechen auf intensivierte Frequenzkontrolle nicht adäquat](../concepts/nicht-adaequates-ansprechen-auf-eine-intensivierte-frequenzkontrolle.md), [nicht für Rhythmuskontrolle infrage kommend](../concepts/nicht-fuer-eine-rhythmuskontrolle-infrage-kommend.md)

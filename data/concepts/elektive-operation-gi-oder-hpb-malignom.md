@@ -15,3 +15,9 @@ source:
   - {at: sources/pomgat-lv-1.0#page=17, quote: "Operation unterziehen müssen. Es ist hierbei nicht relevant, ob der Eingriff in"}
   - {at: sources/pomgat-lv-1.0#page=17, quote: "kurativer oder palliativer Intention erfolgt."}
 ---
+
+# elektive Operation eines Erwachsenen aufgrund eines gastrointestinalen oder hepatopankreatobiliären Malignoms
+
+concept `concepts/elektive-operation-gi-oder-hpb-malignom`
+
+- source: [S3 POMGAT 2023](../sources/pomgat-lv-1.0.md)

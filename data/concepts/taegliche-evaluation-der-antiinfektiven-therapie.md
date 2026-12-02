@@ -7,3 +7,7 @@ label: tägliche Evaluation der antiinfektiven Therapie
 facet: intervention
 source: modelling
 ---
+
+# tägliche Evaluation der antiinfektiven Therapie
+
+concept `concepts/taegliche-evaluation-der-antiinfektiven-therapie`

@@ -9,3 +9,7 @@ label: "akute respiratorische Insuffizienz"
 facet: patient_state
 source: modelling
 ---
+
+# akute respiratorische Insuffizienz
+
+concept `concepts/akute-respiratorische-insuffizienz`

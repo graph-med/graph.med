@@ -13,3 +13,10 @@ slots:
   action: concepts/wirkstoffe-zur-frequenzkontrolle
 source: modelling
 ---
+
+# Zur Frequenzkontrolle Wirkstoffe gemäß Tabelle 15 einsetzen.
+
+statement `statements/wirkstoffe-zur-frequenzkontrolle-einsetzen`
+
+- slots.population: [Patient\*innen unter frequenzkontrollierender Therapie](../concepts/patientinnen-mit-af-unter-frequenzkontrollierender-therapie.md)
+- slots.action: [Wirkstoffe zur Frequenzkontrolle](../concepts/wirkstoffe-zur-frequenzkontrolle.md)

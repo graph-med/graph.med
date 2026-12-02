@@ -13,3 +13,7 @@ rationale: 'Empfehlung 5.4 (S. 40), erster Spiegelstrich, bewertet ihre Evidenzz
   Text nennen für dieselbe Wirkung zwei Stufen, „moderat“ und „hoher“. Als Evidenz des Kastens ist seine Zeile erfasst; keine
   Stufe ist gewählt.'
 ---
+
+# Bei einem ermittelten CHA2DS2-VA Score von ≥2 soll eine orale Antikoagulation empfohlen werden. — disagrees with → Prinzipiell liegt Evidenz von hoher Aussagesicherheit für die Wirksamkeit einer oralen Antikoagulation zur Reduktion des Schlaganfallrisikos vor.
+
+[Bei einem ermittelten CHA2DS2-VA Score von ≥2 soll eine orale Antikoagulation empfohlen werden.](../claims/vorhofflimmern-lf-1.1/3f359374.md) disagrees with [Prinzipiell liegt Evidenz von hoher Aussagesicherheit für die Wirksamkeit einer oralen Antikoagulation zur Reduktion des Schlaganfallrisikos vor.](../claims/vorhofflimmern-lf-1.1/fbb59b97.md).

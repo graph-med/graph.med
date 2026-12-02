@@ -8,3 +8,7 @@ label: "hämodynamisch instabil"
 facet: patient_state
 source: modelling
 ---
+
+# hämodynamisch instabil
+
+concept `concepts/haemodynamisch-instabil`

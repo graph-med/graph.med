@@ -10,3 +10,7 @@ label: "dilatierte Vorhöfe"
 facet: patient_state
 source: modelling
 ---
+
+# dilatierte Vorhöfe
+
+concept `concepts/dilatierte-vorhoefe`

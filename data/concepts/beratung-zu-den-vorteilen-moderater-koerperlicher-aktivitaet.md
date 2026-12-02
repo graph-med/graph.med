@@ -10,3 +10,7 @@ short_label: "Beratung zu moderater körperlicher Aktivität"
 facet: intervention
 source: modelling
 ---
+
+# Beratung zu den Vorteilen moderater körperlicher Aktivität
+
+concept `concepts/beratung-zu-den-vorteilen-moderater-koerperlicher-aktivitaet`

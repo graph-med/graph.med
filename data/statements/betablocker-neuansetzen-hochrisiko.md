@@ -10,3 +10,10 @@ slots:
   action: concepts/praeoperatives-neuansetzen-betablocker
 source: modelling
 ---
+
+# Ein präoperatives Neuansetzen einer Betablockade kann aus kardiologischer Indikation bei kardiovaskulären Hochrisikopatienten erwogen werden.
+
+statement `statements/betablocker-neuansetzen-hochrisiko`
+
+- slots.population: [kardiovaskulärer Hochrisikopatient](../concepts/kardiovaskulaerer-hochrisikopatient.md)
+- slots.action: [Betablocker-Neuansetzen](../concepts/praeoperatives-neuansetzen-betablocker.md)

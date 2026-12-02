@@ -7,3 +7,7 @@ short_label: "elektiver abdominaler Tumoreingriff"
 facet: procedure
 source: modelling
 ---
+
+# elektiver abdominalchirurgischer Tumoreingriff
+
+concept `concepts/elektiver-abdominalchirurgischer-tumoreingriff`

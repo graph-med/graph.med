@@ -6,3 +6,7 @@ label: kardiale Komplikationen
 facet: outcome
 source: modelling
 ---
+
+# kardiale Komplikationen
+
+concept `concepts/kardiale-komplikationen`

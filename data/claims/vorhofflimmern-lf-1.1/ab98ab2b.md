@@ -15,3 +15,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=56
   quote: "Das Vorhandensein von Symptomen sollte daher gezielt bei Patient*innen mit"
 ---
+
+# Das Vorhandensein von Symptomen sollte daher gezielt bei Patient\*innen mit persistierendem AF (insbesondere, wenn das AF vor mehr als 12 Monaten diagnostiziert wurde) für die Therapieentscheidung eruiert werden.
+
+claim `claims/vorhofflimmern-lf-1.1/ab98ab2b`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

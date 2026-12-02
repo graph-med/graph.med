@@ -6,3 +6,7 @@ label: postoperative Krankenhausverweildauer
 facet: outcome
 source: modelling
 ---
+
+# postoperative Krankenhausverweildauer
+
+concept `concepts/postoperative-krankenhausverweildauer`

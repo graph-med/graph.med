@@ -13,3 +13,9 @@ facet: patient_state
 source:
   - {at: sources/vorhofflimmern-lf-1.1#page=13, quote: "asymptomatisch/symptomatisch eingeteilt"}
 ---
+
+# symptomatisch
+
+concept `concepts/symptomatisch`
+
+- source: [S3 Vorhofflimmern 2025](../sources/vorhofflimmern-lf-1.1.md)

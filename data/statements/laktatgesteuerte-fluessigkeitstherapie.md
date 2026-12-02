@@ -10,3 +10,10 @@ slots:
   action: concepts/laktatgesteuerte-fluessigkeitstherapie
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock wird vorgeschlagen, die Flüssigkeitstherapie mit dem Ziel zu steuern, eine erhöhte Laktatkonzentration im Blut zu senken.
+
+statement `statements/laktatgesteuerte-fluessigkeitstherapie`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [laktatgesteuerte Flüssigkeitstherapie](../concepts/laktatgesteuerte-fluessigkeitstherapie.md)

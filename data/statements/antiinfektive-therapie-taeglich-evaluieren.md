@@ -14,3 +14,10 @@ slots:
   action: concepts/taegliche-evaluation-der-antiinfektiven-therapie
 source: modelling
 ---
+
+# Bei Patienten mit Sepsis oder septischem Schock ist die antiinfektive Therapie täglich zu evaluieren.
+
+statement `statements/antiinfektive-therapie-taeglich-evaluieren`
+
+- slots.population: [Erwachsene mit Sepsis oder septischem Schock](../concepts/erwachsene-mit-sepsis-oder-septischem-schock.md)
+- slots.action: [tägliche Evaluation der antiinfektiven Therapie](../concepts/taegliche-evaluation-der-antiinfektiven-therapie.md)

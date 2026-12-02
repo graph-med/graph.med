@@ -22,3 +22,12 @@ provenance:
   basis: {at: sources/vorhofflimmern-lf-1.1#page=89, quote: "EK"}
   consensus_share: {at: sources/vorhofflimmern-lf-1.1#page=89, quote: "Konsensstärke: 100%"}
 ---
+
+# Adipösen Menschen mit Vorhofflimmern soll die leitliniengerechte Behandlung der Adipositas empfohlen werden.
+
+claim `claims/vorhofflimmern-lf-1.1/dbc68b6a`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.grade: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.basis: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)
+- provenance.consensus_share: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

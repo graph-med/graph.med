@@ -11,3 +11,7 @@ short_label: "Risikofaktoren für Harnverhalt"
 facet: patient_state
 source: modelling
 ---
+
+# Risikofaktoren für einen postoperativen Harnverhalt (männliches Geschlecht, tiefe anteriore Rektumresektion, Rektumexstirpation)
+
+concept `concepts/risikofaktoren-harnverhalt`

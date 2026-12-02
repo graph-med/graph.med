@@ -12,3 +12,7 @@ short_label: "Screening-Fragen oder standardisierte Fragebögen"
 facet: intervention
 source: modelling
 ---
+
+# Screening-Fragen im Anamnesegespräch oder standardisierte Fragebögen
+
+concept `concepts/screening-fragen-im-anamnesegespraech-oder-standardisierte-frageboegen`

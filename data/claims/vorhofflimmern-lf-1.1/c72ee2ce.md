@@ -13,3 +13,9 @@ source:
   at: sources/vorhofflimmern-lf-1.1#page=74
   quote: "sind hier EKG-Kontrollen mit dem Fokus auf Fusionsschläge empfehlenswert."
 ---
+
+# Da die integrierten Zähler verfügbarer CRT-Systeme oftmals eine falsch-hohe Rate an Resynchronisation zeigen können, sind hier EKG-Kontrollen mit dem Fokus auf Fusionsschläge empfehlenswert.
+
+claim `claims/vorhofflimmern-lf-1.1/c72ee2ce`
+
+- source: [S3 Vorhofflimmern 2025](../../sources/vorhofflimmern-lf-1.1.md)

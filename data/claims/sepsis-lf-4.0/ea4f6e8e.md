@@ -28,3 +28,14 @@ provenance:
   evidence:
     - {at: sources/sepsis-lf-4.0#page=55, quote: 'Therapiedauer (Tage):'}
 ---
+
+# Wir empfehlen bei Patienten mit Sepsis oder septischem Schock die Messung von Serum-Procalcitonin, um die Dauer der antiinfektiven Therapie zu begrenzen, sofern eine adäquate Fokuskontrolle erreicht wurde.
+
+claim `claims/sepsis-lf-4.0/ea4f6e8e`
+
+- evidence.outcome: [Therapiedauer (Tage)](../../concepts/therapiedauer-tage.md)
+- source: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.grade: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.consensus_share: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)
+- provenance.evidence: [S3 Sepsis 2025](../../sources/sepsis-lf-4.0.md)

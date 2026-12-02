@@ -13,3 +13,11 @@ slots:
   condition: [concepts/symptomatisch]
 source: modelling
 ---
+
+# Symptomatische Patient\*innen mit persistierendem AF zur Reduktion von AF-Episoden, Krankenhausaufenthalten und Kardioversionen auf Grundlage einer Nutzen-Risiko-Abwägung über eine Katheterablation beraten.
+
+statement `statements/beratung-ueber-katheterablation-bei-persistierendem-vorhofflimmern`
+
+- slots.population: [persistierendes Vorhofflimmern](../concepts/persistierendes-vorhofflimmern.md)
+- slots.action: [Beratung über eine Katheterablation](../concepts/beratung-ueber-eine-katheterablation.md)
+- slots.condition: [symptomatisch](../concepts/symptomatisch.md)

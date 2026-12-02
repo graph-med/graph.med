@@ -12,3 +12,9 @@ source: modelling
 provenance:
   definition: [{at: "sources/sepsis-lf-4.0#page=137", quote: "Wir empfehlen die Umsetzung der Empfehlungen der Ständigen"}, {at: "sources/sepsis-lf-4.0#page=137", quote: "Impfkommission (STIKO) am Robert Koch-Institut, insbesondere"}]
 ---
+
+# Impfung gemäß STIKO-Empfehlungen
+
+concept `concepts/impfung-gemaess-stiko-empfehlungen`
+
+- provenance.definition: [S3 Sepsis 2025](../sources/sepsis-lf-4.0.md)

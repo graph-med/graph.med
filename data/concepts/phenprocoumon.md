@@ -10,3 +10,7 @@ label: "Phenprocoumon"
 facet: medication
 source: modelling
 ---
+
+# Phenprocoumon
+
+concept `concepts/phenprocoumon`

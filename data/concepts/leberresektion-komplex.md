@@ -7,3 +7,7 @@ short_label: "komplexe Leberresektion"
 facet: procedure
 source: modelling
 ---
+
+# komplexe Leberresektion (mit biliären und/oder vaskulären Rekonstruktionen)
+
+concept `concepts/leberresektion-komplex`

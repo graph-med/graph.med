@@ -9,3 +9,7 @@ short_label: "große Flüssigkeitsmengen für hämodynamische Stabilität"
 facet: patient_state
 source: modelling
 ---
+
+# große Mengen an Flüssigkeit benötigt, um eine hämodynamische Stabilität zu erreichen
+
+concept `concepts/grosse-mengen-an-fluessigkeit-benoetigt`

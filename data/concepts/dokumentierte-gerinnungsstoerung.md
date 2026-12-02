@@ -9,3 +9,7 @@ label: "dokumentierte Gerinnungsstörung"
 facet: patient_state
 source: modelling
 ---
+
+# dokumentierte Gerinnungsstörung
+
+concept `concepts/dokumentierte-gerinnungsstoerung`

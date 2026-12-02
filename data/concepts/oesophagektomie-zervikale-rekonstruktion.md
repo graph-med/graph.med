@@ -7,3 +7,7 @@ short_label: "Ösophagektomie, zervikale Rekonstruktion"
 facet: procedure
 source: modelling
 ---
+
+# Ösophagektomie mit gastraler Rekonstruktion im zervikalen Kompartiment
+
+concept `concepts/oesophagektomie-zervikale-rekonstruktion`

@@ -7,3 +7,7 @@ short_label: "Magensonde vor Narkoseausleitung ziehen"
 facet: intervention
 source: modelling
 ---
+
+# Entfernung der intraoperativ eingelegten Magensonde am Ende der Operation (vor Narkoseausleitung)
+
+concept `concepts/magensondenentfernung-vor-narkoseausleitung`

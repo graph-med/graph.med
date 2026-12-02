@@ -11,3 +11,10 @@ slots:
   action: concepts/intravenoese-antiinfektiva-idealerweise-innerhalb-einer-stunde
 source: modelling
 ---
+
+# Bei Patienten mit septischem Schock intravenöse Antiinfektiva idealerweise innerhalb einer Stunde verabreichen.
+
+statement `statements/antiinfektiva-bei-septischem-schock-innerhalb-einer-stunde`
+
+- slots.population: [septischer Schock](../concepts/septischer-schock.md)
+- slots.action: [Antiinfektiva idealerweise innerhalb einer Stunde](../concepts/intravenoese-antiinfektiva-idealerweise-innerhalb-einer-stunde.md)

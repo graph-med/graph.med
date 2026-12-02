@@ -9,3 +9,7 @@ short_label: "Nierenersatztherapie bei AKI zu erwarten"
 facet: patient_state
 source: modelling
 ---
+
+# Nierenersatztherapie bei AKI aufgrund der klinischen Situation, des Krankheitsverlaufes und/oder der Vorerkrankungen zu erwarten
+
+concept `concepts/nierenersatztherapie-bei-aki-zu-erwarten`

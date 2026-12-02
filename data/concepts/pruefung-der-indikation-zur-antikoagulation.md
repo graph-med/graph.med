@@ -12,3 +12,7 @@ label: "Prüfung der Indikation zur Antikoagulation"
 facet: intervention
 source: modelling
 ---
+
+# Prüfung der Indikation zur Antikoagulation
+
+concept `concepts/pruefung-der-indikation-zur-antikoagulation`

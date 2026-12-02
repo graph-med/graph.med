@@ -13,3 +13,7 @@ short_label: "seit mindestens zwei Jahren persistierendes AF"
 facet: patient_state
 source: modelling
 ---
+
+# seit mindestens zwei Jahren persistierendes Vorhofflimmern
+
+concept `concepts/seit-mindestens-zwei-jahren-persistierendes-vorhofflimmern`

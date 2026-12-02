@@ -10,3 +10,10 @@ slots:
   action: concepts/information-ueber-das-beratungsangebot-von-selbsthilfe-gruppen
 source: modelling
 ---
+
+# Es wird empfohlen, dass Sepsis-Überlebende und deren Angehörige über das Beratungsangebot von Selbsthilfe-Gruppen informiert werden.
+
+statement `statements/information-ueber-selbsthilfe-gruppen`
+
+- slots.population: [Sepsis-Überlebende](../concepts/sepsis-ueberlebende.md)
+- slots.action: [Information über Selbsthilfe-Gruppen](../concepts/information-ueber-das-beratungsangebot-von-selbsthilfe-gruppen.md)

@@ -6,3 +6,7 @@ label: bestehende Betablockertherapie
 facet: medication
 source: modelling
 ---
+
+# bestehende Betablockertherapie
+
+concept `concepts/bestehende-betablockertherapie`

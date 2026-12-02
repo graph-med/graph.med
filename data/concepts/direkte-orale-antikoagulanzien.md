@@ -11,3 +11,7 @@ label: "direkte orale Antikoagulanzien (DOAK)"
 facet: medication
 source: modelling
 ---
+
+# direkte orale Antikoagulanzien (DOAK)
+
+concept `concepts/direkte-orale-antikoagulanzien`

@@ -9,3 +9,7 @@ short_label: "Behandlungsziele innerhalb von 72 Stunden festlegen"
 facet: intervention
 source: modelling
 ---
+
+# Festlegung der Behandlungsziele möglichst früh (innerhalb von 72 Stunden)
+
+concept `concepts/festlegung-der-behandlungsziele-innerhalb-von-72-stunden`

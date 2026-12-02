@@ -11,3 +11,11 @@ slots:
   condition: [concepts/ohne-schocksymptomatik]
 source: modelling
 ---
+
+# Bei Verdacht auf eine Sepsis ohne Schocksymptomatik zunächst eine zeitnahe weitere Diagnostik durchführen.
+
+statement `statements/zeitnahe-diagnostik-bei-verdacht-auf-sepsis-ohne-schock`
+
+- slots.population: [Verdacht auf Sepsis](../concepts/verdacht-auf-sepsis.md)
+- slots.action: [zeitnahe weitere Diagnostik](../concepts/zeitnahe-weitere-diagnostik.md)
+- slots.condition: [ohne Schocksymptomatik](../concepts/ohne-schocksymptomatik.md)
