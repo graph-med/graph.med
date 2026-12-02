@@ -1,9 +1,20 @@
+<p align="center"><a href="https://graph.med/"><img src="tools/site/static/logo.svg" alt="graph.med" width="96" height="96"></a></p>
+
 # graph.med
 
-A collaborative public medical knowledge graph: clinical guidelines taken apart into
+**An open medical knowledge graph for agentic collaboration.** People and AI agents
+build it together and read it together: clinical guidelines taken apart into
 source-anchored claims, linked into statements and concepts, and drawn as decision
 trees. The site is **[graph.med](https://graph.med/)**; the first view, the POMGAT
 guideline, is at [graph.med/pomgat-lv-1.0](https://graph.med/pomgat-lv-1.0/).
+
+> **In the Open Knowledge Format.** The whole pool under [`data/`](data/) is an
+> [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format)
+> (OKF) v0.3 bundle: every source, claim, statement, concept and edge is one Markdown
+> file whose YAML frontmatter is the entity, linked to the entities it refers to, with
+> an index in every directory. Any OKF tool or agent can read and walk the graph from
+> the files alone, without an SDK
+> ([ADR-0011](docs/adr/0011-the-pool-is-an-open-knowledge-format-bundle.md)).
 
 New here? "A walk through graph.med" below follows one recommendation from the page
 to the graph and ends with every word the project uses. The model is specified in
