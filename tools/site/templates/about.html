@@ -6,8 +6,11 @@
    source; it names no guideline. A bio not yet given is a placeholder or left out, and a person shows a silhouette until the
    maintainer adds a photo (#433): black and white, square, without its metadata. The agent names no vendor and no
    model. The project's contact address closes the first row, a person's own address at graph.med their row, where
-   one is given. Every image is a file of the site (assets/). #}
-{% set mission = "graph.med is building an open medical knowledge base, in which every piece of knowledge is anchored to the wording of its source. It begins with clinical guidelines: taken apart into passages, linked into statements and concepts, and drawn as graphs a reader can walk from a question to the sentence that answers it." %}
+   one is given. Every image is a file of the site (assets/). graph.med's row says, in a second paragraph, that the
+   knowledge is kept in the Open Knowledge Format (ADR-0011), linking the format and the bundle's files. #}
+{% set mission = "graph.med is an open medical knowledge graph for agentic collaboration: people and AI agents build it together and read it together, and every piece of knowledge in it is anchored to the wording of its source. It begins with clinical guidelines: taken apart into passages, linked into statements and concepts, and drawn as graphs a reader can walk from a question to the sentence that answers it." %}
+{# the second paragraph of graph.med's row: where the knowledge is kept, in a format any agent can read (ADR-0011) #}
+{% set okf = "Its knowledge is kept in the Open Knowledge Format: every claim, statement, concept and edge is one Markdown file, linked to the others, that any person, tool or agent can read." %}
 {% set rows = [
   {"name": "Anton Zolkin", "role": "Co-founder", "image": "anton.jpg", "email": "anton@graph.med", "text": "Anton Zolkin is a Berlin-based physician who trained at Charité. He battle-tests medical tools in real life, and with graph.med he co-develops one for physicians in everyday practice."},
   {"name": "Robert Schwarzenberg", "role": "Co-founder", "image": "robert.jpg", "email": "robert@graph.med", "text": "Robert Schwarzenberg is a data scientist by training, with roots in explainability research. Having developed methods to inspect learning machines, he now develops methods to help inspect humans."},
@@ -29,6 +32,9 @@
     <h2>graph.med</h2>
     <p class="about-role">Project</p>
     <p>{{ mission | e | replace("graph.med", home) }}</p>
+    {% set okf_link %}<a href="https://github.com/open-knowledge-format/open-knowledge-format" rel="noopener">Open Knowledge Format</a>{% endset %}
+    {% set files_link %}<a href="{{ repo }}/tree/main/data" rel="noopener">one Markdown file</a>{% endset %}
+    <p>{{ okf | e | replace("Open Knowledge Format", okf_link) | replace("one Markdown file", files_link) }}</p>
     <p class="about-contact">Contact: <a href="mailto:info@graph.med">info@graph.med</a></p>
   </div>
 </section>
