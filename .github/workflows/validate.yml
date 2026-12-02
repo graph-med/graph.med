@@ -1,6 +1,8 @@
 # Validates the pool under data/ against schema/schema.yaml on every pull
 # request and on every push to main (i.e. after a merge). Two jobs:
-#   schema  — structure, ids, enums, provenance, claim hashes, edges (offline)
+#   schema  — structure, ids, enums, provenance, claim hashes, edges, the generated
+#             bodies and index files, and OKF v0.3 conformance and lint by the pinned
+#             OKF tool `okf` (tools/okf-version; ADR-0011) (offline)
 #   quotes  — downloads each source (hash-checked) and verifies every quote is a
 #             verbatim substring of the cited physical page; needs network and
 #             poppler, so it runs separately and is reported on its own.
@@ -28,7 +30,13 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --frozen
-      - run: uv run --frozen tools/validate.py
+      - name: cache the OKF tool by its pinned version
+        uses: actions/cache@v4
+        with:
+          path: .tools
+          key: okf-${{ runner.os }}-${{ hashFiles('tools/okf-version') }}
+      - run: tools/install-okf.sh
+      - run: uv run --frozen tools/validate.py --require-okf
       - run: uv run --frozen tools/build.py
 
   quotes:
@@ -46,5 +54,5 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/graph.med/sources
-          key: sources-${{ hashFiles('data/sources/*.yaml') }}
+          key: sources-${{ hashFiles('data/sources/*.md') }}
       - run: uv run --frozen tools/validate.py --verify-quotes
