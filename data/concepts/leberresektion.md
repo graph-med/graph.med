@@ -1,0 +1,12 @@
+---
+id: concepts/leberresektion
+type: concept
+lang: de
+label: Leberresektion
+facet: procedure
+source: modelling   # a family minted to group the guideline's populations (spec §5 broader)
+---
+
+# Leberresektion
+
+concept `concepts/leberresektion`

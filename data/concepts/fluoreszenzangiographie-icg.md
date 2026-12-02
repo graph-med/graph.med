@@ -1,0 +1,13 @@
+---
+id: concepts/fluoreszenzangiographie-icg
+type: concept
+lang: de
+label: Fluoreszenzangiographie mit Indocyaningrün (ICG)
+short_label: "ICG-Fluoreszenzangiographie"
+facet: intervention
+source: modelling
+---
+
+# Fluoreszenzangiographie mit Indocyaningrün (ICG)
+
+concept `concepts/fluoreszenzangiographie-icg`

@@ -30,6 +30,10 @@ git diff --name-only origin/main...HEAD -- data/
 git diff origin/main...HEAD -- data/
 ```
 
+A file's frontmatter, between its two lines `---`, is the entity; the body under
+it and every `index.md` are generated from frontmatter by `tools/generate.py`
+and checked by the validator. They are no subjects: read the frontmatter.
+
 The subjects of a run are every claim, statement and edge the diff adds or
 changes; every entry the diff adds or changes under a source's
 `grading_scheme` (asked question 1, against the method table it quotes) or
@@ -40,7 +44,7 @@ the pages that print them); every concept `label` and `short_label` the diff
 adds or changes (asked question 8, against the rule of spec §3.2);
 every statement whose `supports`/`contests` edges the diff changes;
 every placement the diff adds or changes under `placements` in
-`data/axes/<id>.yaml` (an axis is an overlay: its placements are the
+`data/axes/<id>.md` (an axis is an overlay: its placements are the
 grouping, spec §4.1); and every page a claim of the diff cites
 (`source.at: sources/<id>#page=N`).
 
@@ -68,7 +72,8 @@ sentences are the claims.
 ## The ground
 
 - **The pool:** `data/claims/<source-id>/`, `data/statements/`,
-  `data/concepts/`, `data/edges/<source-id>/`, `data/sources/`, and the axes
+  `data/concepts/`, `data/edges/` (one file per edge, `from`, `kind`, `to`
+  in its frontmatter), `data/sources/`, and the axes
   under `data/axes/` with their `rule` and `placements`. Read a statement with
   all of its evidence edges and the concepts its slots name.
 - **The page:** the source entity under `data/sources/` carries the URL and

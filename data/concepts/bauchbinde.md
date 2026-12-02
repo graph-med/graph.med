@@ -1,0 +1,12 @@
+---
+id: concepts/bauchbinde
+type: concept
+lang: de
+label: Bauchbinde
+facet: intervention
+source: modelling
+---
+
+# Bauchbinde
+
+concept `concepts/bauchbinde`

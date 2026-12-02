@@ -1,0 +1,12 @@
+---
+id: concepts/oesophagusresektion
+type: concept
+lang: de
+label: Ösophagusresektion
+facet: procedure
+source: modelling   # a family minted to group the guideline's populations (spec §5 broader)
+---
+
+# Ösophagusresektion
+
+concept `concepts/oesophagusresektion`

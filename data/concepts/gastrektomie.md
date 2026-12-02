@@ -1,0 +1,12 @@
+---
+id: concepts/gastrektomie
+type: concept
+lang: de
+label: Gastrektomie
+facet: procedure
+source: modelling
+---
+
+# Gastrektomie
+
+concept `concepts/gastrektomie`

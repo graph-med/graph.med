@@ -1,0 +1,13 @@
+---
+id: concepts/ponv-prophylaxe
+type: concept
+lang: de
+label: PONV-Prophylaxe (Prophylaxe von postoperativer Übelkeit und Erbrechen)
+short_label: "PONV-Prophylaxe"
+facet: intervention
+source: modelling
+---
+
+# PONV-Prophylaxe (Prophylaxe von postoperativer Übelkeit und Erbrechen)
+
+concept `concepts/ponv-prophylaxe`
