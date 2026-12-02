@@ -130,8 +130,9 @@ concept that names the alternatives. The site's decision tree is nothing but the
 
 The `short_label` is the same proposition compressed for a box on the drawing — at
 most 60 characters, and it must still tell the statement apart from its siblings.
-Shortening a clinical sentence can change its meaning, so short labels are reviewed
-like everything else.
+Shortening a clinical sentence can change its meaning, so a short label goes through
+the same automated checks and the same approval as everything else (see "How the pool
+grows" for what that approval covers).
 
 #### The concepts — the vocabulary
 
@@ -277,7 +278,7 @@ Work is registered as **cards** on the organisation's GitHub project
 `planning-graph.med` (Todo, In Progress, Done; `docs/adr/0004-planning-board-on-github-projects.md`):
 a card is an issue of this repository on the board, its text the package. A
 session claims the cards it is given by moving them to In Progress, does them,
-and ends with a pull request a person reviews (`Closes #<card>`) and a
+and ends with a pull request that a person approves and merges (`Closes #<card>`) and a
 handover comment on each card; merging moves the card to Done. `AGENTS.md`
 is the short form; the board's own README carries the columns, the card
 template and the initiatives. A card extracts pages of a source (claims
@@ -286,6 +287,16 @@ feature, or changes the documentation or the tooling. The rules an agent follows
 once: read before writing; extract first, link second; search before minting;
 contest, never overwrite; every statement needs provenance; underestimate, never
 upgrade; prefer an explicit gap to an invented answer.
+
+**What a person checks, and what nobody does.** No physician reviews the content of
+graph.med. A change reaches `main`, and the site, only after the automated checks pass
+and a person approves the pull request; that person checks how the change works — the
+checks, the build, the page — not whether a claim, a statement or a label is medically
+right. The checks are mechanical: among them, that every quote stands verbatim on the
+page it cites. That is by design: every statement leads to the claims it rests on, and
+every claim to the passage it quotes and the page of the source it is on, so that a
+reader can check it against the guideline. The review status every entity carries says
+the same: pending, until a clinical review is recorded.
 
 What is not decided yet lives in `docs/open-questions.md`, with the options and the
 current leaning, so that nobody re-derives it. What was decided, and why, lives in
