@@ -256,7 +256,7 @@ button.copy:hover, button.copy:focus-visible { color: var(--fg); border-color: v
   .peek-bar.dir-für { --band: var(--dir-for); } .peek-bar.dir-gegen { --band: var(--dir-against); }
   .peek-bar.dir-abwägen { --band: var(--dir-weigh); } .peek-bar.dir-Lücke { --band: var(--dir-gap); }
   .peek { flex: 1 1 auto; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: .7rem; padding: .4rem .6rem .4rem 1rem; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
-  .peek::after { content: "▴"; flex: none; margin-left: auto; color: var(--mute); font-size: 1.1rem; }   /* it rises */
+  .peek::after { content: "▴"; flex: none; margin-left: auto; color: var(--mute); font-size: 1.6rem; line-height: 1; }   /* it rises */
   .sheet.raised .peek::after { content: none; }
   .sheet.raised .peek { min-height: 48px; }
   .sheet.raised .peek-text { display: none; }   /* raised, the card below says it: the title stands once … */

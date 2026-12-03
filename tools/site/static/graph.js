@@ -430,7 +430,7 @@
     });
   }
 
-  /* fit what is open into the part of the canvas nothing covers. That part is the free row of the
+  /* fit what is open into the part of the canvas nothing covers and the reader sees. That part is the free row of the
      wrapper's grid (site.css, .graph-wrap): the controls make the row above it as tall as they are,
      the legend the row below, as tall as it is collapsed or expanded — so the free row is
      read once here instead of adding up the controls' height and the legend's with a constant each.
@@ -443,8 +443,11 @@
     framed = eles;
     var bb = eles.boundingBox({ includeLabels: true, includeEdges: false }), w = cy.width(), h = cy.height();
     if (!bb.w || !bb.h) return;
-    var g = canvas.getBoundingClientRect(), f = free.getBoundingClientRect();
-    var top = Math.max(0, f.top - g.top), bottom = Math.max(0, g.bottom - f.bottom);
+    /* the part the reader sees (sight): the free row, cut to the window and, on a phone, to what lies above the strip.
+       A canvas that runs past the window's bottom — a phone's vh measures the screen without the browser's bars — or
+       under the strip would otherwise centre what is framed where it cannot be seen */
+    var V = sight(), top = Math.max(0, V.y1), bottom = Math.max(0, h - V.y2);
+    if (h - top - bottom < 2 * padding + 40) { var g = canvas.getBoundingClientRect(), f = free.getBoundingClientRect(); top = Math.max(0, f.top - g.top); bottom = Math.max(0, g.bottom - f.bottom); }   /* too little in sight to frame: the free row, as it is */
     var zoom = Math.max(cy.minZoom(), Math.min((w - 2 * padding) / bb.w, (h - top - bottom - 2 * padding) / bb.h, cy.maxZoom()));
     /* centred in the free row; what is still too large at the smallest zoom starts at the row's top left instead,
        so that it runs out below and to the right rather than under the controls above */
