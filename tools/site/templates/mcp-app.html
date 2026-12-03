@@ -43,8 +43,8 @@ h1 .chip { font-size: .85em; }
 .judgement.dir-für { background: var(--dir-for); } .judgement.dir-gegen { background: var(--dir-against); }
 .judgement.dir-abwägen { background: var(--dir-weigh); }
 p.wording { margin: 0; padding: .5rem .7rem; background: var(--surface); border-radius: 6px; }
-dl.slots { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: 0; }
-dl.slots dt { color: var(--mute); } dl.slots dd { margin: 0; }
+dl.slots { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .2rem .8rem; margin: 0; }
+dl.slots dt { color: var(--mute); } dl.slots dd { margin: 0; overflow-wrap: break-word; }
 ul.cites { margin: 0; padding-left: 1.1rem; }
 .error { color: var(--contested); }
 .busy { opacity: .55; pointer-events: none; }
