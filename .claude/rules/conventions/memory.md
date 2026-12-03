@@ -10,7 +10,7 @@ things that were only ever said out loud. One fact per file.
 
 This is not Claude Code's per-machine memory. That lives outside the repository, is
 private to one machine, and nobody reviews it. **Project memory is checked in**, so it is
-versioned, it survives the sandbox, every contributor and every agent sees the same
+versioned, it survives the environment, every contributor and every agent sees the same
 facts, and a memory only becomes part of the project when a human approves the pull
 request that adds it — as with every other change. A claim recorded here has been read by
 someone.
@@ -26,12 +26,12 @@ pre-emptively.
 | Memory | The fact |
 |---|---|
 | `environment/security-enforced-outside-model.md` | Guarantees are enforced outside the model, never by the agent obeying a rule file. |
-| `environment/credential-handling.md` | The agent holds no credential; the host authenticates on its behalf. Never substitute one. |
+| `environment/credential-handling.md` | The agent never handles a credential: in `sbx` the host authenticates on its behalf, in the hosted container the environment holds and refreshes the App's token. Never substitute, print or store one. |
 | `environment/main-branch-protection.md` | The default branch takes changes only through an approved pull request. |
 | `conventions/editing-your-own-instructions.md` | Editing the files that instruct you is allowed; saying so in the PR is the obligation. |
 | `environment/commit-author-is-not-evidence.md` | A commit's author line is display only, not evidence about the setup. |
 | `environment/push-failure-triage.md` | Which failures are host-side, which are the design working, and why commits are usually safe. |
-| `environment/screenshot-skill-needs-sbx-docker.md` | The `screenshot` skill needs the `sbx` sandbox's own Docker daemon; a session on a different harness has none, and starting one is refused — report it, do not work around it. |
+| `environment/screenshot-browser-by-environment.md` | The `screenshot` skill and the view check render in the `sbx` sandbox's Docker container, or with the hosted container's own Chromium (`--browser auto`); a session with neither reports it and installs no browser. |
 | `environment/github-app-permissions.md` | The App holds organisation Projects and repository Issues, read and write; a 403 "Resource not accessible by integration" names the missing permission in `X-Accepted-Github-Permissions` — set on the App, accepted on the installation, token minted after. |
 | `design/sources-referenced-never-rehosted.md` | Sources are never committed or rehosted; the graph links to public URLs, and agents download sources per session. |
 | `design/quote-gate-follows-the-site.md` | The MCP server gates nothing the site shows openly: `get_provenance` returns each claim's sentence whole with page and link, anchor quotes capped at 100 characters; every other tool cites by URL and page (2026-09-28, #290). |

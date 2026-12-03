@@ -46,14 +46,25 @@ not look for another route.
 
 ## Credentials
 
-You do not hold a GitHub credential. Authentication happens outside the sandbox: you make
-ordinary git and `gh` calls, and the host authenticates them on your behalf. Any
-token-shaped value in your environment is a placeholder.
+How a request reaches GitHub as the bot depends on the environment
+(`sandbox-environment.md` says how to tell them apart); the identity is the same App
+in both.
 
-- Do not print, log, copy or attempt to resolve it. Nothing useful is reachable from here.
+- **In `sbx` you hold no GitHub credential.** Authentication happens outside the
+  sandbox: you make ordinary git and `gh` calls, and the host authenticates them on
+  your behalf. Any token-shaped value in your environment is a placeholder.
+  `gh auth status` reporting "not logged in" is expected and does not mean pushes
+  will fail — the CLI's auth state is unrelated to how requests are authenticated.
+- **In the hosted container the environment holds a short-lived installation token**
+  of the same App, refreshed by itself, which git and `gh` pick up
+  (`container-environment.md`). It is not yours to handle: do not run
+  `gh auth status`, which prints most of it.
+
+In both:
+
+- Do not print, log, copy or attempt to resolve a token.
 - **Never put a token in a remote URL.** Git persists it into `.git/config` in plaintext,
-  and that file is inside the mounted workspace.
+  and that file is inside the workspace.
+- Do not create or store another token or an SSH key.
 - A `401` means a host-side problem. Report it; do not work around it by asking for a
   token, substituting one, or writing one into a shell environment file.
-- `gh auth status` reporting "not logged in" is expected and does not mean pushes will
-  fail — the CLI's auth state is unrelated to how requests are authenticated.
