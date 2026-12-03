@@ -63,8 +63,28 @@ $defs:
     description: The four-word direction of a recommendation, the build's tokens in the page's language (docs/publication.md §3); null where it has none.
     enum: [für, gegen, abwägen, Lücke, null]
   review:
-    description: The build's one token until an attestation is read (docs/publication.md §3, zone 8).
-    const: pending
+    description: >-
+      An entity's review status as the build derives it from the attestations that cover it (docs/publication.md §3,
+      zone 8; graph-representation.md §8): pending where none does; otherwise the claims that still hold, in the order
+      expert_reviewed, validated, disputed, joined by ", "; stale where every one that covers it is stale.
+    type: string
+    pattern: '^(pending|stale|(expert_reviewed|validated|disputed)(, (expert_reviewed|validated|disputed))*)$'
+  attestation_row:
+    description: An attestation that covers a statement, as the card reads it (docs/publication.md §3, zone 8).
+    type: object
+    required: [id, claim, by, by_label, by_lang, date, scope, subject, stale]
+    additionalProperties: false
+    properties:
+      id:       {$ref: '#/$defs/entity_ref'}
+      claim:    {enum: [expert_reviewed, validated, disputed]}
+      by:       {$ref: '#/$defs/entity_ref'}
+      by_label: {$ref: '#/$defs/text'}
+      by_lang:  {$ref: '#/$defs/lang'}
+      date:     {type: string, format: date}
+      scope:    {type: string}
+      subject:  {$ref: '#/$defs/entity_ref'}
+      section:  {$ref: '#/$defs/text'}
+      stale:    {type: boolean}
   named:
     description: An entity as a card names it — its id, its label (a short label where it has one) and that label's language; an id outside the pool is its own label, without a language.
     allOf: [{$ref: '#/$defs/naming'}]
@@ -349,6 +369,11 @@ $defs:
         additionalProperties: false
         properties:
           review: {$ref: '#/$defs/review'}
+          attestations:
+            description: Every attestation that covers the statement, present only where any does.
+            type: array
+            minItems: 1
+            items: {$ref: '#/$defs/attestation_row'}
           sources:
             type: array
             items:

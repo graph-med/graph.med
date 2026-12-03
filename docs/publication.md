@@ -1036,7 +1036,7 @@ glyph. Timing
      `disputed`, the section where it covers one, the role that gave it (an agent's label, never a
      person's name) and its date —, one whose subject changed since marked `veraltet, seither geändert`.
      No colour, no badge, no mark in the graph, no form. The card's JSON carries the token as
-     `beleg.review` and, where any covers it, the attestations as `beleg.attestations`. Where a recommendation
+     `citation.review` and, where any covers it, the attestations as `citation.attestations`. Where a recommendation
      comes from is as much part of the answer as whom it is for.
   9. **More.** A `<details>`, closed: the related statements over
      `specializes`, `complements`, `conflicts` and the steps over `follows`,
