@@ -5,8 +5,8 @@ the repository root describes the *project*, `docs/` holds its *design*
 documentation, and everything here describes *how work is done* and by whom.
 
 These files are read by the agent, not enforced by it. The constraints they describe —
-branch protection, the sandbox's egress policy — are enforced by GitHub and by the
-sandbox host. A rule file that drifts from what those systems actually
+branch protection, the environment's egress policy — are enforced by GitHub and by the
+environment's host. A rule file that drifts from what those systems actually
 do is worse than none, because it gets trusted.
 
 ## Layout
@@ -37,6 +37,7 @@ it loads always or conditionally is decided by one frontmatter key:
 | Rule | `paths:` |
 |---|---|
 | `environment/sandbox-environment.md` | — always |
+| `environment/container-environment.md` | — always |
 | `environment/git-identity.md` | — always |
 | `conventions/contribution-workflow.md` | — always |
 | `conventions/documentation.md` | `**/*.md` |
@@ -67,13 +68,16 @@ Being checked in is the point. Claude Code also keeps a per-machine memory outsi
 repository, but nobody reviews that and it does not travel. A fact here is versioned,
 shared, and approved by a human before it counts — because every pull request is.
 
-## The sandbox
+## The environments
 
-Everything here is written for an agent running inside a Docker Sandbox (`sbx`): only
-this repository is mounted, egress is deny-by-default, and nothing outside the
-workspace survives the sandbox. `rules/environment/sandbox-environment.md` is the full
-account; `README.md` at the root covers the same environment from the contributor's
-side.
+Everything here is written for an agent running in one of two environments: a Docker
+Sandbox (`sbx`) — only this repository is mounted, egress is deny-by-default, nothing
+outside the workspace survives the sandbox, and a Docker daemon runs inside —, or a
+hosted container — a hardened container on a server, without Docker but with its own
+Chromium, persistent workspace and home volumes, and an egress proxy.
+`rules/environment/sandbox-environment.md` and `rules/environment/container-environment.md`
+are the full account, the first also saying how to tell them apart; `README.md` at the
+root covers the same environments from the contributor's side.
 
 ## Changing anything in here
 

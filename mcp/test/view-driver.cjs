@@ -1,22 +1,27 @@
-/* The view check's driver (card #278), inside zenika/alpine-chrome:with-puppeteer (test/view.js copies it
-   in with the host bundle and the page). The host page and the view are served by request interception at
+/* The view check's driver (card #278), run by test/view.js in one of two places, as tools/screenshot.js is:
+   inside zenika/alpine-chrome:with-puppeteer, which view.js copies it into with the host bundle and the page
+   (the sbx sandbox's Docker daemon), or beside the environment's own Chromium through this package's
+   puppeteer-core (a hosted container without Docker). The spec says which: `dir`, `shots`, `puppeteer`,
+   `executable` and `args` default to the container's. The host page and the view are served by request interception at
    two origins, the view with the restrictive CSP a host applies when a resource declares none (MCP Apps
    2026-01-26, "Host Behavior"), in an iframe sandboxed to scripts. Each run (a graph, a size, the device's
    and the host's theme, a grouping) walks what a person does: the grouping's root, the first answer,
    "more" where it is offered, a recommendation (down the first answers until one is listed), back into the
    tree, back, the ask button, fullscreen; then ping and the teardown. Controls
    are found by their `data-act`, never by words. It writes one JSON report to stdout and a PNG per step
-   under /tmp/shots. */
-const puppeteer = require('/usr/src/app/node_modules/puppeteer');
+   under spec.shots. */
 const fs = require('fs');
 const spec = JSON.parse(process.argv[2]);
+const puppeteer = require(spec.puppeteer || '/usr/src/app/node_modules/puppeteer');
+const DIR = spec.dir || '/check';   // the host bundle and the page
+const SHOTS = spec.shots || '/tmp/shots';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const HOST = 'http://host.test/';
 const VIEW = 'http://view.test/mcp-app.html';
 const CSP = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'";
 const files = {
-  [HOST]: { body: `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:8px;background:#ddd}iframe{display:block;width:100%;border:0;background:#fff;height:200px}</style></head><body><iframe id="view" sandbox="allow-scripts"></iframe><script>${fs.readFileSync('/check/host.js', 'utf8')}</script></body></html>`, type: 'text/html' },
-  [VIEW]: { body: fs.readFileSync('/check/mcp-app.html', 'utf8'), type: 'text/html', csp: CSP },
+  [HOST]: { body: `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:8px;background:#ddd}iframe{display:block;width:100%;border:0;background:#fff;height:200px}</style></head><body><iframe id="view" sandbox="allow-scripts"></iframe><script>${fs.readFileSync(`${DIR}/host.js`, 'utf8')}</script></body></html>`, type: 'text/html' },
+  [VIEW]: { body: fs.readFileSync(`${DIR}/mcp-app.html`, 'utf8'), type: 'text/html', csp: CSP },
 };
 
 let rpc = 0;
@@ -86,7 +91,7 @@ async function walk(browser, { graph, grouping, node, size: [width, height], dev
     if (state.error) run.failures.push(`${name}: the view shows an error: ${state.error}`);
     if (state.overflow) run.failures.push(`${name}: wider than the view's frame`);
     if (expect && !expect(state)) run.failures.push(`${name}: not what the step leads to (${JSON.stringify(state)})`);
-    await page.screenshot({ path: `/tmp/shots/${shot}-${run.steps.length}-${name}.png`, fullPage: true });
+    await page.screenshot({ path: `${SHOTS}/${shot}-${run.steps.length}-${name}.png`, fullPage: true });
     return state;
   }
   // A click that calls a tool: done once the call is answered and drawn.
@@ -136,7 +141,7 @@ async function walk(browser, { graph, grouping, node, size: [width, height], dev
 }
 
 (async () => {
-  const browser = await puppeteer.launch({ protocolTimeout: 60000, executablePath: '/usr/bin/chromium-browser', args: ['--no-sandbox', '--disable-gpu', '--hide-scrollbars'] });
+  const browser = await puppeteer.launch({ protocolTimeout: 60000, executablePath: spec.executable || '/usr/bin/chromium-browser', args: spec.args || ['--no-sandbox', '--disable-gpu', '--hide-scrollbars'] });
   const runs = [];
   let n = 0;
   for (const r of spec.runs) runs.push(await walk(browser, r, `${++n}`));

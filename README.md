@@ -331,9 +331,22 @@ current leaning, so that nobody re-derives it. What was decided, and why, lives 
 | **direction** | für / gegen / abwägen / Lücke, derived from the claims |
 | **card**, **initiative** | one session's registered unit of work — an issue on the board, its text the package; the scope a set of cards serves (the board's `Initiative` field) |
 
-## Development environment (sbx)
+## Development environment
 
-Work on this repository happens inside a **Docker Sandbox (`sbx`)** — a microVM
+Work on this repository happens in one of two environments, and its tools take
+either:
+
+- a **Docker Sandbox (`sbx`)** — a microVM started on a contributor's machine
+  (below);
+- a **hosted container** — a hardened container on a server, without Docker
+  ("The hosted container", after it).
+
+Tell them apart by Docker: `docker info` answers in `sbx` and fails in the hosted
+container. The agent-facing account of both is in `.claude/rules/environment/`.
+
+### The Docker Sandbox (sbx)
+
+`sbx` is a microVM
 with its own kernel and its own network namespace, started and managed from the
 host by the `sbx` CLI. Both human and agent contributions are made from one.
 
@@ -371,6 +384,30 @@ What that means in practice for a contributor:
   same checkout. The convention for what parallel sessions owe each other is
   `docs/adr/0002-parallel-sessions-in-git-worktrees.md` and the
   `process-work-package` skill.
+
+### The hosted container
+
+A hardened container on a server, its image maintained and rebuilt by the
+maintainer. An agent works in it as the same GitHub App bot as in `sbx`.
+
+- **The workspace and the home directory persist**; the rest of the system is
+  read-only, and there is no root or `sudo`. Packages installed with `uv`, `npm`
+  or `cargo` land in the home directory and persist, but a tool the project needs
+  still belongs in a manifest in the repository. A system package is added to the
+  image by the maintainer.
+- **Outbound network goes through a proxy with a fixed allowlist.** A blocked
+  domain answers HTTP 403 or fails to connect; the maintainer widens the list.
+  Internet names do not resolve inside the container; the proxy resolves them.
+- **There is no Docker, but Chromium is installed** (`$CHROME_BIN`, started with
+  `$CHROMIUM_FLAGS`). The site's screenshots (`tools/screenshot.py`) and the MCP
+  view check (`npm --prefix mcp run check:view`) use it when no Docker daemon
+  answers, through `mcp/`'s pinned `puppeteer-core` (`npm --prefix mcp ci` once);
+  `tools/screenshot-fonts.conf` gives the page's generic fonts real faces there.
+- **Nothing in it is reachable from outside**: a server started inside is reached
+  on `localhost` alone.
+- **Git and `gh` are authenticated as the bot** by a short-lived token of the App
+  that the environment refreshes; the git identity is preset.
+- **Parallel sessions** run in git worktrees, as in `sbx`.
 
 Agent-specific rules — bot identity, credentials, what an agent may and may not
 do — are in [`.claude/`](.claude/README.md); [`CLAUDE.md`](CLAUDE.md) describes the
@@ -423,10 +460,11 @@ Two facts about the workflow that contributors should know:
   `permissions: contents: read` in the file — so a run can check the repository but
   never write to it, approve anything, or trigger further runs.
 
-Running the quote check inside the sandbox needs each source's domain on the egress
-allowlist (`sbx policy allow network register.awmf.org` for the first source). The
-download is cached under `~/.cache/graph.med/sources/` by content hash and is
-ephemeral, like everything outside the repository.
+Running the quote check needs each source's domain on the egress allowlist — in
+`sbx` with `sbx policy allow network register.awmf.org` for the first source, in the
+hosted container by asking the maintainer. The download is cached under
+`~/.cache/graph.med/sources/` by content hash: ephemeral in `sbx`, like everything
+outside the repository; kept in the hosted container's home directory.
 
 ## Build
 

@@ -16,7 +16,8 @@ the feasibility test of a grouping axis (`tools/axes.py`, see "Checks"), the rea
 pool's files (`tools/bundle.py`, see "Checks"), the generator of their bodies and index
 files (`tools/generate.py`, see "Checks"), the installer of the OKF tool
 (`tools/install-okf.sh`, its version pinned in `tools/okf-version`), the
-screenshot runner (`tools/screenshot.py` with its driver `tools/screenshot.js`, see
+screenshot runner (`tools/screenshot.py` with its driver `tools/screenshot.js` and the
+local browser's fonts `tools/screenshot-fonts.conf`, see
 "Build") and the Pages workflow (`.github/workflows/pages.yml`), the MCP deploy workflow
 (`.github/workflows/mcp.yml`, see "Build"), the work-board tool
 (`tools/board.py`, see "Work"), the read-only MCP server with its Worker entry point
@@ -105,14 +106,16 @@ Where `index.json` lists the inline view's page
 and the same results without the page.
 
 The inline view (`docs/publication.md` §8, "Layer 2") has a check of its own. It
-drives the built page in the `screenshot` skill's Chromium container under a
+drives the built page in the `screenshot` skill's Chromium under a
 stand-in MCP Apps host (the standard's `AppBridge`), over the server in-process. For
 every graph, at a desktop and a phone width, it walks root, answer, "more" where it is
 offered, recommendation, back into the tree and back. It also runs under a dark host, in a second grouping, and at a node with more than a page.
 It fails on page errors, messages outside the standard, overflow, a host theme not
 followed, "Im Baum zeigen" leaving the grouping walked, and an unanswered ping or
 teardown, and writes a PNG per step under `/tmp/graph.med/screenshots/<branch>/view/`.
-It needs the sandbox's Docker daemon, so it runs locally, not in CI:
+It needs a browser — the `sbx` sandbox's Docker container, or the hosted container's
+own Chromium through `mcp/`'s pinned `puppeteer-core` (`--browser auto|docker|local`, as
+the screenshot runner) — so it runs locally, not in CI:
 
 ```bash
 uv run tools/build.py --origin http://localhost:8272 && npm --prefix mcp run check:view -- --site ../site
@@ -161,10 +164,12 @@ uv run tools/build.py --base /preview/pr12/ --preview 12   # as the preview of p
 ```
 
 Open `site/index.html` in a browser to see a change. Templates and the client script
-live in `tools/site/`, the page chrome's words in `tools/site/words/` (not published). Inside the sandbox, where there is no browser,
+live in `tools/site/`, the page chrome's words in `tools/site/words/` (not published). In either environment
 `uv run tools/screenshot.py <path>` renders a page — a view id, an entity page
 such as `statements/<id>`, or `/` for the index; `--full` for the whole scrolled
-page — in a Chromium container on the sandbox's Docker daemon, writes a PNG under
+page — in Chromium: a container on the `sbx` sandbox's Docker daemon, or the hosted
+container's own browser where no daemon answers (`tools/screenshot-fonts.conf` gives
+its fonts real faces), writes a PNG under
 `/tmp/graph.med/screenshots/` and reports what overlaps on a page with a graph (a
 view, the index), and on every page whether it overflows horizontally (the `screenshot` skill
 describes the actions it can take first). Deployment to
@@ -184,16 +189,21 @@ runs it locally (`wrangler dev`; `-- --var LAYER0_BASE:<url>` points it at a pre
 or a local build). It is deployed with `npm --prefix mcp run deploy` (`wrangler
 deploy`), only by `.github/workflows/mcp.yml`, after each successful Pages deploy from
 `main` and by hand, which first runs its check against the live site, with the repository secrets
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` — never from the sandbox, which
-holds neither.
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` — never from a session's
+environment, which holds neither.
 
 ## Where this runs
 
-Inside a Docker Sandbox (`sbx`): only this repository is mounted, outbound network is
-deny-by-default, and nothing outside the workspace persists. The agent-facing detail
-is in `.claude/rules/environment/sandbox-environment.md`; the contributor-facing half
-— the `sbx` commands themselves — is in `README.md`. Both describe one environment, so
-a change to it has to reach both.
+In one of two environments, and the tools take either: a Docker Sandbox (`sbx`) —
+only this repository is mounted, outbound network is deny-by-default, nothing outside
+the workspace persists, and a Docker daemon runs inside —, or a hosted container — a
+hardened container on a server without Docker, with its own Chromium, persistent
+workspace and home volumes, an egress proxy with a fixed allowlist, and a refreshed
+App token. The agent-facing detail is in `.claude/rules/environment/` —
+`sandbox-environment.md` (`sbx`, and how to tell the two apart) and
+`container-environment.md`; the contributor-facing half is `README.md`,
+"Development environment". Each pair describes one environment, so a change to it has
+to reach both.
 
 ## How the documentation is organised
 
@@ -256,7 +266,8 @@ each piece loads when it is relevant rather than all of it, always:
 ├── settings.json                project settings: plugins enabled for every session here
 ├── rules/
 │   ├── environment/             the world you run in
-│   │   ├── sandbox-environment.md   mounts, egress, persistence, shell mechanics
+│   │   ├── sandbox-environment.md   sbx: mounts, egress, persistence, shell mechanics; which environment
+│   │   ├── container-environment.md the hosted container: no Docker, its Chromium, volumes, proxy, token
 │   │   └── git-identity.md          the bot identity; why you hold no real token
 │   └── conventions/             how work is done here
 │       ├── contribution-workflow.md what you may and may not do; branch → PR → stop

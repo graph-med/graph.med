@@ -22,8 +22,9 @@ where work is registered (the `project-board` skill; ADR-0004).
 
 A card is an issue of this repository on the board; its column is the project's
 single-select field `Status` (Todo, In Progress, Done; names match case-insensitively).
-Every call goes through `gh api`, which the sandbox host authenticates as the GitHub App
-(`.claude/rules/environment/git-identity.md`); nothing here holds or reads a credential.
+Every call goes through `gh api`, authenticated as the GitHub App by the environment — the sbx
+sandbox's host, or the hosted container's refreshed token (`.claude/rules/environment/git-identity.md`);
+nothing here holds or reads a credential.
 The board is found by title (`--project`, default below) in the organisation that owns
 `origin`. A card is named by its issue or pull request number; a draft card, which has
 no number, by its exact title. The agent manages the board (ADR-0005): it keeps it in

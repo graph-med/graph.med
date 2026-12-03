@@ -4,7 +4,19 @@ description: Where the agent is running — sandbox mounts, egress, persistence,
 
 # The sandbox you run in
 
-You are running inside a Docker Sandbox (`sbx`) — a microVM with its own kernel, its
+This repository is worked in one of **two environments**, and the tools take either:
+
+- a **Docker Sandbox (`sbx`)** — this file;
+- a **hosted container** — a hardened container on a server, without Docker —
+  `container-environment.md` beside this file.
+
+Tell them apart before relying on either: `docker info` answers in `sbx`, and
+`/etc/sandbox-persistent.sh` exists there; the hosted container has no Docker daemon
+and sets `$CHROMIUM_FLAGS`. What differs — Docker, the browser, what persists, how
+egress is widened, how GitHub is authenticated — is in the two files; everything else
+the repository says about the sandbox holds in both.
+
+In `sbx` you are running inside a microVM with its own kernel, its
 own network namespace, and a host-side proxy for all outbound traffic. These are
 properties of the host, not rules you comply with: ignoring them produces failures,
 not violations.
@@ -34,7 +46,8 @@ Consequences of the above that come up when actually running something:
 - **A Docker daemon runs inside the sandbox**, not on the host: `docker` works,
   image pulls from Docker Hub pass the proxy, and images vanish with the sandbox
   like installed packages. There is no browser and none can be downloaded; a page
-  is rendered in a Chromium container instead (the `screenshot` skill).
+  is rendered in a Chromium container instead (the `screenshot` skill, whose tools
+  choose the container here by themselves).
 - **Services you start are not reachable from the host** until the user publishes the
   port from the host side. Bind to `0.0.0.0` or `::`, never `127.0.0.1`, or
   publishing cannot reach them.

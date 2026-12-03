@@ -11,7 +11,7 @@ what it owes the reader:
 
 | Level | Answers | If it is wrong |
 |---|---|---|
-| **Environment** | what is true of the sandbox, the host, and GitHub | commands fail, and you debug the wrong thing |
+| **Environment** | what is true of the sandbox or the hosted container, the host, and GitHub | commands fail, and you debug the wrong thing |
 | **Conventions** | how work is done in this repository | work is rejected, or the repository drifts |
 | **Design** | what is being built, and how we intend to get there | the wrong thing gets built, correctly |
 
@@ -41,9 +41,11 @@ What each level owes the reader:
 - **Design describes intent.** Describing what is not yet built is its purpose — and
   for exactly that reason a design document states its status at the top, so it can
   never be mistaken for a description of current behaviour.
-- **The sandbox is described where the Environment level owns it** — `README.md` for
-  contributors, `.claude/rules/environment/sandbox-environment.md` for agents. When
-  the sandbox's behaviour changes, update both. Other documents do not restate the
+- **The environments are described where the Environment level owns them** —
+  `README.md` ("Development environment") for contributors,
+  `.claude/rules/environment/sandbox-environment.md` (`sbx`) and
+  `container-environment.md` (the hosted container) for agents. When an
+  environment's behaviour changes, update both of its descriptions. Other documents do not restate the
   environment; they cross-reference it, and name an environment fact only where it
   bounds what the document itself is saying.
 - **Say where a thing is described, once.** Each fact has one home. Cross-reference

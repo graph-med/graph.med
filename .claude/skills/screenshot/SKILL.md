@@ -1,6 +1,6 @@
 ---
 name: screenshot
-description: Capture any page of the built site (a view, an entity page, the index) in a real browser — Chromium in a container on the sandbox's own Docker daemon — before proposing a build change, or when the maintainer asks to see the page. Runs tools/screenshot.py; installs nothing in the sandbox.
+description: Capture any page of the built site (a view, an entity page, the index) in a real browser — Chromium in a container on the sbx sandbox's own Docker daemon, or the hosted container's own Chromium — before proposing a build change, or when the maintainer asks to see the page. Runs tools/screenshot.py; installs nothing outside the repository's manifests.
 ---
 
 # Screenshot the site
@@ -10,23 +10,35 @@ library in the browser, and a headless run in Node cannot see overlapping
 labels, a box drawn too narrow, or a control that runs into another on a phone.
 Look at the page before proposing it.
 
-## Why it works, and what does not persist
+## Where the browser runs
 
-The sandbox has no browser and cannot download one: the Playwright and Chrome
-download hosts are blocked by the network policy, and `apt` is not the answer
-either (a package needed by the project belongs in a manifest, not in a shell
-history). What the sandbox *does* have is a **Docker daemon of its own**, and
-image pulls from Docker Hub pass the proxy. So the page is rendered by Chromium
-inside a container from an image that bundles Node and Puppeteer
-(`zenika/alpine-chrome:with-puppeteer`, about a gigabyte), driven by a script
-that waits for the layout to settle and runs the actions you ask for.
+The page is rendered by Chromium, driven by `tools/screenshot.js` so the layout
+can settle before the capture. Where Chromium runs depends on the environment
+(`.claude/rules/environment/`); `--browser auto`, the default, picks it:
 
-The daemon lives **inside the sandbox**, so the image is pulled again in every
-new sandbox — once, on the first run, taking a minute or two — and nothing
-needs to be installed in the sandbox itself. The recipe is entirely in the
-repository: `tools/screenshot.py` (the runner) and `tools/screenshot.js` (the
-driver that runs inside the container). If `docker` is missing, the runner says
-so and stops; report that rather than looking for another browser.
+- **In the `sbx` sandbox** there is no browser and none can be downloaded: the
+  Playwright and Chrome download hosts are blocked, and `apt` is not the answer
+  either. What the sandbox *does* have is a **Docker daemon of its own**, whose
+  image pulls from Docker Hub pass the proxy. So the page is rendered inside a
+  container from an image that bundles Node and Puppeteer
+  (`zenika/alpine-chrome:with-puppeteer`, about a gigabyte). The daemon lives inside
+  the sandbox, so the image is pulled again in every new sandbox — once, on the
+  first run, taking a minute or two.
+- **In the hosted container** there is no Docker but Chromium is installed
+  (`$CHROME_BIN`, started with `$CHROMIUM_FLAGS`). The runner drives it through
+  `mcp/`'s pinned `puppeteer-core` — run `npm --prefix mcp ci` once — and serves
+  the build on a free port of `localhost` for the run. `tools/screenshot-fonts.conf`
+  gives the page's generic font families real faces there (the system maps them to
+  a monospace one). A glyph no installed face carries — an arrow, a check mark —
+  is drawn as a box: a missing font package, not a page defect; name it rather
+  than chase it.
+
+`--browser docker` or `--browser local` (or `GRAPHMED_BROWSER`) forces one. The
+report is the same either way. The recipe is entirely in the repository:
+`tools/screenshot.py` (the runner), `tools/screenshot.js` (the driver) and the
+fonts file. If neither a Docker daemon nor a local Chromium is available, the
+runner says so and stops; report that rather than looking for another browser
+(memory `environment/screenshot-browser-by-environment.md`).
 
 ## How
 
@@ -51,9 +63,10 @@ for the index; a trailing slash and `index.html` may be left out. `--full`
 captures the whole scrolled page instead of the viewport, so a sheet or an
 entity page longer than the screen is one image without a tall `--size`.
 
-The runner builds the site into a temporary directory with base path `/site/`,
-copies it and the driver into a fresh container, captures, copies the PNG out,
-and removes the container. Actions run in order before the capture and map onto
+The runner builds the site into a temporary directory with base path `/site/`;
+with Docker it copies the site and the driver into a fresh container, captures,
+copies the PNG out and removes the container, and with the local browser it serves
+the site on `localhost` and runs the driver beside it. Actions run in order before the capture and map onto
 the hooks `tools/site/static/graph.js` exposes as `window.graphmed`:
 a view page takes every one. The index draws a graph too
 (`tools/site/static/home.js`) and takes `open=<view id>` (a guideline's box
@@ -99,14 +112,15 @@ the viewport (`overflows horizontally: <w> px wide at <width>`, or
 where the focus is when it is not on the page itself (`focus on <element>
 "<words>"`, and whether it is pressed: what the keys reached), and on a page
 without a graph how tall it is. A key that follows a link leaves the page; the
-run cannot capture what it opens under `file://`, so check a link by its `href`.
+run does not follow it into a capture, so check a link by its `href`.
 
 Output goes under `/tmp/graph.med/screenshots/<branch>/` by default — a neutral
 path, never one derived from a home directory
 (`conventions/no-personal-information.md`) — and the container is named
 `shot-<branch>`, so that sessions running in parallel on the one Docker daemon
 (ADR-0002; the `process-work-package` skill) do not remove each other's container
-or overwrite each other's PNG. The file is named after the page
+or overwrite each other's PNG; a local run takes a free port, so parallel runs do
+not meet there either. The file is named after the page
 (`statements-<id>-phone-full.png`). `--name` and `--out` override both.
 Read the PNG to look at it. To show it to the maintainer, put it on a page they
 can open; it does not belong in the repository.
