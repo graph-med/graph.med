@@ -483,10 +483,14 @@ async function runTarget(target) {
   if (WORKER) C.name += ' through wrangler dev';
   if (light) C.name += ', short walk';
   const client = new Client({ name: 'graph-med-check', version: '0' });
-  await client.connect(new StreamableHTTPClientTransport(new URL(mcp.url)));
   // The retries: through the transport on a site served here (the first
-  // request of the server's reader), and the reader's own on every target.
-  if (target.kind !== 'base') await checkRetryServed(C, client, base);
+  // request of the server's reader: index.json, read for the inline view's
+  // name before the first POST, initialize, is handled), and the reader's own
+  // on every target.
+  const servedFrom = served.length;
+  if (target.kind !== 'base') failOnce.add('index.json');
+  await client.connect(new StreamableHTTPClientTransport(new URL(mcp.url)));
+  if (target.kind !== 'base') await checkRetryServed(C, client, base, servedFrom);
   site.retries = [];
   await checkRetry(C, base);
 
@@ -1273,11 +1277,11 @@ function checkReduced(C, where, r, asked, detail) {
 }
 
 // The retry through the transport: the static server answers the server's
-// first request, for index.json, with a 503; list graphs still answers, from
-// the second — in-process and through the Worker alike.
-async function checkRetryServed(C, client, base) {
-  const from = served.length;
-  failOnce.add('index.json');
+// first request, for index.json, with a 503 (set before the client connects,
+// whose initialize makes the server read the inline view's name from
+// index.json: factory.prepare); the server reads it again, and list graphs
+// answers — in-process and through the Worker alike.
+async function checkRetryServed(C, client, base, from) {
   const r = await client.callTool({ name: 'list_graphs', arguments: {} });
   const asked = served.slice(from).filter((u) => u === base + 'index.json').length;
   C.ok(!r.isError && asked === 2 && !failOnce.size, `retry through the transport: ${r.isError ? r.content[0].text.slice(0, 160) : 'answered'}, index.json asked ${asked} times`);

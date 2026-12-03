@@ -2228,7 +2228,7 @@ def main(argv=None) -> int:
     app_page = env.get_template("mcp-app.html").render(
         ext_apps=module_as_object(SITE_SRC / "static" / "vendor" / EXT_APPS, "ExtApps"),
         site_css=themed_css((SITE_SRC / "static" / "site.css").read_text(encoding="utf-8")),
-        words={**page["widget"], "card": {k: CARD_WORDS[PAGE_LANG][k] for k in WIDGET_CARD_KEYS}}, glyphs=DIRECTION_GLYPH, page_lang=PAGE_LANG,
+        words={**env.globals["page"]["widget"], "card": {k: CARD_WORDS[PAGE_LANG][k] for k in WIDGET_CARD_KEYS}}, glyphs=DIRECTION_GLYPH, page_lang=PAGE_LANG,
         # each source's consensus classes by the names its grading scheme prints (spec §3.1), as the card shows them
         consensus={sid: {k["class"]: k.get("name") or k["class"] for k in sch.get("consensus") or [] if k.get("class")} for sid, sch in pool.schemes.items()})
     (out / "mcp-app.html").write_text(app_page, encoding="utf-8")
