@@ -111,9 +111,9 @@
     if (sheet.classList.contains("peeking") && !sheet.classList.contains("raised")) document.body.style.setProperty("--strip", sheet.offsetHeight + "px");
   }
   if (window.ResizeObserver) new ResizeObserver(strip).observe(sheet);
-  /* the strip's hand (docs/publication.md §3, site.css .peek-bar.hint): until the reader has raised the strip once on
-     this page, each new strip carries a hand that taps it a few times and fades, showing that the strip opens the
-     card. Held in this variable for as long as the page is open, never stored */
+  /* the strip's hint (docs/publication.md §3, site.css .peek-bar.hint): until the reader has raised the strip once on
+     this page, each new strip's ▴ bounces up a few times, showing that the strip opens the card. Held in this
+     variable for as long as the page is open, never stored */
   var raisedOnce = false;
   function fill(html, entry) {
     sheet.innerHTML = html;

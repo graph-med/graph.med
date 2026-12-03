@@ -281,35 +281,21 @@ button.copy:hover, button.copy:focus-visible { color: var(--fg); border-color: v
   .sheet.raised .peek-open { display: none; }
 }
 
-/* the strip's hand (docs/publication.md §3): until the reader has raised a strip on this page, each new strip carries
-   .hint (graph.js, home.js, path.js) and a hand taps it on its ▴, clear of the title, a few times, the ▴ rising with each tap, then
-   fades. It is a drawing, not a glyph, so it needs no font, in the theme's text colour edged in its background; it takes
-   no pointer events and moves nothing else. A reader who asks for reduced motion sees it stand still for as long */
+/* the strip's ▴ shows that it rises (docs/publication.md §3): until the reader has raised a strip on this page, each
+   new strip carries .hint (graph.js, home.js, path.js), and its ▴ bounces up four times in the text colour, then rests
+   there. It moves nothing else. A reader who asks for reduced motion sees it in the text colour, still */
 @media (max-width: 899px) {
-  .peek-bar { --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 36 36'%3E%3Cg fill='%23fff' stroke='%23fff' stroke-width='3.2' stroke-linejoin='round'%3E%3Crect x='12' y='2' width='5.6' height='17' rx='2.8'/%3E%3Crect x='17.2' y='11.5' width='5' height='8' rx='2.5'/%3E%3Crect x='21.4' y='13' width='4.6' height='8' rx='2.3'/%3E%3Crect x='5' y='14.5' width='5' height='10' rx='2.5' transform='rotate%28-35 7.5 19.5%29'/%3E%3Crect x='9' y='14' width='17' height='13' rx='5.5'/%3E%3Crect x='11' y='26' width='13' height='6' rx='1.5'/%3E%3C/g%3E%3Cg fill='%231a1a1a'%3E%3Crect x='12' y='2' width='5.6' height='17' rx='2.8'/%3E%3Crect x='17.2' y='11.5' width='5' height='8' rx='2.5'/%3E%3Crect x='21.4' y='13' width='4.6' height='8' rx='2.3'/%3E%3Crect x='5' y='14.5' width='5' height='10' rx='2.5' transform='rotate%28-35 7.5 19.5%29'/%3E%3Crect x='9' y='14' width='17' height='13' rx='5.5'/%3E%3Crect x='11' y='26' width='13' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"); }   /* the hand in --fg, edged in --bg: two layers, so that it stands apart from the title under it */
-  .peek { position: relative; }
-  .peek-bar.hint .peek::before { content: ""; position: absolute; right: .15rem; top: 50%; width: 2.1rem; height: 2.1rem; z-index: 1; pointer-events: none;
-    background: var(--hand) center / contain no-repeat;
-    opacity: 0; transform: translate(0, -50%); transform-origin: 40% 10%;
-    animation: peek-hand-in .3s ease-out .6s forwards, peek-hand-tap 1.3s ease-in-out .6s 3, peek-hand-out .5s ease-in 4.6s forwards; }
-  .peek-bar.hint .peek::after { animation: peek-rise 1.3s ease-in-out .6s 3; }
-}
-@media (max-width: 899px) and (prefers-color-scheme: dark) {
-  .peek-bar { --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 36 36'%3E%3Cg fill='%23111' stroke='%23111' stroke-width='3.2' stroke-linejoin='round'%3E%3Crect x='12' y='2' width='5.6' height='17' rx='2.8'/%3E%3Crect x='17.2' y='11.5' width='5' height='8' rx='2.5'/%3E%3Crect x='21.4' y='13' width='4.6' height='8' rx='2.3'/%3E%3Crect x='5' y='14.5' width='5' height='10' rx='2.5' transform='rotate%28-35 7.5 19.5%29'/%3E%3Crect x='9' y='14' width='17' height='13' rx='5.5'/%3E%3Crect x='11' y='26' width='13' height='6' rx='1.5'/%3E%3C/g%3E%3Cg fill='%23eee'%3E%3Crect x='12' y='2' width='5.6' height='17' rx='2.8'/%3E%3Crect x='17.2' y='11.5' width='5' height='8' rx='2.5'/%3E%3Crect x='21.4' y='13' width='4.6' height='8' rx='2.3'/%3E%3Crect x='5' y='14.5' width='5' height='10' rx='2.5' transform='rotate%28-35 7.5 19.5%29'/%3E%3Crect x='9' y='14' width='17' height='13' rx='5.5'/%3E%3Crect x='11' y='26' width='13' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"); }   /* the same in the dark theme's colours */
+  .peek-bar.hint .peek::after { color: var(--fg); animation: peek-rise 1.1s ease-in-out .5s 4; }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) {
-  .peek-bar.hint .peek::before { animation: peek-hand-in .01s linear .6s forwards, peek-hand-out .01s linear 5s forwards; }
   .peek-bar.hint .peek::after { animation: none; }
 }
-@keyframes peek-hand-in { to { opacity: 1; } }
-@keyframes peek-hand-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes peek-hand-tap {
-  0%, 100% { transform: translate(-.2rem, -30%); }
-  40% { transform: translate(0, -50%) scale(1); }
-  52% { transform: translate(0, -50%) scale(.86); }
-  66% { transform: translate(0, -50%) scale(1); }
+@keyframes peek-rise {
+  0%, 50%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-.55rem); }
+  35% { transform: translateY(0); }
+  42% { transform: translateY(-.18rem); }
 }
-@keyframes peek-rise { 0%, 44%, 100% { transform: none; } 58% { transform: translateY(-.25rem); color: var(--fg); } }
 
 /* the path view (docs/publication.md §3 "The path view"): a view page's graph and sheet for one chain. Over the graph,
    at the top left, the way back to the view's tree; in the header, the view's id links its page. The sheet's home
