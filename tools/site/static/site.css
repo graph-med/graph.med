@@ -282,13 +282,13 @@ button.copy:hover, button.copy:focus-visible { color: var(--fg); border-color: v
 }
 
 /* the strip's hand (docs/publication.md §3): until the reader has raised a strip on this page, each new strip carries
-   .hint (graph.js, home.js, path.js) and a hand taps it, left of the ▴ and inside the strip, a few times, the ▴ rising with each tap, then
+   .hint (graph.js, home.js, path.js) and a hand taps it on its ▴, clear of the title, a few times, the ▴ rising with each tap, then
    fades. It is a drawing, not a glyph, so it needs no font, in the theme's text colour edged in its background; it takes
    no pointer events and moves nothing else. A reader who asks for reduced motion sees it stand still for as long */
 @media (max-width: 899px) {
   .peek-bar { --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 36 36'%3E%3Cg fill='%23fff' stroke='%23fff' stroke-width='3.2' stroke-linejoin='round'%3E%3Crect x='12' y='2' width='5.6' height='17' rx='2.8'/%3E%3Crect x='17.2' y='11.5' width='5' height='8' rx='2.5'/%3E%3Crect x='21.4' y='13' width='4.6' height='8' rx='2.3'/%3E%3Crect x='5' y='14.5' width='5' height='10' rx='2.5' transform='rotate%28-35 7.5 19.5%29'/%3E%3Crect x='9' y='14' width='17' height='13' rx='5.5'/%3E%3Crect x='11' y='26' width='13' height='6' rx='1.5'/%3E%3C/g%3E%3Cg fill='%231a1a1a'%3E%3Crect x='12' y='2' width='5.6' height='17' rx='2.8'/%3E%3Crect x='17.2' y='11.5' width='5' height='8' rx='2.5'/%3E%3Crect x='21.4' y='13' width='4.6' height='8' rx='2.3'/%3E%3Crect x='5' y='14.5' width='5' height='10' rx='2.5' transform='rotate%28-35 7.5 19.5%29'/%3E%3Crect x='9' y='14' width='17' height='13' rx='5.5'/%3E%3Crect x='11' y='26' width='13' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"); }   /* the hand in --fg, edged in --bg: two layers, so that it stands apart from the title under it */
   .peek { position: relative; }
-  .peek-bar.hint .peek::before { content: ""; position: absolute; right: 2rem; top: 50%; width: 2.3rem; height: 2.3rem; z-index: 1; pointer-events: none;
+  .peek-bar.hint .peek::before { content: ""; position: absolute; right: .15rem; top: 50%; width: 2.1rem; height: 2.1rem; z-index: 1; pointer-events: none;
     background: var(--hand) center / contain no-repeat;
     opacity: 0; transform: translate(0, -50%); transform-origin: 40% 10%;
     animation: peek-hand-in .3s ease-out .6s forwards, peek-hand-tap 1.3s ease-in-out .6s 3, peek-hand-out .5s ease-in 4.6s forwards; }
