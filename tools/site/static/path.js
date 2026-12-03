@@ -314,8 +314,9 @@
       elements.push({ data: up ? { id: s.id + ":into", source: s.to, target: s.id, kind: "into", bow: 0 } : { id: s.id + ":into", source: s.id, target: s.to, kind: "into", bow: 0 },
                       classes: up ? "back-step" : "" });
     });
-    cy = cytoscape({ container: canvas, elements: elements, minZoom: 0.2, maxZoom: 3, boxSelectionEnabled: false, autounselectify: true,
+    cy = cytoscape({ container: canvas, elements: elements, minZoom: 0.2, maxZoom: 3, boxSelectionEnabled: false, autounselectify: true, autoungrabify: true,
                      style: stylesheet(), layout: { name: "preset" } });
+    cy.nodes().panify();   /* static (graph.js): a drag that starts on a box pans */
     cy.on("tap", "node, edge", function (e) {
       var s = stepOf(e.target), t = s ? s : e.target;
       select(t.id(), true);

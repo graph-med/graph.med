@@ -370,10 +370,11 @@
     container: document.getElementById("graph"),
     elements: elements,
     minZoom: 0.02, maxZoom: 4,   /* low enough that the fit button holds everything open, whole, on a phone too (fit) */
-    boxSelectionEnabled: false, autounselectify: true,
+    boxSelectionEnabled: false, autounselectify: true, autoungrabify: true,   /* static: no box is dragged out of the layout; a drag on one pans (docs/publication.md §3) */
     style: stylesheet(),
     layout: { name: "preset" }
   });
+  cy.nodes().panify();   /* static: no box can be dragged, so a drag that starts on one pans the graph, as on the background */
 
   /* the chapter filter: the statements supported from a section or its subsections,
      what leads to them and their aims — nothing else is shown, no edge is computed */
