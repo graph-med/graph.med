@@ -1,6 +1,6 @@
 ---
 name: page-chrome-in-the-view-layer
-description: Only what the viewer reads is German; the backend stays English. The page chrome's words (the legend, the sheet's hint) live in a per-language table under tools/site/words/, never in tools/build.py, and are not published; the legend is collapsed at every load on every screen and opened only by its pill, nothing remembered.
+description: Only what the viewer reads is German; the backend stays English, every key of the published JSON included. The page chrome's words (the legend, the sheet's hint) live in a per-language table under tools/site/words/, never in tools/build.py, and are not published; the legend is collapsed at every load on every screen and opened only by its pill, nothing remembered.
 metadata:
   type: project
 ---
@@ -31,7 +31,14 @@ its first client state (`localStorage`) for a small convenience.
 
 **How to apply:** A word the viewer reads outside the graph and the card goes
 into `tools/site/words/<lang>.json`, keyed structurally in English; no German
-string enters `tools/build.py`, the schema or `data/`. Keep `static/` the only
+string enters `tools/build.py`, the schema or `data/`. The same holds for every
+key of the published JSON, a statement's `card` included — `judgement`,
+`wording`, `evidence`, `applies`, `body_text`, `contested`, `citation`, `more`
+(card #292; the maintainer: "the backbone is english … in the view layer,
+however, a graph can have another language"): a graph's language reaches the
+JSON only as values — labels, quotes, direction words, the card's
+`questions` —, never as a key, and a placeholder in a word (`{value}`, `{no}`)
+is English like a key. Keep `static/` the only
 directory copied into `assets/`. Since #254 (2026-10-11) every page follows it —
 `<html lang>`, the controls, what the script writes (read from the page's data
 attributes), the sheet's home, the footer, the note beside a licence line —

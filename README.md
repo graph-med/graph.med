@@ -22,8 +22,9 @@ to the graph and ends with every word the project uses. The model is specified i
 [`docs/publication.md`](docs/publication.md); the walk only explains.
 
 > **Status.** One source is in the pool (POMGAT, 90 recommendations), validated and
-> published. What exists is the design (`docs/`), the one schema
-> (`schema/schema.yaml`), the validator that enforces it and the CI that runs it (see
+> published. What exists is the design (`docs/`), the one schema of the pool
+> (`schema/schema.yaml`) and the schema of the JSON the site publishes
+> (`schema/published.yaml`), the validator that enforces it and the CI that runs it (see
 > "Checks"), the pool under `data/` as it lands through pull requests, and the build
 > that renders the pool into the site (see "Build"). This README describes how the
 > project is worked on.
@@ -441,7 +442,9 @@ files for programs: `index.json` (every view with its groupings and files) and
 `llms.txt`, which describes them, at the root, and per view a tree file for each
 grouping (`<view-id>/trees/…`), the view without content (`<view-id>/view.json`) and a
 search file (`<view-id>/search.json`) — none of them holds a claim sentence or a quote
-(§2 and §4 there). The tree is drawn by Cytoscape.js with the dagre layout,
+(§2 and §4 there). Every key of that JSON is English, whatever the graph's language;
+every file is defined by `schema/published.yaml`, published beside the pool's schema,
+and the build validates each file it writes against it and stops on a mismatch. The tree is drawn by Cytoscape.js with the dagre layout,
 vendored under `tools/site/static/vendor/` (MIT, pinned; see its `LICENSES.md`). The command is in [`CLAUDE.md`](CLAUDE.md) under "Build"; run
 it locally and open `site/index.html`. Deployment to GitHub Pages is a workflow, and
 like every workflow file it is committed by a person (see "Checks"). The same

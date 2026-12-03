@@ -57,7 +57,8 @@ graph.med/<view-id>/search.json     the view's search file (§4)
 graph.med/<view-id>/sequence/<statement>/   the path view: the chain a statement stands in (§3)
 graph.med/index.json                every view, its groupings and its files, for programs (§4)
 graph.med/llms.txt                  what the files for programs hold, in English (§4)
-graph.med/schema/schema.yaml        the schema, at its $id
+graph.med/schema/schema.yaml        the pool's schema, at its $id: what is stored
+graph.med/schema/published.yaml     the schema of every JSON file above, at its $id: what the build publishes (§4)
 ```
 
 Views live at the root because they are the citable things and the pages people
@@ -676,8 +677,8 @@ glyph. Timing
      sources (zone 7). The same line stands under a passage of zone 6, under
      a node of a rule in zone 5 (for a printing that is not the concept's own,
      below) and on a claim's page, so that each side's card shows the other.
-     In the statement JSON a `wortlaut` entry and a passage of
-     `leitlinientext` carry `disagrees_with`, the other printings, each with
+     In the statement JSON a `wording` entry and a passage of
+     `body_text` carry `disagrees_with`, the other printings, each with
      `id`, `kind`, `label`, `lang`, `source`, `recommendation_no`, `page`,
      `section`, `quote`, `link`, `rationale` and `rationale_lang`, only where
      there is one.
@@ -687,7 +688,7 @@ glyph. Timing
      with it again. Each rating system is named by the name the claims' source
      declares for it, as the source prints it (`GRADE`, `Oxford 2011`;
      `rating_systems`, `graph-representation.md` §3.1), never by its slug; the
-     statement JSON keeps the slug as `evidenz.groups[].system` and the name
+     statement JSON keeps the slug as `evidence.groups[].system` and the name
      beside it as `system_name`. One group per system, never merged, in one of
      five forms:
 
@@ -784,7 +785,7 @@ glyph. Timing
      build's table — so a dimension asserted later appears without a code
      change, and two statements under one population that differ only in a
      dimension value (an access, a phase) are told apart on their cards. In
-     the statement JSON `geltung` holds each row under its slot key, a
+     the statement JSON `applies` holds each row under its slot key, a
      dimension's row carrying its `axis`. A slot is plain text when its concept carries only this one
      statement in that role, and a link with the count when it carries more —
      `Magensonde ziehen (6 Empfehlungen)`, the current statement included. Linked
@@ -798,7 +799,7 @@ glyph. Timing
      anchor, `Patientengruppe`, with a column `Voraussetzung` only where an
      edge has a condition; on a phone the table takes the card's width, and
      print shows it open where the browser can. In the JSON the
-     anchor's row carries `allgemein`, every group it applies generally to — also
+     anchor's row carries `general`, every group it applies generally to — also
      those below the named ones — with its `condition`, its `via` and `direct`. The
      `outcome` slot has no row: an endpoint is the dimension the certainty
      varies along, which is zone 4's business; the slot stays in the schema and
@@ -821,7 +822,7 @@ glyph. Timing
      in no guideline (`graph-representation.md` §5: such an edge is always
      `modelling`); the tag and the closed fold keep it from reading as the
      guideline's words, and the card grows by one line per entry, not by
-     the reason. In the statement JSON each entry of `mehr.related` carries
+     the reason. In the statement JSON each entry of `more.related` carries
      `rationale`, `rationale_lang` and `as_of`, so that a program reads the
      same reason.
 
@@ -869,7 +870,7 @@ glyph. Timing
      the condition; and a row absent without an edge needs no exception to
      the rule that every zone keeps its heading, nor renumbers the zones
      after it. In the statement JSON the card keeps them under
-     `mehr.follows`, each with `to` (a statement this one follows) or
+     `more.follows`, each with `to` (a statement this one follows) or
      `from` (one that follows it), `label`, `title`, `lang`, `direction`,
      `glyph`, `stamp` (what the box writes between its glyph and its short
      label), `transition`, `trigger`, `discriminator` where the edge has
@@ -900,7 +901,7 @@ glyph. Timing
      condition is dropped, shortened into another or shown alone; one condition
      is the same row without a conjunction. A reference outside the pool (a
      terminology not imported) is named by its id, plain, never left out. The
-     statement JSON keeps each slot in the shape the pool stores it: `geltung`
+     statement JSON keeps each slot in the shape the pool stores it: `applies`
      and zone 9's slots hold the conditions as a list, one row per condition,
      for one condition too, and every other slot as its one row.
 
@@ -973,7 +974,7 @@ glyph. Timing
      quantity-like rule ("lange OP-Zeit") from a categorical one ("koronare
      Herzkrankheit"), so the card never claims "the guideline gives no
      threshold". A stated concept's row is unchanged. In the statement JSON
-     each row of `geltung` carries `derivation` (`derived` or `stated`,
+     each row of `applies` carries `derivation` (`derived` or `stated`,
      computed from the edges) and `rules`, a list of trees — one, or one per
      printing — empty for a stated concept: per node the claim's `id`,
      `kind`, `label`, `page`, `section`, `link`, `quote`, its `threshold` with
@@ -1060,17 +1061,26 @@ glyph. Timing
   one structure. Its keys are the five questions a physician brings to a
   recommendation, kept as a **semantic mapping that is not rendered** — the
   questions are no longer headings; an answering layer reads them from the
-  JSON (`questions` on the card):
+  JSON (`questions` on the card, each key's question in the card's language).
+  The keys are English, like every key of the published JSON ("Language",
+  below); the questions are values, in the language the card is read in:
 
   | Key | The question it answers | Zone |
   |---|---|---|
-  | `urteil` | Was soll ich tun, und wie verbindlich ist das? | 2 |
-  | `wortlaut` | Was steht genau in der Leitlinie? | 3 |
-  | `evidenz` | Wie gut ist das belegt? | 4 |
-  | `geltung` | Gilt das für meine Patientin oder meinen Patienten? | 5 |
-  | `leitlinientext` | Was ändert oder ergänzt der umgebende Leitlinientext? | 6 |
-  | `widerspruch` | Gibt es eine gegenläufige Empfehlung? | 7 |
-  | `beleg` | Wo steht es, und wie prüfe ich es nach? | 8 |
+  | `judgement` | Was soll ich tun, und wie verbindlich ist das? | 2 |
+  | `wording` | Was steht genau in der Leitlinie? | 3 |
+  | `evidence` | Wie gut ist das belegt? | 4 |
+  | `applies` | Gilt das für meine Patientin oder meinen Patienten? | 5 |
+  | `body_text` | Was ändert oder ergänzt der umgebende Leitlinientext? | 6 |
+  | `contested` | Gibt es eine gegenläufige Empfehlung? | 7 |
+  | `citation` | Wo steht es, und wie prüfe ich es nach? | 8 |
+
+  Beside them the card carries its `title` (zone 1) and `more`, the modelling
+  data of zone 9; inside `judgement`, `contested` says whether a contesting
+  claim exists, and a zone-4 group's `range` names its `highest` and `lowest`
+  level. The keys are the names the card's own words are kept under
+  (`zone.wording`, `zone.applies`, … in the card's table), so that the page and
+  the JSON name a zone alike.
 
   Two zones of earlier designs are **removed**, not overwritten: "Andere
   Situationen, andere Antwort" — the related statements as a zone of their own
@@ -1122,7 +1132,11 @@ page declares the page language (`<html lang>`), and a part in another language
 carries its own. The words come from a table of the view layer — one file per
 language under `tools/site/words/`, read by the build, handed to every page and
 never published — and the build, the schema, the data and every identifier, key and
-comment behind them stay English: only what the viewer reads is German. The hint
+comment behind them stay English: only what the viewer reads is German. Every key of
+the published JSON is English too, a statement's `card` included ("The card, one
+structure", above), whatever the language of the graph: a German graph's labels,
+quotes, direction words and card questions are German values under English keys,
+and an English site later changes values, never a key. The hint
 names the reader's gesture: CSS shows *antippen* by default, the page being read
 on a phone first, and *anklicken* where a fine pointer can hover
 (`(hover: hover) and (pointer: fine)`); no script reads the device and nothing is
@@ -1317,7 +1331,7 @@ is why the metadata sits under a key of its own. This section is their contract.
   The key is on every statement; for one on no such edge both lists and the
   chain's `nodes` and `edges` are empty — it stands in no chain. It carries nothing
   the edges do not hold: no label, no rationale (both are in `edges` and in the
-  card's `mehr.follows`, §3 zone 5), no threshold, nothing inherited. Several
+  card's `more.follows`, §3 zone 5), no threshold, nothing inherited. Several
   entries of one list, or several edges into one node of the chain, say neither
   that they hold together nor that any one of them suffices: the pool does not say
   which. The chain is the build's one walk of it (`Pool.chain_of` in
@@ -1350,6 +1364,7 @@ holds no claim sentence, no quote, no card and no rule. Their URLs are absolute,
 preview's its own (§6).
 
 - `index.json`, at the root: the build's `commit`, the `schema` (`version`, `url`),
+  the `published_schema` (`version`, `url`; below),
   `repository_license`, `disclaimer` (the banner's text, §2), `contract` (this section, where the keys are described),
   `llms_txt`, and `views`, one entry per view: `id`, `title`, `lang`; `url` (the page),
   `json` (the view JSON), `lean` (the per-view file), `search` (the search file);
@@ -1408,7 +1423,26 @@ preview's its own (§6).
   (`<view-id>/?by=<axis>#<id>[,<id>]`, `?by=` left out for the first grouping); the
   per-view and search files; the entity JSON's keys, the card's keys and the
   direction tokens as the build has them; each source's licence line and the review
-  status; and a link to this section. It describes and instructs nothing.
+  status; the published schema (below); and a link to this section. It describes
+  and instructs nothing.
+
+**The published JSON is defined by a schema** (card #292). `schema/schema.yaml`
+stays the one schema of the pool — what is stored. Beside it,
+`schema/published.yaml` (JSON Schema draft 2020-12, in YAML, at its `$id`
+`https://graph.med/schema/published.yaml`, published there and named in `index.json`
+as `published_schema` and in `llms.txt`) defines what the build derives: each
+entity's JSON, each view JSON, `index.json`, the tree files, the per-view files and
+the search files, its `x-forms` naming the definition for each kind of file. An
+entity's JSON is the entity as stored plus the build's keys: the schema's `entity`
+definition names those keys (`edges`, `meta`, a statement's `card` and `sequence`, a
+concept's `derivation`, `rules`, `statements` and `appears_in`) and leaves the
+stored ones to the pool's definition for the entity's type (`x-stored`), so that
+the two together define the whole file and a key the build adds never fails the
+pool's schema. The build validates every JSON file it writes against it, offline —
+both schemas in one registry, nothing fetched — and stops on a mismatch, naming
+each file and the path in it. Like everything here it names no view, source, axis
+or slot; a key the build adds, or a shape it changes, is a change to this schema in
+the same commit.
 
 ---
 
@@ -1639,7 +1673,7 @@ as checked on 2026-09-27:
   quote. Layer 0 therefore adds lean files instead (below).
 - **Quotes are not gated on the site.** It publishes verbatim text with no gate:
   every claim's `label` (the full sentence, today up to 657 characters), its
-  `source.quote`, the card's `wortlaut`, `leitlinientext` and `beleg` (§3, "The
+  `source.quote`, the card's `wording`, `body_text` and `citation` (§3, "The
   card"), and the view JSON's rendered HTML. This includes a source whose licence
   line reads "written permission … required for any reproduction" (today, the first
   source, POMGAT).
@@ -1721,6 +1755,9 @@ proposals, and so is whether the lean view JSON is split into the tree files plu
 small file per view, so that nothing is published twice. That direction, grade and
 verb sit in the search file, rather than on the entries of a concept's `statements`,
 is a reading #270's pull request asks the maintainer to confirm.
+Every key the server reads is English, and every file it reads is defined by
+`schema/published.yaml`, which the build checks it against (§4; card #292): a
+program that reads Layer 0 can validate what it reads by the same schema.
 
 **Layer 1: the read-only server.** The plan: "A small stateless server reads Layer 0
 and offers a handful of tools … It adds no knowledge of its own." It navigates a

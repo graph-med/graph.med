@@ -1,6 +1,6 @@
 ---
 name: pool-and-views
-description: The repository is one pool of entities and edges; graphs are versioned views (filter + as-of commit), and one schema governs everything.
+description: The repository is one pool of entities and edges; graphs are versioned views (filter + as-of commit), and one schema governs everything stored; what the build publishes has a schema of its own, derived, never per view.
 metadata:
   type: project
 ---
@@ -10,7 +10,12 @@ owned, self-contained graphs. What v0.1 of the spec called "a graph" is a
 **view**: a named filter over the pool, versioned by *cuts* (filter + as-of
 commit + frozen member list, validated when cut). There is exactly one schema
 (`schema/schema.yaml`) for the whole pool, because views own nothing a per-view
-schema could govern. Decided 2026-09-05; applied in spec v0.2.
+schema could govern. Decided 2026-09-05; applied in spec v0.2. What the build
+derives and publishes as JSON has one schema of its own beside it,
+`schema/published.yaml` (the maintainer, 2026-09-28: "json should always be
+defined by a schema"; card #292): it defines the build's keys and leaves the
+stored ones to the pool's schema, so it governs nothing stored and is no
+per-view schema.
 
 **Why:** Owned graphs forced a choice the maintainer rejected: a new document
 either spawned a parallel graph or required cross-graph ceremony to add
@@ -24,7 +29,9 @@ Completeness — v0.1's "a graph is complete and valid on its own" — moved to 
 only object that can honour it: a cut fails validation if its filter amputates
 structure, and once made it is immutable, so it stays complete forever.
 
-**How to apply:** Treat "graph" in older material as "view". Never introduce
+**How to apply:** Treat "graph" in older material as "view". A field of an
+entity goes into `schema/schema.yaml`; a key the build adds to a published file
+goes into `schema/published.yaml`, in the same commit. Never introduce
 per-view schemas, per-graph version tags, or `@version` pins on entity URLs —
 staleness runs on content hashes (edges and attestations record the hashes
 they were asserted against), and citation runs on view cuts

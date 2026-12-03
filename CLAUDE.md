@@ -9,7 +9,7 @@ Copyright 2026 Robert Schwarzenberg, Anton Zolkin.
 
 The repository is at inception: it currently contains `README.md`, `LICENSE`, this
 file, the design documentation under `docs/`, the one schema for the data pool
-(`schema/schema.yaml`), the validator that enforces it (`tools/validate.py`) with the
+(`schema/schema.yaml`), the schema of the JSON the build publishes (`schema/published.yaml`, see "Build"), the validator that enforces it (`tools/validate.py`) with the
 CI workflow that runs it (`.github/workflows/validate.yml`), the pool itself under
 `data/` (layout in `data/README.md`), the site build (`tools/build.py`, see "Build"),
 the feasibility test of a grouping axis (`tools/axes.py`, see "Checks"), the reader of the
@@ -137,7 +137,9 @@ uv run tools/axes.py /tmp/graph.med/<axis>.yaml <view>      # a definition not y
 
 `tools/build.py` renders the site described in `docs/publication.md` from `data/`
 into `site/` (gitignored): one graph page and one JSON per view, one page and one
-JSON per entity, the schema at its `$id`. Every entity JSON carries `meta` (its
+JSON per entity, the pool's schema and the published JSON's (`schema/published.yaml`)
+at their `$id`. Every key of the published JSON is English, a statement's `card`
+included; a graph's language is in its values. Every entity JSON carries `meta` (its
 absolute URLs, its views, its sources' licence lines, review status, provenance,
 commit), a concept's also its `statements` per view and where it `appears_in` each
 grouping (`docs/publication.md` §4). For programs it also writes `index.json` and
@@ -146,7 +148,11 @@ grouping (`docs/publication.md` §4). For programs it also writes `index.json` a
 search file (`<view-id>/search.json`) (§2, §4 there). It also writes the inline view's
 page, `mcp-app.html` (template `tools/site/templates/mcp-app.html`, the vendored MCP
 Apps client and the site's stylesheet inlined), which `index.json` lists with its hash
-as `mcp_app` (§8 there). Offline and deterministic; two seconds.
+as `mcp_app` (§8 there). Every JSON file it writes is validated against
+`schema/published.yaml` as it is written — an entity's stored keys against the pool's
+schema — and a mismatch stops the build, naming each file and path; a key the build
+adds or reshapes is a change to that schema in the same commit (§4 there). Offline and
+deterministic; a few seconds, about a third of them the schema check.
 
 ```bash
 uv run tools/build.py                       # site/ for graph.med (base path /)
