@@ -96,7 +96,7 @@ Every entity JSON carries the entity as stored, its `edges` (`out` and `in`, eac
 - `meta.url`, `meta.json`: the entity's page and JSON; `meta.views`: the views it belongs to, each `{id, url, json}`;
 - `meta.sources`: the sources whose words it may carry, each `{id, json, license}` with the licence line as recorded;
 - `meta.repository_license`: the repository's licence ({{ index.repository_license }}); it says nothing about what it covers;
-- `meta.review`: `pending`, the build's one value until reviews are recorded; never "validated" or "verified";
+- `meta.review`: `pending` where no attestation covers the entity; otherwise the claims of those that still hold (`expert_reviewed`, `validated`, `disputed`, joined by ", "), or `stale` where each one's subject changed since;
 - `meta.provenance`: where the content comes from (`anchored` for a claim, `document` for a source, `modelling` or `sourced` otherwise);
 - `meta.disclaimer`: the text above, the same in every JSON;
 - `meta.commit`, `meta.schema_version`.

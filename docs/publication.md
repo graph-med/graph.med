@@ -1027,8 +1027,15 @@ glyph. Timing
      one (the link into the cited page, §5), opening in a new tab and marked
      `↗`, so that following the citation keeps the reader's open groups,
      search, chapter and axis; and beside it `Suchtext kopieren`, a quiet text
-     button (the quote to the clipboard, for viewers that cannot highlight). Then the review status, `Klinische Begutachtung:
-     ausstehend` (the pool has no attestation yet). Where a recommendation
+     button (the quote to the clipboard, for viewers that cannot highlight). Then the review status, one
+     small neutral line at the card's foot in the page chrome's words (`review` in `tools/site/words/`):
+     `Klinische Begutachtung: ausstehend` where no attestation covers the statement; otherwise each one
+     that does (`graph-representation.md` §8: its own, and those of the sections its supporting claims
+     lie in) — `Freigabe` for `expert_reviewed`, `Validierung` for `validated`, `beanstandet` for
+     `disputed`, the section where it covers one, the role that gave it (an agent's label, never a
+     person's name) and its date —, one whose subject changed since marked `veraltet, seither geändert`.
+     No colour, no badge, no mark in the graph, no form. The card's JSON carries the token as
+     `beleg.review` and, where any covers it, the attestations as `beleg.attestations`. Where a recommendation
      comes from is as much part of the answer as whom it is for.
   9. **More.** A `<details>`, closed: the related statements over
      `specializes`, `complements`, `conflicts` and the steps over `follows`,
@@ -1266,8 +1273,11 @@ is why the metadata sits under a key of its own. This section is their contract.
   claim whose sentence or quote it carries.
 - `meta.repository_license` — the repository's licence as the footer and README
   name it; it says nothing about what it covers.
-- `meta.review` — `pending`, the build's one token until an attestation is read
-  (§3, zone 8); never "validated" or "verified".
+- `meta.review` — the review status the attestations covering the entity derive
+  (§3, zone 8; `graph-representation.md` §8): `pending` where none does; the
+  claims of those that still hold, of `expert_reviewed`, `validated` and
+  `disputed`, joined by `, `; `stale` where every one is stale. Agents and
+  attestations are entities of the pool without a page of their own.
 - `meta.provenance` — where the content comes from, by type, its `kind` first: a
   claim `anchored`, with its `at` and the link into the source (§5); a statement
   its wording's own `source` (`modelling` by design, `graph-representation.md`
