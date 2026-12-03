@@ -110,7 +110,7 @@ concepts/        uncoded medical concepts               identity: minted
 statements/      propositions claims bear evidence on   identity: minted
 pathways/        structural nodes of one composition    identity: minted within the pathway
 views/           view definitions and their cuts        identity: chosen slug
-agents/          people, organisations, software runs   identity: chosen slug
+agents/          roles: team, organisation, software    identity: chosen slug
 attestations/    signed review records                  identity: sequential
 <terminology>/   one namespace per classification release (icd10gm-2026/, ops-2026/)
                                                         identity: the code itself
@@ -1798,12 +1798,12 @@ never silent rewrites.
 
 ## 8. Agents, attestations and review
 
-People, organisations and software runs are entities in `agents/`. An agent
+Roles — a team, an organisation, a software agent — are entities in `agents/`. An agent
 entity has an opaque, stable id; how the agent authenticates — a repository
 login, an ORCID, a signing key — is a set of *identity claims* and
 *verification methods* attached to the agent, replaceable without touching
 anything that refers to it. **For now an agent is a role, never a person**
-(schema `agent.kind`: `team` or `software`): a study team or the project team
+(schema `agent.kind`: `team`, an organisation included, or `software`): a study team or the project team
 attests as that team, and the card names the role, so the pool holds no
 person's name; people, their identity claims and their keys wait for a
 decision of their own.
@@ -1820,7 +1820,7 @@ specific content state, and signs it:
   claim: expert_reviewed               # expert_reviewed | validated | disputed | …
   by: agents/project-team
   date: 2026-09-05
-  proof: {type: …, verification_method: agents/project-team#key-1, value: "…"}
+  proof: {type: …, verification_method: …, value: "…"}   # illustrative: no agent records a key yet
 ```
 
 **A section at once.** A team that has read a section of a source — the
