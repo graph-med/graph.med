@@ -495,7 +495,10 @@ at the bottom edge rather than below the graph: the direction colour as a swatch
 and an edge, the title, and the judgement (`✓ für · Grad B`, and `⚠ umstritten`
 where a contesting claim exists), so that closed it already answers the first
 question. Tapping the strip raises the section over the graph; `✕`, the strip
-again or Escape lowers it. While the strip waits, the graph takes the height the
+again or Escape lowers it. Until the reader has raised a strip once on the page, each new
+strip shows that it can be tapped: a drawn hand taps it a few times, left of its ▴,
+which rises with each tap, and fades within five seconds — still, for a reader who
+asks for reduced motion. Nothing of it is stored, so a new page shows it again. While the strip waits, the graph takes the height the
 banner, the header and the footer leave — never less than it has without a
 selection —, the footer follows the graph, and the page ends with the strip's own
 height: nothing blank stands between the graph and the strip, and the footer,

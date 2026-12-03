@@ -215,6 +215,10 @@
     if (sheet.classList.contains("peeking") && !sheet.classList.contains("raised")) document.body.style.setProperty("--strip", sheet.offsetHeight + "px");
   }
   if (window.ResizeObserver) new ResizeObserver(strip).observe(sheet);
+  /* the strip's hand (docs/publication.md §3, site.css .peek-bar.hint): until the reader has raised the strip once on
+     this page, each new strip carries a hand that taps it a few times and fades, showing that the strip opens the
+     card. Held in this variable for as long as the page is open, never stored */
+  var raisedOnce = false;
   function fill(html) {
     sheet.innerHTML = html;
     sheet.classList.remove("peeking", "raised", "titled");
@@ -235,6 +239,7 @@
       if (band) band.classList.forEach(function (c) { if (c.indexOf("dir-") === 0) dir = c; });
       var bar = document.createElement("div"), peek = document.createElement("button"), close = document.createElement("button");
       bar.className = "peek-bar" + (dir ? " " + dir : "");
+      if (!raisedOnce) bar.classList.add("hint");
       peek.type = "button"; peek.className = "peek"; peek.setAttribute("aria-expanded", "false"); peek.setAttribute("aria-controls", "sheet");
       var sw = document.createElement("span"), text = document.createElement("span"), t = document.createElement("span"), verdict = document.createElement("span");
       sw.className = "sw-band"; sw.setAttribute("aria-hidden", "true"); text.className = "peek-text";
@@ -275,6 +280,7 @@
     if (!sheet.classList.contains("peeking")) return;
     var had = document.activeElement;
     sheet.classList.toggle("raised", up);
+    if (up) { raisedOnce = true; var hinted = sheet.querySelector(".peek-bar.hint"); if (hinted) hinted.classList.remove("hint"); }
     sheet.classList.remove("titled");
     var peek = sheet.querySelector(".peek");
     peek.setAttribute("aria-expanded", up ? "true" : "false");

@@ -111,6 +111,10 @@
     if (sheet.classList.contains("peeking") && !sheet.classList.contains("raised")) document.body.style.setProperty("--strip", sheet.offsetHeight + "px");
   }
   if (window.ResizeObserver) new ResizeObserver(strip).observe(sheet);
+  /* the strip's hand (docs/publication.md §3, site.css .peek-bar.hint): until the reader has raised the strip once on
+     this page, each new strip carries a hand that taps it a few times and fades, showing that the strip opens the
+     card. Held in this variable for as long as the page is open, never stored */
+  var raisedOnce = false;
   function fill(html, entry) {
     sheet.innerHTML = html;
     sheet.classList.remove("peeking", "raised");
@@ -120,6 +124,7 @@
       var text = document.createElement("span"), t = document.createElement("span"), holds = sheet.querySelector(".entry-holds");
       var word = sheet.querySelector(".entry-open"), go = null;
       bar.className = "peek-bar";
+      if (!raisedOnce) bar.classList.add("hint");
       peek.type = "button"; peek.className = "peek"; peek.setAttribute("aria-expanded", "false"); peek.setAttribute("aria-controls", "sheet");
       text.className = "peek-text"; t.className = "peek-title"; t.textContent = title.textContent.trim(); if (title.lang) t.lang = title.lang;
       text.appendChild(t);
@@ -142,6 +147,7 @@
     if (!sheet.classList.contains("peeking")) return;
     var had = document.activeElement;
     sheet.classList.toggle("raised", up);
+    if (up) { raisedOnce = true; var hinted = sheet.querySelector(".peek-bar.hint"); if (hinted) hinted.classList.remove("hint"); }
     var peek = sheet.querySelector(".peek");
     peek.setAttribute("aria-expanded", up ? "true" : "false");
     sheet.scrollTop = 0;
