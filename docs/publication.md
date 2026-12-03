@@ -469,7 +469,8 @@ open: each answer legible, each box clear of its neighbours.
 
 **The interaction.** Pan by one finger, pinch or wheel to zoom, a fit button for
 everything that is open (drawn, not a glyph a font may lack) — centred in the free
-row, whole, zoomed out as far as that takes, and where the tree is too large even
+row where the reader sees it (cut to the window, and on a phone to what lies above the
+strip, so that a tapped box never ends under it), whole, zoomed out as far as that takes, and where the tree is too large even
 at the smallest zoom, starting at the row's top left so that it runs out below and
 to the right, never under the controls — and a **back** button beside it, drawn
 too, that returns the view as it was before the reader's last change: what is open
@@ -495,7 +496,10 @@ at the bottom edge rather than below the graph: the direction colour as a swatch
 and an edge, the title, and the judgement (`✓ für · Grad B`, and `⚠ umstritten`
 where a contesting claim exists), so that closed it already answers the first
 question. Tapping the strip raises the section over the graph; `✕`, the strip
-again or Escape lowers it. While the strip waits, the graph takes the height the
+again or Escape lowers it. Until the reader has raised a strip once on the page, each new
+strip shows that it can be tapped: its ▴ bounces up four times in the text colour and
+then rests there — still, for a reader who asks for reduced motion. Nothing of it is
+stored, so a new page shows it again. While the strip waits, the graph takes the height the
 banner, the header and the footer leave — never less than it has without a
 selection —, the footer follows the graph, and the page ends with the strip's own
 height: nothing blank stands between the graph and the strip, and the footer,
