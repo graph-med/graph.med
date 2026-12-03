@@ -1,0 +1,986 @@
+# The schema of what the build publishes — a JSON Schema (draft 2020-12), written in YAML.
+#
+# `schema/schema.yaml` is the one schema of the pool: what is stored under data/. This file defines what
+# tools/build.py derives from it and publishes as JSON on the site (docs/publication.md §2, §4, §8): each
+# entity's JSON (the entity as stored, plus the keys the build adds), each view's JSON, index.json, the tree
+# files, the per-view file and the search file. The build validates every JSON file it writes against the
+# definition `x-forms` assigns to it, offline, and fails on a mismatch; it is published beside the pool's schema,
+# at its `$id`, and named in index.json (`published_schema`) and llms.txt.
+#
+# An entity's JSON is the entity as stored with the build's keys beside it. The definitions below name the
+# build's keys (`properties`, beside `id` and `type`) and leave the stored ones open; the build validates the
+# rest of the file — the entity as stored — against the pool's definition `x-stored` names for its type, so
+# that together the two schemas define the whole file and a key the build adds never fails the pool's schema.
+#
+# Generic over guidelines: no view, source, axis or slot is named here. Keys are English (the pool's
+# `x-conventions`); what a reader reads — labels, quotes, the direction words, the card's questions — stays in
+# the language of its source, and is a value, never a key. Keywords prefixed `x-` are this project's
+# annotations; JSON Schema validators ignore them, tools/build.py reads them.
+
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://graph.med/schema/published.yaml
+title: graph.med published JSON
+x-version: 0.1.0
+
+# ── forms: which definition each published JSON file validates against ───────
+# Paths below the site's root (its base path, a preview's included). <view> is a view's id without
+# `views/`, <entity> an entity's id.
+x-forms:
+  index.json:                  {$ref: '#/$defs/index'}
+  <view>.json:                 {$ref: '#/$defs/view'}
+  <view>/view.json:            {$ref: '#/$defs/lean_view'}
+  <view>/trees/<axis>.json:    {$ref: '#/$defs/tree_file'}
+  <view>/search.json:          {$ref: '#/$defs/search_file'}
+  <entity>.json:               {$ref: '#/$defs/entity'}
+
+# ── the stored part of an entity's JSON: the pool's definition for its type ──
+x-stored:
+  source:      'schema.yaml#/$defs/source'
+  claim:       'schema.yaml#/$defs/claim'
+  concept:     'schema.yaml#/$defs/concept'
+  statement:   'schema.yaml#/$defs/statement'
+  axis:        'schema.yaml#/$defs/axis'
+  agent:       'schema.yaml#/$defs/agent'
+  attestation: 'schema.yaml#/$defs/attestation'
+  decision:    'schema.yaml#/$defs/decision'
+  outcome:     'schema.yaml#/$defs/outcome'
+  gap:         'schema.yaml#/$defs/gap'
+
+$defs:
+
+  # ── value shapes (the pool's where it has one) ───────────────────────────────
+  url:         {$ref: 'schema.yaml#/$defs/url'}
+  lang:        {$ref: 'schema.yaml#/$defs/lang'}
+  entity_ref:  {$ref: 'schema.yaml#/$defs/entity_ref'}
+  slot_key:    {$ref: 'schema.yaml#/$defs/slot_key'}
+  view_ref:    {$ref: 'schema.yaml#/$defs/view_ref'}
+  commit:      {type: string, minLength: 1}
+  text:        {type: string}
+  maybe_text:  {type: [string, 'null']}
+  maybe_lang:  {anyOf: [{$ref: '#/$defs/lang'}, {type: 'null'}]}
+  ids:         {type: array, items: {$ref: '#/$defs/entity_ref'}}
+  direction:
+    description: The four-word direction of a recommendation, the build's tokens in the page's language (docs/publication.md §3); null where it has none.
+    enum: [für, gegen, abwägen, Lücke, null]
+  review:
+    description: The build's one token until an attestation is read (docs/publication.md §3, zone 8).
+    const: pending
+  named:
+    description: An entity as a card names it — its id, its label (a short label where it has one) and that label's language; an id outside the pool is its own label, without a language.
+    allOf: [{$ref: '#/$defs/naming'}]
+    unevaluatedProperties: false
+  naming:
+    description: '`named`, open to the keys of a definition that extends it.'
+    type: object
+    required: [id, label, lang]
+    properties:
+      id:    {$ref: '#/$defs/entity_ref'}
+      label: {$ref: '#/$defs/text'}
+      lang:  {$ref: '#/$defs/maybe_lang'}
+
+  # ── a claim as a card names it, and what the source says otherwise ─────────
+  passage:
+    description: A claim as a card names it beside another (Pool.passage_of) — its sentence, where it stands and the link into its source, searching its quote.
+    type: object
+    required: [id, kind, label, lang, source, recommendation_no, page, section, quote, link]
+    properties:
+      id:                {$ref: 'schema.yaml#/$defs/claim_ref'}
+      kind:              {$ref: '#/$defs/maybe_text'}
+      label:             {$ref: '#/$defs/text'}
+      lang:              {$ref: '#/$defs/lang'}
+      source:            {$ref: 'schema.yaml#/$defs/source_ref'}
+      recommendation_no: {$ref: '#/$defs/maybe_text'}
+      page:              {$ref: '#/$defs/maybe_text'}
+      section:           {$ref: '#/$defs/maybe_text'}
+      quote:             {$ref: '#/$defs/text'}
+      link:              {$ref: '#/$defs/text'}
+  disagreement:
+    description: Another printing of the same source that says otherwise (spec §5 `disagrees_with`), with the edge's rationale and its language.
+    type: object
+    allOf: [{$ref: '#/$defs/passage'}]
+    required: [rationale, rationale_lang]
+    unevaluatedProperties: false
+    properties:
+      rationale:      {$ref: '#/$defs/maybe_text'}
+      rationale_lang: {$ref: '#/$defs/maybe_lang'}
+  disagreements: {type: array, items: {$ref: '#/$defs/disagreement'}}
+
+  # ── a derived concept's rule (spec §3.2; docs/publication.md §3 zone 5) ────
+  derivation:
+    description: Whether a concept is derived or stated, computed from its `defined_by` edges, and by which rules — one per printing, none chosen.
+    type: object
+    required: [derivation, rules]
+    properties:
+      derivation: {enum: [derived, stated]}
+      rules:      {type: array, items: {$ref: '#/$defs/rule'}}
+  rule:
+    description: One node of a rule — its claim, with the threshold it prints or the combination it quotes, whose parts are rules in turn.
+    type: object
+    required: [id, kind, label, lang, page, section, link, quote, threshold, combination]
+    additionalProperties: false
+    properties:
+      id:             {$ref: 'schema.yaml#/$defs/claim_ref'}
+      kind:           {$ref: '#/$defs/maybe_text'}
+      label:          {$ref: '#/$defs/text'}
+      lang:           {$ref: '#/$defs/lang'}
+      page:           {$ref: '#/$defs/maybe_text'}
+      section:        {$ref: '#/$defs/maybe_text'}
+      link:           {$ref: '#/$defs/text'}
+      quote:          {$ref: '#/$defs/text'}
+      disagrees_with: {$ref: '#/$defs/disagreements'}
+      threshold:
+        oneOf:
+          - type: 'null'
+          - type: object
+            required: [comparator, value, unit, when, quantity, relative_to]
+            additionalProperties: false
+            properties:
+              comparator:  {$ref: '#/$defs/text'}
+              value:       {$ref: '#/$defs/text'}
+              unit:        {$ref: '#/$defs/maybe_text'}
+              when:        {$ref: '#/$defs/maybe_text'}
+              quantity:    {$ref: '#/$defs/quantity'}
+              relative_to: {oneOf: [{type: 'null'}, {$ref: '#/$defs/quantity'}]}
+      combination:
+        oneOf:
+          - type: 'null'
+          - type: object
+            required: [operator, n, connective, rationale, pages, link, of]
+            additionalProperties: false
+            properties:
+              operator:   {$ref: '#/$defs/text'}
+              n:          {type: [integer, 'null']}
+              connective: {$ref: '#/$defs/maybe_text'}
+              rationale:  {$ref: '#/$defs/maybe_text'}
+              pages:      {type: array, items: {type: string}}
+              link:       {$ref: '#/$defs/maybe_text'}
+              of:         {type: array, items: {$ref: '#/$defs/rule'}}
+              points:     {type: array, items: {type: [string, 'null']}}
+  quantity:
+    description: A threshold's quantity resolved to its concept; a derived one (a score) carries its own rules.
+    type: object
+    required: [id, label, lang]
+    additionalProperties: false
+    properties:
+      id:         {$ref: '#/$defs/entity_ref'}
+      label:      {$ref: '#/$defs/text'}
+      lang:       {$ref: '#/$defs/maybe_lang'}
+      derivation: {const: derived}
+      rules:      {type: array, items: {$ref: '#/$defs/rule'}}
+
+  # ── the statement card (docs/publication.md §3 "The card") ─────────────────
+  badge:
+    description: A claim's grade, consensus and share as it states them, the basis beside its grade, its kind where it recommends nothing, and the source whose scheme they are read in; `count` where identical badges collapse.
+    type: object
+    required: [source, grade, consensus, share]
+    additionalProperties: false
+    properties:
+      source:    {$ref: 'schema.yaml#/$defs/source_ref'}
+      grade:     {$ref: '#/$defs/maybe_text'}
+      consensus: {$ref: '#/$defs/maybe_text'}
+      share:     {$ref: '#/$defs/maybe_text'}
+      basis:     {$ref: '#/$defs/text'}
+      kind:      {$ref: '#/$defs/text'}
+      count:     {type: integer, minimum: 1}
+  card_questions:
+    description: The semantic mapping of the card's keys — each key's question, in the card's language; never rendered.
+    type: object
+    required: [judgement, wording, evidence, applies, body_text, contested, citation]
+    additionalProperties: false
+    properties:
+      judgement: {$ref: '#/$defs/text'}
+      wording:   {$ref: '#/$defs/text'}
+      evidence:  {$ref: '#/$defs/text'}
+      applies:   {$ref: '#/$defs/text'}
+      body_text: {$ref: '#/$defs/text'}
+      contested: {$ref: '#/$defs/text'}
+      citation:  {$ref: '#/$defs/text'}
+  slot_row:
+    description: One concept of a row of zone 5 — how many statements it carries in that role (this one included), whether the card links it, its derivation, and for the population its families, for the anchor of a view with a scope tree every group it applies generally to, for a slot a dimension axis adds that axis.
+    type: object
+    allOf: [{$ref: '#/$defs/naming'}, {$ref: '#/$defs/derivation'}]
+    required: [count, linked]
+    properties:
+      id: true
+      label: true
+      lang: true
+      derivation: true
+      rules: true
+      count:    {type: integer, minimum: 1}
+      linked:   {type: boolean}
+      families: {type: array, items: {$ref: '#/$defs/named'}}
+      general:
+        type: array
+        items:
+          type: object
+          allOf: [{$ref: '#/$defs/naming'}]
+          required: [view, via, direct, condition]
+          properties:
+            id: true
+            label: true
+            lang: true
+            view:      {$ref: '#/$defs/view_ref'}
+            via:       {$ref: '#/$defs/entity_ref'}
+            direct:    {type: boolean}
+            condition: {type: array, items: {$ref: '#/$defs/named'}}
+          unevaluatedProperties: false
+      axis: {$ref: '#/$defs/named'}
+    unevaluatedProperties: false
+  slot_value:
+    description: A slot in the shape the pool stores it — one entry, or a list for a list slot (`condition`), or null where the statement leaves it empty.
+    oneOf:
+      - type: 'null'
+      - $ref: '#/$defs/named'
+      - {type: array, items: {$ref: '#/$defs/named'}}
+  evidence_row:
+    type: object
+    required: [outcome, value, lang]
+    additionalProperties: false
+    properties:
+      outcome: {oneOf: [{type: 'null'}, {$ref: '#/$defs/named'}]}
+      value:   {$ref: '#/$defs/maybe_text'}
+      lang:    {$ref: '#/$defs/lang'}
+      key:     {$ref: '#/$defs/text'}
+      note:    {$ref: '#/$defs/text'}
+  card:
+    description: The statement card, assembled once (tools/build.py card_of); the page renders it and the statement's JSON carries it, keyed by the questions it answers (`questions`).
+    type: object
+    required: [lang, questions, title, label, judgement, wording, evidence, applies, body_text, contested, citation, more]
+    additionalProperties: false
+    properties:
+      lang:      {$ref: '#/$defs/lang'}
+      questions: {$ref: '#/$defs/card_questions'}
+      title:     {$ref: '#/$defs/text'}
+      label:     {$ref: '#/$defs/text'}
+      judgement:
+        description: Zone 2 — the direction, the verbs as the claims say them, the badges, and whether a contesting claim exists.
+        type: object
+        required: [direction, glyph, verbs, badges, contested]
+        additionalProperties: false
+        properties:
+          direction: {$ref: '#/$defs/direction'}
+          glyph:     {$ref: '#/$defs/maybe_text'}
+          verbs:     {type: array, items: {type: string}}
+          badges:    {type: array, items: {$ref: '#/$defs/badge'}}
+          contested: {type: boolean}
+      wording:
+        description: Zone 3 — the supporting claims' sentences, with the printings they disagree with.
+        type: array
+        items:
+          type: object
+          required: [id, label, lang]
+          additionalProperties: false
+          properties:
+            id:             {$ref: 'schema.yaml#/$defs/claim_ref'}
+            label:          {$ref: '#/$defs/text'}
+            lang:           {$ref: '#/$defs/lang'}
+            disagrees_with: {$ref: '#/$defs/disagreements'}
+      evidence:
+        description: Zone 4 — how certain the evidence is, in one of four states; a group per rating system, its rows the claims' entries in their order.
+        type: object
+        required: [state, groups]
+        additionalProperties: false
+        properties:
+          state: {enum: [single, by_outcome, ek_only, missing]}
+          groups:
+            type: array
+            items:
+              type: object
+              required: [system, system_name, rows, n, k, range, level]
+              additionalProperties: false
+              properties:
+                system:      {$ref: '#/$defs/maybe_text'}
+                system_name: {$ref: '#/$defs/maybe_text'}
+                rows:        {type: array, items: {$ref: '#/$defs/evidence_row'}}
+                box:         {type: array, items: {$ref: '#/$defs/evidence_row'}}
+                n:           {type: integer, minimum: 0}
+                k:           {type: integer, minimum: 0}
+                range:
+                  oneOf:
+                    - type: 'null'
+                    - type: object
+                      required: [highest, lowest]
+                      additionalProperties: false
+                      properties:
+                        highest: {$ref: '#/$defs/text'}
+                        lowest:  {$ref: '#/$defs/text'}
+                level:       {$ref: '#/$defs/maybe_text'}
+      applies:
+        description: Zone 5 — each slot of the card, and each slot a dimension axis adds, by slot key, in the shape the pool stores it; null where the statement fills none.
+        oneOf:
+          - type: 'null'
+          - type: object
+            propertyNames: {$ref: '#/$defs/slot_key'}
+            additionalProperties:
+              oneOf:
+                - type: 'null'
+                - $ref: '#/$defs/slot_row'
+                - {type: array, items: {$ref: '#/$defs/slot_row'}}
+      body_text:
+        description: Zone 6 — what the surrounding text adds to the supporting claims, by the kind of its edge.
+        type: object
+        required: [limits, refines, supplements]
+        additionalProperties: false
+        properties:
+          limits:      {$ref: '#/$defs/body_passages'}
+          refines:     {$ref: '#/$defs/body_passages'}
+          supplements: {$ref: '#/$defs/body_passages'}
+      contested:
+        description: Zone 7 — the claims that contest the statement, each with its badge, wording and citation.
+        type: array
+        items:
+          type: object
+          required: [id, label, lang, badge, recommendation_no, page, section, link, quote]
+          additionalProperties: false
+          properties:
+            id:                {$ref: 'schema.yaml#/$defs/claim_ref'}
+            label:             {$ref: '#/$defs/text'}
+            lang:              {$ref: '#/$defs/lang'}
+            badge:             {$ref: '#/$defs/badge'}
+            recommendation_no: {$ref: '#/$defs/maybe_text'}
+            page:              {$ref: '#/$defs/maybe_text'}
+            section:           {$ref: '#/$defs/maybe_text'}
+            link:              {$ref: '#/$defs/text'}
+            quote:             {$ref: '#/$defs/text'}
+      citation:
+        description: Zone 8 — each source named once, its supporting claims under it, and the review status.
+        type: object
+        required: [sources, review]
+        additionalProperties: false
+        properties:
+          review: {$ref: '#/$defs/review'}
+          sources:
+            type: array
+            items:
+              type: object
+              required: [id, title, short_label, lang, claims]
+              additionalProperties: false
+              properties:
+                id:          {$ref: 'schema.yaml#/$defs/source_ref'}
+                title:       {$ref: '#/$defs/maybe_text'}
+                short_label: {$ref: '#/$defs/maybe_text'}
+                lang:        {$ref: '#/$defs/maybe_lang'}
+                claims:
+                  type: array
+                  items:
+                    type: object
+                    required: [id, recommendation_no, page, section, link, quote, lang, excerpt]
+                    additionalProperties: false
+                    properties:
+                      id:                {$ref: 'schema.yaml#/$defs/claim_ref'}
+                      recommendation_no: {$ref: '#/$defs/maybe_text'}
+                      page:              {$ref: '#/$defs/maybe_text'}
+                      section:           {$ref: '#/$defs/maybe_text'}
+                      link:              {$ref: '#/$defs/maybe_text'}
+                      quote:             {$ref: '#/$defs/maybe_text'}
+                      lang:              {$ref: '#/$defs/maybe_lang'}
+                      excerpt:
+                        oneOf:
+                          - type: 'null'
+                          - type: object
+                            required: [text, lead, tail]
+                            additionalProperties: false
+                            properties:
+                              text: {$ref: '#/$defs/text'}
+                              lead: {type: boolean}
+                              tail: {type: boolean}
+      more:
+        description: Zone 9 — the modelling data — its id, its slots as stored, the statements it is related to and follows, its claims and its provenance.
+        type: object
+        required: [id, slots, related, follows, claims, source]
+        additionalProperties: false
+        properties:
+          id: {$ref: 'schema.yaml#/$defs/statement_ref'}
+          slots:
+            type: object
+            propertyNames: {$ref: '#/$defs/slot_key'}
+            additionalProperties: {$ref: '#/$defs/slot_value'}
+          related: {type: array, items: {$ref: '#/$defs/related'}}
+          follows: {type: array, items: {$ref: '#/$defs/step'}}
+          claims:
+            type: array
+            items:
+              type: object
+              required: [edge, id]
+              additionalProperties: false
+              properties:
+                edge: {enum: [supports, contests]}
+                id:   {$ref: 'schema.yaml#/$defs/claim_ref'}
+          source: {}   # the statement's `source` as stored (schema.yaml `provenance_value`)
+  body_passages:
+    type: array
+    items:
+      type: object
+      required: [id, label, lang, page, section, link, quote]
+      additionalProperties: false
+      properties:
+        id:             {$ref: 'schema.yaml#/$defs/claim_ref'}
+        label:          {$ref: '#/$defs/text'}
+        lang:           {$ref: '#/$defs/lang'}
+        page:           {$ref: '#/$defs/maybe_text'}
+        section:        {$ref: '#/$defs/maybe_text'}
+        link:           {$ref: '#/$defs/text'}
+        quote:          {$ref: '#/$defs/text'}
+        disagrees_with: {$ref: '#/$defs/disagreements'}
+  related:
+    description: A statement related to this one along `specializes`, `complements` or `conflicts` — `to` where the edge runs from this one, `from` where it runs to it —, with the edge's rationale, its language and date.
+    type: object
+    required: [edge, label, title, lang, rationale, rationale_lang, as_of]
+    oneOf: [{required: [to]}, {required: [from]}]
+    additionalProperties: false
+    properties:
+      edge:           {enum: [specializes, complements, conflicts]}
+      to:             {$ref: 'schema.yaml#/$defs/statement_ref'}
+      from:           {$ref: 'schema.yaml#/$defs/statement_ref'}
+      label:          {$ref: '#/$defs/text'}
+      title:          {$ref: '#/$defs/text'}
+      lang:           {$ref: '#/$defs/lang'}
+      rationale:      {$ref: '#/$defs/maybe_text'}
+      rationale_lang: {$ref: '#/$defs/maybe_lang'}
+      as_of:          {$ref: '#/$defs/maybe_text'}
+  step:
+    description: A neighbour along `follows` as zone 5 names it — `to` a statement this one follows, `from` one that follows it —, with its direction and stamp, the edge's transition and trigger as stored, and why.
+    type: object
+    required: [label, title, lang, direction, glyph, stamp, transition, trigger, rationale, rationale_lang, as_of]
+    oneOf: [{required: [to]}, {required: [from]}]
+    additionalProperties: false
+    properties:
+      to:             {$ref: 'schema.yaml#/$defs/statement_ref'}
+      from:           {$ref: 'schema.yaml#/$defs/statement_ref'}
+      label:          {$ref: '#/$defs/text'}
+      title:          {$ref: '#/$defs/text'}
+      lang:           {$ref: '#/$defs/lang'}
+      direction:      {$ref: '#/$defs/direction'}
+      glyph:          {$ref: '#/$defs/maybe_text'}
+      stamp:          {$ref: '#/$defs/text'}
+      transition:     {$ref: 'schema.yaml#/$defs/edge_props/properties/transition'}
+      trigger:        {$ref: 'schema.yaml#/$defs/edge_props/properties/trigger'}
+      discriminator:  {$ref: 'schema.yaml#/$defs/slug'}
+      rationale:      {$ref: '#/$defs/maybe_text'}
+      rationale_lang: {$ref: '#/$defs/maybe_lang'}
+      as_of:          {$ref: '#/$defs/maybe_text'}
+
+  # ── what every entity's JSON carries (docs/publication.md §4) ──────────────
+  edges:
+    description: The entity's edges resolved to ids — each its kind, the entity at its other end and its properties as stored (schema.yaml `edge_props`).
+    type: object
+    required: [out, in]
+    additionalProperties: false
+    properties:
+      out:
+        type: array
+        items:
+          type: object
+          required: [kind, to]
+          allOf: [{$ref: 'schema.yaml#/$defs/edge_props'}]
+          properties:
+            kind: {$ref: 'schema.yaml#/$defs/edge/properties/kind'}
+            to:   {$ref: '#/$defs/entity_ref'}
+          unevaluatedProperties: false
+      in:
+        type: array
+        items:
+          type: object
+          required: [kind, from]
+          allOf: [{$ref: 'schema.yaml#/$defs/edge_props'}]
+          properties:
+            kind: {$ref: 'schema.yaml#/$defs/edge/properties/kind'}
+            from: {$ref: '#/$defs/entity_ref'}
+          unevaluatedProperties: false
+  view_link:
+    type: object
+    required: [id, url, json]
+    properties:
+      id:   {$ref: '#/$defs/view_ref'}
+      url:  {$ref: '#/$defs/url'}
+      json: {$ref: '#/$defs/url'}
+  meta:
+    description: What a program needs to cite an entity's JSON and walk on from it (docs/publication.md §4).
+    type: object
+    required: [url, json, views, sources, repository_license, review, provenance, disclaimer, commit, schema_version]
+    additionalProperties: false
+    properties:
+      url:  {$ref: '#/$defs/url'}
+      json: {$ref: '#/$defs/url'}
+      views:
+        description: Every view the entity belongs to; an axis lists the views its own `views` names, each with its status and date.
+        type: array
+        items:
+          allOf: [{$ref: '#/$defs/view_link'}]
+          properties:
+            id: true
+            url: true
+            json: true
+            status: {$ref: '#/$defs/text'}
+            since:  {$ref: '#/$defs/text'}
+          unevaluatedProperties: false
+      sources:
+        type: array
+        items:
+          type: object
+          required: [id, json, license]
+          additionalProperties: false
+          properties:
+            id:      {$ref: 'schema.yaml#/$defs/source_ref'}
+            json:    {$ref: '#/$defs/url'}
+            license: {$ref: '#/$defs/maybe_text'}
+      repository_license: {$ref: '#/$defs/text'}
+      review:             {$ref: '#/$defs/review'}
+      provenance:         {$ref: '#/$defs/provenance'}
+      disclaimer:         {$ref: '#/$defs/text'}
+      commit:             {$ref: '#/$defs/commit'}
+      schema_version:     {$ref: '#/$defs/maybe_text'}
+  provenance:
+    description: Where the content comes from, by type, its `kind` first.
+    type: object
+    required: [kind]
+    oneOf:
+      - properties: {kind: {const: anchored}, at: {type: string}, link: {$ref: '#/$defs/text'}}
+        required: [at, link]
+        additionalProperties: false
+      - properties: {kind: {const: document}, url: {$ref: '#/$defs/maybe_text'}, content_hash: {$ref: '#/$defs/maybe_text'}}
+        required: [url, content_hash]
+        additionalProperties: false
+      - properties: {kind: {const: modelling}, proposed_by: {$ref: '#/$defs/maybe_text'}}
+        additionalProperties: false
+      - properties:
+          kind:         {enum: [modelling, sourced]}
+          source:       {}   # as stored (schema.yaml `provenance_value`)
+          supported_by: {$ref: '#/$defs/claim_counts'}
+          contested_by: {$ref: '#/$defs/claim_counts'}
+        required: [source]
+        additionalProperties: false
+  claim_counts:
+    description: The claims behind a statement, counted per source.
+    type: object
+    propertyNames: {$ref: 'schema.yaml#/$defs/source_ref'}
+    additionalProperties: {type: integer, minimum: 1}
+  place:
+    description: Where a statement stands — its first recommendation number as printed (null where no claim carries one) and the pages of its supporting claims.
+    type: object
+    required: ['no', pages]
+    properties:
+      'no':  {$ref: '#/$defs/maybe_text'}
+      pages: {type: array, items: {type: string}}
+  sequence:
+    description: A statement's place along `follows` (docs/publication.md §4) — its direct neighbours and the whole chain it stands in; ids and keys only.
+    type: object
+    required: [before, after, chain]
+    additionalProperties: false
+    properties:
+      before: {type: array, items: {$ref: '#/$defs/neighbour'}}
+      after:  {type: array, items: {$ref: '#/$defs/neighbour'}}
+      chain:
+        type: object
+        required: [nodes, edges]
+        additionalProperties: false
+        properties:
+          nodes:
+            type: array
+            items:
+              allOf: [{$ref: '#/$defs/place'}]
+              properties: {id: {$ref: 'schema.yaml#/$defs/statement_ref'}, 'no': true, pages: true}
+              required: [id]
+              unevaluatedProperties: false
+          edges:
+            type: array
+            items:
+              type: object
+              required: [from, to, transition, trigger]
+              additionalProperties: false
+              properties:
+                from:          {$ref: 'schema.yaml#/$defs/statement_ref'}
+                to:            {$ref: 'schema.yaml#/$defs/statement_ref'}
+                transition:    {$ref: 'schema.yaml#/$defs/edge_props/properties/transition'}
+                trigger:       {$ref: 'schema.yaml#/$defs/edge_props/properties/trigger'}
+                discriminator: {$ref: 'schema.yaml#/$defs/slug'}
+  neighbour:
+    allOf: [{$ref: '#/$defs/place'}]
+    required: [id, url, json, transition, trigger]
+    properties:
+      id:            {$ref: 'schema.yaml#/$defs/statement_ref'}
+      url:           {$ref: '#/$defs/url'}
+      json:          {$ref: '#/$defs/url'}
+      'no': true
+      pages: true
+      transition:    {$ref: 'schema.yaml#/$defs/edge_props/properties/transition'}
+      trigger:       {$ref: 'schema.yaml#/$defs/edge_props/properties/trigger'}
+      discriminator: {$ref: 'schema.yaml#/$defs/slug'}
+    unevaluatedProperties: false
+
+  # ── an entity's JSON ────────────────────────────────────────────────────────
+  entity:
+    description: >
+      An entity as stored, its edges and `meta`; a statement also its `card` and `sequence`, a concept its
+      `derivation`, `rules`, `statements` and `appears_in`. The keys named here are the build's; every other key
+      is the entity's as stored, which the build validates against the pool's definition for its type (`x-stored`).
+    type: object
+    required: [id, type, edges, meta]
+    properties:
+      id:          {$ref: '#/$defs/entity_ref'}
+      type:        {enum: [source, claim, concept, statement, axis, agent, attestation, decision, outcome, gap]}
+      edges:       {$ref: '#/$defs/edges'}
+      meta:        {$ref: '#/$defs/meta'}
+      card:        {$ref: '#/$defs/card'}
+      sequence:    {$ref: '#/$defs/sequence'}
+      derivation:  {$ref: '#/$defs/derivation/properties/derivation'}
+      rules:       {$ref: '#/$defs/derivation/properties/rules'}
+      statements:
+        description: A concept's recommendations per view it belongs to — the statements that hold it, each with its slot, and in a view with a scope tree its `own` and `general` as the view's `scope.concepts` gives them.
+        type: object
+        propertyNames: {$ref: '#/$defs/view_ref'}
+        additionalProperties:
+          type: object
+          required: [held_by]
+          additionalProperties: false
+          properties:
+            held_by:
+              type: array
+              items:
+                type: object
+                required: [id, slot]
+                additionalProperties: false
+                properties:
+                  id:   {$ref: 'schema.yaml#/$defs/statement_ref'}
+                  slot: {$ref: '#/$defs/slot_key'}
+            own:     {$ref: '#/$defs/scope_concept/properties/own'}
+            general: {$ref: '#/$defs/scope_concept/properties/general'}
+      appears_in:
+        description: Per view, then per grouping (its `axis`), the ids of the nodes that name the concept, in the tree's order.
+        type: object
+        propertyNames: {$ref: '#/$defs/view_ref'}
+        additionalProperties:
+          type: object
+          additionalProperties: {type: array, items: {type: string}}
+    allOf:
+      - if: {properties: {type: {const: statement}}}
+        then: {required: [card, sequence]}
+        else: {properties: {card: false, sequence: false}}
+      - if: {properties: {type: {const: concept}}}
+        then: {required: [derivation, rules, statements, appears_in]}
+        else: {properties: {derivation: false, rules: false, statements: false, appears_in: false}}
+
+  # ── a view's groupings: the trees the page draws (docs/publication.md §3) ──
+  node:
+    description: A node of a grouping's tree. In the view JSON it also carries its content — `text`, what the page's search matches, and `full`, a box's or aim's whole label; a tree file leaves both out.
+    type: object
+    required: [id, type, label, lang]
+    additionalProperties: false
+    properties:
+      id:        {type: string}
+      type:      {enum: [root, question, junction, statement, aim]}
+      ref:       {type: string}
+      label:     {$ref: '#/$defs/text'}
+      lang:      {$ref: '#/$defs/lang'}
+      direction: {$ref: '#/$defs/direction'}
+      grade:     {$ref: '#/$defs/maybe_text'}
+      verb:      {$ref: '#/$defs/maybe_text'}
+      'no':      {$ref: '#/$defs/maybe_text'}
+      sections:  {type: array, items: {type: string}}
+      facets:    {type: array, items: {$ref: 'schema.yaml#/$defs/facet'}}
+      group:     {$ref: '#/$defs/text'}
+      general:   {type: array, items: {$ref: 'schema.yaml#/$defs/statement_ref'}}
+      against:   {type: boolean}
+      contested: {type: boolean}
+      text:      {$ref: '#/$defs/text'}
+      full:      {$ref: '#/$defs/text'}
+  tree_edge:
+    description: An edge of a grouping's tree; an answer names its concepts in `refs`. In the view JSON an answer also carries `text`, what the search matches; a tree file leaves it out.
+    type: object
+    required: [from, to, kind]
+    additionalProperties: false
+    properties:
+      from:  {type: string}
+      to:    {type: string}
+      kind:  {enum: [flow, answer, aim, relation]}
+      label: {$ref: '#/$defs/text'}
+      refs:  {$ref: '#/$defs/ids'}
+      text:  {$ref: '#/$defs/text'}
+  grouping_words:
+    type: object
+    required: [axis, label, lang]
+    properties:
+      axis:  {description: 'An axis id, `section` for the chapters, the empty string for patient groups without an axis.', type: string}
+      label: {$ref: '#/$defs/text'}
+      lang:  {$ref: '#/$defs/lang'}
+  grouping_kind: {enum: [hierarchy, dimension, outline]}
+  grouping_entry:
+    description: A grouping as the index and the per-view file list it.
+    allOf: [{$ref: '#/$defs/grouping_words'}]
+    required: [short_label, kind, default, question, tree]
+    properties:
+      axis: true
+      label: true
+      lang: true
+      short_label: {$ref: '#/$defs/maybe_text'}
+      kind:        {$ref: '#/$defs/grouping_kind'}
+      default:     {type: boolean}
+      question:
+        oneOf:
+          - type: 'null'
+          - type: object
+            required: [label, lang]
+            additionalProperties: false
+            properties: {label: {$ref: '#/$defs/text'}, lang: {$ref: '#/$defs/lang'}}
+      tree:        {$ref: '#/$defs/url'}
+    unevaluatedProperties: false
+  outline_entry:
+    description: A chapter of a view's source as its outline records it (schema.yaml `outline_entry`), with the source it belongs to.
+    type: object
+    required: [source]
+    properties:
+      source: {$ref: 'schema.yaml#/$defs/source_ref'}
+  legend:
+    description: The keys a view's legend shows — what the view draws and nothing else, computed from its trees and claims (tools/build.py legend_of); the words are the view layer's.
+    type: object
+    required: [forms, open, directions, undirected, grades, verb_grades, states, edges]
+    additionalProperties: false
+    properties:
+      bases:
+        type: array
+        items:
+          type: object
+          required: [basis, description, lang]
+          additionalProperties: false
+          properties:
+            basis:       {$ref: '#/$defs/text'}
+            description: {$ref: '#/$defs/maybe_text'}
+            lang:        {$ref: '#/$defs/maybe_lang'}
+      forms:       {type: array, items: {enum: [question, junction, statement, aim]}}
+      open:        {type: boolean}
+      directions:
+        type: array
+        items:
+          type: object
+          required: [word, glyph]
+          additionalProperties: false
+          properties: {word: {$ref: '#/$defs/direction'}, glyph: {$ref: '#/$defs/text'}}
+      undirected:  {type: boolean}
+      grades:      {type: array, items: {type: string}}
+      verb_grades: {type: array, items: {type: string}}
+      states:      {type: array, items: {enum: [contested, related, general, entered]}}
+      edges:       {type: array, items: {enum: [answer, flow, aim, step]}}
+  scope_concept:
+    type: object
+    required: [own, general]
+    additionalProperties: false
+    properties:
+      own: {type: array, items: {$ref: 'schema.yaml#/$defs/statement_ref'}}
+      general: {type: array, items: {$ref: '#/$defs/general_entry'}}
+  general_entry:
+    description: A statement that applies generally to a concept — the anchor it was made for, the lower end of the scope edge it came through, and the condition of the edges on the way.
+    type: object
+    required: [id, anchor, via, condition]
+    additionalProperties: false
+    properties:
+      id:        {$ref: 'schema.yaml#/$defs/statement_ref'}
+      anchor:    {$ref: '#/$defs/entity_ref'}
+      via:       {$ref: '#/$defs/entity_ref'}
+      condition: {$ref: '#/$defs/ids'}
+  scope:
+    description: The view's scope tree, for a view that declares one — its anchor slot, its root and, per concept, the statements that are its own and those that apply generally to it.
+    type: object
+    required: [anchor_slot, root, concepts]
+    additionalProperties: false
+    properties:
+      anchor_slot: {$ref: '#/$defs/slot_key'}
+      root:        {$ref: '#/$defs/entity_ref'}
+      concepts:
+        type: object
+        propertyNames: {$ref: '#/$defs/entity_ref'}
+        additionalProperties: {$ref: '#/$defs/scope_concept'}
+
+  # ── a view's JSON, `<view>.json`: what its page draws ──────────────────────
+  view:
+    description: The page's inline data — every grouping's tree with its content, the card HTML of every entity the page can select, the rules of the concepts its statements hold, the legend and the scope tree.
+    type: object
+    required: [id, title, sources, commit, outline, facets, groupings, html, concepts, legend]
+    additionalProperties: false
+    properties:
+      id:       {$ref: '#/$defs/view_ref'}
+      title:    {$ref: '#/$defs/text'}
+      sources:  {type: array, items: {$ref: 'schema.yaml#/$defs/source_ref'}}
+      commit:   {$ref: '#/$defs/commit'}
+      outline:  {type: array, items: {$ref: '#/$defs/outline_entry'}}
+      facets:   {type: array, items: {$ref: 'schema.yaml#/$defs/facet'}}
+      groupings:
+        type: array
+        minItems: 1
+        items:
+          allOf: [{$ref: '#/$defs/grouping_words'}]
+          required: [nodes, edges]
+          properties:
+            axis: true
+            label: true
+            lang: true
+            nodes: {type: array, items: {$ref: '#/$defs/node'}}
+            edges: {type: array, items: {$ref: '#/$defs/tree_edge'}}
+          unevaluatedProperties: false
+      html:
+        description: The sheet's section of every entity the page can select, rendered — page markup, not data.
+        type: object
+        propertyNames: {$ref: '#/$defs/entity_ref'}
+        additionalProperties: {type: string}
+      concepts:
+        type: object
+        propertyNames: {$ref: '#/$defs/entity_ref'}
+        additionalProperties: {$ref: '#/$defs/derivation'}
+      legend: {$ref: '#/$defs/legend'}
+      scope:  {$ref: '#/$defs/scope'}
+
+  # ── the files for programs (docs/publication.md §4) ────────────────────────
+  lean_view:
+    description: The per-view file, `<view>/view.json` — the view JSON minus content and minus its groupings, which it lists by their tree files, with the view's `meta`.
+    type: object
+    required: [id, title, sources, commit, outline, facets, legend, groupings, meta]
+    additionalProperties: false
+    properties:
+      id:        {$ref: '#/$defs/view_ref'}
+      title:     {$ref: '#/$defs/text'}
+      sources:   {$ref: '#/$defs/view/properties/sources'}
+      commit:    {$ref: '#/$defs/commit'}
+      outline:   {$ref: '#/$defs/view/properties/outline'}
+      facets:    {$ref: '#/$defs/view/properties/facets'}
+      legend:    {$ref: '#/$defs/legend'}
+      scope:     {$ref: '#/$defs/scope'}
+      groupings: {type: array, minItems: 1, items: {$ref: '#/$defs/grouping_entry'}}
+      meta:      {$ref: '#/$defs/meta'}
+  tree_file:
+    description: One grouping's tree file, `<view>/trees/<axis>.json` — its nodes and edges minus content.
+    type: object
+    allOf: [{$ref: '#/$defs/grouping_words'}]
+    required: [view, commit, short_label, kind, nodes, edges]
+    properties:
+      axis: true
+      label: true
+      lang: true
+      view:        {$ref: '#/$defs/view_ref'}
+      commit:      {$ref: '#/$defs/commit'}
+      short_label: {$ref: '#/$defs/maybe_text'}
+      kind:        {$ref: '#/$defs/grouping_kind'}
+      nodes:
+        type: array
+        items:
+          allOf: [{$ref: '#/$defs/node'}]
+          properties: {text: false, full: false}
+      edges:
+        type: array
+        items:
+          allOf: [{$ref: '#/$defs/tree_edge'}]
+          properties: {text: false}
+    unevaluatedProperties: false
+  search_file:
+    description: A view's search file, `<view>/search.json` — one entry per statement and per concept it names, ids and modelling words only.
+    type: object
+    required: [view, commit, entries]
+    additionalProperties: false
+    properties:
+      view:   {$ref: '#/$defs/view_ref'}
+      commit: {$ref: '#/$defs/commit'}
+      entries:
+        type: array
+        items:
+          oneOf:
+            - type: object
+              required: [id, kind, lang, slots, direction, grade, verb]
+              oneOf: [{required: [short_label]}, {required: [label]}]
+              additionalProperties: false
+              properties:
+                id:          {$ref: 'schema.yaml#/$defs/statement_ref'}
+                kind:        {const: statement}
+                lang:        {$ref: '#/$defs/lang'}
+                label:       {$ref: '#/$defs/text'}
+                short_label: {$ref: '#/$defs/text'}
+                slots:
+                  type: object
+                  propertyNames: {$ref: '#/$defs/slot_key'}
+                  additionalProperties: {$ref: '#/$defs/ids'}
+                direction:   {$ref: '#/$defs/direction'}
+                grade:       {$ref: '#/$defs/maybe_text'}
+                verb:        {$ref: '#/$defs/maybe_text'}
+            - type: object
+              required: [id, kind, slots]
+              additionalProperties: false
+              properties:
+                id:          {$ref: '#/$defs/entity_ref'}
+                kind:        {const: concept}
+                lang:        {$ref: '#/$defs/lang'}
+                label:       {$ref: '#/$defs/text'}
+                short_label: {$ref: '#/$defs/text'}
+                slots:       {type: array, items: {$ref: '#/$defs/slot_key'}}
+                general:     {type: array, items: {$ref: '#/$defs/general_entry'}}
+  index:
+    description: '`index.json`, at the root — every view with its files, groupings, scope root, what it holds and its sources; the two schemas; the inline view for MCP hosts.'
+    type: object
+    required: [commit, schema, published_schema, repository_license, disclaimer, contract, llms_txt, views, mcp_app]
+    additionalProperties: false
+    properties:
+      commit: {$ref: '#/$defs/commit'}
+      schema:
+        description: The pool's schema (schema/schema.yaml), what is stored.
+        $ref: '#/$defs/schema_link'
+      published_schema:
+        description: This schema, what the build publishes.
+        $ref: '#/$defs/schema_link'
+      repository_license: {$ref: '#/$defs/text'}
+      disclaimer:         {$ref: '#/$defs/text'}
+      contract:           {$ref: '#/$defs/url'}
+      llms_txt:           {$ref: '#/$defs/url'}
+      mcp_app:
+        type: object
+        required: [url, sha256]
+        additionalProperties: false
+        properties:
+          url:    {$ref: '#/$defs/url'}
+          sha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+      views:
+        type: array
+        items:
+          type: object
+          required: [id, title, lang, url, json, lean, search, groupings, root, holds, sources]
+          additionalProperties: false
+          properties:
+            id:        {$ref: '#/$defs/view_ref'}
+            title:     {$ref: '#/$defs/text'}
+            lang:      {$ref: '#/$defs/maybe_lang'}
+            url:       {$ref: '#/$defs/url'}
+            json:      {$ref: '#/$defs/url'}
+            lean:      {$ref: '#/$defs/url'}
+            search:    {$ref: '#/$defs/url'}
+            groupings: {type: array, minItems: 1, items: {$ref: '#/$defs/grouping_entry'}}
+            root:
+              oneOf:
+                - type: 'null'
+                - type: object
+                  required: [id, json]
+                  additionalProperties: false
+                  properties: {id: {$ref: '#/$defs/entity_ref'}, json: {$ref: '#/$defs/url'}}
+            holds:
+              type: object
+              required: [statement, group, claim]
+              additionalProperties: false
+              properties:
+                statement: {type: integer, minimum: 0}
+                group:     {type: integer, minimum: 0}
+                claim:     {type: integer, minimum: 0}
+            sources:
+              type: array
+              items:
+                type: object
+                required: [id, title, page, json]
+                properties:
+                  id:      {$ref: 'schema.yaml#/$defs/source_ref'}
+                  title:   {$ref: '#/$defs/text'}
+                  lang:    {$ref: '#/$defs/lang'}
+                  url:     {$ref: '#/$defs/url'}
+                  license: {$ref: '#/$defs/text'}
+                  page:    {$ref: '#/$defs/url'}
+                  json:    {$ref: '#/$defs/url'}
+                additionalProperties: {type: string}   # a register field of the source, as recorded (schema.yaml `source`)
+  schema_link:
+    type: object
+    required: [version, url]
+    additionalProperties: false
+    properties:
+      version: {$ref: '#/$defs/maybe_text'}
+      url:     {$ref: '#/$defs/url'}

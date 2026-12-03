@@ -19,7 +19,8 @@ theirs — one question, one answer per view, each a box naming its guideline (d
 browser by assets/home.js) — over one entry per view in its sheet: its source's title,
 register number and licence line, and what it holds; the about page, about/index.html, reached from a node of the
 index under graph.med; every entity becomes
-<namespace>/<entity-id>/index.html and <namespace>/<entity-id>.json; the schema is copied to schema/schema.yaml. For
+<namespace>/<entity-id>/index.html and <namespace>/<entity-id>.json; the schema is copied to schema/schema.yaml, and beside it
+schema/published.yaml, the schema of every JSON file the build writes, which it validates each against as it writes it. For
 programs (docs/publication.md §4 "Files for programs"): index.json and llms.txt at the root, and per view a tree file
 per grouping (<view-id>/trees/<axis>.json), the view without content (<view-id>/view.json) and a search file
 (<view-id>/search.json), none with a claim sentence or a quote. Every
@@ -42,9 +43,12 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from functools import cache
 from pathlib import Path
-from urllib.parse import quote as urlquote
+from urllib.parse import quote as urlquote, urljoin
 
 import yaml
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+from referencing.jsonschema import DRAFT202012
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -52,6 +56,7 @@ from bundle import as_tuple, covered, read, staleness, under   # noqa: E402 — 
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "schema.yaml"
+PUBLISHED = ROOT / "schema" / "published.yaml"   # the schema of what the build publishes (docs/publication.md §4)
 SITE_SRC = Path(__file__).resolve().parent / "site"
 REPO = "https://github.com/graph-med/graph.med"
 SITE = "https://graph.med"   # the origin of the published site and its previews (docs/publication.md §6)
@@ -1792,6 +1797,8 @@ def main(argv=None) -> int:
         (out / "CNAME").write_text(args.cname + "\n")
     (out / "schema").mkdir()
     shutil.copy(SCHEMA, out / "schema" / "schema.yaml")
+    shutil.copy(PUBLISHED, out / "schema" / "published.yaml")   # beside it, at its own $id: what the build derives
+    published = Published(schema)   # every JSON file below is checked against it as it is written
     shutil.copytree(SITE_SRC / "static", out / "assets")
     if base == "/":   # the domain root only (docs/publication.md §6): clients that ask /favicon.ico instead of reading <link>
         shutil.copy(SITE_SRC / "static" / "favicon.ico", out / "favicon.ico")
@@ -2112,7 +2119,7 @@ def main(argv=None) -> int:
                **({k: d[k] for k in ("derivation", "rules")} if "derivation" in d else {}),
                **(walk_of(eid) if ent["type"] == "concept" else {}),
                **({"sequence": sequence_of(eid)} if ent["type"] == "statement" else {})}
-        (out / (eid + ".json")).write_text(dumps({**doc, "meta": meta_of(ent, doc)}), encoding="utf-8")
+        published.write(out, eid + ".json", {**doc, "meta": meta_of(ent, doc)}, "entity")
 
     views = []
     machine = []   # each view's entry in index.json
@@ -2151,7 +2158,7 @@ def main(argv=None) -> int:
             view_tpl.render(view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
                             graph_json=dumps(data).replace("</", "<\\/"),   # safe inside <script>
                             tools_json=dumps({k: v for k, v in session_tools().items() if k != "index"}).replace("</", "<\\/")), encoding="utf-8")
-        (out / (vid + ".json")).write_text(dumps(data), encoding="utf-8")
+        published.write(out, vid + ".json", data, "view")
         # the path view (docs/publication.md §3 "The path view"): a page for every statement of the view on a `follows`
         # edge, <view-id>/sequence/<statement>/, drawing the chain it stands in (path_of) entered from it — the same
         # chain from each of its members, the member marked —, never an entry of the grouping switch; its legend keys
@@ -2197,12 +2204,12 @@ def main(argv=None) -> int:
         entries = [grouping_entry(g, i == 0, at(f"{vid}/{path}")) for i, (g, path) in enumerate(zip(groupings, paths))]
         for g, path in zip(groupings, paths):
             (out / vid / path).parent.mkdir(parents=True, exist_ok=True)
-            (out / vid / path).write_text(dumps(tree_file(view["id"], g, commit)), encoding="utf-8")
+            published.write(out, f"{vid}/{path}", tree_file(view["id"], g, commit), "tree_file")
         lean_doc = {k: data[k] for k in ("id", "title", "sources", "commit", "outline", "facets", "legend", "scope") if k in data}
         lean_doc["groupings"] = entries
-        (out / vid / "view.json").write_text(dumps({**lean_doc, "meta": meta_of(view, lean_doc)}), encoding="utf-8")
-        (out / vid / "search.json").write_text(dumps(search_file(view["id"], commit, [m for m in members.values() if m["type"] == "statement"],
-                                                                 pool.filled, groupings, pool.entities, scope)), encoding="utf-8")
+        published.write(out, f"{vid}/view.json", {**lean_doc, "meta": meta_of(view, lean_doc)}, "lean_view")
+        published.write(out, f"{vid}/search.json", search_file(view["id"], commit, [m for m in members.values() if m["type"] == "statement"],
+                                                             pool.filled, groupings, pool.entities, scope), "search_file")
         machine.append({"id": view["id"], "title": title, "lang": views[-1]["lang"], **view_at(view["id"]),
                         "lean": at(f"{vid}/view.json"), "search": at(f"{vid}/search.json"), "groupings": entries,
                         "root": {"id": scope["root"], "json": at(scope["root"] + ".json")} if scope else None,
@@ -2222,6 +2229,7 @@ def main(argv=None) -> int:
     # the index for programs and its description (docs/publication.md §2, §4): every view with its files and groupings,
     # at the root of the site and of every preview; llms.txt describes, in English, and instructs nothing
     index = {"commit": commit, "schema": {"version": schema.get("x-version"), "url": at("schema/schema.yaml")},
+             "published_schema": {"version": published.version, "url": at("schema/published.yaml")},
              "repository_license": REPOSITORY_LICENSE, "disclaimer": disclaimer, "contract": CONTRACT, "llms_txt": at("llms.txt"), "views": machine}
     # the inline view for MCP hosts (docs/publication.md §8; card #278): one self-contained page the MCP server serves
     # as a ui:// resource named after its hash, so that a host's cached copy never outlives a change
@@ -2233,12 +2241,13 @@ def main(argv=None) -> int:
         consensus={sid: {k["class"]: k.get("name") or k["class"] for k in sch.get("consensus") or [] if k.get("class")} for sid, sch in pool.schemes.items()})
     (out / "mcp-app.html").write_text(app_page, encoding="utf-8")
     index["mcp_app"] = {"url": at("mcp-app.html"), "sha256": hashlib.sha256(app_page.encode("utf-8")).hexdigest()}
-    (out / "index.json").write_text(dumps(index), encoding="utf-8")
+    published.write(out, "index.json", index, "index")
     (out / "llms.txt").write_text(env.get_template("llms.txt").render(
         index=index, index_url=at("index.json"), site=at(""), cards=list(CARD_QUESTIONS), directions=list(DIRECTION_GLYPH),
         plain=PLAIN, chapters=CHAPTERS, lean_node=LEAN_NODE, lean_edge=LEAN_EDGE, tools=session_tools(), mcp=MCP,
         transitions=schema["$defs"]["edge_props"]["properties"]["transition"]["enum"],
         triggers=schema["$defs"]["edge_props"]["properties"]["trigger"]["enum"]), encoding="utf-8")
+    published.verdict()
     print(f"built {len(views)} view(s) and {sum(1 for e in pool.entities.values() if e['type'] not in ('view', 'agent', 'attestation'))} entity pages into {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} (base {base}{', preview of pull request ' + str(args.preview) if args.preview else ''})")
     return 0
 
@@ -2271,6 +2280,83 @@ def themed_css(css: str) -> str:
     m = blocks[0]
     return (css[:m.start()] + css[m.start():m.end()].replace(":root {", ':root:not([data-theme="light"]) {', 1) + css[m.end():]
             + f'\n:root[data-theme="dark"] {{{m.group(1)} color-scheme: dark; }}\n:root[data-theme="light"] {{ color-scheme: light; }}\n')
+
+
+class Published:
+    """The schema of what the build publishes (schema/published.yaml, docs/publication.md §4), applied to every JSON
+    file as it is written, offline: the pool's schema is in the same registry, so that the one may refer to the other
+    and nothing is fetched. A file is validated as its bytes read back, against the definition its form names
+    (`x-forms` there); an entity's JSON is also split — the keys the published definition names beside `id` and
+    `type` are the build's, the rest is the entity as stored, validated against the pool's definition `x-stored`
+    names for its type. Every mismatch is collected, and verdict() stops the build naming each, the files left
+    written for a reader to look at."""
+
+    def __init__(self, pool_schema: dict):
+        pub = load(PUBLISHED)
+        Draft202012Validator.check_schema(pub)
+        registry = Registry().with_resources(
+            [(s["$id"], Resource.from_contents(s, default_specification=DRAFT202012)) for s in (pool_schema, pub)])
+        docs = {pool_schema["$id"]: pool_schema, pub["$id"]: pub}
+
+        def inline(node, base: str, stack: tuple = ()):
+            """A definition with every `$ref` replaced by what it points to, but for one that recurs (a rule's parts),
+            left to the registry: validating against the inlined form is three times faster, the result the same."""
+            if isinstance(node, list):
+                return [inline(v, base, stack) for v in node]
+            if not isinstance(node, dict):
+                return node
+            out = {k: v if k in ("const", "enum") else inline(v, base, stack) for k, v in node.items() if k != "$ref"}
+            if "$ref" not in node:
+                return out
+            uri = urljoin(base, node["$ref"])
+            if uri in stack:
+                return {**out, "$ref": uri}
+            doc, _, pointer = uri.partition("#")
+            target = docs[doc]
+            for part in filter(None, pointer.split("/")):
+                target = target[part]
+            target = inline(target, doc, stack + (uri,))
+            return {"allOf": [target], **out} if out else target
+
+        at = lambda ref: Draft202012Validator(inline({"$ref": ref}, pub["$id"]), registry=registry)
+        self.version = pub.get("x-version")
+        self.forms = {name: at(f"{pub['$id']}#/$defs/{name}") for name in pub["$defs"]}
+        base = pub["$id"].rsplit("/", 1)[0] + "/"
+        self.stored = {t: at(base + ref) for t, ref in pub["x-stored"].items()}
+        self.added = set(pub["$defs"]["entity"]["properties"]) - {"id", "type"}
+        clash = {k for d in (pool_schema["$defs"].get(t, {}) for t in self.stored) for k in d.get("properties", {})} & self.added
+        if clash:
+            raise SystemExit(f"{PUBLISHED.name}: the build adds a key the pool stores: {', '.join(sorted(clash))}")
+        self.errors: list[str] = []
+        self.files = 0
+
+    def write(self, out: Path, rel: str, doc, form: str) -> None:
+        text = dumps(doc)
+        (out / rel).write_text(text, encoding="utf-8")
+        self.files += 1
+        doc = json.loads(text)
+        problems = [(e, "") for e in self.forms[form].iter_errors(doc)]
+        if form == "entity" and isinstance(doc, dict):
+            check = self.stored.get(doc.get("type"))
+            if check is None:
+                problems.append((None, f"no stored definition for type {doc.get('type')!r} (x-stored)"))
+            else:
+                problems += [(e, " (as stored)") for e in check.iter_errors({k: v for k, v in doc.items() if k not in self.added})]
+        for e, note in problems:
+            if e is None:
+                self.errors.append(f"{rel}: {note}")
+                continue
+            while e.context:   # a oneOf or anyOf: the alternative that came closest — the error deepest in the file
+                e = max(e.context, key=lambda c: (len(c.absolute_path), c.validator != "type"))
+            message = e.message if len(e.message) <= 160 else e.message[:157] + "…"
+            self.errors.append(f"{rel}: /{'/'.join(str(p) for p in e.absolute_path)}{note}: {message}")
+
+    def verdict(self) -> None:
+        if self.errors:
+            shown = self.errors[:20]
+            more = f"\n  … and {len(self.errors) - len(shown)} more" if len(self.errors) > len(shown) else ""
+            raise SystemExit(f"{len(self.errors)} mismatch(es) with {PUBLISHED.relative_to(ROOT)}:\n  " + "\n  ".join(shown) + more)
+        print(f"{self.files} JSON file(s) valid against {PUBLISHED.relative_to(ROOT)}")
 
 
 def dumps(obj) -> str:
