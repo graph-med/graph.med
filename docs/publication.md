@@ -296,8 +296,9 @@ decision-graph-derivation):
   ambiguous and every box of that grade then writes its verb. Supporting claims
   that disagree on the verb give no word (the verb, like the grade, is shown and
   never composed). **The border means
-  state alone** — a contested box's dashed red border, and the selection; it
-  carries no meaning of its own.
+  state alone** — a contested box's dashed red border; it carries no meaning of
+  its own. The selection is not the border but a black outline around it, so
+  that a selected contested box keeps its border inside the outline.
   **The legend** sits under the graph, at the bottom left, and keys what this
   view draws and nothing else. Its keys are computed by the build from the
   view's trees and its statements' claims — the same computation that decides
@@ -2025,8 +2026,8 @@ take; a question, which names no entity, goes by its node id (`q:…`).
   button like the reader's own change (§3, "The interaction"), the highlight with
   it. A reload shows the page as it was.
 - **The highlight is the assistant's own mark.** It is a halo in the page's accent
-  behind the boxes and answers it names, apart from the reader's selection (the
-  border) and from the outlines of related and general boxes. A line under the
+  behind the boxes and answers it names, apart from the reader's selection (its
+  black outline) and from the outlines of related and general boxes. A line under the
   controls names it, with the note or the number of marked fields, and the reader
   clears it there.
   - The line makes the controls' row taller, so the free row and every fit after it
