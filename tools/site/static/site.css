@@ -360,6 +360,13 @@ ol.path-steps .chip, .card ol.step-run .chip { font-size: .85em; margin-right: .
    inside the card's width, on an entity's page and in the sheet alike, rather than widening the page or being cut
    at the sheet's edge; no hyphen is set at such a break, so the value reads and copies as one */
 .card { overflow-wrap: anywhere; }
+/* a table in a card is the exception: under `anywhere` a cell's narrowest width counts every letter as a break, so the
+   table's automatic layout squeezed a narrow column to a few letters (`SICHE|RHEIT`, `mode|rat`); here a column is at
+   least as wide as its longest word and a cell wraps only between words. A table whose words need more than the card's
+   width scrolls sideways inside its own box, never the page */
+.card table { overflow-wrap: break-word; }
+.card .table-box { overflow-x: auto; max-width: 40rem; }
+.card table th:last-child, .card table td:last-child { padding-right: 0; }   /* a cell's right padding is the gap to the next column; the last has none to keep */
 .card .zone { margin: 0; }
 .card .zone + .zone { margin-top: 1.45rem; }
 .card .zone.title + .zone { margin-top: .2rem; }   /* the band belongs to its title */
@@ -583,6 +590,7 @@ button.copy.done { color: var(--fg); border-color: var(--fg); background: var(--
   .card .evidence summary { list-style: none; }
   .card .evidence summary::-webkit-details-marker { display: none; }
   .card .evidence table { break-inside: avoid; }
+  .card .table-box { overflow: visible; }   /* on paper nothing scrolls */
   .card .general-for summary, .card details.rules > summary, .card details.body-more > summary, .card details.related-more > summary { list-style: none; }   /* closed on screen, printed open where the browser can */
   .card .general-for summary::-webkit-details-marker { display: none; }
   .card .general-for details::details-content, .card details.rules::details-content, .card details.body-more::details-content,

@@ -182,13 +182,13 @@
 {% set by = "evidence.by_key" if keyed else "evidence.by_outcome" %}
 <details class="outcomes" data-keep="outcomes">
 <summary>{% if g.k < g.n %}{{ W(by ~ ".partial.many").format(k=g.k, n=g.n) }}{% elif g.range %}{{ W(by).format(n=g.n, von=g.range.von, bis=g.range.bis) }}{% elif g.level %}{{ W(by ~ ".one_level.many").format(n=g.n, wert=g.level) }}{% else %}{{ W(by ~ ".no_range.many").format(n=g.n) }}{% endif %}</summary>
-<table>
+<div class="table-box"><table>
 {% if g.system_name %}<caption>{{ g.system_name }}</caption>
 {% endif %}<thead><tr>{% if keyed %}<th scope="col">{{ W("evidence.table.key") }}</th>{% endif %}{% if endpoints %}<th scope="col">{{ W("evidence.table.outcome") }}</th>{% endif %}<th scope="col">{{ W("evidence.table.certainty") }}</th>{% if noted %}<th scope="col">{{ W("evidence.table.note") }}</th>{% endif %}</tr></thead>
 <tbody>
 {% for r in g.rows %}<tr>{% if keyed %}<td lang="{{ r.lang }}">{{ r.key or "" }}</td>{% endif %}{% if endpoints %}{% if r.outcome %}<td lang="{{ r.outcome.lang }}">{{ r.outcome.label }}</td>{% else %}<td></td>{% endif %}{% endif %}{% if r.value or r.note %}<td lang="{{ r.lang }}">{{ r.value or r.note }}</td>{% else %}<td class="none">{{ W("evidence.row.missing") }}</td>{% endif %}{% if noted %}<td lang="{{ r.lang }}">{{ r.note if r.value and r.note else "" }}</td>{% endif %}</tr>
 {% endfor %}</tbody>
-</table>
+</table></div>
 </details>
 {% endif %}
 {% endfor %}{% elif ev.state == "ek_only" %}
@@ -214,12 +214,12 @@
 {% set conditioned = direct | selectattr("condition") | list | length > 0 %}
   <dd class="general-for"><details data-keep="general-for">
 <summary>{{ W("scope.general_for", direct | length).format(n=direct | length) }}</summary>
-<table>
+<div class="table-box"><table>
 <thead><tr><th scope="col">{{ W("slot.population") }}</th>{% if conditioned %}<th scope="col">{{ W("scope.condition") }}</th>{% endif %}</tr></thead>
 <tbody>
 {% for g in direct %}<tr><td><a class="node-link" data-node="{{ g.id }}" href="{{ base }}{{ g.id }}/" lang="{{ g.lang }}">{{ g.label }}</a></td>{% if conditioned %}<td>{% if g.condition %}{% call(x) all_of(g.condition) %}<span lang="{{ x.lang }}">{{ x.label }}</span>{% endcall %}{% endif %}</td>{% endif %}</tr>
 {% endfor %}</tbody>
-</table>
+</table></div>
 </details></dd>
 {% endif %}{% endif %}{% endif %}{% endfor %}
 {# the steps before and after (spec §5 `follows`; docs/publication.md §3 zone 5): a row `Davor` for the statements this

@@ -731,6 +731,10 @@ glyph. Timing
      systems give one group per system, never merged. Nothing is composed
      — no average, no worst case, no certainty in zone 2 — and the disclosure
      needs no script; print shows the table open where the browser can.
+     A cell wraps only between words, so that a column is at least as wide as
+     its longest word, never squeezed to a few letters on a phone; a table whose
+     words need more than the card's width scrolls sideways in its own box, and
+     the page never does. Every table on the card follows the one rule.
 
      A source may key its rows by something other than an endpoint — a
      component of the action, a subgroup, an arm, a comparator, a device, a
