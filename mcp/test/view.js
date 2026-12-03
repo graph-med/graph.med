@@ -1,8 +1,12 @@
 // The view check (card #278): the inline view's page, as the build writes it,
 // in a browser, driven by a stand-in MCP Apps host — the standard's own host
 // side (`AppBridge`, test/view-host.js) — over the server's tools. Chromium
-// runs in a container on the sandbox's Docker daemon (the `screenshot`
-// skill's image); the server runs here, in-process, over a local build.
+// runs where tools/screenshot.py runs it (the `screenshot` skill): in a
+// container on the sbx sandbox's Docker daemon (that skill's image), or, in a
+// hosted container without Docker, the environment's own Chromium
+// ($CHROME_BIN with $CHROMIUM_FLAGS) through this package's puppeteer-core;
+// `--browser docker|local`, by default docker where its daemon answers. The
+// server runs here, in-process, over a local build.
 //
 //   uv run tools/build.py --origin http://localhost:8272
 //   npm --prefix mcp run check:view -- --site ../site
@@ -24,6 +28,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { build } from 'esbuild';
 import { createServerFactory } from '../src/server.js';
 import { createHandler } from '../src/worker.js';
@@ -41,11 +46,20 @@ const VIEW_METHODS = new Set([
 const args = process.argv.slice(2);
 const site = args[args.indexOf('--site') + 1];
 if (!args.includes('--site') || !site) {
-  console.error('usage: node test/view.js --site <dir built with --origin http://localhost:<port>>');
+  console.error('usage: node test/view.js --site <dir built with --origin http://localhost:<port>> [--browser auto|docker|local]');
   process.exit(2);
 }
 
 const sh = (cmd, a) => execFileSync(cmd, a, { encoding: 'utf8' }).trim();
+// Where Chromium runs: docker (the sbx sandbox's daemon) or local (the environment's own Chromium).
+const asked = args.includes('--browser') ? args[args.indexOf('--browser') + 1] : process.env.GRAPHMED_BROWSER || 'auto';
+const docker = spawnSync('docker', ['info'], { stdio: 'ignore' }).status === 0;
+if (asked === 'docker' && !docker) throw new Error('no Docker daemon answers here; --browser docker needs the sbx sandbox\'s (try --browser local)');
+const browser = asked === 'local' || (asked === 'auto' && !docker) ? 'local' : 'docker';
+const chromium = [process.env.CHROME_BIN, 'chromium', 'chromium-browser'].filter(Boolean)
+  .map((c) => (c.includes('/') ? c : spawnSync('sh', ['-c', `command -v ${c}`], { encoding: 'utf8' }).stdout.trim()))
+  .find((c) => c && spawnSync(c, ['--version'], { stdio: 'ignore' }).status === 0);
+if (browser === 'local' && !chromium) throw new Error('neither a Docker daemon nor a local Chromium is available (.claude/rules/environment/)');
 const branch = sh('git', ['rev-parse', '--abbrev-ref', 'HEAD']).replace(/[^A-Za-z0-9._-]+/g, '-');
 const listen = (srv, port = 0, host) => new Promise((r) => srv.listen(port, host, () => r(srv.address().port)));
 
@@ -67,7 +81,8 @@ const files = http.createServer(async (req, res) => {
 });
 await listen(files, Number(origin.port));
 
-// The server, the Worker's handler, on every interface: the container reaches it as `sandbox`. The handler
+// The server, the Worker's handler: on every interface for the container, which reaches it as `sandbox`; on
+// localhost for the local browser. The handler
 // refuses a Host it does not expect (DNS rebinding protection), so the request is passed on as localhost's.
 const handler = createHandler(createServerFactory({ base }));
 const mcp = http.createServer(async (req, res) => {
@@ -78,7 +93,7 @@ const mcp = http.createServer(async (req, res) => {
   res.writeHead(r.status, Object.fromEntries(r.headers));
   res.end(Buffer.from(await r.arrayBuffer()));
 });
-const port = await listen(mcp, 0, '0.0.0.0');
+const port = await listen(mcp, 0, browser === 'docker' ? '0.0.0.0' : '127.0.0.1');
 
 const host = (await build({ entryPoints: [new URL('./view-host.js', import.meta.url).pathname], bundle: true, format: 'iife', write: false, logLevel: 'warning' })).outputFiles[0].text;
 const page = await fs.readFile(path.join(root, new URL(index.mcp_app.url).pathname.slice(origin.pathname.length)), 'utf8');
@@ -91,9 +106,6 @@ const shots = `/tmp/graph.med/screenshots/${branch}/view`;
 await fs.rm(shots, { recursive: true, force: true });
 await fs.mkdir(shots, { recursive: true });
 
-if (!sh('docker', ['images', '-q', IMAGE])) sh('docker', ['pull', '--quiet', IMAGE]);
-const name = `view-${branch}`;
-spawnSync('docker', ['rm', '-f', name]);
 const v0 = index.views[0];
 // A node with a list longer than one page, from the tree files (answers, recommendations, or those that apply
 // generally), so that one run starts where "more" is offered.
@@ -116,24 +128,39 @@ const plan = [
   ...(v0.groupings[1] ? [{ graph: v0.id, grouping: v0.groupings[1].axis, size: SIZES[1], device: 'light', host: 'light' }] : []),
   ...(long ? [{ ...long, size: SIZES[0], device: 'light', host: 'light' }] : []),
 ];
-const spec = { mcp: `http://sandbox:${port}/mcp`, runs: plan };
-sh('docker', ['create', '--name', name, '--add-host', 'sandbox:host-gateway', '--entrypoint', 'sh', IMAGE, '-c', `mkdir -p /tmp/shots && node /check/driver.cjs '${JSON.stringify(spec)}'`]);
+// Not spawnSync: the server answering the driver runs in this process, on its event loop.
+const started = (cmd, a, opts) => new Promise((resolve) => {
+  const child = spawn(cmd, a, opts);
+  const r = { stdout: '', stderr: '' };
+  child.stdout.on('data', (d) => (r.stdout += d));
+  child.stderr.on('data', (d) => (r.stderr += d));
+  child.on('close', (status) => resolve({ ...r, status }));
+});
+const name = `view-${branch}`;
 let out;
 try {
-  sh('docker', ['cp', tmp + '/.', `${name}:/check`]);
-  // Not spawnSync: the server answering the container runs in this process, on its event loop.
-  const started = await new Promise((resolve) => {
-    const child = spawn('docker', ['start', '-a', name]);
-    const r = { stdout: '', stderr: '' };
-    child.stdout.on('data', (d) => (r.stdout += d));
-    child.stderr.on('data', (d) => (r.stderr += d));
-    child.on('close', (status) => resolve({ ...r, status }));
-  });
-  if (started.status !== 0) throw new Error(`the driver failed:\n${started.stdout}${started.stderr}`);
-  out = started.stdout;
-  spawnSync('docker', ['cp', `${name}:/tmp/shots/.`, shots]);
+  let done;
+  if (browser === 'docker') {
+    if (!sh('docker', ['images', '-q', IMAGE])) sh('docker', ['pull', '--quiet', IMAGE]);
+    spawnSync('docker', ['rm', '-f', name]);
+    const spec = { mcp: `http://sandbox:${port}/mcp`, runs: plan };
+    sh('docker', ['create', '--name', name, '--add-host', 'sandbox:host-gateway', '--entrypoint', 'sh', IMAGE, '-c', `mkdir -p /tmp/shots && node /check/driver.cjs '${JSON.stringify(spec)}'`]);
+    sh('docker', ['cp', tmp + '/.', `${name}:/check`]);
+    done = await started('docker', ['start', '-a', name]);
+    if (done.status === 0) spawnSync('docker', ['cp', `${name}:/tmp/shots/.`, shots]);
+  } else {
+    const spec = {
+      mcp: `http://localhost:${port}/mcp`, runs: plan, dir: tmp, shots,
+      puppeteer: path.dirname(createRequire(import.meta.url).resolve('puppeteer-core/package.json')),
+      executable: chromium, args: ['--disable-gpu', '--hide-scrollbars', ...(process.env.CHROMIUM_FLAGS || '').split(/\s+/).filter(Boolean)],
+    };
+    const fonts = new URL('../../tools/screenshot-fonts.conf', import.meta.url).pathname;
+    done = await started(process.execPath, [path.join(tmp, 'driver.cjs'), JSON.stringify(spec)], { env: { ...process.env, FONTCONFIG_FILE: fonts } });
+  }
+  if (done.status !== 0) throw new Error(`the driver failed:\n${done.stdout}${done.stderr}`);
+  out = done.stdout;
 } finally {
-  spawnSync('docker', ['rm', '-f', name]);
+  if (browser === 'docker') spawnSync('docker', ['rm', '-f', name]);
   await fs.rm(tmp, { recursive: true, force: true });
   files.close();
   mcp.close();

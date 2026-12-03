@@ -15,12 +15,18 @@
 The page is a site path: a view id, an entity page (statements/<id>, concepts/<id>, axes/<id>,
 sources/<id>, …), or / for the index; a trailing slash and index.html may be left out.
 
-The sandbox has no browser and cannot download one, but it runs a Docker daemon and
-image pulls pass the proxy: the page is rendered by Chromium inside a container
-(zenika/alpine-chrome:with-puppeteer, which bundles Node and Puppeteer), driven by
-tools/screenshot.js so that the layout can settle before the capture. The site is
-built into a temporary directory with base path /site/ and copied into the container;
-nothing is installed in the sandbox and nothing is mounted. Actions run in order
+The page is rendered by Chromium, driven by tools/screenshot.js so that the layout can settle
+before the capture, in one of two places — whichever the environment has (.claude/rules/environment/):
+- docker: the sbx sandbox has no browser and cannot download one, but runs a Docker daemon whose
+  image pulls pass the proxy; Chromium runs inside a container (zenika/alpine-chrome:with-puppeteer,
+  which bundles Node and Puppeteer). The site is built into a temporary directory with base path /site/
+  and copied in; nothing is installed in the sandbox and nothing is mounted.
+- local: the hosted container has no Docker but its own Chromium ($CHROME_BIN, started with
+  $CHROMIUM_FLAGS), driven through mcp/'s pinned puppeteer-core (`npm --prefix mcp ci` once). The site
+  is built the same way and served on a free port of localhost for the run; tools/screenshot-fonts.conf
+  gives the page's generic font families real faces where the system maps them to a monospace one.
+--browser auto (the default) takes docker when its daemon answers, local otherwise. The report is the
+same either way. Actions run in order
 before the capture. A view page takes every one; the index takes open=<view id> (select a
 guideline's box), a path view (<view-id>/sequence/<statement>) open=<statement id or step:<n>>
 (select a box or a step), and both sheet, graph, key=<key> and wait; any other page key=<key> and wait. An action
@@ -51,23 +57,31 @@ fits a phone" —, any page error, and where the focus is when it is not on the 
 keys reached: the element, its words, whether it is pressed).
 The container name and the output directory default to the current branch, so that
 sessions working in parallel (one git worktree each, ADR-0002 and the
-process-work-package skill) on the one Docker daemon do not remove each other's container or PNG.
+process-work-package skill) on the one Docker daemon do not remove each other's container or PNG;
+a local run takes a free port, so parallel runs do not meet there either.
 """
 
 from __future__ import annotations
 
 import argparse
+import functools
+import http.server
 import json
+import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGE = "zenika/alpine-chrome:with-puppeteer"
 DRIVER = Path(__file__).resolve().parent / "screenshot.js"
+FONTS = Path(__file__).resolve().parent / "screenshot-fonts.conf"
+PUPPETEER = ROOT / "mcp" / "node_modules" / "puppeteer-core"
 
 
 def run(*cmd, **kw):
@@ -83,6 +97,47 @@ def branch_slug() -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "-", name).strip("-.") or "main"
 
 
+def docker_answers() -> bool:
+    """Whether a Docker daemon answers here: the sbx sandbox has one, the hosted container none."""
+    if shutil.which("docker") is None:
+        return False
+    return subprocess.run(["docker", "info"], capture_output=True).returncode == 0
+
+
+def local_chromium() -> str | None:
+    """The environment's own Chromium: $CHROME_BIN where the environment names it, else one on the PATH."""
+    for name in (os.environ.get("CHROME_BIN"), "chromium", "chromium-browser"):
+        if name and (shutil.which(name) or Path(name).is_file()):
+            return shutil.which(name) or name
+    return None
+
+
+def browser_of(choice: str) -> str:
+    """docker or local: as asked, or for auto whichever the environment has; an error names what is missing."""
+    if choice in ("auto", "docker") and docker_answers():
+        return "docker"
+    if choice == "docker":
+        raise SystemExit("error: no Docker daemon answers here; the docker browser needs the sbx sandbox's (try --browser local)")
+    if local_chromium() is None:
+        raise SystemExit("error: neither a Docker daemon nor a local Chromium is available (.claude/rules/environment/)")
+    if not (PUPPETEER / "package.json").is_file():
+        raise SystemExit("error: the local browser drives Chromium through mcp/'s puppeteer-core: run `npm --prefix mcp ci` once")
+    return "local"
+
+
+def serve(directory: Path) -> http.server.ThreadingHTTPServer:
+    """The built site on a free port of localhost, for as long as the run takes."""
+    handler = functools.partial(Quiet, directory=str(directory))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("page", help="site path: a view id (pomgat-lv-1.0), an entity page (statements/<id>), or / for the index")
@@ -93,12 +148,12 @@ def main(argv=None) -> int:
     ap.add_argument("--dark", action="store_true", help="the dark theme (emulates prefers-color-scheme: dark before the page loads)")
     ap.add_argument("--do", action="append", default=[], metavar="ACTION", help="an action before the capture; repeatable, in order")
     ap.add_argument("--name", default=None, help="container name (default shot-<branch>)")
+    ap.add_argument("--browser", choices=("auto", "docker", "local"), default=os.environ.get("GRAPHMED_BROWSER", "auto"),
+                    help="docker (the sbx sandbox's daemon), local (the environment's own Chromium), or auto (default: docker where it answers)")
     ap.add_argument("--preview", type=int, default=None, metavar="N", help="build as the preview of pull request N (the strip above the header)")
     args = ap.parse_args(argv)
 
-    if shutil.which("docker") is None:
-        print("error: docker is not available; the screenshot skill needs the sandbox's Docker daemon", file=sys.stderr)
-        return 1
+    browser = browser_of(args.browser)
     branch = branch_slug()
     path = re.sub(r"(^|/)index\.html$", "", args.page.strip()).strip("/")
     file = f"{path}/index.html" if path else "index.html"
@@ -110,14 +165,14 @@ def main(argv=None) -> int:
     spec = {"file": file, "width": width, "height": height, "phone": args.phone, "dark": args.dark, "full": args.full,
             "actions": [a.split("=", 1) if "=" in a else [a, ""] for a in args.do]}
 
+    if browser == "local":
+        return local(args, spec, file, out)
     if not run("docker", "images", "-q", IMAGE).stdout.strip():
         print(f"pulling {IMAGE} (once per sandbox) …", file=sys.stderr)
         subprocess.run(["docker", "pull", "--quiet", IMAGE], check=True)
 
     with tempfile.TemporaryDirectory(prefix="graph.med-site-") as tmp:
-        site = Path(tmp) / "site"
-        build = [sys.executable, str(ROOT / "tools" / "build.py"), "--base", "/site/", "--out", str(site)]
-        subprocess.run(build + (["--preview", str(args.preview)] if args.preview else []), check=True, capture_output=True)
+        site = built(tmp, args)
         if ".." in Path(file).parts or not (site / file).is_file():
             print(f"error: no page {args.page!r} in the built site", file=sys.stderr)
             return 1
@@ -135,6 +190,37 @@ def main(argv=None) -> int:
             subprocess.run(["docker", "rm", "-f", args.name], capture_output=True)
         info = started.stdout.strip()
     print(f"{out}  ({info})")
+    return 0
+
+
+def built(tmp: str, args) -> Path:
+    """The site built into tmp with base path /site/ — as the docker run builds it."""
+    site = Path(tmp) / "site"
+    build = [sys.executable, str(ROOT / "tools" / "build.py"), "--base", "/site/", "--out", str(site)]
+    subprocess.run(build + (["--preview", str(args.preview)] if args.preview else []), check=True, capture_output=True)
+    return site
+
+
+def local(args, spec: dict, file: str, out: Path) -> int:
+    """The run beside the environment's own Chromium: the site served on localhost, the driver run by this Node."""
+    with tempfile.TemporaryDirectory(prefix="graph.med-site-") as tmp:
+        site = built(tmp, args)
+        if ".." in Path(file).parts or not (site / file).is_file():
+            print(f"error: no page {args.page!r} in the built site", file=sys.stderr)
+            return 1
+        srv = serve(Path(tmp))
+        try:
+            spec = {**spec, "root": f"http://localhost:{srv.server_address[1]}/site/", "out": str(out),
+                    "puppeteer": str(PUPPETEER), "executable": local_chromium(),
+                    "args": ["--disable-gpu", "--hide-scrollbars", *shlex.split(os.environ.get("CHROMIUM_FLAGS", ""))]}
+            env = {**os.environ, "FONTCONFIG_FILE": str(FONTS)}
+            started = subprocess.run(["node", str(DRIVER), json.dumps(spec)], text=True, capture_output=True, env=env)
+        finally:
+            srv.shutdown()
+    if started.returncode != 0:
+        print(started.stdout + started.stderr, file=sys.stderr)
+        return started.returncode
+    print(f"{out}  ({started.stdout.strip()})")
     return 0
 
 

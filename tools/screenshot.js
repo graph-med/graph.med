@@ -1,5 +1,9 @@
-/* Runs inside zenika/alpine-chrome:with-puppeteer (tools/screenshot.py copies it in): open a page
-   of the built site at file:///site/<path>, and on a page with a graph wait for it to lay out and run
+/* Run by tools/screenshot.py, in one of two places (the `screenshot` skill): inside
+   zenika/alpine-chrome:with-puppeteer, which the runner copies it into (the sbx sandbox's Docker daemon), or
+   beside the environment's own Chromium through mcp/'s puppeteer-core (a hosted container without Docker).
+   The spec says which: `root`, `out`, `puppeteer`, `executable` and `args` default to the container's. Open a
+   page of the built site at <root><path> (file:///site/ in the container, the runner's local server
+   otherwise), and on a page with a graph wait for it to lay out and run
    the requested actions through window.graphmed (the hooks tools/site/static/graph.js exposes on a
    view page; home.js on the index and path.js on a path view expose `open` alone); capture the viewport, or
    the whole page with spec.full. A view page takes every action; the index takes open=<view id>, a path view
@@ -7,21 +11,23 @@
    key= and wait. Any other action fails with its name, and
    what the page takes, before anything runs. Every page reports whether it is wider than the viewport,
    and where the focus is when it is not on the page itself. */
-const puppeteer = require("/usr/src/app/node_modules/puppeteer");
 const spec = JSON.parse(process.argv[2]);
+const puppeteer = require(spec.puppeteer || "/usr/src/app/node_modules/puppeteer");
+const ROOT = spec.root || "file:///site/";   /* where the built site is read from */
+const OUT = spec.out || "/tmp/shot.png";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const errors = [];
 const calls = [];   /* what each call= answered, for the report */
 const ANYWHERE = new Set(["wait", "key"]);   /* what a page without the graph takes */
 const INDEX = new Set([...ANYWHERE, "open", "sheet", "graph"]);   /* what the index takes: its graph selects a guideline's box, and nothing else */
 (async () => {
-  const browser = await puppeteer.launch({ executablePath: "/usr/bin/chromium-browser", args: ["--no-sandbox", "--disable-gpu", "--hide-scrollbars"] });
+  const browser = await puppeteer.launch({ executablePath: spec.executable || "/usr/bin/chromium-browser", args: spec.args || ["--no-sandbox", "--disable-gpu", "--hide-scrollbars"] });
   const page = await browser.newPage();
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   await page.setViewport({ width: spec.width, height: spec.height, deviceScaleFactor: spec.phone ? 2 : 1, isMobile: !!spec.phone, hasTouch: !!spec.phone });
   if (spec.dark) await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);   /* before the load: the graph reads its colours once, when drawn */
-  await page.goto(`file:///site/${spec.file}`, { waitUntil: "load" });
+  await page.goto(`${ROOT}${spec.file}`, { waitUntil: "load" });
   /* a view page carries its graph's data; the index draws its graph from its own sheet */
   const kind = await page.evaluate(() => !document.getElementById("graph") ? "other" : document.getElementById("graph-data") ? "view"
                                          : document.getElementById("path-data") ? "path" : "index");
@@ -36,7 +42,7 @@ const INDEX = new Set([...ANYWHERE, "open", "sheet", "graph"]);   /* what the in
       const before = page.url();
       await press(page, value); await sleep(400);
       if (page.url().split("#")[0] !== before.split("#")[0])   /* a key that follows a link leaves the page: nothing of it is captured */
-        throw new Error(`key=${value} followed a link to ${page.url().replace("file:///site/", "")}; a followed link cannot be captured, so stop the keys before it`);
+        throw new Error(`key=${value} followed a link to ${page.url().replace(ROOT, "")}; a followed link cannot be captured, so stop the keys before it`);
       continue;
     }
     /* a session tool, called as an assistant calls it (window.graphmed.agent): its answer, its size and what it says, in
@@ -90,7 +96,7 @@ const INDEX = new Set([...ANYWHERE, "open", "sheet", "graph"]);   /* what the in
     await sleep(900);
     await settle(page);   /* the next action, and the capture, start from the view this one left */
   }
-  await page.screenshot(spec.full ? { path: "/tmp/shot.png", fullPage: true } : { path: "/tmp/shot.png" });
+  await page.screenshot(spec.full ? { path: OUT, fullPage: true } : { path: OUT });
   const shown = await page.evaluate(() => window.graphmed.cy.elements().not(".folded").length);
   /* what overlaps: every pair of shown nodes (with their labels) and edge labels whose boxes
      intersect by more than a pixel — the mechanical half of "nothing overlaps" (docs/publication.md §3) */
@@ -202,10 +208,10 @@ async function other(browser, page) {
       const before = page.url();
       await press(page, value); await sleep(400);
       if (page.url().split("#")[0] !== before.split("#")[0])
-        throw new Error(`key=${value} followed a link to ${page.url().replace("file:///site/", "")}; a followed link cannot be captured, so stop the keys before it`);
+        throw new Error(`key=${value} followed a link to ${page.url().replace(ROOT, "")}; a followed link cannot be captured, so stop the keys before it`);
     }
   }
-  await page.screenshot(spec.full ? { path: "/tmp/shot.png", fullPage: true } : { path: "/tmp/shot.png" });
+  await page.screenshot(spec.full ? { path: OUT, fullPage: true } : { path: OUT });
   const tall = await page.evaluate(() => document.documentElement.scrollHeight);
   console.log(`no graph; ${await across(page)}, ${tall} px tall${await focus(page)}` + (errors.length ? `; page errors: ${errors.join(" | ")}` : ""));
   await browser.close();
