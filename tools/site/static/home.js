@@ -225,8 +225,9 @@
       elements.push({ data: { id: id, type: "page", label: a.textContent.trim(), depth: 1 } });
       elements.push({ data: { id: "e:" + id, source: "root", target: id } });
     });
-    cy = cytoscape({ container: canvas, elements: elements, minZoom: 0.3, maxZoom: 3, boxSelectionEnabled: false, autounselectify: true,
+    cy = cytoscape({ container: canvas, elements: elements, minZoom: 0.3, maxZoom: 3, boxSelectionEnabled: false, autounselectify: true, autoungrabify: true,
                      style: stylesheet(), layout: { name: "preset" } });
+    cy.nodes().panify();   /* static (graph.js): a drag that starts on a box pans */
     layout();
     /* a box, or the answer leading to it, opens its graph, and the about node its page: no selection in between */
     function go(ref) { if (links[ref]) location.href = links[ref]; else select(ref, true); }

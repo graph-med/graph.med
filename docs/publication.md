@@ -467,7 +467,8 @@ and if placing the text on the edge cannot hold, the answer becomes a node of it
 own rather than run into a box. The physician's test is a family with ten members
 open: each answer legible, each box clear of its neighbours.
 
-**The interaction.** Pan by one finger, pinch or wheel to zoom, a fit button for
+**The interaction.** Pan by one finger, pinch or wheel to zoom — the boxes stay where
+the layout puts them: none can be dragged, and a drag that starts on one pans the graph —, a fit button for
 everything that is open (drawn, not a glyph a font may lack) — centred in the free
 row where the reader sees it (cut to the window, and on a phone to what lies above the
 strip, so that a tapped box never ends under it), whole, zoomed out as far as that takes, and where the tree is too large even
