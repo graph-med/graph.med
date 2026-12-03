@@ -227,8 +227,8 @@ function statementCard(d) {
     ])));
   if (e.claims?.length)
     parts.push(el('h2', {}, W.claims), el('ul', { class: 'cites' }, e.claims.map((c) => el('li', {},
-      [c.recommendation_no ? say(C['cite.no'], { nr: c.recommendation_no }) : null, c.section ? say(C['cite.section'], { nr: c.section }) : null,
-       c.page ? say(C['cite.page'], { nr: c.page }) : null, c.edge === 'contests' ? C['edge.contests'] : null].filter(Boolean).join(' · '),
+      [c.recommendation_no ? say(C['cite.no'], { no: c.recommendation_no }) : null, c.section ? say(C['cite.section'], { no: c.section }) : null,
+       c.page ? say(C['cite.page'], { no: c.page }) : null, c.edge === 'contests' ? C['edge.contests'] : null].filter(Boolean).join(' · '),
       ' ', offers('openLinks') ? el('a', { href: c.url, onclick: () => open(c.url) }, W.open_page + ' ↗') : null))));
   if (g?.related?.length)
     parts.push(el('h2', {}, W.related), el('ul', { class: 'recs' }, g.related.map((r) => el('li', { class: 'rec', tabindex: '0', role: 'button', onclick: () => entity(r.other.id) },

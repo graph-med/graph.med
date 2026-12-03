@@ -224,7 +224,7 @@
     },
     "open": "Graph öffnen",
     "select": "Im Graphen zeigen",
-    "awmf_register": "AWMF-Registernummer {nr}",
+    "awmf_register": "AWMF-Registernummer {no}",
     "source": "Zur Quelle"
   },
   "review": {

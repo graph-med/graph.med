@@ -796,8 +796,8 @@ async function runTarget(target) {
           C.ok(!!q.link || (!!q.document && !!q.page), `get_provenance ${e.id}: a quote without link or page`);
           C.count('quotes returned by provenance');
         }
-        const wortlaut = (j.card?.wortlaut || []).map((w) => w.id);
-        C.ok(wortlaut.every((id) => p.sentences.some((x) => x.claim === id)), `get_provenance ${e.id}: a supporting claim's sentence missing`);
+        const wording = (j.card?.wording || []).map((w) => w.id);
+        C.ok(wording.every((id) => p.sentences.some((x) => x.claim === id)), `get_provenance ${e.id}: a supporting claim's sentence missing`);
         await checkSentences(C, `get_provenance ${e.id}`, p, raw, base);
         for (const c of r.entity.claims) {
           const pc = await call('get_provenance', { entity: c.id, graph: v.id });

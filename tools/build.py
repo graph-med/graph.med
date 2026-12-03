@@ -187,25 +187,25 @@ CARD_WORDS = {"de": {
     "slot.population": "Patientengruppe", "slot.condition": "Bedingung", "slot.action": "Maßnahme", "slot.count": "({n} Empfehlungen)",
     "slot.families": "gehört zu:", "conjunction": "und",
     "cite.open": "In der Leitlinie öffnen", "cite.quote": "Suchtext kopieren",
-    "cite.no": "Empf. {nr}", "cite.page": "S. {nr}", "cite.section": "Abschnitt {nr}",
+    "cite.no": "Empf. {no}", "cite.page": "S. {no}", "cite.section": "Abschnitt {no}",
     "grade": "Grad {grade}", "consensus.share": "{name}, {share}", "consensus.unclassed": "Konsensstärke {share}",
     "marker.contested": "umstritten", "body.limits": "Grenzt ein", "body.refines": "Präzisiert", "body.supplements": "Ergänzt",
     "body.empty": "Der Begleittext schränkt diese Empfehlung nicht ein und ergänzt oder präzisiert sie nicht.",
-    "evidence.single": "{wert} nach {system}", "evidence.by_outcome": "für {n} Endpunkte bewertet, {von} bis {bis}",
+    "evidence.single": "{value} nach {system}", "evidence.by_outcome": "für {n} Endpunkte bewertet, {highest} bis {lowest}",
     "evidence.by_outcome.no_range.many": "für {n} Endpunkte bewertet",
-    "evidence.by_outcome.one_level.many": "für {n} Endpunkte bewertet, {wert}",
+    "evidence.by_outcome.one_level.many": "für {n} Endpunkte bewertet, {value}",
     "evidence.by_outcome.partial.many": "für {k} von {n} Endpunkten erfasst",
     "evidence.ek_only": "{description}, keine Evidenzbewertung", "evidence.missing": "nicht erfasst",
     "evidence.table.outcome": "Endpunkt", "evidence.table.certainty": "Sicherheit", "evidence.row.missing": "nicht erfasst",
-    "evidence.by_key": "in {n} Zeilen aufgeschlüsselt, {von} bis {bis}",
+    "evidence.by_key": "in {n} Zeilen aufgeschlüsselt, {highest} bis {lowest}",
     "evidence.by_key.no_range.many": "in {n} Zeilen aufgeschlüsselt",
-    "evidence.by_key.one_level.many": "in {n} Zeilen aufgeschlüsselt, {wert}",
+    "evidence.by_key.one_level.many": "in {n} Zeilen aufgeschlüsselt, {value}",
     "evidence.by_key.partial.many": "in {n} Zeilen aufgeschlüsselt, {k} davon erfasst",
-    "evidence.one_row.outcome": "{wert} nach {system} · Endpunkt: {endpunkt}",
-    "evidence.one_row.key": "{wert} nach {system} · Bezug: {bezug}",
-    "evidence.one_row.key_outcome": "{wert} nach {system} · Bezug: {bezug} · Endpunkt: {endpunkt}",
-    "evidence.note_row.outcome": "{hinweis} · Endpunkt: {endpunkt}", "evidence.note_row.key": "{hinweis} · Bezug: {bezug}",
-    "evidence.note_row.key_outcome": "{hinweis} · Bezug: {bezug} · Endpunkt: {endpunkt}", "evidence.table.note": "Anmerkung",
+    "evidence.one_row.outcome": "{value} nach {system} · Endpunkt: {outcome}",
+    "evidence.one_row.key": "{value} nach {system} · Bezug: {key}",
+    "evidence.one_row.key_outcome": "{value} nach {system} · Bezug: {key} · Endpunkt: {outcome}",
+    "evidence.note_row.outcome": "{note} · Endpunkt: {outcome}", "evidence.note_row.key": "{note} · Bezug: {key}",
+    "evidence.note_row.key_outcome": "{note} · Bezug: {key} · Endpunkt: {outcome}", "evidence.table.note": "Anmerkung",
     "body.more.one": "{n} weiterer Hinweis", "body.more.many": "{n} weitere Hinweise",
     "slot.related": "Verwandt",
     "related.specializes.to": "allgemeinere Empfehlung", "related.specializes.from": "speziellere Empfehlung",
@@ -242,10 +242,10 @@ CARD_WORDS = {"de": {
 # The five questions a physician brings to a recommendation, kept as the semantic mapping of the card's keys
 # — what each zone answers, read by an answering layer from the statement's JSON — and never rendered
 # (docs/publication.md §3 "The card").
-CARD_QUESTIONS = {"urteil": "Was soll ich tun, und wie verbindlich ist das?", "wortlaut": "Was steht genau in der Leitlinie?",
-                  "evidenz": "Wie gut ist das belegt?", "geltung": "Gilt das für meine Patientin oder meinen Patienten?",
-                  "leitlinientext": "Was ändert oder ergänzt der umgebende Leitlinientext?", "widerspruch": "Gibt es eine gegenläufige Empfehlung?",
-                  "beleg": "Wo steht es, und wie prüfe ich es nach?"}
+CARD_QUESTIONS = {"judgement": "Was soll ich tun, und wie verbindlich ist das?", "wording": "Was steht genau in der Leitlinie?",
+                  "evidence": "Wie gut ist das belegt?", "applies": "Gilt das für meine Patientin oder meinen Patienten?",
+                  "body_text": "Was ändert oder ergänzt der umgebende Leitlinientext?", "contested": "Gibt es eine gegenläufige Empfehlung?",
+                  "citation": "Wo steht es, und wie prüfe ich es nach?"}
 
 
 def card_words(lang: str):
@@ -348,7 +348,7 @@ def direction_of(claims: list[dict]) -> dict | None:
     fixes one decides, whatever the verb; a gap notice → Lücke. Facts have no direction; claims that disagree
     give abwägen. With the word come the verbs as the claims say them (`says`) — for an against claim the
     negated form its scheme prints ("soll nicht", "schlagen nicht vor"), never the verb with a word appended —,
-    the badges of the judgement's second line (badges_of), and `umstritten`: whether a contesting claim exists,
+    the badges of the judgement's second line (badges_of), and `contested`: whether a contesting claim exists,
     which the judgement marks so that a reader who stops there does not leave with a one-sided answer."""
     sup = [c for c in claims if c["edge"] == "supports"]
     if not sup:
@@ -366,7 +366,7 @@ def direction_of(claims: list[dict]) -> dict | None:
     if word == "abwägen" and len({c.get("direction") for c in sup if c.get("direction")}) == 1:
         verbs.append("eher gegen" if sup[0].get("direction") == "against" else "eher für")   # the lean of an open recommendation
     return {"word": word, "glyph": DIRECTION_GLYPH[word], "verbs": verbs, "badges": badges_of(claims),
-            "umstritten": any(c["edge"] == "contests" for c in claims)}
+            "contested": any(c["edge"] == "contests" for c in claims)}
 
 
 def evidence_of(claims: list[dict], concept, system_name) -> dict:
@@ -435,8 +435,8 @@ def evidence_of(claims: list[dict], concept, system_name) -> dict:
         levels = {v.casefold() for v in values}
         if scale and len(values) == g["n"] and levels <= set(scale) and len(levels) > 1:
             ranked = sorted(levels, key=scale.index)
-            g["range"] = {"von": EVIDENCE_SCALES[g["system"]][scale.index(ranked[0])],
-                          "bis": EVIDENCE_SCALES[g["system"]][scale.index(ranked[-1])]}
+            g["range"] = {"highest": EVIDENCE_SCALES[g["system"]][scale.index(ranked[0])],
+                          "lowest": EVIDENCE_SCALES[g["system"]][scale.index(ranked[-1])]}
         if g["n"] > 1 and len(values) == g["n"] and len(levels) == 1:
             (level,) = levels
             g["level"] = EVIDENCE_SCALES[g["system"]][scale.index(level)] if level in scale else values[0]
@@ -557,14 +557,14 @@ def printed_date(value) -> str:
     return words["dates"][form].format(year=year, month=month, day=day, month_name=named)
 
 
-def review_line(beleg: dict) -> str:
+def review_line(citation: dict) -> str:
     """The line at the foot of the card (docs/publication.md §3, zone 8; spec §8): pending where no attestation covers
     the statement; otherwise each one that does, in the order given — its claim, its section where it covers one, the
     role that gave it and its date —, a stale one so marked. One neutral line: no colour, no badge, no mark in the
     graph. The words are the page chrome's (tools/site/words/<lang>.json, `review`); a claim without its words stops
     the build, naming it."""
     words = page_words(PAGE_LANG).get("review") or {}
-    rows = beleg.get("attestations") or []
+    rows = citation.get("attestations") or []
     if not rows:
         return words["pending"]
     parts = []
@@ -981,7 +981,7 @@ class Pool:
         return [e for e in self.entities.values() if e.get("type") == t]
 
     def review_of(self, eid: str) -> str:
-        """An entity's review status as a program reads it (`meta.review`, the card's `beleg.review`; spec §8): the
+        """An entity's review status as a program reads it (`meta.review`, the card's `citation.review`; spec §8): the
         claims of the attestations that cover it and still hold, in REVIEW_CLAIMS' order, joined by ", "; `stale`
         where every one that covers it is stale; `pending` where none covers it. Derived, never stored."""
         rows = self.attested.get(eid, [])
@@ -1884,8 +1884,8 @@ def main(argv=None) -> int:
                 d["paths"] = [{"view": v.split("/", 1)[1], "href": path_href(v, ent["id"])}
                               for v in ([view] if view else views_of.get(ent["id"], [])) if ent["id"] in on_chain.get(v, ())]
             # zone 4's expert-consensus state names what each supporting claim rests on, in its scheme's words; read
-            # here for the template, not stored in the card, whose `evidenz` keeps its state alone
-            d["consensus_words"] = pool.consensus_words(pool.claims_for(ent["id"])) if d["card"]["evidenz"]["state"] == "ek_only" else []
+            # here for the template, not stored in the card, whose `evidence` keeps its state alone
+            d["consensus_words"] = pool.consensus_words(pool.claims_for(ent["id"])) if d["card"]["evidence"]["state"] == "ek_only" else []
         elif t == "concept":
             # the statements that hold the concept, each under the name of its slot: the card's own word for
             # the card's slots, the axis's short label for a slot a dimension axis adds — never a slot key
@@ -1901,7 +1901,7 @@ def main(argv=None) -> int:
             d["claim"] = pool.claim_view(ent)
             d["claim"]["excerpt"] = excerpt(d["claim"].get("quote"), d["claim"].get("label"))
             j = direction_of([{"edge": "supports", **d["claim"]}])   # the claim's own judgement, in the card's four words (zone 2)
-            d["claim"]["urteil"] = {"direction": j["word"], "glyph": j["glyph"], "verbs": j["verbs"]} if j else None
+            d["claim"]["judgement"] = {"direction": j["word"], "glyph": j["glyph"], "verbs": j["verbs"]} if j else None
         elif t == "source":
             d["claim_count"] = sum(1 for c in pool.of_type("claim") if pool.source_of(c) == ent["id"])
         elif t == "axis":
@@ -1935,8 +1935,8 @@ def main(argv=None) -> int:
     def card_of(st: dict) -> dict:
         """The statement card (docs/publication.md §3 "What the section shows"), assembled once: the template
         renders it and the statement's JSON carries it, under the keys the five questions map to (CARD_QUESTIONS)
-        — `urteil` (zone 2), `wortlaut` (3), `evidenz` (4), `geltung` (5), `leitlinientext` (6), `widerspruch` (7),
-        `beleg` (8) — with the title (zone 1) and the modelling data of zone 9 (`mehr`). Every value comes from the
+        — `judgement` (zone 2), `wording` (3), `evidence` (4), `applies` (5), `body_text` (6), `contested` (7),
+        `citation` (8) — with the title (zone 1) and the modelling data of zone 9 (`more`). Every value comes from the
         claims, the slots, the edges and the source; the build adds only the words of CARD_WORDS, at render time."""
         slots = pool.slots_of(st)   # its own, and the value each dimension axis gives it (spec §4.1)
         claims = pool.claims_for(st["id"])
@@ -1958,7 +1958,7 @@ def main(argv=None) -> int:
                 row["families"] = [{**f, "lang": pool.entities[f["id"]]["lang"]} for f in pool.families_of(cid)]
             general = general_for(st, role)   # the anchor of a view with a scope tree: to whom it applies generally too
             if general:
-                row["allgemein"] = general
+                row["general"] = general
             if role in dimension_axes:
                 a = dimension_axes[role]
                 row["axis"] = {"id": a["id"], "label": a.get("short_label") or a["label"], "lang": a["lang"]}
@@ -1967,7 +1967,7 @@ def main(argv=None) -> int:
         passage = lambda b: {k: b[k] for k in ("id", "label", "lang", "page", "section", "link", "quote", "disagrees_with") if k in b}
         # the card's slots, then every slot a dimension axis adds that the statement fills, by slot key (spec §4.1),
         # each in the shape the pool stores it: the conditions a list, one row per condition
-        geltung = {role: as_stored(st, role, lambda cid, role=role: slot_row(role, cid), slots)
+        applies = {role: as_stored(st, role, lambda cid, role=role: slot_row(role, cid), slots)
                    for role in list(CARD_SLOTS) + sorted(s for s in slots if s in dimension_axes and s not in CARD_SLOTS)}
         cited = []   # zone 8: each source named once, its supporting claims' entries under it, in `sup`'s order
         for c in sup:
@@ -1997,17 +1997,17 @@ def main(argv=None) -> int:
         return {
             "lang": st["lang"], "questions": CARD_QUESTIONS,
             "title": st.get("short_label") or st["label"], "label": st["label"],
-            "urteil": {"direction": d["word"] if d else None, "glyph": d["glyph"] if d else None, "verbs": d["verbs"] if d else [],
-                       "badges": d["badges"] if d else badges_of(claims), "umstritten": d["umstritten"] if d else any(c["edge"] == "contests" for c in claims)},
-            "wortlaut": [{k: c[k] for k in ("id", "label", "lang", "disagrees_with") if k in c} for c in sup],
-            "evidenz": evidence_of(claims, concept, pool.system_name),
-            "geltung": geltung if any(geltung.values()) else None,
-            "leitlinientext": {k: [passage(b) for c in claims for b in c.get("body", []) if b["kind"] == k] for k in BODY_TEXT},
-            "widerspruch": contests_of(claims),
+            "judgement": {"direction": d["word"] if d else None, "glyph": d["glyph"] if d else None, "verbs": d["verbs"] if d else [],
+                       "badges": d["badges"] if d else badges_of(claims), "contested": d["contested"] if d else any(c["edge"] == "contests" for c in claims)},
+            "wording": [{k: c[k] for k in ("id", "label", "lang", "disagrees_with") if k in c} for c in sup],
+            "evidence": evidence_of(claims, concept, pool.system_name),
+            "applies": applies if any(applies.values()) else None,
+            "body_text": {k: [passage(b) for c in claims for b in c.get("body", []) if b["kind"] == k] for k in BODY_TEXT},
+            "contested": contests_of(claims),
             # the review status (spec §8): its token, and the attestations that cover the statement where any does
-            "beleg": {"sources": cited, "review": pool.review_of(st["id"]),
-                      **({"attestations": pool.attested[st["id"]]} if pool.attested.get(st["id"]) else {})},
-            "mehr": {"id": st["id"], "slots": {slot: as_stored(st, slot, concept, slots) for slot in slots},
+            "citation": {"sources": cited, "review": pool.review_of(st["id"]),
+                         **({"attestations": pool.attested[st["id"]]} if pool.attested.get(st["id"]) else {})},
+            "more": {"id": st["id"], "slots": {slot: as_stored(st, slot, concept, slots) for slot in slots},
                      "related": related, "follows": follows, "claims": [{"edge": c["edge"], "id": c["id"]} for c in claims], "source": st.get("source")},
         }
 
