@@ -57,7 +57,8 @@ graph.med/<view-id>/search.json     the view's search file (§4)
 graph.med/<view-id>/sequence/<statement>/   the path view: the chain a statement stands in (§3)
 graph.med/index.json                every view, its groupings and its files, for programs (§4)
 graph.med/llms.txt                  what the files for programs hold, in English (§4)
-graph.med/schema/schema.yaml        the schema, at its $id
+graph.med/schema/schema.yaml        the pool's schema, at its $id: what is stored
+graph.med/schema/published.yaml     the schema of every JSON file above, at its $id: what the build publishes (§4)
 ```
 
 Views live at the root because they are the citable things and the pages people
@@ -296,8 +297,9 @@ decision-graph-derivation):
   ambiguous and every box of that grade then writes its verb. Supporting claims
   that disagree on the verb give no word (the verb, like the grade, is shown and
   never composed). **The border means
-  state alone** — a contested box's dashed red border, and the selection; it
-  carries no meaning of its own.
+  state alone** — a contested box's dashed red border; it carries no meaning of
+  its own. The selection is not the border but a black outline around it, so
+  that a selected contested box keeps its border inside the outline.
   **The legend** sits under the graph, at the bottom left, and keys what this
   view draws and nothing else. Its keys are computed by the build from the
   view's trees and its statements' claims — the same computation that decides
@@ -675,8 +677,8 @@ glyph. Timing
      sources (zone 7). The same line stands under a passage of zone 6, under
      a node of a rule in zone 5 (for a printing that is not the concept's own,
      below) and on a claim's page, so that each side's card shows the other.
-     In the statement JSON a `wortlaut` entry and a passage of
-     `leitlinientext` carry `disagrees_with`, the other printings, each with
+     In the statement JSON a `wording` entry and a passage of
+     `body_text` carry `disagrees_with`, the other printings, each with
      `id`, `kind`, `label`, `lang`, `source`, `recommendation_no`, `page`,
      `section`, `quote`, `link`, `rationale` and `rationale_lang`, only where
      there is one.
@@ -686,7 +688,7 @@ glyph. Timing
      with it again. Each rating system is named by the name the claims' source
      declares for it, as the source prints it (`GRADE`, `Oxford 2011`;
      `rating_systems`, `graph-representation.md` §3.1), never by its slug; the
-     statement JSON keeps the slug as `evidenz.groups[].system` and the name
+     statement JSON keeps the slug as `evidence.groups[].system` and the name
      beside it as `system_name`. One group per system, never merged, in one of
      five forms:
 
@@ -730,6 +732,10 @@ glyph. Timing
      systems give one group per system, never merged. Nothing is composed
      — no average, no worst case, no certainty in zone 2 — and the disclosure
      needs no script; print shows the table open where the browser can.
+     A cell wraps only between words, so that a column is at least as wide as
+     its longest word, never squeezed to a few letters on a phone; a table whose
+     words need more than the card's width scrolls sideways in its own box, and
+     the page never does. Every table on the card follows the one rule.
 
      A source may key its rows by something other than an endpoint — a
      component of the action, a subgroup, an arm, a comparator, a device, a
@@ -779,7 +785,7 @@ glyph. Timing
      build's table — so a dimension asserted later appears without a code
      change, and two statements under one population that differ only in a
      dimension value (an access, a phase) are told apart on their cards. In
-     the statement JSON `geltung` holds each row under its slot key, a
+     the statement JSON `applies` holds each row under its slot key, a
      dimension's row carrying its `axis`. A slot is plain text when its concept carries only this one
      statement in that role, and a link with the count when it carries more —
      `Magensonde ziehen (6 Empfehlungen)`, the current statement included. Linked
@@ -793,7 +799,7 @@ glyph. Timing
      anchor, `Patientengruppe`, with a column `Voraussetzung` only where an
      edge has a condition; on a phone the table takes the card's width, and
      print shows it open where the browser can. In the JSON the
-     anchor's row carries `allgemein`, every group it applies generally to — also
+     anchor's row carries `general`, every group it applies generally to — also
      those below the named ones — with its `condition`, its `via` and `direct`. The
      `outcome` slot has no row: an endpoint is the dimension the certainty
      varies along, which is zone 4's business; the slot stays in the schema and
@@ -816,7 +822,7 @@ glyph. Timing
      in no guideline (`graph-representation.md` §5: such an edge is always
      `modelling`); the tag and the closed fold keep it from reading as the
      guideline's words, and the card grows by one line per entry, not by
-     the reason. In the statement JSON each entry of `mehr.related` carries
+     the reason. In the statement JSON each entry of `more.related` carries
      `rationale`, `rationale_lang` and `as_of`, so that a program reads the
      same reason.
 
@@ -864,7 +870,7 @@ glyph. Timing
      the condition; and a row absent without an edge needs no exception to
      the rule that every zone keeps its heading, nor renumbers the zones
      after it. In the statement JSON the card keeps them under
-     `mehr.follows`, each with `to` (a statement this one follows) or
+     `more.follows`, each with `to` (a statement this one follows) or
      `from` (one that follows it), `label`, `title`, `lang`, `direction`,
      `glyph`, `stamp` (what the box writes between its glyph and its short
      label), `transition`, `trigger`, `discriminator` where the edge has
@@ -895,7 +901,7 @@ glyph. Timing
      condition is dropped, shortened into another or shown alone; one condition
      is the same row without a conjunction. A reference outside the pool (a
      terminology not imported) is named by its id, plain, never left out. The
-     statement JSON keeps each slot in the shape the pool stores it: `geltung`
+     statement JSON keeps each slot in the shape the pool stores it: `applies`
      and zone 9's slots hold the conditions as a list, one row per condition,
      for one condition too, and every other slot as its one row.
 
@@ -968,7 +974,7 @@ glyph. Timing
      quantity-like rule ("lange OP-Zeit") from a categorical one ("koronare
      Herzkrankheit"), so the card never claims "the guideline gives no
      threshold". A stated concept's row is unchanged. In the statement JSON
-     each row of `geltung` carries `derivation` (`derived` or `stated`,
+     each row of `applies` carries `derivation` (`derived` or `stated`,
      computed from the edges) and `rules`, a list of trees — one, or one per
      printing — empty for a stated concept: per node the claim's `id`,
      `kind`, `label`, `page`, `section`, `link`, `quote`, its `threshold` with
@@ -1022,8 +1028,15 @@ glyph. Timing
      one (the link into the cited page, §5), opening in a new tab and marked
      `↗`, so that following the citation keeps the reader's open groups,
      search, chapter and axis; and beside it `Suchtext kopieren`, a quiet text
-     button (the quote to the clipboard, for viewers that cannot highlight). Then the review status, `Klinische Begutachtung:
-     ausstehend` (the pool has no attestation yet). Where a recommendation
+     button (the quote to the clipboard, for viewers that cannot highlight). Then the review status, one
+     small neutral line at the card's foot in the page chrome's words (`review` in `tools/site/words/`):
+     `Klinische Begutachtung: ausstehend` where no attestation covers the statement; otherwise each one
+     that does (`graph-representation.md` §8: its own, and those of the sections its supporting claims
+     lie in) — `Freigabe` for `expert_reviewed`, `Validierung` for `validated`, `beanstandet` for
+     `disputed`, the section where it covers one, the role that gave it (an agent's label, never a
+     person's name) and its date —, one whose subject changed since marked `veraltet, seither geändert`.
+     No colour, no badge, no mark in the graph, no form. The card's JSON carries the token as
+     `citation.review` and, where any covers it, the attestations as `citation.attestations`. Where a recommendation
      comes from is as much part of the answer as whom it is for.
   9. **More.** A `<details>`, closed: the related statements over
      `specializes`, `complements`, `conflicts` and the steps over `follows`,
@@ -1048,17 +1061,26 @@ glyph. Timing
   one structure. Its keys are the five questions a physician brings to a
   recommendation, kept as a **semantic mapping that is not rendered** — the
   questions are no longer headings; an answering layer reads them from the
-  JSON (`questions` on the card):
+  JSON (`questions` on the card, each key's question in the card's language).
+  The keys are English, like every key of the published JSON ("Language",
+  below); the questions are values, in the language the card is read in:
 
   | Key | The question it answers | Zone |
   |---|---|---|
-  | `urteil` | Was soll ich tun, und wie verbindlich ist das? | 2 |
-  | `wortlaut` | Was steht genau in der Leitlinie? | 3 |
-  | `evidenz` | Wie gut ist das belegt? | 4 |
-  | `geltung` | Gilt das für meine Patientin oder meinen Patienten? | 5 |
-  | `leitlinientext` | Was ändert oder ergänzt der umgebende Leitlinientext? | 6 |
-  | `widerspruch` | Gibt es eine gegenläufige Empfehlung? | 7 |
-  | `beleg` | Wo steht es, und wie prüfe ich es nach? | 8 |
+  | `judgement` | Was soll ich tun, und wie verbindlich ist das? | 2 |
+  | `wording` | Was steht genau in der Leitlinie? | 3 |
+  | `evidence` | Wie gut ist das belegt? | 4 |
+  | `applies` | Gilt das für meine Patientin oder meinen Patienten? | 5 |
+  | `body_text` | Was ändert oder ergänzt der umgebende Leitlinientext? | 6 |
+  | `contested` | Gibt es eine gegenläufige Empfehlung? | 7 |
+  | `citation` | Wo steht es, und wie prüfe ich es nach? | 8 |
+
+  Beside them the card carries its `title` (zone 1) and `more`, the modelling
+  data of zone 9; inside `judgement`, `contested` says whether a contesting
+  claim exists, and a zone-4 group's `range` names its `highest` and `lowest`
+  level. The keys are the names the card's own words are kept under
+  (`zone.wording`, `zone.applies`, … in the card's table), so that the page and
+  the JSON name a zone alike.
 
   Two zones of earlier designs are **removed**, not overwritten: "Andere
   Situationen, andere Antwort" — the related statements as a zone of their own
@@ -1110,7 +1132,11 @@ page declares the page language (`<html lang>`), and a part in another language
 carries its own. The words come from a table of the view layer — one file per
 language under `tools/site/words/`, read by the build, handed to every page and
 never published — and the build, the schema, the data and every identifier, key and
-comment behind them stay English: only what the viewer reads is German. The hint
+comment behind them stay English: only what the viewer reads is German. Every key of
+the published JSON is English too, a statement's `card` included ("The card, one
+structure", above), whatever the language of the graph: a German graph's labels,
+quotes, direction words and card questions are German values under English keys,
+and an English site later changes values, never a key. The hint
 names the reader's gesture: CSS shows *antippen* by default, the page being read
 on a phone first, and *anklicken* where a fine pointer can hover
 (`(hover: hover) and (pointer: fine)`); no script reads the device and nothing is
@@ -1261,8 +1287,11 @@ is why the metadata sits under a key of its own. This section is their contract.
   claim whose sentence or quote it carries.
 - `meta.repository_license` — the repository's licence as the footer and README
   name it; it says nothing about what it covers.
-- `meta.review` — `pending`, the build's one token until an attestation is read
-  (§3, zone 8); never "validated" or "verified".
+- `meta.review` — the review status the attestations covering the entity derive
+  (§3, zone 8; `graph-representation.md` §8): `pending` where none does; the
+  claims of those that still hold, of `expert_reviewed`, `validated` and
+  `disputed`, joined by `, `; `stale` where every one is stale. Agents and
+  attestations are entities of the pool without a page of their own.
 - `meta.provenance` — where the content comes from, by type, its `kind` first: a
   claim `anchored`, with its `at` and the link into the source (§5); a statement
   its wording's own `source` (`modelling` by design, `graph-representation.md`
@@ -1302,7 +1331,7 @@ is why the metadata sits under a key of its own. This section is their contract.
   The key is on every statement; for one on no such edge both lists and the
   chain's `nodes` and `edges` are empty — it stands in no chain. It carries nothing
   the edges do not hold: no label, no rationale (both are in `edges` and in the
-  card's `mehr.follows`, §3 zone 5), no threshold, nothing inherited. Several
+  card's `more.follows`, §3 zone 5), no threshold, nothing inherited. Several
   entries of one list, or several edges into one node of the chain, say neither
   that they hold together nor that any one of them suffices: the pool does not say
   which. The chain is the build's one walk of it (`Pool.chain_of` in
@@ -1335,6 +1364,7 @@ holds no claim sentence, no quote, no card and no rule. Their URLs are absolute,
 preview's its own (§6).
 
 - `index.json`, at the root: the build's `commit`, the `schema` (`version`, `url`),
+  the `published_schema` (`version`, `url`; below),
   `repository_license`, `disclaimer` (the banner's text, §2), `contract` (this section, where the keys are described),
   `llms_txt`, and `views`, one entry per view: `id`, `title`, `lang`; `url` (the page),
   `json` (the view JSON), `lean` (the per-view file), `search` (the search file);
@@ -1393,7 +1423,26 @@ preview's its own (§6).
   (`<view-id>/?by=<axis>#<id>[,<id>]`, `?by=` left out for the first grouping); the
   per-view and search files; the entity JSON's keys, the card's keys and the
   direction tokens as the build has them; each source's licence line and the review
-  status; and a link to this section. It describes and instructs nothing.
+  status; the published schema (below); and a link to this section. It describes
+  and instructs nothing.
+
+**The published JSON is defined by a schema** (card #292). `schema/schema.yaml`
+stays the one schema of the pool — what is stored. Beside it,
+`schema/published.yaml` (JSON Schema draft 2020-12, in YAML, at its `$id`
+`https://graph.med/schema/published.yaml`, published there and named in `index.json`
+as `published_schema` and in `llms.txt`) defines what the build derives: each
+entity's JSON, each view JSON, `index.json`, the tree files, the per-view files and
+the search files, its `x-forms` naming the definition for each kind of file. An
+entity's JSON is the entity as stored plus the build's keys: the schema's `entity`
+definition names those keys (`edges`, `meta`, a statement's `card` and `sequence`, a
+concept's `derivation`, `rules`, `statements` and `appears_in`) and leaves the
+stored ones to the pool's definition for the entity's type (`x-stored`), so that
+the two together define the whole file and a key the build adds never fails the
+pool's schema. The build validates every JSON file it writes against it, offline —
+both schemas in one registry, nothing fetched — and stops on a mismatch, naming
+each file and the path in it. Like everything here it names no view, source, axis
+or slot; a key the build adds, or a shape it changes, is a change to this schema in
+the same commit.
 
 ---
 
@@ -1487,7 +1536,7 @@ cut-publication).
 
 > **Status: Layer 0 built; Layer 1's tools and its hosted endpoint built, the
 > endpoint deployed at `https://mcp.graph.med/mcp` since 2026-10-06; Layer 2
-> designed, not built.** Each layer's status changes here when the card
+> built, checked in Claude Desktop against a local server.** Each layer's status changes here when the card
 > that builds it lands.
 >
 > | Layer | Status | Built by |
@@ -1495,7 +1544,7 @@ cut-publication).
 > | 0 — the machine-readable site | built: index, `llms.txt`, tree files, per-view file, search file (§2, §4); entity JSON with `meta`, a concept's `statements` and `appears_in` (§4) | #270 (with #269) |
 > | 1 — the read-only server: its six tools, a server factory in `mcp/` | built: tools, description file (`mcp/src/descriptions.js`), quote gate, paging, the check (`CLAUDE.md` "Checks"); a recommendation's steps in get entity | #272; #299 |
 > | 1 — the read-only server, hosted | deployed at `https://mcp.graph.med/mcp` since 2026-10-06: the Worker (`mcp/src/worker.js`, `mcp/wrangler.toml`), checked through Workers' local runtime (`CLAUDE.md` "Checks"); the one way the server is reached (2026-09-28). `.github/workflows/mcp.yml` deploys it after each Pages deploy from `main` once the server's check passes against the site just published (ADR-0008); every run from 2026-10-12 to 2026-10-22 stopped at that check, the first two on the quote gate #415 fixes, so until a run passes the endpoint serves the server deployed on 2026-10-06. Transient errors from Pages are retried, and the check before a deploy is the fixture and a short walk of the site (#317) | #279, #317 |
-> | 2 — the inline view | designed, not built | #278 (with #276, #277) |
+> | 2 — the inline view | built: the page (`tools/site/templates/mcp-app.html`, written by the build as `mcp-app.html` and listed in `index.json` as `mcp_app`), the extension, the `ui://` resource and the link on `get_tree_node` and `get_entity` (`mcp/src/server.js`), the view check (`CLAUDE.md` "Checks"); not yet deployed | #278 (#276 and #277 superseded) |
 > | the session tools in the view page (below) | built: the page function and WebMCP registration, named by the page, `llms.txt` and the server's instructions, and a ready prompt one click away; the relay that would take them outside the browser is not (#412, allowed by ADR-0010) | #408, its second version #416, found by #410 (initiative `co-navigation`, #407) |
 >
 > This section is the design; the keys and URLs it relies on are §2's and §4's, the
@@ -1624,7 +1673,7 @@ as checked on 2026-09-27:
   quote. Layer 0 therefore adds lean files instead (below).
 - **Quotes are not gated on the site.** It publishes verbatim text with no gate:
   every claim's `label` (the full sentence, today up to 657 characters), its
-  `source.quote`, the card's `wortlaut`, `leitlinientext` and `beleg` (§3, "The
+  `source.quote`, the card's `wording`, `body_text` and `citation` (§3, "The
   card"), and the view JSON's rendered HTML. This includes a source whose licence
   line reads "written permission … required for any reproduction" (today, the first
   source, POMGAT).
@@ -1669,18 +1718,17 @@ data/ ──build──► graph.med (GitHub Pages)
                      │ tool results:           │           text only
                      │ text + metadata         │
                      ▼                         ▼
-   an MCP host (Claude, …) ──tool input──► Layer 2: the view,
-        │                                  a sandboxed iframe in the conversation
-        ▼
-      the model
+   an MCP host (Claude, …) ──tool input──► Layer 2: the view (mcp-app.html,
+        │       and result      ◄──tools/call── built with the site, served by
+        ▼                                       Layer 1 as a ui:// resource),
+      the model                                 a sandboxed iframe in the conversation
 ```
 
 The plan's "The iframe loads layout JSON directly from graph.med, while graph
-content reaches it only through tool results" reads, on this site: the view loads
-the tree file of the grouping it draws, which holds no claim sentence and no quote,
-and lays it out itself; what it shows and marks comes from the tool input. "Claude
-Code and any model that can fetch web pages read Layer 0 directly and get text
-only."
+content reaches it only through tool results" is narrower as built: the view loads
+nothing. It draws the result of the tool call that opened it, and each click calls a
+tool again through the host. "Claude Code and any model that can fetch web pages read
+Layer 0 directly and get text only."
 
 **Layer 0: the machine-readable site.** The plan: "The build emits a JSON twin for
 every entity page, plus a small index and an `llms.txt`. At this point any model
@@ -1707,6 +1755,9 @@ proposals, and so is whether the lean view JSON is split into the tree files plu
 small file per view, so that nothing is published twice. That direction, grade and
 verb sit in the search file, rather than on the entries of a concept's `statements`,
 is a reading #270's pull request asks the maintainer to confirm.
+Every key the server reads is English, and every file it reads is defined by
+`schema/published.yaml`, which the build checks it against (§4; card #292): a
+program that reads Layer 0 can validate what it reads by the same schema.
 
 **Layer 1: the read-only server.** The plan: "A small stateless server reads Layer 0
 and offers a handful of tools … It adds no knowledge of its own." It navigates a
@@ -1844,49 +1895,93 @@ advises, for example by suggesting a narrower scope when a view would get crowde
 Clicks in the view go back to Claude as context. CI builds the view's bundle and
 publishes it on Pages with the data."
 
-- **Vendor-neutral.** The view is an MCP App — the extension `io.modelcontextprotocol/ui`:
-  a plain HTML page in a sandboxed iframe that talks to its host over `postMessage`.
-  It uses only the standard's messages (`ui/initialize`, the tool-input and
-  tool-result notifications, `ui/update-model-context`, `ui/open-link`) and no
-  host-specific API (no `_meta.ui.domain`, no vendor SDK); it reads what to show from
-  the tool input and never depends on `structuredContent`. So it speaks of *an MCP
-  host*, not of Claude alone. Hosts that support the extension, as read on 2026-09-27
-  (modelcontextprotocol.io/extensions/client-matrix): Claude (web), Claude Desktop,
-  VS Code GitHub Copilot, Microsoft 365 Copilot, Goose, Postman, MCPJam, ChatGPT,
-  Cursor, Archestra.AI and PostHog Code; not fast-agent or the MCP Inspector. "Since
-  it's all standard web primitives, you can use any framework or none at all"; the
-  `App` class of `@modelcontextprotocol/ext-apps` is "a convenience wrapper, not a
-  requirement" (modelcontextprotocol.io/docs/extensions/apps, as read on 2026-09-27).
-- **A position.** The view shows where in the graph the conversation is. A position
-  is a graph, a **grouping** (by default the first), a focus (a node of that
-  grouping, or entities it names) and highlights. **Path mode** draws the pruned tree
-  from the grouping's root to the focus, with its questions and answers; **tree
-  mode** draws the grouping folded as the site opens it, with the position marked.
-  The view loads the tree file of the grouping it draws.
-- **Settled** (the plan): "Claude decides per call whether the view shows one patient
-  group at a time or the whole graph; the tool only advises." *Proposed* reading, in
-  any grouping: "a few nodes" (the plan's "one patient group") is path mode, the
-  pruned tree from the root of the chosen grouping to the focus; "the whole graph" is
-  tree mode, that grouping folded as the site opens it — never an all-at-once
-  drawing (`.claude/memory/design/view-scope-in-any-grouping.md`).
+**As built (#278, 2026-10-09).** The card's rewrite (2026-10-06, on the maintainer's
+brief) replaced the plan's view tool. There is no position tool, no path or tree mode
+and no graph canvas. The view is bound to two of Layer 1's tools and draws one node
+or one card at a time; the whole graph stays one tap away through the deep link every
+result carries. #276 and #277 are closed as superseded.
+
+- **Vendor-neutral.** The view is an MCP App, the extension `io.modelcontextprotocol/ui`
+  (version 2026-01-26): a plain HTML page in a sandboxed iframe that talks to its host
+  over `postMessage`. It uses only the standard's messages, through the ext-apps
+  client, vendored and pinned (`tools/site/static/vendor/`). The host side is
+  `ui/initialize` and its notifications, tool input and tool result, `tools/call`,
+  `ui/open-link`, `ui/update-model-context`, `ui/message`, `ui/request-display-mode`,
+  and the answers to `ping` and `ui/resource-teardown`. There is no host-specific API
+  and no `_meta.ui.domain`. It reads what to show from the result's text content,
+  never from `structuredContent`, which some hosts drop. Hosts that support the
+  extension, as read on 2026-09-27 (modelcontextprotocol.io/extensions/client-matrix):
+  Claude (web), Claude Desktop, VS Code GitHub Copilot, Microsoft 365 Copilot, Goose,
+  Postman, MCPJam, ChatGPT, Cursor, Archestra.AI and PostHog Code; not fast-agent or
+  the MCP Inspector.
+- **The server's part.** It advertises the extension in its capabilities and serves
+  one resource, `ui://graph.med/tree-<hash>` (`text/html;profile=mcp-app`). The name
+  is the page's SHA-256, its first 12 hex digits, so a host's cached copy never
+  outlives a change; the page carries no commit, so the name changes only when the
+  page does. An older name, asked by a host that kept an earlier tool list, reads the
+  current page (a resource template; only the current name is listed): the view
+  draws today's results, so today's page is the one that fits them.
+  `get_tree_node` and `get_entity` point to the resource through
+  `_meta.ui.resourceUri`, the nested form; the flat `_meta["ui/resourceUri"]` is
+  deprecated and not emitted. The link is unconditional: the Worker is stateless and
+  does not see a client's `initialize` when it lists its tools, and Claude Desktop
+  announces no client capability yet renders the view. A host without the extension
+  ignores `_meta`, and every result's text is the same with and without the page
+  (the check).
+- **The page.** The build renders `tools/site/templates/mcp-app.html` into one
+  self-contained file, `mcp-app.html`: the vendored client is inlined in a scope of
+  its own, the site's stylesheet is inlined, and the words are the page chrome's
+  (`tools/site/words/`, `widget`) and the statement card's (`CARD_WORDS`). The build
+  lists the page in `index.json` as `mcp_app {url, sha256}`. The Worker reads the
+  page's name from the index before each request, and the page itself when a host
+  reads the resource. Pages stays the one source: a site deploy changes the view
+  without a Worker deploy.
+- **What it draws.**
+  - *A tree node*: its grouping and graph, the node and its count, each question
+    with its answers as buttons, the recommendations under it with the site's
+    direction chips and the grade as printed, those that apply generally (folded),
+    "more" through `next_offset`, up to a parent, back through the view's own trail,
+    and a footer with commit, review status and the node's deep link.
+  - *A recommendation's card*: direction and grade on the direction's band, with the
+    consensus by its scheme's name; the wording (modelling); its slots; where the
+    guideline says it (number, section, page; each claim's page on graph.med, which
+    links into the source, opens through `ui/open-link`); its related recommendations; and "show in the tree", the node
+    above it with it marked.
+  - *A concept or claim card*: the recommendations that hold it, and for a concept
+    the way back to its node.
+
+  An answer or a recommendation clicked calls `get_tree_node` or `get_entity`
+  through the host (`tools/call`), without a model turn. The view follows the host's
+  theme where the host passes one, else the device's.
+- **Talking to the model**, as tried in Claude Desktop on 2026-10-09 (open question
+  `inline-view-interaction`):
+  - Each view shown is stated to the host with `ui/update-model-context`, as facts,
+    with ids and the link. Claude Desktop accepts it but does not pass it to the model.
+  - "Im Chat fragen" posts a question about the card or node as the person's own
+    message (`ui/message`). Claude Desktop answers it, behind a warning before each.
+  - A control whose message the host does not accept (its capabilities: `message`,
+    `openLinks`, `updateModelContext`, a display mode) is not shown or not sent.
+  - The model cannot act inside an open view. Tools a view registers for the model
+    are in the standard's draft, not its stable version, and Claude Desktop does not
+    offer them; a model's next call opens a new view.
+  - Fullscreen, where the host offers it (`ui/request-display-mode`), keeps the view
+    on screen beside the chat. Claude Desktop offers it; it offers no `pip`.
 - **The link comes first.** Every result that names a node of a grouping or a
   recommendation carries the site's deep link to that position,
   `https://graph.med/<view-id>/?by=<axis>#<id>[,<id>]`, with `?by=` left out for the
   first grouping; the ids after `#` are entity ids, as the site reads them. It works
   in every client, with or without MCP Apps; the inline view is the addition in a
   host that supports them.
-- **A trail of positions.** As the conversation moves, each call adds a new view
-  instance ("No host API unmounts earlier instances":
+- **A trail of views.** Each tool call with a view adds an instance ("No host API
+  unmounts earlier instances":
   claude.com/docs/connectors/building/mcp-apps/instance-supersession, as read on
-  2026-09-27). Optionally only the newest stays live and older ones grey out, through
-  a `BroadcastChannel` (a plain web API) keyed by the server in the tool result; the
-  view still draws without the key.
-- **A tap reaching the model is best effort**, since hosts differ in whether it
-  does; the link and the drawn position are the guarantee. The plan's "Clicks in the
-  view go back to Claude as context" is the aim, not the guarantee.
-
-Where the view's page comes from — fetched from graph.med or shipped with the
-server — is #278's to decide, and ADR-0007's how its bundle is built.
+  2026-09-27). Drilling down inside a view adds none, while a model's follow-up calls
+  add several. How a person keeps their place is open (`inline-view-trail`).
+- **Seen in Claude Desktop** (2026-10-07 to 2026-10-09; Claude on the web not tried):
+  - Claude keeps a connector's tool list, so after a change of the page it shows
+    the old view until the list is refreshed.
+  - A revisited chat's views reload, and showed "not reachable" while the server was
+    down. Whether they keep the result first shown is unknown.
 
 ### The session tools
 
@@ -2025,8 +2120,8 @@ take; a question, which names no entity, goes by its node id (`q:…`).
   button like the reader's own change (§3, "The interaction"), the highlight with
   it. A reload shows the page as it was.
 - **The highlight is the assistant's own mark.** It is a halo in the page's accent
-  behind the boxes and answers it names, apart from the reader's selection (the
-  border) and from the outlines of related and general boxes. A line under the
+  behind the boxes and answers it names, apart from the reader's selection (its
+  black outline) and from the outlines of related and general boxes. A line under the
   controls names it, with the note or the number of marked fields, and the reader
   clears it there.
   - The line makes the controls' row taller, so the free row and every fit after it
@@ -2175,6 +2270,10 @@ The design:
   at most two retries to a GET and none once the call has made 25 requests (Layer 1,
   "Cost"), within the 50 subrequests and 10 ms of CPU a request has: the wait before
   a retry costs no CPU time.
+- Before each POST it reads the inline view's name from `index.json`, from memory
+  when the index is cached, and it fetches the page only when a host reads the
+  resource. Measured in Node on today's build, the inline view adds about 5 µs per
+  request (#278).
 
 The facts, as read on 2026-09-27 (developers.cloudflare.com/workers/platform/limits/,
 /workers/platform/pricing/, /agents/model-context-protocol/protocol/transport/,
@@ -2243,6 +2342,10 @@ pull request (`CLAUDE.md` "Checks"), and a deploy started by hand can ask for it
 
 ### What this section leaves open
 
+- **The inline view's interaction and its trail**: `inline-view-interaction` (how
+  far the view and the model talk to each other, against what the standard and
+  Claude Desktop allow) and `inline-view-trail` (one view per call), both in
+  `open-questions.md`, both waiting for the use case.
 - **The plan's questions** — `assistant-permission` (on what basis the sources' text
   may reach users through an assistant), `license-commercial-hosts` (PolyForm
   Noncommercial and commercial chat hosts) and `mdr-status` (the EU MDR, and the

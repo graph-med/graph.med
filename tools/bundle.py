@@ -14,11 +14,15 @@ is the one reader of those files for the validator, the build and the axes tool:
     (`yes`, `no`, `on`, `off`, `y`, `n`) where OKF's YAML 1.2 reads a string: such a
     value is quoted;
   - an edge is an entity of `type: edge`, `edge_id` derives its id from its tuple and
-    `as_tuple` gives it as (from, kind, to, properties), the shape the tools reason in.
+    `as_tuple` gives it as (from, kind, to, properties), the shape the tools reason in;
+  - `canonical` is an entity's one canonical form and `content_hash` its hash (spec §2);
+    `covered`, `composed_hash` and `staleness` say what an attestation vouches for and
+    whether it still holds (spec §8), for the validator and the build alike.
 """
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 import yaml
@@ -97,3 +101,87 @@ def edge_id(frm: str, kind: str, to: str, discriminator: str | None = None) -> s
 def as_tuple(edge: dict) -> tuple[str, str, str, dict]:
     """An edge entity as (from, kind, to, properties)."""
     return edge["from"], edge["kind"], edge["to"], {k: v for k, v in edge.items() if k not in EDGE_KEYS}
+
+
+# ── canonical form, and what an attestation covers (spec §2, §8) ────────────────
+
+def canonical(entity: dict) -> bytes:
+    """An entity's one canonical serialisation (spec §2): its frontmatter as JSON, keys sorted, no whitespace between
+    tokens, UTF-8 unescaped. The body is never part of it. Fixed here; changing it is a migration, since every
+    attestation's `subject_hash` was computed from it."""
+    return json.dumps(entity, sort_keys=True, ensure_ascii=False, separators=(",", ":"), default=str).encode("utf-8")
+
+
+def content_hash(entity: dict) -> str:
+    """The hash of an entity's canonical form: `sha256:<hex>`, what an attestation of scope `content` pins."""
+    return "sha256:" + hashlib.sha256(canonical(entity)).hexdigest()
+
+
+def under(section: str, s) -> bool:
+    """Whether outline section `s` is `section` or lies beneath it ("7.4" holds "7.4.2.1")."""
+    return s is not None and (str(s) == str(section) or str(s).startswith(str(section) + "."))
+
+
+def source_of_claim(claim: dict) -> str | None:
+    """The source a claim is anchored in: its locator without the page."""
+    at = (claim.get("source") or {}).get("at") if isinstance(claim.get("source"), dict) else None
+    return at.split("#", 1)[0] if isinstance(at, str) else None
+
+
+def covered(att: dict, entities: dict[str, dict]) -> list[str]:
+    """The ids an attestation vouches for at the content it was given (spec §8), each by its own canonical form, the
+    hash over all of them being the attestation's `subject_hash` (`composed_hash`):
+
+      - scope `content`: the subject alone;
+      - scope `with_evidence`: the statement, every `supports` and `contests` edge into it and the claim at its other
+        end — a new contesting claim stales the review;
+      - scope `section`: every claim of the subject source whose `section` is the attestation's `section` or lies
+        beneath it, every statement those claims support, and those `supports` edges — a claim added to the section,
+        changed, or linked to another statement stales it.
+
+    `entities` holds every entity of the pool by id, edges included."""
+    subject, scope = att.get("subject"), att.get("scope")
+    if scope == "content":
+        return [subject] if subject in entities else []
+    edges = [e for e in entities.values() if e.get("type") == "edge"]
+    if scope == "with_evidence":
+        ids = {subject} if subject in entities else set()
+        for e in edges:
+            if e.get("kind") in ("supports", "contests") and e.get("to") == subject:
+                ids |= {e["id"], e["from"]}
+        return sorted(i for i in ids if i in entities)
+    if scope == "section":
+        claims = {eid for eid, e in entities.items() if e.get("type") == "claim"
+                  and source_of_claim(e) == subject and under(att.get("section"), e.get("section"))}
+        ids = set(claims)
+        for e in edges:
+            if e.get("kind") == "supports" and e.get("from") in claims and e.get("to") in entities:
+                ids |= {e["id"], e["to"]}
+        return sorted(ids)
+    return []
+
+
+def composed_hash(att: dict, entities: dict[str, dict]) -> str:
+    """The current hash of what an attestation covers: for scope `content` the subject's own content hash; for the
+    others the hash of the canonical JSON list of [id, content hash] over `covered`, in id order — so that any member
+    changed, added or removed changes it."""
+    ids = covered(att, entities)
+    if att.get("scope") == "content":
+        return content_hash(entities[ids[0]]) if ids else ""
+    members = [[i, content_hash(entities[i])] for i in ids]
+    return "sha256:" + hashlib.sha256(json.dumps(members, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def staleness(att: dict, entities: dict[str, dict]) -> list[str]:
+    """Why an attestation is stale (spec §8), empty where it holds: its subject's current hash differs from the one it
+    pinned, or — for `validated` — the source it verified against now records another content hash. Stale downgrades
+    and is reported; it never blocks."""
+    why = []
+    if composed_hash(att, entities) != att.get("subject_hash"):
+        why.append("the content it covers changed since it was given")
+    if att.get("source_hash"):
+        subject = entities.get(att.get("subject"), {})
+        src = att["subject"] if subject.get("type") == "source" else source_of_claim(subject) if subject.get("type") == "claim" else None
+        if src and entities.get(src, {}).get("content_hash") != att["source_hash"]:
+            why.append(f"{src} records another content hash than the one it was verified against")
+    return why

@@ -75,6 +75,14 @@ export const sequence = {
 const DETAIL =
   "Optional: 'compact' (the default) or 'full'. Compact keeps every id, label, URL and deep link of an item, its direction, grade and verb, its place and depth, and the metadata; it leaves out what the full form repeats: a concept named inside another item gives only its id and short label, a language equal to the graph's, empty lists of aims, an answer's concepts where they are the node it leads to, a search hit's slots.";
 
+// The inline view (card #278): the one ui:// resource, a page that MCP hosts
+// supporting the MCP Apps extension show beside get_tree_node and get_entity.
+export const view = {
+  name: 'graph-med-view',
+  title: 'graph.med view',
+  description: 'The page an MCP host shows beside a tree node or an entity: the node or card the tool returned, drawn from its result.',
+};
+
 export const tools = {
   list_graphs: {
     title: 'List graphs',

@@ -53,7 +53,12 @@
 # printing once, with its own quotes, in the order of the pages that first print
 # it), and an evidence row's `system` is one its
 # claim's source declares (spec §3.1: `rating_systems`, a slug declared once
-# per source, every word of its name in its quotes, the quotes the source's own).
+# per source, every word of its name in its quotes, the quotes the source's own),
+# and an attestation holds together (spec §8: a `section` attestation names a
+# section of its source's outline, `with_evidence` covers a statement, `validated`
+# a claim or a section, and a software agent gives no `expert_reviewed`); an
+# attestation whose `subject_hash` or `source_hash` no longer matches is reported
+# stale, never refused.
 # CI runs it on every pull request and push to main (.github/workflows/validate.yml).
 #
 # Keywords prefixed `x-` are this project's annotations; JSON Schema validators
@@ -62,7 +67,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://graph.med/schema/schema.yaml
 title: graph.med pool
-x-version: 0.26.0
+x-version: 0.27.0
 
 # ── layout: which definition each data file validates against ────────────────
 # (data/README.md). Globs are relative to the repository root. The pool is an
@@ -705,14 +710,19 @@ $defs:
       short_label: {$ref: '#/$defs/short_text', x-provenance: not_applicable}
       source: {$ref: '#/$defs/references'}   # required provenance: never modelling
 
+  # an agent that issues attestations (spec §8): a role — a team, or a software agent — never a person. Its label
+  # names the role as a card shows it ("Projektteam"), never a person's name (no personal information); people
+  # and their identity and keys wait for a decision of their own (spec §8, "identity claims")
   agent:
     type: object
-    required: [id, type, label]
+    required: [id, type, lang, label, kind]
     additionalProperties: false
     properties:
       id:                   {$ref: '#/$defs/agent_ref'}
       type:                 {const: agent}
+      lang:                 {$ref: '#/$defs/lang', x-provenance: not_applicable}
       label:                {$ref: '#/$defs/text', x-provenance: not_applicable}
+      kind:                 {enum: [team, software], x-provenance: not_applicable}   # software never issues expert_reviewed (validator)
       identity_claims:      {type: array,          x-provenance: not_applicable}
       verification_methods: {type: array,          x-provenance: not_applicable}
 
@@ -724,15 +734,25 @@ $defs:
       id:           {type: string, pattern: '^attestations/[A-Za-z0-9._-]+$'}
       type:         {const: attestation}
       subject:      {$ref: '#/$defs/entity_ref'}
+      # the hash of what the attestation covers at the content it was given (spec §8; tools/bundle.py `covered`):
+      # `content` the subject's canonical form; `with_evidence` a statement with its supports and contests edges and
+      # their claims; `section` a section of a source — every claim of the subject source whose `section` is
+      # `section` or lies beneath it, the statements they support and those edges. A differing hash is stale:
+      # reported, never blocking (validator)
       subject_hash: {$ref: '#/$defs/sha256'}
-      scope:        {enum: [content, with_evidence]}
+      scope:        {enum: [content, with_evidence, section]}
+      section:      {type: string, minLength: 1}   # with scope `section` only: an entry of the subject source's outline (validator)
       claim:        {enum: [expert_reviewed, validated, disputed]}
       by:           {$ref: '#/$defs/agent_ref'}
       date:         {$ref: '#/$defs/date'}
       source_hash:  {$ref: '#/$defs/sha256'}
       proof:        {type: object}
-    if:   {properties: {claim: {const: validated}}}
-    then: {required: [source_hash]}          # spec §8
+    allOf:
+      - if:   {properties: {claim: {const: validated}}}
+        then: {required: [source_hash]}          # spec §8
+      - if:   {properties: {scope: {const: section}}, required: [scope]}
+        then: {required: [section]}
+        else: {not: {required: [section]}}
 
   view:
     type: object

@@ -641,7 +641,7 @@ export async function getEntity(L, { entity, graph, offset = 0, detail }) {
     // those it lists for their evidence rows.
     const claimIds = (e.edges?.in || []).filter((x) => x.kind === 'supports' || x.kind === 'contests').map((x) => x.from);
     const claims = (await Promise.all(claimIds.map((c) => L.entity(c).catch(() => null)))).filter(Boolean);
-    const listed = new Set((e.card?.beleg?.sources || []).flatMap((s) => (s.claims || []).map((c) => c.id)));
+    const listed = new Set((e.card?.citation?.sources || []).flatMap((s) => (s.claims || []).map((c) => c.id)));
     const ev = await evidenceWords(L, claims.filter((c) => listed.has(c.id)), [e.card]);
     return statementEntity(L, e, views, searches, meta, claims, ev, form);
   }
@@ -701,7 +701,7 @@ async function evidenceWords(L, docs, cards = []) {
   const declared = Promise.all(sources.map((s) => readOrNull(L, s)));
   const labels = new Map();
   for (const card of await cards)
-    for (const g of card?.evidenz?.groups || [])
+    for (const g of card?.evidence?.groups || [])
       for (const r of [...(g.rows || []), ...(g.box || [])]) if (r?.outcome?.id && r.outcome.label) labels.set(r.outcome.id, r.outcome.label);
   const outcomes = [...new Set(entries.map(([, x]) => x?.outcome).filter((o) => typeof o === 'string' && !labels.has(o)))];
   const concepts = await Promise.all(outcomes.map((o) => readOrNull(L, o)));
@@ -750,7 +750,7 @@ function statementEntity(L, e, views, searches, meta, claimDocs, ev, form = 'ful
   // quote of a claim behind it. A text that a name in the graph's search file
   // carries too (a concept named in the source's words) is that name, not
   // source text, as the check counts it (memory quote-gate-follows-the-site).
-  const claimLabels = (card.wortlaut || []).map((w) => w.label);
+  const claimLabels = (card.wording || []).map((w) => w.label);
   const values = (c) => new Set([c.grade, c.verb, c.consensus].filter(Boolean).map((x) => x.toLowerCase()));
   const cardQuotes = [
     ...quotesIn(e).map((x) => x.o.quote),
@@ -763,8 +763,8 @@ function statementEntity(L, e, views, searches, meta, claimDocs, ev, form = 'ful
   const withheld =
     claimLabels.some((l) => sameText(l, e.label) || wording.includes(norm(l))) ||
     cardQuotes.some((q) => wording.includes(norm(q)) && !named(q));
-  const u = card.urteil || {};
-  const slotLabels = card.mehr?.slots || {};
+  const u = card.judgement || {};
+  const slotLabels = card.more?.slots || {};
   const slots = {};
   for (const [slot, val] of Object.entries(e.slots || {})) {
     const ids = Array.isArray(val) ? val : [val];
@@ -777,7 +777,7 @@ function statementEntity(L, e, views, searches, meta, claimDocs, ev, form = 'ful
   // The claims behind it: by URL and page; compact, without the section, and
   // without the source where it is the only one (the metadata names it).
   const claims = [];
-  const sources = card.beleg?.sources || [];
+  const sources = card.citation?.sources || [];
   for (const src of sources)
     for (const c of src.claims || [])
       claims.push(
@@ -821,7 +821,7 @@ function statementEntity(L, e, views, searches, meta, claimDocs, ev, form = 'ful
       direction: u.direction ?? null,
       verbs: u.verbs ?? [],
       grades: (u.badges || []).map((b) => ({ source: b.source, grade: b.grade ?? null, consensus: b.consensus ?? null, share: b.share ?? null, claims: b.count ?? null })),
-      contested: u.umstritten ?? false,
+      contested: u.contested ?? false,
       slots,
       claims,
       questions: card.questions ?? null,

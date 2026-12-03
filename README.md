@@ -22,8 +22,9 @@ to the graph and ends with every word the project uses. The model is specified i
 [`docs/publication.md`](docs/publication.md); the walk only explains.
 
 > **Status.** One source is in the pool (POMGAT, 90 recommendations), validated and
-> published. What exists is the design (`docs/`), the one schema
-> (`schema/schema.yaml`), the validator that enforces it and the CI that runs it (see
+> published. What exists is the design (`docs/`), the one schema of the pool
+> (`schema/schema.yaml`) and the schema of the JSON the site publishes
+> (`schema/published.yaml`), the validator that enforces it and the CI that runs it (see
 > "Checks"), the pool under `data/` as it lands through pull requests, and the build
 > that renders the pool into the site (see "Build"). This README describes how the
 > project is worked on.
@@ -441,7 +442,9 @@ files for programs: `index.json` (every view with its groupings and files) and
 `llms.txt`, which describes them, at the root, and per view a tree file for each
 grouping (`<view-id>/trees/…`), the view without content (`<view-id>/view.json`) and a
 search file (`<view-id>/search.json`) — none of them holds a claim sentence or a quote
-(§2 and §4 there). The tree is drawn by Cytoscape.js with the dagre layout,
+(§2 and §4 there). Every key of that JSON is English, whatever the graph's language;
+every file is defined by `schema/published.yaml`, published beside the pool's schema,
+and the build validates each file it writes against it and stops on a mismatch. The tree is drawn by Cytoscape.js with the dagre layout,
 vendored under `tools/site/static/vendor/` (MIT, pinned; see its `LICENSES.md`). The command is in [`CLAUDE.md`](CLAUDE.md) under "Build"; run
 it locally and open `site/index.html`. Deployment to GitHub Pages is a workflow, and
 like every workflow file it is committed by a person (see "Checks"). The same
@@ -474,6 +477,14 @@ the endpoint needs no account and no key. On the Free plan this is the one custo
 connector the plan allows. On Team and Enterprise an Owner adds it under
 **Organization settings > Connectors**. Claude Desktop uses the same connector,
 and it appears in the mobile apps once it has been added on the web or in Desktop.
+
+In hosts that support MCP Apps (Claude on the web and in Desktop, among others), a
+call that reads a node of a graph's tree or a recommendation also shows an
+interactive view in the conversation: the node's question and answers, or the
+recommendation's card. A click there opens the next node or card, without a new
+message, and "Claude fragen" asks Claude about what is shown. Hosts without MCP Apps
+show the same results as text. After the view's page changes, a host may keep showing
+the previous view until its connector's tool list is refreshed.
 
 Every other MCP client uses the same URL with no sign-in: add
 `https://mcp.graph.med/mcp` as a remote (Streamable HTTP) server in Claude Code,

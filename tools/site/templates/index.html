@@ -64,7 +64,7 @@
         {% if v.sources | length > 1 %}<span class="entry-source-title" lang="{{ s.lang }}">{{ s.title }}</span>{% endif %}
         {% set ed = edition(s.id) %}
         {% if ed %}<span class="entry-edition" data-box="2">{{ ed }}</span>{% endif %}
-        {% if s.awmf_register %}<span data-box="3">{{ W.awmf_register | replace("{nr}", s.awmf_register) }}</span>{% endif %}
+        {% if s.awmf_register %}<span data-box="3">{{ W.awmf_register | replace("{no}", s.awmf_register) }}</span>{% endif %}
         <a href="{{ base }}{{ s.id }}/">{{ W.source }}</a>
       </p>
       <p class="entry-licence"><span lang="{{ s.lang }}">{{ s.license }}</span> — <span class="licence-note" lang="{{ page_lang }}">{{ page.source.licence_note }}</span></p>

@@ -129,7 +129,7 @@
       { selector: "node[type = 'question'].closed", style: { "background-color": css("--line"), "border-style": "dashed" } },   /* folded: there is more below */
       /* a box has no border of its own: "none" is a width of 0, not a transparent colour — Cytoscape takes a
          border's alpha from `border-opacity`, never from the colour, so a transparent colour drew a dark hairline.
-         The contested and picked rules below each set their own width, so they draw as before */
+         The contested rule below sets its own width, so it draws as before; the selection is an outline */
       { selector: "node[type = 'statement']", style: { "color": "#111", "border-width": 0, "text-halign": "center" } },   /* dark text on the direction's colour, in both themes */
       { selector: "node[type = 'statement'][!direction]", style: { "color": css("--fg"), "border-width": 1.5, "border-color": css("--mute") } },   /* no direction: the page's own colours, with a border */
       { selector: "node[type = 'statement'][contested = 1]", style: { "border-width": 3, "border-color": css("--contested"), "border-style": "dashed" } },
@@ -157,7 +157,7 @@
          sheet lists the general ones apart, each with its condition (docs/publication.md §3) */
       { selector: "node.general", style: { "outline-width": 4, "outline-style": "double", "outline-color": css("--fg"), "outline-offset": 3 } },
       /* the assistant's highlight (the session tools): a halo in the page's accent behind the box or the answer's line —
-         apart from the reader's selection (the border) and from the outlines of related and general boxes */
+         apart from the reader's selection (its black outline) and from the outlines of related and general boxes */
       { selector: "node.assisted", style: { "underlay-color": css("--accent"), "underlay-opacity": 0.45, "underlay-padding": 7, "underlay-shape": "round-rectangle" } },
       { selector: "node[type = 'junction'].assisted", style: { "underlay-shape": "ellipse" } },
       { selector: "edge.assisted", style: { "underlay-color": css("--accent"), "underlay-opacity": 0.45, "underlay-padding": 5, "color": css("--accent") } },
@@ -172,7 +172,9 @@
       { selector: "node.faded", style: { "opacity": 0.15 } },
       { selector: "edge.dim", style: { "line-opacity": 0.12, "color": css("--line") } },
       { selector: "edge.faded", style: { "line-opacity": 0.15, "color": css("--line") } },
-      { selector: "node.picked", style: { "border-width": 3, "border-color": css("--fg") } },
+      /* the selection is a black outline around the node, never its border: the border means state alone
+         (docs/publication.md §3), so a contested box keeps its dashed red border inside the outline while selected */
+      { selector: "node.picked", style: { "outline-width": 3, "outline-style": "solid", "outline-color": css("--fg"), "outline-offset": 0 } },
       { selector: "edge.picked", style: { "line-color": css("--fg"), "width": 3 } }
     ]);
   }

@@ -13,7 +13,14 @@
 // no result but provenance may carry); and, in `chainFiles`, a chain longer
 // than the server returns. Every file is
 // keyed by its path under the base; `files(base)` returns them as
-// {path: object}. Nothing here is a real guideline.
+// {path: object}, or {path: string} for the inline view's page, served as it
+// is. Nothing here is a real guideline.
+
+import { createHash } from 'node:crypto';
+
+// The inline view's page (card #278): a stand-in, self-contained like the one
+// the build writes; the check reads it back through the server's resource.
+export const APP_PAGE = '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>fixture view</title></head><body><main>fixture</main><script type="module">/* fixture */</script></body></html>\n';
 
 export function files(base) {
   const B = base;
@@ -182,8 +189,10 @@ export function files(base) {
   };
 
   const out = {};
+  out['mcp-app.html'] = APP_PAGE;
   out['index.json'] = {
     commit,
+    mcp_app: { url: B + 'mcp-app.html', sha256: createHash('sha256').update(APP_PAGE).digest('hex') },
     contract: 'https://example.org/contract',
     llms_txt: B + 'llms.txt',
     repository_license: 'PolyForm Noncommercial 1.0.0',
@@ -269,12 +278,12 @@ export function files(base) {
       slots: s.slots,
       card: {
         title: s.short_label,
-        wortlaut: [{ id: s.claim, label: claimLabel[s.claim], lang: s.lang }],
-        beleg: { review: 'pending', sources: [{ id: s.src.id, lang: s.src.lang, title: s.src.title, claims: [{ id: s.claim, lang: s.lang, page: s.page, section: s.section, recommendation_no: s.section, quote: claimQuote[s.claim], link: `${s.src.url}#page=${s.page}&search=${encodeURIComponent(claimQuote[s.claim])}&phrase=true` }] }] },
-        urteil: { badges: [{ consensus: 'konsens', count: 1, grade: s.grade, share: null, source: s.src.id }], direction: s.direction, glyph: glyph[s.direction], umstritten: false, verbs: [s.verb] },
-        ...(id === 'statements/fx-s3' ? {} : { evidenz: zone4(s.claim, s.src) }),
-        mehr: { slots: Object.fromEntries(Object.entries(s.slots).map(([k, v]) => [k, { id: v, label: concepts[v].label, lang: concepts[v].lang }])) },
-        questions: { urteil: 'What should I do?' },
+        wording: [{ id: s.claim, label: claimLabel[s.claim], lang: s.lang }],
+        citation: { review: 'pending', sources: [{ id: s.src.id, lang: s.src.lang, title: s.src.title, claims: [{ id: s.claim, lang: s.lang, page: s.page, section: s.section, recommendation_no: s.section, quote: claimQuote[s.claim], link: `${s.src.url}#page=${s.page}&search=${encodeURIComponent(claimQuote[s.claim])}&phrase=true` }] }] },
+        judgement: { badges: [{ consensus: 'konsens', count: 1, grade: s.grade, share: null, source: s.src.id }], direction: s.direction, glyph: glyph[s.direction], contested: false, verbs: [s.verb] },
+        ...(id === 'statements/fx-s3' ? {} : { evidence: zone4(s.claim, s.src) }),
+        more: { slots: Object.fromEntries(Object.entries(s.slots).map(([k, v]) => [k, { id: v, label: concepts[v].label, lang: concepts[v].lang }])) },
+        questions: { judgement: 'What should I do?' },
       },
       edges: { in: [{ from: s.claim, kind: 'supports', source: 'modelling' }, ...relatedIn], out: related },
       sequence: sequenceOf(id),
@@ -395,7 +404,7 @@ export function chainFiles(base, length = 30) {
       lang: 'en',
       source: 'modelling',
       slots: {},
-      card: { title: `Step ${i + 1}`, wortlaut: [], beleg: { review: 'pending', sources: [] }, urteil: { badges: [], direction: 'für', verbs: ['should'] } },
+      card: { title: `Step ${i + 1}`, wording: [], citation: { review: 'pending', sources: [] }, judgement: { badges: [], direction: 'für', verbs: ['should'] } },
       edges: { in: [], out: [] },
       sequence: { before: i > 0 ? [ref(i - 1)] : [], after: i < length - 1 ? [ref(i + 1)] : [], chain: { nodes: ids.map((_, k) => node(k)), edges } },
       meta: { commit: 'fixture-chain', url: B + id + '/', json: B + id + '.json', review: 'pending', provenance: { kind: 'modelling' }, sources: [{ id: src.id, license: src.license }], views: [{ id: VIEW }] },

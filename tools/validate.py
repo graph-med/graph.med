@@ -114,6 +114,14 @@ rules a document schema cannot state because they span files:
     within a source a slug is declared once, every word of a system's `name`
     lies as a whole word in one of the quotes that give it, and those quotes
     are the source's own;
+  - an attestation holds together (spec §8): a `section` attestation's subject is a
+    source and its `section` an entry of that source's outline; a `with_evidence`
+    attestation's subject is a statement; a `validated` one's subject is a claim, or
+    a source with its section, and its agent may be software, while `expert_reviewed`
+    may not be given by a software agent. Whether it still holds — its `subject_hash`
+    against the current canonical form of what it covers (tools/bundle.py `covered`),
+    a `validated` one's `source_hash` against its source's `content_hash` — is
+    reported as stale, never refused: stale downgrades, only invalid blocks;
 
 With --verify-quotes it also downloads each source (hash-checked, cached) and
 verifies every quote is a verbatim passage of `pdftotext -layout` on the cited
@@ -147,7 +155,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bundle import FrontmatterError, as_tuple, edge_id, entity_id, read   # noqa: E402
+from bundle import FrontmatterError, as_tuple, edge_id, entity_id, read, staleness   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "schema.yaml"
@@ -201,6 +209,41 @@ def check_generated() -> list[str]:
         if not meta.get(key):
             errors.append(f"data/index.md: the bundle root has no {key} (OKF §8.1)")
     return errors
+
+
+def check_attestations(entities: dict) -> tuple[list[str], list[str]]:
+    """Attestations (spec §8): the errors — what an attestation names that does not fit its scope or its claim — and,
+    apart from them, the stale ones, each with why. An attestation whose subject does not resolve is the reference
+    check's; it is not read further here."""
+    errors, stale = [], []
+    for aid, att in sorted(entities.items()):
+        if att.get("type") != "attestation":
+            continue
+        subject = entities.get(att.get("subject"))
+        if subject is None:
+            continue
+        rel = f"data/{aid}.md"
+        scope, claim = att.get("scope"), att.get("claim")
+        if scope == "section":
+            if subject.get("type") != "source":
+                errors.append(f"{rel}: scope section needs a source as its subject, not {att['subject']}")
+                continue
+            if str(att.get("section")) not in {str(e.get("section")) for e in subject.get("outline") or [] if isinstance(e, dict)}:
+                errors.append(f"{rel}: section {att.get('section')!r} is not in the outline of {att['subject']}")
+                continue
+        elif scope == "with_evidence" and subject.get("type") != "statement":
+            errors.append(f"{rel}: scope with_evidence covers a statement and its evidence; {att['subject']} is a {subject.get('type')}")
+            continue
+        if claim == "validated" and not (subject.get("type") == "claim" or scope == "section"):
+            errors.append(f"{rel}: validated records a quote checked against its source (spec §8): its subject is a claim "
+                          f"or a section of a source, not {att['subject']}")
+        agent = entities.get(att.get("by"), {})
+        if claim == "expert_reviewed" and agent.get("kind") == "software":
+            errors.append(f"{rel}: expert_reviewed may not be given by a software agent ({att['by']}; spec §8)")
+        for why in staleness(att, entities):
+            stale.append(f"{aid} ({claim} of {att['subject']}{' section ' + str(att['section']) if scope == 'section' else ''} "
+                         f"by {att.get('by')}, {att.get('date')}): {why}")
+    return errors, stale
 
 
 def load(path: Path):
@@ -354,6 +397,8 @@ def main(argv=None) -> int:
     errors += check_quote_form(docs)
     errors += check_version_and_date(ids, entities)
     errors += check_rating_systems(ids, entities)
+    found, stale = check_attestations(entities)
+    errors += found
     if any(e.get("type") == "view" and "scope_root" in e for e in entities.values()):
         if errors:   # members are computed by the build's reader, which expects a pool that fits the schema
             print("the scope trees of views are checked once the errors below are fixed")
@@ -362,6 +407,10 @@ def main(argv=None) -> int:
 
     n_entities, n_edges = sum(1 for i in ids if not i.startswith("edges/")), len(seen_edges)
     print(f"checked {n_entities} entities and {n_edges} edges against schema {schema.get('x-version')}")
+    for line in stale:
+        print(f"stale: {line}")
+    if stale:
+        print(f"{len(stale)} attestation(s) stale: reported, not refused (spec §8)")
 
     # 3. quotes against the source text (optional) ------------------------------
     if args.verify_quotes:

@@ -224,7 +224,59 @@
     },
     "open": "Graph öffnen",
     "select": "Im Graphen zeigen",
-    "awmf_register": "AWMF-Registernummer {nr}",
+    "awmf_register": "AWMF-Registernummer {no}",
     "source": "Zur Quelle"
+  },
+  "review": {
+    "pending": "Klinische Begutachtung: ausstehend",
+    "claims": {
+      "expert_reviewed": "Freigabe durch {by}, {date}",
+      "expert_reviewed.section": "Freigabe von Abschnitt {section} durch {by}, {date}",
+      "validated": "Validierung durch {by}, {date}",
+      "validated.section": "Validierung von Abschnitt {section} durch {by}, {date}",
+      "disputed": "Beanstandet von {by}, {date}",
+      "disputed.section": "Abschnitt {section} beanstandet von {by}, {date}"
+    },
+    "stale": "{line} – veraltet, seither geändert",
+    "separator": " · "
+  },
+  "widget": {
+    "back": "Zurück",
+    "up": "Darüber",
+    "more": "Mehr anzeigen",
+    "loading": "Lädt …",
+    "recommendations": "Empfehlungen",
+    "general": "Gilt allgemein",
+    "below": {
+      "one": "{n} Empfehlung darunter",
+      "many": "{n} Empfehlungen darunter"
+    },
+    "places": "Steht an mehreren Stellen; eine wählen:",
+    "open": "Auf graph.med öffnen",
+    "footer": "Stand {commit} · Review: {review}",
+    "error": "Konnte nicht geladen werden: {message}",
+    "related": "Verwandte Empfehlungen",
+    "relation": {
+      "specializes": {
+        "out": "präzisiert",
+        "in": "wird präzisiert durch"
+      },
+      "complements": {
+        "out": "ergänzt",
+        "in": "wird ergänzt durch"
+      },
+      "conflicts": {
+        "out": "widerspricht",
+        "in": "widerspricht"
+      }
+    },
+    "claims": "In der Leitlinie",
+    "open_page": "Seite öffnen",
+    "holds": "Empfehlungen damit",
+    "in_tree": "Im Baum zeigen",
+    "ask": "Im Chat fragen",
+    "ask_card": "Erkläre mir die Empfehlung „{label}“ aus graph.med ({id}).",
+    "ask_node": "Was empfiehlt die Leitlinie für „{label}“? (graph.med, Knoten {id})",
+    "fullscreen": "Vollbild"
   }
 }

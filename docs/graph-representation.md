@@ -13,13 +13,14 @@
 > patient-group tree and one dimension axis, both asserted and offered by that
 > view, and the chapters as the built-in grouping. The scope tree (§4, §5 `in_scope_of`) is
 > in the schema and the validator, and the first view declares one, rooted in its
-> guideline's patient target group. Everything else described as checked or
-> computed — the canonical form and content hashes (§2), staleness (§5, §8),
-> attestations and review state (§8), view cuts (§4), the derived statement
+> guideline's patient target group. The canonical form and content hashes (§2)
+> and attestations with their staleness and the review status they derive (§8)
+> are in `tools/bundle.py`, the validator and the build (the line at the foot of
+> the card), and no attestation exists in the pool yet. Everything else described as checked or
+> computed — the staleness of edges (§5), view cuts (§4), the derived statement
 > properties (§3.3) — is not implemented yet, and the automated review (§8.1) is
 > designed and defined only: the judge's definition exists (`.claude/agents/judge.md`)
-> and its report goes into the pull request; no helper, no agent entity and no
-> attestation exists. Statements about those describe the model this repository is
+> and its report goes into the pull request; no helper and no judge's agent entity exist. Statements about those describe the model this repository is
 > being built to, not behaviour anyone can rely on today.
 
 This file explains the approach behind the knowledge in this repository. It is
@@ -109,7 +110,7 @@ concepts/        uncoded medical concepts               identity: minted
 statements/      propositions claims bear evidence on   identity: minted
 pathways/        structural nodes of one composition    identity: minted within the pathway
 views/           view definitions and their cuts        identity: chosen slug
-agents/          people, organisations, software runs   identity: chosen slug
+agents/          roles: team, organisation, software    identity: chosen slug
 attestations/    signed review records                  identity: sequential
 <terminology>/   one namespace per classification release (icd10gm-2026/, ops-2026/)
                                                         identity: the code itself
@@ -1797,11 +1798,15 @@ never silent rewrites.
 
 ## 8. Agents, attestations and review
 
-People, organisations and software runs are entities in `agents/`. An agent
+Roles — a team, an organisation, a software agent — are entities in `agents/`. An agent
 entity has an opaque, stable id; how the agent authenticates — a repository
 login, an ORCID, a signing key — is a set of *identity claims* and
 *verification methods* attached to the agent, replaceable without touching
-anything that refers to it.
+anything that refers to it. **For now an agent is a role, never a person**
+(schema `agent.kind`: `team`, an organisation included, or `software`): a study team or the project team
+attests as that team, and the card names the role, so the pool holds no
+person's name; people, their identity claims and their keys wait for a
+decision of their own.
 
 An **attestation** records that an agent makes a claim about a subject at a
 specific content state, and signs it:
@@ -1811,12 +1816,27 @@ specific content state, and signs it:
   type: attestation
   subject: statements/drain-early-removal-low-risk
   subject_hash: "sha256:9f2c…"        # hash of the subject's canonical form (§2)
-  scope: with_evidence                 # content | with_evidence (statement + its current claim set)
+  scope: with_evidence                 # content | with_evidence (statement + its current claim set) | section
   claim: expert_reviewed               # expert_reviewed | validated | disputed | …
-  by: agents/mkoch
+  by: agents/project-team
   date: 2026-09-05
-  proof: {type: …, verification_method: agents/mkoch#key-1, value: "…"}
+  proof: {type: …, verification_method: …, value: "…"}   # illustrative: no agent records a key yet
 ```
+
+**A section at once.** A team that has read a section of a source — the
+pages under one entry of its outline (§6.7) — attests the section, not each
+claim: `subject` the source, `scope: section`, `section` the outline entry.
+It covers every claim of that source whose `section` is the entry or lies
+beneath it, every statement those claims support, and those `supports`
+edges; `subject_hash` is the hash of the canonical JSON list of `[id, hash]`
+over all of them, in id order (`tools/bundle.py`, `covered`), so that a claim
+changed, added to the section or linked to another statement stales the
+attestation as a whole — the team vouched for the section as it read it.
+A statement's derived status reads every valid attestation that covers it:
+its own, and those of the sections its supporting claims lie in. The card
+shows it in one line at its foot (`docs/publication.md` §3, zone 8);
+`validated` over a section pins the source's `content_hash` as `source_hash`,
+like a claim's.
 
 Rules that follow:
 

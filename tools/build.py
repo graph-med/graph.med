@@ -19,7 +19,8 @@ theirs — one question, one answer per view, each a box naming its guideline (d
 browser by assets/home.js) — over one entry per view in its sheet: its source's title,
 register number and licence line, and what it holds; the about page, about/index.html, reached from a node of the
 index under graph.med; every entity becomes
-<namespace>/<entity-id>/index.html and <namespace>/<entity-id>.json; the schema is copied to schema/schema.yaml. For
+<namespace>/<entity-id>/index.html and <namespace>/<entity-id>.json; the schema is copied to schema/schema.yaml, and beside it
+schema/published.yaml, the schema of every JSON file the build writes, which it validates each against as it writes it. For
 programs (docs/publication.md §4 "Files for programs"): index.json and llms.txt at the root, and per view a tree file
 per grouping (<view-id>/trees/<axis>.json), the view without content (<view-id>/view.json) and a search file
 (<view-id>/search.json), none with a claim sentence or a quote. Every
@@ -32,6 +33,7 @@ nothing authored.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -41,16 +43,20 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from functools import cache
 from pathlib import Path
-from urllib.parse import quote as urlquote
+from urllib.parse import quote as urlquote, urljoin
 
 import yaml
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+from referencing.jsonschema import DRAFT202012
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bundle import as_tuple, read   # noqa: E402 — the one reader of the pool's files (ADR-0011)
+from bundle import as_tuple, covered, read, staleness, under   # noqa: E402 — the one reader of the pool's files (ADR-0011)
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "schema.yaml"
+PUBLISHED = ROOT / "schema" / "published.yaml"   # the schema of what the build publishes (docs/publication.md §4)
 SITE_SRC = Path(__file__).resolve().parent / "site"
 REPO = "https://github.com/graph-med/graph.med"
 SITE = "https://graph.med"   # the origin of the published site and its previews (docs/publication.md §6)
@@ -105,6 +111,8 @@ CARD_SLOTS = ("population", "condition", "action")   # the rows of zone 5 "Gilt 
 WORDS = {"de": {"population": "Welche Population?", "condition": "Welche Bedingung?", "section": "Welches Kapitel?",
                 "axis": "Welche {label}?", "plain": "Population", "chapter": "Kapitel", "unplaced": "nicht zugeordnet",
                 "conjunction": "und"}}
+# the claims an attestation may make (schema `attestation.claim`), in the order a review status names them
+REVIEW_CLAIMS = ("expert_reviewed", "validated", "disputed")
 CHAPTERS = "section"   # the URL token and grouping id of the built-in chapter grouping (`?by=section`)
 
 # The words of the statement card (docs/publication.md §3 "What the section shows"), and of the detail
@@ -127,7 +135,7 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              "zone.citation", "zone.more", "slot.population", "slot.condition", "slot.action", "slot.count", "slot.families",
              # the word joining concepts that hold at once — a statement's conditions, the conditions of a scope path (spec §3.2)
              "conjunction",
-             "cite.open", "cite.quote", "cite.review.pending", "cite.no", "cite.page", "cite.section",
+             "cite.open", "cite.quote", "cite.no", "cite.page", "cite.section",
              "grade", "consensus.share",
              # a share the source prints where its scheme declares no class: named, never bare (a bare number does not
              # say what it counts, and "Konsens" alone is a class of other schemes)
@@ -183,26 +191,26 @@ CARD_WORDS = {"de": {
     "zone.contested.many": "Widersprechende Empfehlungen", "zone.citation": "Beleg", "zone.more": "Mehr zu dieser Aussage",
     "slot.population": "Patientengruppe", "slot.condition": "Bedingung", "slot.action": "Maßnahme", "slot.count": "({n} Empfehlungen)",
     "slot.families": "gehört zu:", "conjunction": "und",
-    "cite.open": "In der Leitlinie öffnen", "cite.quote": "Suchtext kopieren", "cite.review.pending": "Klinische Begutachtung: ausstehend",
-    "cite.no": "Empf. {nr}", "cite.page": "S. {nr}", "cite.section": "Abschnitt {nr}",
+    "cite.open": "In der Leitlinie öffnen", "cite.quote": "Suchtext kopieren",
+    "cite.no": "Empf. {no}", "cite.page": "S. {no}", "cite.section": "Abschnitt {no}",
     "grade": "Grad {grade}", "consensus.share": "{name}, {share}", "consensus.unclassed": "Konsensstärke {share}",
     "marker.contested": "umstritten", "body.limits": "Grenzt ein", "body.refines": "Präzisiert", "body.supplements": "Ergänzt",
     "body.empty": "Der Begleittext schränkt diese Empfehlung nicht ein und ergänzt oder präzisiert sie nicht.",
-    "evidence.single": "{wert} nach {system}", "evidence.by_outcome": "für {n} Endpunkte bewertet, {von} bis {bis}",
+    "evidence.single": "{value} nach {system}", "evidence.by_outcome": "für {n} Endpunkte bewertet, {highest} bis {lowest}",
     "evidence.by_outcome.no_range.many": "für {n} Endpunkte bewertet",
-    "evidence.by_outcome.one_level.many": "für {n} Endpunkte bewertet, {wert}",
+    "evidence.by_outcome.one_level.many": "für {n} Endpunkte bewertet, {value}",
     "evidence.by_outcome.partial.many": "für {k} von {n} Endpunkten erfasst",
     "evidence.ek_only": "{description}, keine Evidenzbewertung", "evidence.missing": "nicht erfasst",
     "evidence.table.outcome": "Endpunkt", "evidence.table.certainty": "Sicherheit", "evidence.row.missing": "nicht erfasst",
-    "evidence.by_key": "in {n} Zeilen aufgeschlüsselt, {von} bis {bis}",
+    "evidence.by_key": "in {n} Zeilen aufgeschlüsselt, {highest} bis {lowest}",
     "evidence.by_key.no_range.many": "in {n} Zeilen aufgeschlüsselt",
-    "evidence.by_key.one_level.many": "in {n} Zeilen aufgeschlüsselt, {wert}",
+    "evidence.by_key.one_level.many": "in {n} Zeilen aufgeschlüsselt, {value}",
     "evidence.by_key.partial.many": "in {n} Zeilen aufgeschlüsselt, {k} davon erfasst",
-    "evidence.one_row.outcome": "{wert} nach {system} · Endpunkt: {endpunkt}",
-    "evidence.one_row.key": "{wert} nach {system} · Bezug: {bezug}",
-    "evidence.one_row.key_outcome": "{wert} nach {system} · Bezug: {bezug} · Endpunkt: {endpunkt}",
-    "evidence.note_row.outcome": "{hinweis} · Endpunkt: {endpunkt}", "evidence.note_row.key": "{hinweis} · Bezug: {bezug}",
-    "evidence.note_row.key_outcome": "{hinweis} · Bezug: {bezug} · Endpunkt: {endpunkt}", "evidence.table.note": "Anmerkung",
+    "evidence.one_row.outcome": "{value} nach {system} · Endpunkt: {outcome}",
+    "evidence.one_row.key": "{value} nach {system} · Bezug: {key}",
+    "evidence.one_row.key_outcome": "{value} nach {system} · Bezug: {key} · Endpunkt: {outcome}",
+    "evidence.note_row.outcome": "{note} · Endpunkt: {outcome}", "evidence.note_row.key": "{note} · Bezug: {key}",
+    "evidence.note_row.key_outcome": "{note} · Bezug: {key} · Endpunkt: {outcome}", "evidence.table.note": "Anmerkung",
     "body.more.one": "{n} weiterer Hinweis", "body.more.many": "{n} weitere Hinweise",
     "slot.related": "Verwandt",
     "related.specializes.to": "allgemeinere Empfehlung", "related.specializes.from": "speziellere Empfehlung",
@@ -239,10 +247,10 @@ CARD_WORDS = {"de": {
 # The five questions a physician brings to a recommendation, kept as the semantic mapping of the card's keys
 # — what each zone answers, read by an answering layer from the statement's JSON — and never rendered
 # (docs/publication.md §3 "The card").
-CARD_QUESTIONS = {"urteil": "Was soll ich tun, und wie verbindlich ist das?", "wortlaut": "Was steht genau in der Leitlinie?",
-                  "evidenz": "Wie gut ist das belegt?", "geltung": "Gilt das für meine Patientin oder meinen Patienten?",
-                  "leitlinientext": "Was ändert oder ergänzt der umgebende Leitlinientext?", "widerspruch": "Gibt es eine gegenläufige Empfehlung?",
-                  "beleg": "Wo steht es, und wie prüfe ich es nach?"}
+CARD_QUESTIONS = {"judgement": "Was soll ich tun, und wie verbindlich ist das?", "wording": "Was steht genau in der Leitlinie?",
+                  "evidence": "Wie gut ist das belegt?", "applies": "Gilt das für meine Patientin oder meinen Patienten?",
+                  "body_text": "Was ändert oder ergänzt der umgebende Leitlinientext?", "contested": "Gibt es eine gegenläufige Empfehlung?",
+                  "citation": "Wo steht es, und wie prüfe ich es nach?"}
 
 
 def card_words(lang: str):
@@ -345,7 +353,7 @@ def direction_of(claims: list[dict]) -> dict | None:
     fixes one decides, whatever the verb; a gap notice → Lücke. Facts have no direction; claims that disagree
     give abwägen. With the word come the verbs as the claims say them (`says`) — for an against claim the
     negated form its scheme prints ("soll nicht", "schlagen nicht vor"), never the verb with a word appended —,
-    the badges of the judgement's second line (badges_of), and `umstritten`: whether a contesting claim exists,
+    the badges of the judgement's second line (badges_of), and `contested`: whether a contesting claim exists,
     which the judgement marks so that a reader who stops there does not leave with a one-sided answer."""
     sup = [c for c in claims if c["edge"] == "supports"]
     if not sup:
@@ -363,7 +371,7 @@ def direction_of(claims: list[dict]) -> dict | None:
     if word == "abwägen" and len({c.get("direction") for c in sup if c.get("direction")}) == 1:
         verbs.append("eher gegen" if sup[0].get("direction") == "against" else "eher für")   # the lean of an open recommendation
     return {"word": word, "glyph": DIRECTION_GLYPH[word], "verbs": verbs, "badges": badges_of(claims),
-            "umstritten": any(c["edge"] == "contests" for c in claims)}
+            "contested": any(c["edge"] == "contests" for c in claims)}
 
 
 def evidence_of(claims: list[dict], concept, system_name) -> dict:
@@ -432,8 +440,8 @@ def evidence_of(claims: list[dict], concept, system_name) -> dict:
         levels = {v.casefold() for v in values}
         if scale and len(values) == g["n"] and levels <= set(scale) and len(levels) > 1:
             ranked = sorted(levels, key=scale.index)
-            g["range"] = {"von": EVIDENCE_SCALES[g["system"]][scale.index(ranked[0])],
-                          "bis": EVIDENCE_SCALES[g["system"]][scale.index(ranked[-1])]}
+            g["range"] = {"highest": EVIDENCE_SCALES[g["system"]][scale.index(ranked[0])],
+                          "lowest": EVIDENCE_SCALES[g["system"]][scale.index(ranked[-1])]}
         if g["n"] > 1 and len(values) == g["n"] and len(levels) == 1:
             (level,) = levels
             g["level"] = EVIDENCE_SCALES[g["system"]][scale.index(level)] if level in scale else values[0]
@@ -552,6 +560,26 @@ def printed_date(value) -> str:
     form = "day" if day else "month" if month else "year"
     named = words["months"][int(month) - 1] if month else None
     return words["dates"][form].format(year=year, month=month, day=day, month_name=named)
+
+
+def review_line(citation: dict) -> str:
+    """The line at the foot of the card (docs/publication.md §3, zone 8; spec §8): pending where no attestation covers
+    the statement; otherwise each one that does, in the order given — its claim, its section where it covers one, the
+    role that gave it and its date —, a stale one so marked. One neutral line: no colour, no badge, no mark in the
+    graph. The words are the page chrome's (tools/site/words/<lang>.json, `review`); a claim without its words stops
+    the build, naming it."""
+    words = page_words(PAGE_LANG).get("review") or {}
+    rows = citation.get("attestations") or []
+    if not rows:
+        return words["pending"]
+    parts = []
+    for r in rows:
+        key = r["claim"] + (".section" if r.get("section") else "")
+        if key not in words.get("claims", {}):
+            raise SystemExit(f"no page words for an attestation's claim — add review.claims.{key} to tools/site/words/{PAGE_LANG}.json")
+        line = words["claims"][key].format(by=r["by_label"], date=printed_date(r["date"]), section=r.get("section"))
+        parts.append(words["stale"].format(line=line) if r["stale"] else line)
+    return words["separator"].join(parts)
 
 
 def index_path(sources: list, page: dict) -> list[dict]:
@@ -726,6 +754,7 @@ class Pool:
     def __init__(self, schema: dict):
         self.entities: dict[str, dict] = {}
         self.edges: list[tuple[str, str, str, dict]] = []
+        edge_entities: dict[str, dict] = {}
         claims: list[dict] = []
         for glob in schema["x-layout"]:   # one file per entity, every claim and edge included (ADR-0011; tools/bundle.py)
             for path in sorted(ROOT.glob(glob)):
@@ -734,6 +763,7 @@ class Pool:
                 ent = read(path)
                 if ent.get("type") == "edge":
                     self.edges.append(as_tuple(ent))
+                    edge_entities[ent["id"]] = ent
                 elif ent.get("type") == "claim":
                     claims.append(ent)
                 else:
@@ -758,6 +788,18 @@ class Pool:
         for frm, kind, to, props in self.edges:
             self.out[frm].append((kind, to, props))
             self.inc[to].append((kind, frm, props))
+        # the review status each entity derives (spec §8): every attestation that covers it — its own, a statement's
+        # with its evidence, a section's —, each read as given and as still holding or stale (tools/bundle.py, the
+        # validator's reading); agents and attestations are entities of the pool, but the site gives them no page
+        self.attested: dict[str, list[dict]] = defaultdict(list)
+        everything = {**self.entities, **edge_entities}
+        for att in sorted(self.of_type("attestation"), key=lambda a: (a["date"], a["id"])):
+            agent = self.entities[att["by"]]
+            row = {"id": att["id"], "claim": att["claim"], "by": att["by"], "by_label": agent["label"], "by_lang": agent["lang"],
+                   "date": att["date"], "scope": att["scope"], "subject": att["subject"],
+                   **({"section": att["section"]} if att.get("section") else {}), "stale": bool(staleness(att, everything))}
+            for eid in covered(att, everything):
+                self.attested[eid].append(row)
         # the value each dimension axis gives a statement, statement → {slot key → concept}: the axis's
         # placement once it is asserted (spec §4.1; an axis is an overlay, the statement holds no such slot)
         self.values: dict[str, dict[str, str]] = defaultdict(dict)
@@ -942,6 +984,14 @@ class Pool:
 
     def of_type(self, t: str):
         return [e for e in self.entities.values() if e.get("type") == t]
+
+    def review_of(self, eid: str) -> str:
+        """An entity's review status as a program reads it (`meta.review`, the card's `citation.review`; spec §8): the
+        claims of the attestations that cover it and still hold, in REVIEW_CLAIMS' order, joined by ", "; `stale`
+        where every one that covers it is stale; `pending` where none covers it. Derived, never stored."""
+        rows = self.attested.get(eid, [])
+        holding = {r["claim"] for r in rows if not r["stale"]}
+        return ", ".join(c for c in REVIEW_CLAIMS if c in holding) or ("stale" if rows else "pending")
 
     def source_of(self, claim: dict) -> str:
         return claim["source"]["at"].split("#", 1)[0]
@@ -1136,11 +1186,6 @@ def page_of(at: str) -> int | None:
 
 
 # ── views ───────────────────────────────────────────────────────────────────
-
-def under(section: str, s) -> bool:
-    """Whether outline section `s` is `section` or lies beneath it ("7.4" holds "7.4.2.1")."""
-    return s is not None and (str(s) == section or str(s).startswith(section + "."))
-
 
 def members_of(view: dict, pool: Pool) -> dict[str, dict]:
     """Resolve a view's filter to its member entities (docs/publication.md §2, spec §4): the selection
@@ -1737,6 +1782,7 @@ def main(argv=None) -> int:
     # index.json, llms.txt and every entity JSON's meta as `disclaimer`
     disclaimer = str(env.get_template("banner.html").module.text).strip()
     # a source's version and date wherever a page names it, by its id, in the page chrome's words (edition_of)
+    env.globals["review_line"] = review_line
     env.globals["edition"] = lambda sid: edition_of(pool.entities[sid]) if sid in pool.entities else None
     env.filters["printed_date"] = printed_date      # a date in the page chrome's printed form (the date of a reading)
     env.tests["numbered"] = numbered                 # a recommendation number the card cites after its word, else as printed
@@ -1751,6 +1797,8 @@ def main(argv=None) -> int:
         (out / "CNAME").write_text(args.cname + "\n")
     (out / "schema").mkdir()
     shutil.copy(SCHEMA, out / "schema" / "schema.yaml")
+    shutil.copy(PUBLISHED, out / "schema" / "published.yaml")   # beside it, at its own $id: what the build derives
+    published = Published(schema)   # every JSON file below is checked against it as it is written
     shutil.copytree(SITE_SRC / "static", out / "assets")
     if base == "/":   # the domain root only (docs/publication.md §6): clients that ask /favicon.ico instead of reading <link>
         shutil.copy(SITE_SRC / "static" / "favicon.ico", out / "favicon.ico")
@@ -1843,8 +1891,8 @@ def main(argv=None) -> int:
                 d["paths"] = [{"view": v.split("/", 1)[1], "href": path_href(v, ent["id"])}
                               for v in ([view] if view else views_of.get(ent["id"], [])) if ent["id"] in on_chain.get(v, ())]
             # zone 4's expert-consensus state names what each supporting claim rests on, in its scheme's words; read
-            # here for the template, not stored in the card, whose `evidenz` keeps its state alone
-            d["consensus_words"] = pool.consensus_words(pool.claims_for(ent["id"])) if d["card"]["evidenz"]["state"] == "ek_only" else []
+            # here for the template, not stored in the card, whose `evidence` keeps its state alone
+            d["consensus_words"] = pool.consensus_words(pool.claims_for(ent["id"])) if d["card"]["evidence"]["state"] == "ek_only" else []
         elif t == "concept":
             # the statements that hold the concept, each under the name of its slot: the card's own word for
             # the card's slots, the axis's short label for a slot a dimension axis adds — never a slot key
@@ -1860,7 +1908,7 @@ def main(argv=None) -> int:
             d["claim"] = pool.claim_view(ent)
             d["claim"]["excerpt"] = excerpt(d["claim"].get("quote"), d["claim"].get("label"))
             j = direction_of([{"edge": "supports", **d["claim"]}])   # the claim's own judgement, in the card's four words (zone 2)
-            d["claim"]["urteil"] = {"direction": j["word"], "glyph": j["glyph"], "verbs": j["verbs"]} if j else None
+            d["claim"]["judgement"] = {"direction": j["word"], "glyph": j["glyph"], "verbs": j["verbs"]} if j else None
         elif t == "source":
             d["claim_count"] = sum(1 for c in pool.of_type("claim") if pool.source_of(c) == ent["id"])
         elif t == "axis":
@@ -1894,8 +1942,8 @@ def main(argv=None) -> int:
     def card_of(st: dict) -> dict:
         """The statement card (docs/publication.md §3 "What the section shows"), assembled once: the template
         renders it and the statement's JSON carries it, under the keys the five questions map to (CARD_QUESTIONS)
-        — `urteil` (zone 2), `wortlaut` (3), `evidenz` (4), `geltung` (5), `leitlinientext` (6), `widerspruch` (7),
-        `beleg` (8) — with the title (zone 1) and the modelling data of zone 9 (`mehr`). Every value comes from the
+        — `judgement` (zone 2), `wording` (3), `evidence` (4), `applies` (5), `body_text` (6), `contested` (7),
+        `citation` (8) — with the title (zone 1) and the modelling data of zone 9 (`more`). Every value comes from the
         claims, the slots, the edges and the source; the build adds only the words of CARD_WORDS, at render time."""
         slots = pool.slots_of(st)   # its own, and the value each dimension axis gives it (spec §4.1)
         claims = pool.claims_for(st["id"])
@@ -1917,7 +1965,7 @@ def main(argv=None) -> int:
                 row["families"] = [{**f, "lang": pool.entities[f["id"]]["lang"]} for f in pool.families_of(cid)]
             general = general_for(st, role)   # the anchor of a view with a scope tree: to whom it applies generally too
             if general:
-                row["allgemein"] = general
+                row["general"] = general
             if role in dimension_axes:
                 a = dimension_axes[role]
                 row["axis"] = {"id": a["id"], "label": a.get("short_label") or a["label"], "lang": a["lang"]}
@@ -1926,7 +1974,7 @@ def main(argv=None) -> int:
         passage = lambda b: {k: b[k] for k in ("id", "label", "lang", "page", "section", "link", "quote", "disagrees_with") if k in b}
         # the card's slots, then every slot a dimension axis adds that the statement fills, by slot key (spec §4.1),
         # each in the shape the pool stores it: the conditions a list, one row per condition
-        geltung = {role: as_stored(st, role, lambda cid, role=role: slot_row(role, cid), slots)
+        applies = {role: as_stored(st, role, lambda cid, role=role: slot_row(role, cid), slots)
                    for role in list(CARD_SLOTS) + sorted(s for s in slots if s in dimension_axes and s not in CARD_SLOTS)}
         cited = []   # zone 8: each source named once, its supporting claims' entries under it, in `sup`'s order
         for c in sup:
@@ -1956,15 +2004,17 @@ def main(argv=None) -> int:
         return {
             "lang": st["lang"], "questions": CARD_QUESTIONS,
             "title": st.get("short_label") or st["label"], "label": st["label"],
-            "urteil": {"direction": d["word"] if d else None, "glyph": d["glyph"] if d else None, "verbs": d["verbs"] if d else [],
-                       "badges": d["badges"] if d else badges_of(claims), "umstritten": d["umstritten"] if d else any(c["edge"] == "contests" for c in claims)},
-            "wortlaut": [{k: c[k] for k in ("id", "label", "lang", "disagrees_with") if k in c} for c in sup],
-            "evidenz": evidence_of(claims, concept, pool.system_name),
-            "geltung": geltung if any(geltung.values()) else None,
-            "leitlinientext": {k: [passage(b) for c in claims for b in c.get("body", []) if b["kind"] == k] for k in BODY_TEXT},
-            "widerspruch": contests_of(claims),
-            "beleg": {"sources": cited, "review": "pending"},   # the pool has no attestation yet; what a present one reads is a maintainer decision (WP-0024, open questions)
-            "mehr": {"id": st["id"], "slots": {slot: as_stored(st, slot, concept, slots) for slot in slots},
+            "judgement": {"direction": d["word"] if d else None, "glyph": d["glyph"] if d else None, "verbs": d["verbs"] if d else [],
+                       "badges": d["badges"] if d else badges_of(claims), "contested": d["contested"] if d else any(c["edge"] == "contests" for c in claims)},
+            "wording": [{k: c[k] for k in ("id", "label", "lang", "disagrees_with") if k in c} for c in sup],
+            "evidence": evidence_of(claims, concept, pool.system_name),
+            "applies": applies if any(applies.values()) else None,
+            "body_text": {k: [passage(b) for c in claims for b in c.get("body", []) if b["kind"] == k] for k in BODY_TEXT},
+            "contested": contests_of(claims),
+            # the review status (spec §8): its token, and the attestations that cover the statement where any does
+            "citation": {"sources": cited, "review": pool.review_of(st["id"]),
+                         **({"attestations": pool.attested[st["id"]]} if pool.attested.get(st["id"]) else {})},
+            "more": {"id": st["id"], "slots": {slot: as_stored(st, slot, concept, slots) for slot in slots},
                      "related": related, "follows": follows, "claims": [{"edge": c["edge"], "id": c["id"]} for c in claims], "source": st.get("source")},
         }
 
@@ -2028,7 +2078,7 @@ def main(argv=None) -> int:
         return {"url": urls["url"], "json": urls["json"], "views": views,
                 "sources": [{"id": s, "json": at(s + ".json"), "license": pool.entities[s].get("license")} for s in sources_named(doc)],
                 "repository_license": REPOSITORY_LICENSE,
-                "review": "pending",   # the build's own token (card_of, `beleg`): nothing is reviewed until an attestation is read
+                "review": pool.review_of(eid),   # derived from the attestations that cover it (spec §8; Pool.review_of)
                 "provenance": provenance_of(ent), "disclaimer": disclaimer, "commit": commit, "schema_version": schema.get("x-version")}
 
     def walk_of(cid: str) -> dict:
@@ -2060,7 +2110,7 @@ def main(argv=None) -> int:
     entity_tpl = env.get_template("entity.html")
     detail_tpl = env.get_template("details.html")
     for eid, ent in sorted(pool.entities.items()):
-        if ent["type"] == "view":
+        if ent["type"] in ("view", "agent", "attestation"):   # a view is its own page; an agent and an attestation have none yet
             continue
         d = details(ent)
         (out / eid).mkdir(parents=True, exist_ok=True)
@@ -2069,7 +2119,7 @@ def main(argv=None) -> int:
                **({k: d[k] for k in ("derivation", "rules")} if "derivation" in d else {}),
                **(walk_of(eid) if ent["type"] == "concept" else {}),
                **({"sequence": sequence_of(eid)} if ent["type"] == "statement" else {})}
-        (out / (eid + ".json")).write_text(dumps({**doc, "meta": meta_of(ent, doc)}), encoding="utf-8")
+        published.write(out, eid + ".json", {**doc, "meta": meta_of(ent, doc)}, "entity")
 
     views = []
     machine = []   # each view's entry in index.json
@@ -2108,7 +2158,7 @@ def main(argv=None) -> int:
             view_tpl.render(view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
                             graph_json=dumps(data).replace("</", "<\\/"),   # safe inside <script>
                             tools_json=dumps({k: v for k, v in session_tools().items() if k != "index"}).replace("</", "<\\/")), encoding="utf-8")
-        (out / (vid + ".json")).write_text(dumps(data), encoding="utf-8")
+        published.write(out, vid + ".json", data, "view")
         # the path view (docs/publication.md §3 "The path view"): a page for every statement of the view on a `follows`
         # edge, <view-id>/sequence/<statement>/, drawing the chain it stands in (path_of) entered from it — the same
         # chain from each of its members, the member marked —, never an entry of the grouping switch; its legend keys
@@ -2154,12 +2204,12 @@ def main(argv=None) -> int:
         entries = [grouping_entry(g, i == 0, at(f"{vid}/{path}")) for i, (g, path) in enumerate(zip(groupings, paths))]
         for g, path in zip(groupings, paths):
             (out / vid / path).parent.mkdir(parents=True, exist_ok=True)
-            (out / vid / path).write_text(dumps(tree_file(view["id"], g, commit)), encoding="utf-8")
+            published.write(out, f"{vid}/{path}", tree_file(view["id"], g, commit), "tree_file")
         lean_doc = {k: data[k] for k in ("id", "title", "sources", "commit", "outline", "facets", "legend", "scope") if k in data}
         lean_doc["groupings"] = entries
-        (out / vid / "view.json").write_text(dumps({**lean_doc, "meta": meta_of(view, lean_doc)}), encoding="utf-8")
-        (out / vid / "search.json").write_text(dumps(search_file(view["id"], commit, [m for m in members.values() if m["type"] == "statement"],
-                                                                 pool.filled, groupings, pool.entities, scope)), encoding="utf-8")
+        published.write(out, f"{vid}/view.json", {**lean_doc, "meta": meta_of(view, lean_doc)}, "lean_view")
+        published.write(out, f"{vid}/search.json", search_file(view["id"], commit, [m for m in members.values() if m["type"] == "statement"],
+                                                             pool.filled, groupings, pool.entities, scope), "search_file")
         machine.append({"id": view["id"], "title": title, "lang": views[-1]["lang"], **view_at(view["id"]),
                         "lean": at(f"{vid}/view.json"), "search": at(f"{vid}/search.json"), "groupings": entries,
                         "root": {"id": scope["root"], "json": at(scope["root"] + ".json")} if scope else None,
@@ -2179,15 +2229,134 @@ def main(argv=None) -> int:
     # the index for programs and its description (docs/publication.md §2, §4): every view with its files and groupings,
     # at the root of the site and of every preview; llms.txt describes, in English, and instructs nothing
     index = {"commit": commit, "schema": {"version": schema.get("x-version"), "url": at("schema/schema.yaml")},
+             "published_schema": {"version": published.version, "url": at("schema/published.yaml")},
              "repository_license": REPOSITORY_LICENSE, "disclaimer": disclaimer, "contract": CONTRACT, "llms_txt": at("llms.txt"), "views": machine}
-    (out / "index.json").write_text(dumps(index), encoding="utf-8")
+    # the inline view for MCP hosts (docs/publication.md §8; card #278): one self-contained page the MCP server serves
+    # as a ui:// resource named after its hash, so that a host's cached copy never outlives a change
+    app_page = env.get_template("mcp-app.html").render(
+        ext_apps=module_as_object(SITE_SRC / "static" / "vendor" / EXT_APPS, "ExtApps"),
+        site_css=themed_css((SITE_SRC / "static" / "site.css").read_text(encoding="utf-8")),
+        words={**env.globals["page"]["widget"], "card": {k: CARD_WORDS[PAGE_LANG][k] for k in WIDGET_CARD_KEYS}}, glyphs=DIRECTION_GLYPH, page_lang=PAGE_LANG,
+        # each source's consensus classes by the names its grading scheme prints (spec §3.1), as the card shows them
+        consensus={sid: {k["class"]: k.get("name") or k["class"] for k in sch.get("consensus") or [] if k.get("class")} for sid, sch in pool.schemes.items()})
+    (out / "mcp-app.html").write_text(app_page, encoding="utf-8")
+    index["mcp_app"] = {"url": at("mcp-app.html"), "sha256": hashlib.sha256(app_page.encode("utf-8")).hexdigest()}
+    published.write(out, "index.json", index, "index")
     (out / "llms.txt").write_text(env.get_template("llms.txt").render(
         index=index, index_url=at("index.json"), site=at(""), cards=list(CARD_QUESTIONS), directions=list(DIRECTION_GLYPH),
         plain=PLAIN, chapters=CHAPTERS, lean_node=LEAN_NODE, lean_edge=LEAN_EDGE, tools=session_tools(), mcp=MCP,
         transitions=schema["$defs"]["edge_props"]["properties"]["transition"]["enum"],
         triggers=schema["$defs"]["edge_props"]["properties"]["trigger"]["enum"]), encoding="utf-8")
-    print(f"built {len(views)} view(s) and {len(pool.entities) - len(views)} entity pages into {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} (base {base}{', preview of pull request ' + str(args.preview) if args.preview else ''})")
+    published.verdict()
+    print(f"built {len(views)} view(s) and {sum(1 for e in pool.entities.values() if e['type'] not in ('view', 'agent', 'attestation'))} entity pages into {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} (base {base}{', preview of pull request ' + str(args.preview) if args.preview else ''})")
     return 0
+
+
+# the statement card's words the inline view shows too (CARD_WORDS), so that its card and the site's say the same
+WIDGET_CARD_KEYS = ("zone.wording", "zone.applies", "slot.population", "slot.condition", "slot.action", "slot.outcome",
+                    "cite.page", "cite.section", "cite.no", "grade", "consensus.share", "marker.contested",
+                    "type.concept", "type.claim", "edge.supports", "edge.contests")
+EXT_APPS = "ext-apps-2.0.3.js"   # the MCP Apps client, vendored (tools/site/static/vendor/LICENSES.md)
+
+
+def module_as_object(path: Path, name: str) -> str:
+    """An ES module bundle inlined into one page, in a scope of its own so that its names meet none of the page's:
+    `const <name> = (() => { <bundle> return {B: a, …}; })();` from its closing `export {a as B, …}`."""
+    src = path.read_text(encoding="utf-8")
+    m = re.search(r"export\s*\{([^}]*)\}\s*;?\s*$", src)
+    if not m or re.search(r"</script|<!--|<script", src, re.I):   # each would end or bend the inline <script> it goes in
+        raise SystemExit(f"{path}: not a self-contained ES module bundle")
+    pairs = [p.strip().split(" as ") for p in m.group(1).split(",") if p.strip()]
+    return f"const {name} = (() => {{\n{src[:m.start()]}\nreturn {{{', '.join(f'{p[-1]}: {p[0]}' for p in pairs)}}};\n}})();\n"
+
+
+def themed_css(css: str) -> str:
+    """The site's stylesheet for the inline view, where the host's theme decides, not only the device's: its one
+    dark block also applies under `data-theme="dark"` (the theme the host passes in its context) and no longer
+    under `data-theme="light"`. The dark colours stay the stylesheet's own."""
+    blocks = list(re.finditer(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{([^}]*)\}\s*\}", css))
+    if len(blocks) != 1:
+        raise SystemExit("site.css: the inline view expects exactly one `@media (prefers-color-scheme: dark) { :root {…} }`")
+    m = blocks[0]
+    return (css[:m.start()] + css[m.start():m.end()].replace(":root {", ':root:not([data-theme="light"]) {', 1) + css[m.end():]
+            + f'\n:root[data-theme="dark"] {{{m.group(1)} color-scheme: dark; }}\n:root[data-theme="light"] {{ color-scheme: light; }}\n')
+
+
+class Published:
+    """The schema of what the build publishes (schema/published.yaml, docs/publication.md §4), applied to every JSON
+    file as it is written, offline: the pool's schema is in the same registry, so that the one may refer to the other
+    and nothing is fetched. A file is validated as its bytes read back, against the definition its form names
+    (`x-forms` there); an entity's JSON is also split — the keys the published definition names beside `id` and
+    `type` are the build's, the rest is the entity as stored, validated against the pool's definition `x-stored`
+    names for its type. Every mismatch is collected, and verdict() stops the build naming each, the files left
+    written for a reader to look at."""
+
+    def __init__(self, pool_schema: dict):
+        pub = load(PUBLISHED)
+        Draft202012Validator.check_schema(pub)
+        registry = Registry().with_resources(
+            [(s["$id"], Resource.from_contents(s, default_specification=DRAFT202012)) for s in (pool_schema, pub)])
+        docs = {pool_schema["$id"]: pool_schema, pub["$id"]: pub}
+
+        def inline(node, base: str, stack: tuple = ()):
+            """A definition with every `$ref` replaced by what it points to, but for one that recurs (a rule's parts),
+            left to the registry: validating against the inlined form is three times faster, the result the same."""
+            if isinstance(node, list):
+                return [inline(v, base, stack) for v in node]
+            if not isinstance(node, dict):
+                return node
+            out = {k: v if k in ("const", "enum") else inline(v, base, stack) for k, v in node.items() if k != "$ref"}
+            if "$ref" not in node:
+                return out
+            uri = urljoin(base, node["$ref"])
+            if uri in stack:
+                return {**out, "$ref": uri}
+            doc, _, pointer = uri.partition("#")
+            target = docs[doc]
+            for part in filter(None, pointer.split("/")):
+                target = target[part]
+            target = inline(target, doc, stack + (uri,))
+            return {"allOf": [target], **out} if out else target
+
+        at = lambda ref: Draft202012Validator(inline({"$ref": ref}, pub["$id"]), registry=registry)
+        self.version = pub.get("x-version")
+        self.forms = {name: at(f"{pub['$id']}#/$defs/{name}") for name in pub["$defs"]}
+        base = pub["$id"].rsplit("/", 1)[0] + "/"
+        self.stored = {t: at(base + ref) for t, ref in pub["x-stored"].items()}
+        self.added = set(pub["$defs"]["entity"]["properties"]) - {"id", "type"}
+        clash = {k for d in (pool_schema["$defs"].get(t, {}) for t in self.stored) for k in d.get("properties", {})} & self.added
+        if clash:
+            raise SystemExit(f"{PUBLISHED.name}: the build adds a key the pool stores: {', '.join(sorted(clash))}")
+        self.errors: list[str] = []
+        self.files = 0
+
+    def write(self, out: Path, rel: str, doc, form: str) -> None:
+        text = dumps(doc)
+        (out / rel).write_text(text, encoding="utf-8")
+        self.files += 1
+        doc = json.loads(text)
+        problems = [(e, "") for e in self.forms[form].iter_errors(doc)]
+        if form == "entity" and isinstance(doc, dict):
+            check = self.stored.get(doc.get("type"))
+            if check is None:
+                problems.append((None, f"no stored definition for type {doc.get('type')!r} (x-stored)"))
+            else:
+                problems += [(e, " (as stored)") for e in check.iter_errors({k: v for k, v in doc.items() if k not in self.added})]
+        for e, note in problems:
+            if e is None:
+                self.errors.append(f"{rel}: {note}")
+                continue
+            while e.context:   # a oneOf or anyOf: the alternative that came closest — the error deepest in the file
+                e = max(e.context, key=lambda c: (len(c.absolute_path), c.validator != "type"))
+            message = e.message if len(e.message) <= 160 else e.message[:157] + "…"
+            self.errors.append(f"{rel}: /{'/'.join(str(p) for p in e.absolute_path)}{note}: {message}")
+
+    def verdict(self) -> None:
+        if self.errors:
+            shown = self.errors[:20]
+            more = f"\n  … and {len(self.errors) - len(shown)} more" if len(self.errors) > len(shown) else ""
+            raise SystemExit(f"{len(self.errors)} mismatch(es) with {PUBLISHED.relative_to(ROOT)}:\n  " + "\n  ".join(shown) + more)
+        print(f"{self.files} JSON file(s) valid against {PUBLISHED.relative_to(ROOT)}")
 
 
 def dumps(obj) -> str:
