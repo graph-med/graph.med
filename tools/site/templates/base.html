@@ -50,7 +50,9 @@
 <footer class="foot">
   {% set at %}<code>{{ commit }}</code>{% endset %}{{ S.footer.built | e | replace("{commit}", at) | replace("{date}", built) }} · {{ S.footer.schema | replace("{version}", version) }} ·
   <a href="{{ repo }}">{{ S.footer.repository }}</a> ·
-  <span lang="en">{{ repository_license }}</span>
+  {{ S.footer.code }} <a href="{{ licenses.code.url }}" rel="noopener license" lang="en">{{ licenses.code.id }}</a> ·
+  {{ S.footer.data }} <a href="{{ licenses.data.url }}" rel="noopener license" lang="en">{{ licenses.data.id }}</a>
+  ({{ S.footer.contents }} <a href="{{ licenses.contents.url }}" rel="noopener license" lang="en">{{ licenses.contents.id }}</a>)
 </footer>
 <script>
 /* every copy button of the site, by its data-copy: the button beside a quote — for viewers that cannot highlight a

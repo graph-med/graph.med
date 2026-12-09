@@ -534,22 +534,66 @@ them, starting from `index.json`.
 
 ## Source documents
 
-Source documents — papers, guidelines, classification releases — are **not
-committed to this repository**, and not rehosted anywhere else. Third-party
-material carries its own licensing and does not belong in the history of a
-PolyForm-licensed repository; the repository and its links to public sources
-are the only assets. An agent that needs a source downloads it from its public
-URL into the session's working copy (the source's domain needs an egress
-allowlist entry — see "Development environment" above), extracts what it needs into
-the graph, and references the public location; the downloaded copy is
+Source documents are **not committed to this repository**, and not rehosted
+anywhere else. Third-party material carries its own licensing and does not belong in the
+history of this repository. The one exception is the verbatim wording of
+individual passages: each claim holds the sentence it records and a short quote
+that anchors it, so that every statement can be checked against its source.
+These passages are excluded from the repository's licences (see "License").
+Documents that are not public never enter the repository. An agent that needs a source downloads
+it from its public URL into the session's working copy (the source's domain needs
+an egress allowlist entry — see "Development environment" above), extracts what it
+needs into the graph, and references the public location; the downloaded copy is
 ephemeral and never committed. The reasoning is recorded in
 `.claude/memory/design/sources-referenced-never-rehosted.md`.
 
 ## License
 
-The repository is public and collaborative, and it is **not open source** in the
-OSI sense: it is licensed under the PolyForm Noncommercial License 1.0.0 — see
-[`LICENSE`](LICENSE) — which permits use, copying and modification for
-noncommercial purposes only. The source documents the pool refers to are not part
-of the repository and carry their own licences (see "Source documents").
-Copyright 2026 Robert Schwarzenberg, Anton Zolkin.
+graph.med's code is open source in the OSI sense and its data is open data.
+Commercial use is allowed under each licence's conditions.
+
+| Part | Licence |
+|---|---|
+| The software: the code and its documentation | GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`), see [`LICENSE`](LICENSE) |
+| The database, and everything derived from it and published | Open Database License 1.0 (`ODbL-1.0`), see [`data/LICENSE`](data/LICENSE) |
+| The individual contents graph.med creates | Database Contents License 1.0 (`DbCL-1.0`), see [`data/LICENSE`](data/LICENSE) |
+| Verbatim passages from source documents | not licensed by graph.med; the rights remain with their holders (below) |
+| Third-party software included in the repository | its own licence, as stated with it |
+| The name graph.med, its logo and images of persons | not licensed; all rights reserved |
+
+The AGPL also covers graph.med as a network service: whoever runs a modified
+version for users over a network must offer those users its source. Versions
+published before 2026-12 remain under the PolyForm Noncommercial License 1.0.0
+under which they were published. How to contribute, and under which licence a
+contribution falls, is in [`CONTRIBUTING.md`](CONTRIBUTING.md); the decision is
+ADR-0013.
+
+Copyright 2026 Robert Schwarzenberg, Anton Zolkin and the graph.med contributors.
+
+### Third-party content
+
+The source documents graph.med refers to are works of their authors and
+publishers. graph.med does not store or distribute these documents. It links to
+their public location, and the original document alone is authoritative. All
+rights in them remain with their authors and publishers.
+
+So that every statement can be checked against its source, the database holds
+individual passages of these documents verbatim: every value that reproduces the
+text of a source, and everything derived from such a value.
+
+These passages are excluded from the Open Database License and from the Database
+Contents License. graph.med grants no rights in them. Each passage is stored with
+its source, its place in it and a link to the original document. Each source
+records the document's own terms, which are shown with every passage. This
+attribution serves traceability. It is not a statement that a passage may be
+reused. Whoever wants to use a passage outside graph.med must obtain the necessary
+rights from its holder.
+
+The ODbL covers graph.med's own work: the selection and arrangement of the
+database. The individual contents created by graph.med are licensed under the
+Database Contents License 1.0.
+
+**For rights holders.** Rights holders who want an attribution corrected or
+completed, or passages removed, can write to info@graph.med or open an issue in the
+repository. We review every request and remove passages promptly where that is
+asked.

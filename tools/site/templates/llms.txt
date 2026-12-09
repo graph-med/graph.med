@@ -14,7 +14,7 @@ This is the preview of pull request {{ preview.number }} ({{ preview.url }}), no
 
 ## Index
 
-- [index.json]({{ index_url }}): every view (graph) of the site, with the URLs of its files, its groupings, the root of its scope tree where it declares one, what it holds and its sources. Top level: `commit`, `schema` (`version`, `url`: the pool's schema, what is stored), `published_schema` (`version`, `url`: the schema of every JSON file below), `repository_license`, `disclaimer`, `contract` (where the keys are described), `llms_txt`, `views`.
+- [index.json]({{ index_url }}): every view (graph) of the site, with the URLs of its files, its groupings, the root of its scope tree where it declares one, what it holds and its sources. Top level: `commit`, `schema` (`version`, `url`: the pool's schema, what is stored), `published_schema` (`version`, `url`: the schema of every JSON file below), `licenses` (below), `disclaimer`, `contract` (where the keys are described), `llms_txt`, `views`.
 - Per view: `id`, `title`, `lang`, `url` (the page), `json` (the view JSON), `lean` (the per-view file), `search` (the search file), `groupings`, `root` (`{id, json}`, or null), `holds`, `sources`.
 - `holds`: `statement` (the recommendations), `claim` (the claims they rest on) and `group`, the number of distinct concepts at the junctions of the view's first grouping.
 - `sources`: each with `id`, `title`, `lang`, `url` (the document at its publisher), `license` (the licence line as recorded for that source), its register number where recorded, and `page` and `json` (its page and JSON on this site). Sources are linked, never copied onto this site.
@@ -95,7 +95,7 @@ Every entity JSON carries the entity as stored, its `edges` (`out` and `in`, eac
 
 - `meta.url`, `meta.json`: the entity's page and JSON; `meta.views`: the views it belongs to, each `{id, url, json}`;
 - `meta.sources`: the sources whose words it may carry, each `{id, json, license}` with the licence line as recorded;
-- `meta.repository_license`: the repository's licence ({{ index.repository_license }}); it says nothing about what it covers;
+- `meta.licenses`: the licences, the same in every JSON and in `index.json` (below);
 - `meta.review`: `pending` where no attestation covers the entity; otherwise the claims of those that still hold (`expert_reviewed`, `validated`, `disputed`, joined by ", "), or `stale` where each one's subject changed since;
 - `meta.provenance`: where the content comes from (`anchored` for a claim, `document` for a source, `modelling` or `sourced` otherwise);
 - `meta.disclaimer`: the text above, the same in every JSON;
@@ -110,5 +110,7 @@ The keys are described in docs/publication.md §4: {{ index.contract }}
 Every JSON file of the site — `index.json`, each view JSON, per-view file, tree file and search file, and each entity JSON — is defined by one JSON Schema (draft 2020-12, in YAML): {{ index.published_schema.url }} (version {{ index.published_schema.version }}). Its `x-forms` names the definition for each kind of file. The build validates every file it writes against it and fails on a mismatch. An entity JSON is the entity as stored, which the pool's schema defines ({{ index.schema.url }}), plus the keys that schema's `entity` definition names.
 
 ## Licences and review
+
+The software is licensed under the {{ index.licenses.code.id }} ({{ index.licenses.code.url }}), the database, and everything derived from it and published, under the {{ index.licenses.data.id }} ({{ index.licenses.data.url }}), the individual contents graph.med creates under the {{ index.licenses.contents.id }} ({{ index.licenses.contents.url }}). Public use of the database, or of a Produced Work made from it, carries the notice "Contains data from graph.med (https://graph.med), made available under the Open Database License (ODbL-1.0)." {{ index.licenses.third_party }} The terms: {{ index.licenses.terms }}; the source: {{ index.licenses.repository }}. `licenses` in `index.json` and in every entity JSON's `meta` carries the same: `code`, `data` and `contents` (each `{id, url}`, `id` the SPDX identifier), `third_party`, `terms`, `repository`.
 
 Each source's licence line is in `index.json`, in its JSON and in every entity JSON that carries its words (`meta.sources`). A licence line is the project's record of the source's terms, not the publisher's text. The review status is `meta.review`.

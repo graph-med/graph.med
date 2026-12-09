@@ -1,0 +1,57 @@
+graph.med database licence
+==========================
+
+The graph.med database, and everything derived from it and published, is made
+available under the Open Database License 1.0 (ODbL-1.0):
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Any rights in the individual contents of the database that graph.med creates are
+licensed under the Database Contents License 1.0 (DbCL-1.0):
+https://opendatacommons.org/licenses/dbcl/1-0/
+
+Verbatim passages from source documents are excluded from both; see "Third-party
+content" below.
+
+Public use of the database, or of a Produced Work made from it, carries this
+notice: "Contains data from graph.med (https://graph.med), made available under
+the Open Database License (ODbL-1.0)."
+
+Copyright 2026 Robert Schwarzenberg, Anton Zolkin and the graph.med contributors.
+Versions of the database published before this licence was adopted remain under
+the PolyForm Noncommercial License 1.0.0 under which they were published.
+
+Third-party content
+-------------------
+
+The source documents graph.med refers to are works of their authors and
+publishers. graph.med does not store or distribute these documents. It links to
+their public location, and the original document alone is authoritative. All
+rights in them remain with their authors and publishers.
+
+So that every statement can be checked against its source, the database holds
+individual passages of these documents verbatim: every value that reproduces the
+text of a source, and everything derived from such a value.
+
+These passages are excluded from the Open Database License and from the Database
+Contents License. graph.med grants no rights in them. Each passage is stored with
+its source, its place in it and a link to the original document. Each source
+records the document's own terms, which are shown with every passage. This
+attribution serves traceability. It is not a statement that a passage may be
+reused. Whoever wants to use a passage outside graph.med must obtain the necessary
+rights from its holder.
+
+The ODbL covers graph.med's own work: the selection and arrangement of the
+database. The individual contents created by graph.med are licensed under the
+Database Contents License 1.0.
+
+For rights holders. Rights holders who want an attribution corrected or
+completed, or passages removed, can write to info@graph.med or open an issue in the
+repository. We review every request and remove passages promptly where that is
+asked.
+
+Open Database License (ODbL) v1.0
+---------------------------------
+
+[THE UNMODIFIED TEXT OF THE ODbL 1.0 GOES HERE, COMMITTED BY A PERSON FROM
+https://opendatacommons.org/licenses/odbl/1-0/ -- see the pull request. This
+bracketed line is removed with that commit.]

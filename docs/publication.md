@@ -1290,8 +1290,13 @@ is why the metadata sits under a key of its own. This section is their contract.
   `{id, json, license}`, the licence line as recorded on the source (its words,
   not the publisher's): a source named by id, by a reference's `at`, or through a
   claim whose sentence or quote it carries.
-- `meta.repository_license` — the repository's licence as the footer and README
-  name it; it says nothing about what it covers.
+- `meta.licenses` — the licences as README "License" and ADR-0013 name them, the
+  same in every JSON and in `index.json`: `code`, `data` and `contents`, each
+  `{id, url}` with the SPDX identifier (AGPL-3.0-or-later, ODbL-1.0, DbCL-1.0);
+  `third_party`, the sentence excluding verbatim source passages from the data
+  licences; `terms`, where the terms are stated; `repository`, whose source the
+  AGPL offers. The footer names the same, and the MCP server passes them into
+  every result's `about`.
 - `meta.review` — the review status the attestations covering the entity derive
   (§3, zone 8; `graph-representation.md` §8): `pending` where none does; the
   claims of those that still hold, of `expert_reviewed`, `validated` and
@@ -1370,7 +1375,7 @@ preview's its own (§6).
 
 - `index.json`, at the root: the build's `commit`, the `schema` (`version`, `url`),
   the `published_schema` (`version`, `url`; below),
-  `repository_license`, `disclaimer` (the banner's text, §2), `contract` (this section, where the keys are described),
+  `licenses` (as in `meta`), `disclaimer` (the banner's text, §2), `contract` (this section, where the keys are described),
   `llms_txt`, and `views`, one entry per view: `id`, `title`, `lang`; `url` (the page),
   `json` (the view JSON), `lean` (the per-view file), `search` (the search file);
   `groupings`, in the order of the page's switch; `root`, the root of its scope tree
@@ -2352,9 +2357,9 @@ pull request (`CLAUDE.md` "Checks"), and a deploy started by hand can ask for it
   Claude Desktop allow) and `inline-view-trail` (one view per call), both in
   `open-questions.md`, both waiting for the use case.
 - **The plan's questions** — `assistant-permission` (on what basis the sources' text
-  may reach users through an assistant), `license-commercial-hosts` (PolyForm
-  Noncommercial and commercial chat hosts) and `mdr-status` (the EU MDR, and the
-  intended use), each in `open-questions.md`; `cut-publication` above.
+  may reach users through an assistant) and `mdr-status` (the EU MDR, and the
+  intended use), each in `open-questions.md`; `cut-publication` above. The licence
+  for commercial chat hosts is settled: code AGPL, data ODbL (ADR-0013).
 - **The build's own limits, for a next graph.** The build ties a view's first
   grouping to patient groups in four places: it draws the tree of patient groups
   first in every view (`tools/build.py:861-863`); it builds the scope tree only over

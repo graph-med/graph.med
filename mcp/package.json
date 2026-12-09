@@ -4,7 +4,7 @@
   "private": true,
   "description": "The read-only MCP server of graph.med: tools over the site's files for programs, served as a Cloudflare Worker (docs/publication.md §8; ADR-0008).",
   "author": "graph.med",
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "license": "AGPL-3.0-or-later",
   "homepage": "https://graph.med/",
   "repository": {
     "type": "git",

@@ -522,7 +522,7 @@ $defs:
   meta:
     description: What a program needs to cite an entity's JSON and walk on from it (docs/publication.md §4).
     type: object
-    required: [url, json, views, sources, repository_license, review, provenance, disclaimer, commit, schema_version]
+    required: [url, json, views, sources, licenses, review, provenance, disclaimer, commit, schema_version]
     additionalProperties: false
     properties:
       url:  {$ref: '#/$defs/url'}
@@ -549,12 +549,31 @@ $defs:
             id:      {$ref: 'schema.yaml#/$defs/source_ref'}
             json:    {$ref: '#/$defs/url'}
             license: {$ref: '#/$defs/maybe_text'}
-      repository_license: {$ref: '#/$defs/text'}
+      licenses:           {$ref: '#/$defs/licenses'}
       review:             {$ref: '#/$defs/review'}
       provenance:         {$ref: '#/$defs/provenance'}
       disclaimer:         {$ref: '#/$defs/text'}
       commit:             {$ref: '#/$defs/commit'}
       schema_version:     {$ref: '#/$defs/maybe_text'}
+  licenses:
+    description: The licences as README "License" names them (ADR-0013) — the code's, the database's and its own contents', each an SPDX id with its URL; the sentence excluding verbatim source passages; where the terms are stated; the repository, whose source the AGPL offers.
+    type: object
+    required: [code, data, contents, third_party, terms, repository]
+    additionalProperties: false
+    properties:
+      code:        {$ref: '#/$defs/license_ref'}
+      data:        {$ref: '#/$defs/license_ref'}
+      contents:    {$ref: '#/$defs/license_ref'}
+      third_party: {$ref: '#/$defs/text'}
+      terms:       {$ref: '#/$defs/url'}
+      repository:  {$ref: '#/$defs/url'}
+  license_ref:
+    type: object
+    required: [id, url]
+    additionalProperties: false
+    properties:
+      id:  {type: string, description: The licence's SPDX identifier.}
+      url: {$ref: '#/$defs/url'}
   provenance:
     description: Where the content comes from, by type, its `kind` first.
     type: object
@@ -937,7 +956,7 @@ $defs:
   index:
     description: '`index.json`, at the root — every view with its files, groupings, scope root, what it holds and its sources; the two schemas; the inline view for MCP hosts.'
     type: object
-    required: [commit, schema, published_schema, repository_license, disclaimer, contract, llms_txt, views, mcp_app]
+    required: [commit, schema, published_schema, licenses, disclaimer, contract, llms_txt, views, mcp_app]
     additionalProperties: false
     properties:
       commit: {$ref: '#/$defs/commit'}
@@ -947,7 +966,7 @@ $defs:
       published_schema:
         description: This schema, what the build publishes.
         $ref: '#/$defs/schema_link'
-      repository_license: {$ref: '#/$defs/text'}
+      licenses:           {$ref: '#/$defs/licenses'}
       disclaimer:         {$ref: '#/$defs/text'}
       contract:           {$ref: '#/$defs/url'}
       llms_txt:           {$ref: '#/$defs/url'}

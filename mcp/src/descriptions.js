@@ -28,7 +28,7 @@ export const instructions = `${disclaimer}\n\n${pages}`;
 // Words that travel with the metadata of every result.
 export const about = {
   license:
-    "Each source's licence line is the project's summary as recorded for that source, not the publisher's own words.",
+    "Each source's licence line is the project's summary as recorded for that source, not the publisher's own words. graph.med's code and data licences, the exclusion of verbatim source text from them, and the repository whose source the AGPL offers are in licenses.",
   review:
     "Review status as the site publishes it; 'pending' means no clinical review has been recorded.",
   verbatim:

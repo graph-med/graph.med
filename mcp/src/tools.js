@@ -40,12 +40,12 @@ const limitOf = (form) => (form === 'full' ? MAX_CHARS : COMPACT_MAX_CHARS);
 
 // --- metadata carried by every result -------------------------------------
 
-function about({ commit, meta, sources, repositoryLicense, provenance, verbatim = false }) {
+function about({ commit, meta, sources, licenses, provenance, verbatim = false }) {
   const out = {
     commit: commit ?? meta?.commit ?? null,
     review: meta?.review ?? null,
     review_note: words.about.review,
-    repository_license: repositoryLicense ?? meta?.repository_license ?? null,
+    licenses: licenses ?? meta?.licenses ?? null,
     sources: (sources ?? meta?.sources ?? []).map((s) => ({ id: s.id, license: s.license ?? null })),
     license_note: words.about.license,
     provenance: provenance ?? meta?.provenance ?? null,
@@ -439,7 +439,7 @@ export async function getTreeNode(L, { graph, grouping, node, depth = 0, offset 
     graph: graphRef(v),
     grouping: groupingRef(g, position),
   };
-  const meta = about({ commit: tree.commit, meta: lean.meta, sources: v.sources, repositoryLicense: index.repository_license });
+  const meta = about({ commit: tree.commit, meta: lean.meta, sources: v.sources, licenses: index.licenses });
 
   let n;
   if (node === undefined || node === null || node === '') n = T.root;
@@ -585,7 +585,7 @@ export async function listGraphs(L, { offset = 0 } = {}) {
       commit: index.commit,
       meta: { review: [...new Set(leans.map((l) => l.meta?.review ?? null))].join(', ') || null },
       sources: p.items.flatMap((v) => v.sources),
-      repositoryLicense: index.repository_license,
+      licenses: index.licenses,
       provenance: { kind: 'modelling', note: words.about.graphProvenance },
     }),
   };
@@ -597,7 +597,7 @@ export async function listGroupings(L, { graph }) {
     graph: graphRef(v),
     root: v.root ? { id: v.root.id, url: L.entityUrl(v.root.id) } : null,
     groupings: v.groupings.map((g, k) => groupingEntry(v, g, k)),
-    about: about({ commit: index.commit, meta: lean.meta, sources: v.sources, repositoryLicense: index.repository_license }),
+    about: about({ commit: index.commit, meta: lean.meta, sources: v.sources, licenses: index.licenses }),
   };
 }
 
@@ -634,7 +634,7 @@ export async function getEntity(L, { entity, graph, offset = 0, detail }) {
   // of the recommendations it supports (evidenceWords).
   const claimWords = e.type === 'claim' ? evidenceWords(L, [e], supportedCards(L, e)) : null;
   const searches = await Promise.all(views.map((v) => L.get(v.search)));
-  const meta = about({ meta: e.meta, repositoryLicense: index.repository_license });
+  const meta = about({ meta: e.meta, licenses: index.licenses });
 
   if (e.type === 'statement') {
     // The claims behind it, read for the quote gate (statementEntity), and
@@ -1204,7 +1204,7 @@ export async function search(L, { query, graph, kind, direction, grade, verb, gr
       commit: index.commit,
       meta: { review: [...new Set(groups.map((g) => g.review))].join(', ') || null },
       sources: views.flatMap((v) => v.sources),
-      repositoryLicense: index.repository_license,
+      licenses: index.licenses,
       provenance: { kind: 'modelling', note: words.about.searchProvenance },
     }),
   };
@@ -1309,7 +1309,7 @@ export async function getProvenance(L, { entity, graph }) {
     ...(e.type === 'claim' ? { anchored_at: e.meta?.provenance?.at ?? e.source?.at ?? null } : {}),
     sentences,
     quotes,
-    about: about({ meta: e.meta, repositoryLicense: index.repository_license, verbatim: true }),
+    about: about({ meta: e.meta, licenses: index.licenses, verbatim: true }),
   };
 }
 
