@@ -1550,8 +1550,9 @@ the passage exists.
 
 Every source document — a PDF, a web page, a classification release — is an
 entity in `sources/` with its public URL, a content hash and licence
-information. Sources are **referenced, never rehosted**: the repository and its
-links are the only assets (see `README.md`, "Source documents"). Provenance
+information. Sources are **referenced, never rehosted**: the pool keeps only the
+passages its claims record verbatim, excluded from the repository's licences
+(see `README.md`, "Source documents" and "License"). Provenance
 points *into* sources with a locator whose syntax depends on the media type:
 
 ```
@@ -2522,8 +2523,8 @@ No inference semantics are assumed: relations are asserted, not entailed.
 
 ## 14. What the environment bounds
 
-Sources are referenced, never committed and never rehosted — the repository and
-its links to public sources are the only assets (`README.md`; the reasoning in
+Sources are referenced, never committed and never rehosted — the pool keeps only
+the passages its claims record verbatim (`README.md`; the reasoning in
 `.claude/memory/design/sources-referenced-never-rehosted.md`). A quote is
 therefore checked against a source when an agent has the downloaded bytes at
 hand — at extraction, or on a re-fetch — and the check is recorded as a

@@ -1345,7 +1345,7 @@ function sampleOf(entries) {
 }
 
 function checkAbout(C, name, about, verbatim = false) {
-  C.ok(about && 'commit' in about && about.commit && 'review' in about && about.review && Array.isArray(about.sources) && 'license_note' in about && 'provenance' in about && about.disclaimer === words.disclaimer && 'repository_license' in about, `${name}: metadata incomplete`);
+  C.ok(about && 'commit' in about && about.commit && 'review' in about && about.review && Array.isArray(about.sources) && 'license_note' in about && 'provenance' in about && about.disclaimer === words.disclaimer && 'licenses' in about && about.licenses && about.licenses.repository, `${name}: metadata incomplete`);
   if (verbatim) C.ok(about.quote_cap === QUOTE_CAP, `${name}: no quote cap`);
 }
 

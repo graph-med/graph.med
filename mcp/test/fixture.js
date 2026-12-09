@@ -18,6 +18,16 @@
 
 import { createHash } from 'node:crypto';
 
+// the licences as the build writes them into index.json and every entity JSON's meta (tools/build.py, LICENSES)
+const LICENSES = {
+  code: { id: 'AGPL-3.0-or-later', url: 'https://www.gnu.org/licenses/agpl-3.0.html' },
+  data: { id: 'ODbL-1.0', url: 'https://opendatacommons.org/licenses/odbl/1-0/' },
+  contents: { id: 'DbCL-1.0', url: 'https://opendatacommons.org/licenses/dbcl/1-0/' },
+  third_party: 'Verbatim passages from source documents are excluded from the ODbL and the DbCL. The rights remain with their holders, and each source\'s own terms are given as its licence line.',
+  terms: 'https://github.com/graph-med/graph.med/blob/main/README.md#license',
+  repository: 'https://github.com/graph-med/graph.med',
+};
+
 // The inline view's page (card #278): a stand-in, self-contained like the one
 // the build writes; the check reads it back through the server's resource.
 export const APP_PAGE = '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>fixture view</title></head><body><main>fixture</main><script type="module">/* fixture */</script></body></html>\n';
@@ -41,7 +51,7 @@ export function files(base) {
     commit,
     json: B + id + '.json',
     provenance,
-    repository_license: 'PolyForm Noncommercial 1.0.0',
+    licenses: LICENSES,
     review: 'pending',
     schema_version: '0.0.0',
     sources: metaSources,
@@ -195,7 +205,7 @@ export function files(base) {
     mcp_app: { url: B + 'mcp-app.html', sha256: createHash('sha256').update(APP_PAGE).digest('hex') },
     contract: 'https://example.org/contract',
     llms_txt: B + 'llms.txt',
-    repository_license: 'PolyForm Noncommercial 1.0.0',
+    licenses: LICENSES,
     schema: { url: B + 'schema/schema.yaml', version: '0.0.0' },
     views: [
       {
@@ -375,7 +385,7 @@ export function chainFiles(base, length = 30) {
   const out = {};
   out['index.json'] = {
     commit: 'fixture-chain',
-    repository_license: 'PolyForm Noncommercial 1.0.0',
+    licenses: LICENSES,
     views: [
       {
         id: VIEW,

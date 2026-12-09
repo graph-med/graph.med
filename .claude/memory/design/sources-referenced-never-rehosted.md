@@ -9,7 +9,10 @@ Source documents are never committed to the repository and never rehosted
 anywhere under project control — no mirror, no bucket, no preservation copy.
 The working model is: an agent downloads the PDF or HTML from its public URL
 into the session working copy, extracts facts into the graph, and references
-the public location; the repository and those links are the only assets. A
+the public location. What the pool keeps of a source is the passages a claim
+records verbatim, each with its page and link; they are excluded from the
+repository's licences and their rights stay with their holders (README
+"License", ADR-0013). A
 hosted, content-addressed mirror with a highlighting viewer was seriously
 considered and deliberately rejected (2026-09-05).
 

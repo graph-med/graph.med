@@ -392,6 +392,10 @@
 <p>{{ e.license }} — <span class="licence-note" lang="{{ page_lang }}">{{ page.source.licence_note }}</span></p>
 <p>{% if e.awmf_register %}AWMF {{ e.awmf_register }} · {% endif %}{{ W("source.claims", claim_count).format(n=claim_count) }}</p>
 <p class="hash">{{ e.content_hash }}</p>
+{# the third-party notice (README "License", data/LICENSE; #483), in the page language: the passages this source's
+   claims carry are excluded from graph.med's licences #}
+{% set contact %}<a href="mailto:info@graph.med">info@graph.med</a>{% endset %}
+<p class="third-party" lang="{{ page_lang }}"><strong>{{ page.source.third_party.title }}.</strong> {{ page.source.third_party.text | e | replace("info@graph.med", contact) }}</p>
 </div>
 </div>
 {% elif e.type == "axis" %}

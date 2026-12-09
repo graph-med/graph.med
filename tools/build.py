@@ -60,9 +60,20 @@ PUBLISHED = ROOT / "schema" / "published.yaml"   # the schema of what the build 
 SITE_SRC = Path(__file__).resolve().parent / "site"
 REPO = "https://github.com/graph-med/graph.med"
 SITE = "https://graph.med"   # the origin of the published site and its previews (docs/publication.md §6)
-# the repository's licence as README "License" names it: the page footer shows it and every entity JSON carries it
-# as `meta.repository_license` (docs/publication.md §4) — the repository's, with no claim about what it covers
-REPOSITORY_LICENSE = "PolyForm Noncommercial 1.0.0"
+# the licences as README "License" and ADR-0013 name them: the code's, the database's and its own contents', the
+# exclusion of verbatim source passages, and the repository, whose source the AGPL offers to every user of the site
+# and the MCP server (§13). The page footer names them; every entity JSON's `meta` and `index.json` carry them as
+# `licenses` (docs/publication.md §4), and the MCP server passes them into every result
+THIRD_PARTY = ("Verbatim passages from source documents are excluded from the ODbL and the DbCL. The rights remain with "
+               "their holders, and each source's own terms are given as its licence line.")
+LICENSES = {
+    "code": {"id": "AGPL-3.0-or-later", "url": "https://www.gnu.org/licenses/agpl-3.0.html"},
+    "data": {"id": "ODbL-1.0", "url": "https://opendatacommons.org/licenses/odbl/1-0/"},
+    "contents": {"id": "DbCL-1.0", "url": "https://opendatacommons.org/licenses/dbcl/1-0/"},
+    "third_party": THIRD_PARTY,
+    "terms": f"{REPO}/blob/main/README.md#license",
+    "repository": REPO,
+}
 CONTRACT = f"{REPO}/blob/main/docs/publication.md#4-entity-pages-and-json"   # where the JSON's keys are described
 MCP = "https://mcp.graph.med/mcp"   # the read-only MCP server (docs/publication.md §8), named in llms.txt beside the session tools
 REGISTER_FIELDS = ("awmf_register",)   # the schema's register fields of a source, carried by index.json as recorded
@@ -1769,7 +1780,7 @@ def main(argv=None) -> int:
     env = Environment(loader=FileSystemLoader(SITE_SRC / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.globals.update(base=base, origin=origin, commit=commit, built=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                       version=schema.get("x-version"), repo=REPO, repository_license=REPOSITORY_LICENSE,
+                       version=schema.get("x-version"), repo=REPO, licenses=LICENSES,
                        preview={"number": args.preview, "url": f"{REPO}/pull/{args.preview}"} if args.preview else None)
     env.filters["short"] = lambda eid: eid.split("/", 1)[-1]
     # the page chrome's words and their language, for every page — the index, each view and each entity page, and
@@ -2070,14 +2081,14 @@ def main(argv=None) -> int:
     def meta_of(ent: dict, doc: dict) -> dict:
         """What a program needs to cite an entity's JSON and walk on from it (docs/publication.md §4): its absolute
         URLs, the views it belongs to, the sources whose words it carries with their licence lines as recorded, the
-        repository's licence, the review status, its provenance, the build commit and the schema version."""
+        licences (code, data, contents, the third-party exclusion, the repository), the review status, its provenance, the build commit and the schema version."""
         eid = ent["id"]
         urls = view_at(eid) if ent["type"] == "view" else {"url": at(eid + "/"), "json": at(eid + ".json")}   # a view lives at the root (§2)
         views = [{**view_at(e["view"]), "status": e["status"], "since": e["since"]} for e in ent.get("views") or []] \
             if ent["type"] == "axis" else [view_at(vid) for vid in views_of.get(eid, [])]   # an axis names its views itself
         return {"url": urls["url"], "json": urls["json"], "views": views,
                 "sources": [{"id": s, "json": at(s + ".json"), "license": pool.entities[s].get("license")} for s in sources_named(doc)],
-                "repository_license": REPOSITORY_LICENSE,
+                "licenses": LICENSES,
                 "review": pool.review_of(eid),   # derived from the attestations that cover it (spec §8; Pool.review_of)
                 "provenance": provenance_of(ent), "disclaimer": disclaimer, "commit": commit, "schema_version": schema.get("x-version")}
 
@@ -2230,7 +2241,7 @@ def main(argv=None) -> int:
     # at the root of the site and of every preview; llms.txt describes, in English, and instructs nothing
     index = {"commit": commit, "schema": {"version": schema.get("x-version"), "url": at("schema/schema.yaml")},
              "published_schema": {"version": published.version, "url": at("schema/published.yaml")},
-             "repository_license": REPOSITORY_LICENSE, "disclaimer": disclaimer, "contract": CONTRACT, "llms_txt": at("llms.txt"), "views": machine}
+             "licenses": LICENSES, "disclaimer": disclaimer, "contract": CONTRACT, "llms_txt": at("llms.txt"), "views": machine}
     # the inline view for MCP hosts (docs/publication.md §8; card #278): one self-contained page the MCP server serves
     # as a ui:// resource named after its hash, so that a host's cached copy never outlives a change
     app_page = env.get_template("mcp-app.html").render(
