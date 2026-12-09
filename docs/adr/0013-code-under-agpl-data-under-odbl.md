@@ -16,14 +16,14 @@ claim holds the sentence it records, verbatim.
 
 ## Decision
 
-- **The software is licensed under the AGPL-3.0-or-later**: everything outside
-  `data/`, `schema/` and `docs/` included. The AGPL is written for programs and covers
+- **The software is licensed under the AGPL-3.0-or-later**: the code and its
+  documentation, the schemas included. The AGPL is written for programs and covers
   graph.med as a network service (its section 13). "Or later" because, without a
   contributor agreement, moving to a future AGPL version would otherwise need every
-  contributor. `schema/` is software: it ships with the code that enforces it, and
+  contributor. A schema is software: it ships with the code that enforces it, and
   programs validating against it should not take on database share-alike.
-- **The database is licensed under the ODbL 1.0**: `data/` and everything the build
-  derives from it and publishes. For a database the AGPL's "Corresponding Source",
+- **The database is licensed under the ODbL 1.0**, and everything derived from it
+  and published. For a database the AGPL's "Corresponding Source",
   "conveying" and the EU database right (§§ 87a ff. UrhG) are unclear; the ODbL
   addresses them and requires attribution and share-alike for a public derived
   database. The ODbL over CC BY: share-alike keeps derived databases open.
@@ -32,12 +32,11 @@ claim holds the sentence it records, verbatim.
   ODbL's own recommended notice names the DbCL, the pair OpenStreetMap uses. This
   revises "no third licence" of 2026-12-07.
 - **Verbatim passages from source documents are excluded** from both data licences:
-  the rights remain with their holders, and the notice (`data/LICENSE`, README
-  "License") names the fields and asserts no legal basis. The site, the files for
-  programs and the MCP server carry the same notice (#483) and name both licences
-  (#484).
-- **Not licensed:** the name graph.med, its logo and icons, the photos on the about
-  page. Vendored libraries keep their own licences.
+  the rights remain with their holders, and the notice (README "License", the
+  database's licence file) asserts no legal basis. What is published carries the
+  same notice (#483) and names the licences (#484).
+- **Not licensed:** the name graph.med, its logo and images of persons. Third-party
+  software included in the repository keeps its own licence.
 - **Contributions** are licensed as the part they belong to; outside contributors sign
   off under the DCO; maintainers' and the bot's commits need none, the approving
   maintainer answering for them (`CONTRIBUTING.md`). A contributor agreement is
@@ -52,12 +51,14 @@ claim holds the sentence it records, verbatim.
 ## Consequences
 
 Commercial use of code and data is allowed under each licence's conditions, which
-answers #282. `LICENSE` holds the AGPL text, `data/LICENSE` the ODbL text with the DbCL
-grant and the third-party notice, `data/index.md` declares `ODbL-1.0`. The risks
+answers #282. `LICENSE` holds the AGPL text; the database's licence file holds the
+ODbL text with the DbCL grant and the third-party notice, and the database declares
+`ODbL-1.0`. The risks
 accepted: where code written by an agent carries no human authorship, there may be no
 copyright to enforce, and the licences bind what is protectable; share-alike keeps the
-data out of CC0 and CC BY projects; whole guideline sentences may go beyond the
+data out of CC0 and CC BY projects; whole sentences of source documents may go beyond the
 quotation right, mitigated by prompt removal on request and by asking the publishers
 (#281); until the contributor agreement, a later relicensing needs every contributor.
-The footer, the published JSON, `llms.txt`, the MCP results and `mcp/package.json`
-still name PolyForm until #484.
+The texts defining each part stay abstract — no folder, document type or field is
+named — so that they do not drift as the repository changes (the reviewing
+maintainer, 2026-12-09).

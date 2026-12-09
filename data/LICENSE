@@ -1,10 +1,9 @@
 graph.med database licence
 ==========================
 
-The graph.med database -- this directory, data/, and everything the build derives
-from it and publishes (the entity, view, tree and search JSON, index.json,
-llms.txt, the MCP server's results) -- is made available under the Open Database
-License 1.0 (ODbL-1.0): https://opendatacommons.org/licenses/odbl/1-0/
+The graph.med database, and everything derived from it and published, is made
+available under the Open Database License 1.0 (ODbL-1.0):
+https://opendatacommons.org/licenses/odbl/1-0/
 
 Any rights in the individual contents of the database that graph.med creates are
 licensed under the Database Contents License 1.0 (DbCL-1.0):
@@ -24,40 +23,28 @@ the PolyForm Noncommercial License 1.0.0 under which they were published.
 Third-party content
 -------------------
 
-The source documents graph.med refers to (clinical guidelines, trial protocols,
-papers, classification releases) are works of their authors and publishers.
-graph.med does not store or distribute these documents. It links to their public
-location, and the original document alone is authoritative. All rights in them
-remain with their authors and publishers.
+The source documents graph.med refers to are works of their authors and
+publishers. graph.med does not store or distribute these documents. It links to
+their public location, and the original document alone is authoritative. All
+rights in them remain with their authors and publishers.
 
 So that every statement can be checked against its source, the database holds
-individual passages of these documents verbatim:
-
-- every field that records text of a source as printed or as a quote: among them
-  each claim's `label` (the sentence the claim records) and every `quote`; a
-  claim's thresholds, combinations and evidence entries; and a source's title,
-  version, date, grading scheme and licence line;
-- every quotation of a source inside the `rationale` of an edge or any other
-  entity;
-- everything the build and the MCP server derive from these fields.
+individual passages of these documents verbatim: every value that reproduces the
+text of a source, and everything derived from such a value.
 
 These passages are excluded from the Open Database License and from the Database
 Contents License. graph.med grants no rights in them. Each passage is stored with
-its source, version, page and a link to the original document at its publisher.
-Each source records the document's own terms as its licence line, which is shown
-with every passage. This attribution serves traceability. It is not a statement
-that a passage may be reused. Whoever wants to use a passage outside graph.med must
-obtain the necessary rights from its holder.
-
-Codes from classifications (ICD-10-GM, OPS and others) appear as identifiers. Where
-their texts are reproduced, the publisher's terms of use apply.
+its source, its place in it and a link to the original document. Each source
+records the document's own terms, which are shown with every passage. This
+attribution serves traceability. It is not a statement that a passage may be
+reused. Whoever wants to use a passage outside graph.med must obtain the necessary
+rights from its holder.
 
 The ODbL covers graph.med's own work: the selection and arrangement of the
-database, its identifiers, statements, concepts, edges, axes, views and modelling.
-The individual contents created by graph.med are licensed under the Database
-Contents License 1.0.
+database. The individual contents created by graph.med are licensed under the
+Database Contents License 1.0.
 
-**For rights holders.** Rights holders who want an attribution corrected or
+For rights holders. Rights holders who want an attribution corrected or
 completed, or passages removed, can write to info@graph.med or open an issue in the
 repository. We review every request and remove passages promptly where that is
 asked.

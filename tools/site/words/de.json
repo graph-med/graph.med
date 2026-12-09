@@ -163,10 +163,10 @@
     "condition": "Bedingung: {condition}"
   },
   "source": {
-    "licence_note": "verlinkt über die öffentliche URL, nie auf graph.med bereitgestellt; wörtliche Passagen sind von den Lizenzen von graph.med ausgenommen, die Rechte verbleiben bei den Herausgebern",
+    "licence_note": "verlinkt über die öffentliche URL, nie auf graph.med bereitgestellt; wörtliche Passagen sind von den Lizenzen von graph.med ausgenommen, die Rechte verbleiben bei ihren Inhabern",
     "third_party": {
       "title": "Inhalte Dritter",
-      "text": "Die Leitlinien, Studienprotokolle und anderen Quellen, auf die graph.med verweist, sind Werke ihrer Autorinnen, Autoren und Herausgeber. graph.med speichert oder verbreitet diese Dokumente nicht, sondern verlinkt sie an ihrem öffentlichen Ort. Maßgeblich ist allein das Originaldokument. Alle Rechte daran verbleiben bei den Autorinnen, Autoren und Herausgebern. Damit jede Aussage an ihrer Quelle geprüft werden kann, gibt graph.med einzelne Passagen wörtlich wieder, jeweils mit Quelle, Version, Seite und Link. Diese Passagen sind von der Open Database License und der Database Contents License ausgenommen, und graph.med räumt an ihnen keine Rechte ein. Die Quellenangabe dient der Nachvollziehbarkeit und besagt nicht, dass eine Passage weiterverwendet werden darf. Dafür gelten die Bedingungen der jeweiligen Quelle. Rechteinhaber erreichen uns unter info@graph.med."
+      "text": "Die Quellen, auf die graph.med verweist, sind Werke ihrer Urheberinnen, Urheber und Herausgeber. graph.med speichert oder verbreitet diese Dokumente nicht, sondern verlinkt sie an ihrem öffentlichen Ort. Maßgeblich ist allein das Originaldokument. Alle Rechte daran verbleiben bei ihren Urheberinnen, Urhebern und Herausgebern. Damit jede Aussage an ihrer Quelle geprüft werden kann, gibt graph.med einzelne Passagen wörtlich wieder, jeweils mit Quelle, Fundstelle und Link. Diese Passagen sind von der Open Database License und der Database Contents License ausgenommen, und graph.med räumt an ihnen keine Rechte ein. Die Quellenangabe dient der Nachvollziehbarkeit und besagt nicht, dass eine Passage weiterverwendet werden darf. Dafür gelten die Bedingungen der jeweiligen Quelle. Rechteinhaber erreichen uns unter info@graph.med."
     },
     "version": "Version {version}",
     "date": "Stand {date}",
