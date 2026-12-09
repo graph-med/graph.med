@@ -2352,9 +2352,9 @@ pull request (`CLAUDE.md` "Checks"), and a deploy started by hand can ask for it
   Claude Desktop allow) and `inline-view-trail` (one view per call), both in
   `open-questions.md`, both waiting for the use case.
 - **The plan's questions** — `assistant-permission` (on what basis the sources' text
-  may reach users through an assistant), `license-commercial-hosts` (PolyForm
-  Noncommercial and commercial chat hosts) and `mdr-status` (the EU MDR, and the
-  intended use), each in `open-questions.md`; `cut-publication` above.
+  may reach users through an assistant) and `mdr-status` (the EU MDR, and the
+  intended use), each in `open-questions.md`; `cut-publication` above. The licence
+  for commercial chat hosts is settled: code AGPL, data ODbL (ADR-0013).
 - **The build's own limits, for a next graph.** The build ties a view's first
   grouping to patient groups in four places: it draws the tree of patient groups
   first in every view (`tools/build.py:861-863`); it builds the scope tree only over

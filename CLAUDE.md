@@ -4,10 +4,12 @@ A collaborative public medical knowledge graph, published at
 [graph.med](https://graph.med/). An intuitive walk through the model opens
 `README.md`.
 
-Licensed under the PolyForm Noncommercial License 1.0.0 (see `LICENSE`).
-Copyright 2026 Robert Schwarzenberg, Anton Zolkin.
+The software is licensed under the AGPL-3.0-or-later (`LICENSE`), the data under the
+ODbL 1.0 with the DbCL 1.0 for its own contents (`data/LICENSE`); verbatim passages from
+sources are excluded (README "License", ADR-0013). Copyright 2026 Robert Schwarzenberg,
+Anton Zolkin and the graph.med contributors.
 
-The repository is at inception: it currently contains `README.md`, `LICENSE`, this
+The repository is at inception: it currently contains `README.md`, `LICENSE`, `CONTRIBUTING.md`, this
 file, the design documentation under `docs/`, the one schema for the data pool
 (`schema/schema.yaml`), the schema of the JSON the build publishes (`schema/published.yaml`, see "Build"), the validator that enforces it (`tools/validate.py`) with the
 CI workflow that runs it (`.github/workflows/validate.yml`), the pool itself under
