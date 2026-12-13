@@ -5,9 +5,9 @@
 **An open medical knowledge graph for agentic collaboration.** People and AI agents
 build it together and read it together: medical sources taken apart into
 source-anchored claims, linked into statements and concepts, and drawn as graphs you
-can walk. Clinical guidelines come first; textbooks, reviews, drug information and
-other public medical documents follow the same path. The site is
-**[graph.med](https://graph.med/)**; the first view, the POMGAT guideline, is at
+can walk. Clinical guidelines come first; standard operating procedures (SOPs),
+study protocols and other public medical documents follow the same path. The site
+is **[graph.med](https://graph.med/)**; the first view, the POMGAT guideline, is at
 [graph.med/pomgat-lv-1.0](https://graph.med/pomgat-lv-1.0/).
 
 > **In the Open Knowledge Format.** The whole pool under [`data/`](data/) is an
@@ -39,8 +39,8 @@ Robert Schwarzenberg and Anton Zolkin and their agents.
 
 ### The question the project answers
 
-Medical knowledge lives in long documents: clinical guidelines, textbooks, reviews,
-drug information. A physician wants one thing from them: *for this patient, in this
+Medical knowledge lives in long documents: clinical guidelines, SOPs, study
+protocols. A physician wants one thing from them: *for this patient, in this
 situation, what do the sources say, and where do they say it?* graph.med takes such
 sources apart into pieces small enough to answer that question, keeps every piece
 tied to the exact passage it came from, and draws the pieces as a graph you can read
@@ -131,9 +131,9 @@ person or agent wrote it. What ties it to the guideline is an edge:
 - [claims/pomgat-lv-1.0/6b9239a9, supports, statements/fruehe-drainageentfernung-pankreasresektion, {source: modelling}]
 ```
 
-Why two layers? Because a second source — another guideline, a textbook, a
-review — will speak about the same thing. Its
-claim will `supports` — or `contests` — **the same statement**. The statement's
+Why two layers? Because a second source — another guideline, an SOP, a study
+protocol — will speak about the same thing. Its claim will `supports` — or
+`contests` — **the same statement**. The statement's
 evidence grows; the statement itself is untouched; and where two sources
 disagree, the disagreement is visible on one node instead of being resolved by
 whoever edited last. A statement is deliberately the *smallest unit that can be
