@@ -21,7 +21,10 @@
 > properties (§3.3) — is not implemented yet, and the automated review (§8.1) is
 > designed and defined only: the judge's definition exists (`.claude/agents/judge.md`)
 > and its report goes into the pull request; no helper and no judge's agent entity exist. Statements about those describe the model this repository is
-> being built to, not behaviour anyone can rely on today.
+> being built to, not behaviour anyone can rely on today. How a clinical trial
+> protocol is read (§5.2) is designed only: its schema, validator, build and
+> data are cards of their own (#446, #450, #452, #453, #463 and the FOxTROT
+> parts), and no protocol is in the pool yet.
 
 This file explains the approach behind the knowledge in this repository. It is
 written for humans who review changes and for AI agents that read or write graph
@@ -169,7 +172,9 @@ and every view at `https://graph.med/<view-id>` — `docs/publication.md`.
 texts are never translated at extraction. Every entity and edge that carries
 text declares `lang` (BCP 47, e.g. `de`). Structural keys are English (they are
 ours, not content); enum values are schema vocabulary slugified from the source
-language (`versorgungspfad`, `modalitaetsbezogen`). A claim's grade, verb, basis
+language (`versorgungspfad`, `modalitaetsbezogen`) — the language of the source
+they were first written for, one value per meaning, which a source in another
+language takes as it is (`studienprotokoll` for an English protocol, §6.1). A claim's grade, verb, basis
 and consensus are no schema vocabulary: they are the words its source's grading
 scheme declares (§3.1), a consensus class slugified from its printed name
 (`starker_konsens`). Translation is a build-layer concern, never a data
@@ -200,7 +205,9 @@ its own about what is true; it asserts what a source states at a location. Its
 `kind` names the place's form, the first that holds: it declines to recommend →
 `gap_notice`; it instructs an action → `recommendation`; the source marks it as
 a definition → `definition`; it states which cases, values or thresholds a term
-covers → `criterion`; otherwise → `fact`.
+covers → `criterion`; otherwise → `fact`. A document without boxes — a
+clinical trial protocol — is read by the same order, without grades, and which
+of its places are claims at all is the rule of §5.2.
 
 A claim's **`label`** is the sentence at its quote as printed — for a table,
 the row or group §5.1 K reads ("Kopf: Zelle; …") — with its **reference marks
@@ -550,7 +557,13 @@ Serumkonzentration" — also names the quantity it is relative to
 because it is mathematics; nothing else is: the quantity is a concept, and
 value, unit and time point are strings exactly as printed, never converted,
 rounded or completed, so no unit table and no vocabulary of scores enters the
-schema. **A claim prints one threshold**: two values the page joins ("unter
+schema. **As printed** is as the rendered page prints it: where the text layer
+flattens a superscript or a symbol ("x109/l" for ×10⁹/l), the label, the
+`value` and the `unit` are written as the page shows them and the quote stays
+verbatim to the text layer, which `--verify-quotes` compares; the judge reads
+the printed form against the rendered page (§8.1; card #445, decision 5), as
+for a grade whose character the text layer gives otherwise (above).
+**A claim prints one threshold**: two values the page joins ("unter
 5000 U/L am postop. Tag 1 und 3 sowie Drainagemenge unter 300 ml/Tag") are
 two claims, and the combination below joins them with the word the page
 joins them by. A threshold says for whom — which cases a term covers — and
@@ -567,7 +580,9 @@ set by a default. It has four fields:
 
 - **`operator`**, the reading, from a set closed because it is logic and
   arithmetic, like the comparators: `all_of` (UND), `any_of` (ODER),
-  `at_least` with `n` (mindestens n von), `not_stated` for a passage that
+  `at_least` with `n` (mindestens n von), `none_of` (keines von) for a list
+  each of whose parts excludes — the rule holds where none of them does, an
+  exclusion list's polarity (§5.2) —, `not_stated` for a passage that
   lists parts without saying how they combine, and `sum` with `points` for a
   points table (below).
 - **`of`**, the parts: criterion or definition claims of the same source.
@@ -867,7 +882,8 @@ concept in the view's `anchor_slot`:
 the guideline's primary index, what its recommendations are keyed on and what
 one must know to look anything up (§4.1, question 1). The **scope root** is the
 concept above every anchor — for a guideline, its own scope, the patients it
-addresses, as the source describes them. It is **declared, never inferred**:
+addresses, as the source describes them; for a trial protocol, the patients
+eligible for the trial, as its eligibility criteria establish them (§5.2). It is **declared, never inferred**:
 where a guideline's anchors have no common concept, minting one is a visible,
 reviewed act on the view, not something a validator rule forces. Between the
 anchors and the root lie `broader` edges, which hold whatever guideline one
@@ -1212,7 +1228,9 @@ the different jobs of edges apart:
   answers one question differently in two places — another value, time,
   group or rating for one term, case or action — each printing is a claim, as
   printed, and this edge joins every pair of them (§5.1 D). No extraction,
-  linking pass or build picks a side, smooths the difference over, or names
+  linking pass or build picks a side — the source itself may, by a precedence
+  clause it prints, and in a trial protocol that prints none the main text
+  prevails (§5.2) —, smooths the difference over, or names
   it only in a pull request, and nothing computes a "true" answer. The edge is
   symmetric, once per pair in either direction, and never joins a claim to
   itself; it joins claims of **one** source — between two sources the
@@ -1537,6 +1555,265 @@ source that answers its question otherwise (D).
   part of a rule's combination (§3.1) that is not itself an answer: it is
   reached through the combination, and the answer's claim carries the edge.
 
+### 5.2 A trial protocol: a document without boxes
+
+A **clinical trial protocol** prescribes what is done inside one trial: who may
+enter it, how the patients are allocated, what each arm receives and when, what
+is examined at which visit, what is done when a treatment is not tolerated. It
+recommends nothing outside the trial, prints no grade and no vote, and has no
+boxes. It is read by the model the rest of this file describes — claims as
+printed, concepts and statements, edges, one view — with the differences this
+section names, and they hold for every interventional trial protocol, whatever
+its sponsor, phase or layout (memory `generic-over-guidelines`): nothing here
+names a trial, an arm, a drug or a column. The examples are from the first one,
+the public FOxTROT protocol, version 8.0 of 18 September 2016 (pages
+physical). The case that showed the pool had no reading for a protocol was a
+non-public one, PROTECTOR/FIRE-10; what may be published of such a source waits
+for an answer of its own (open question protocol-not-public). Decided by the
+maintainer on 2026-11-27 (card #443, decisions 1–11) and on 2026-12-01 (card
+#445, decisions 1–6), after an extraction test on FOxTROT (card #449), and
+written here by card #445. Where a later card specifies the data, this section
+states the rule and names the card.
+
+**What a protocol prints.** Its chapters follow the conventions for trial
+protocols (ICH E6, SPIRIT), in whatever order and depth it chooses: a summary;
+the design — objectives, hypotheses, endpoints, the arms and the allocation,
+often a figure; the background and the rationale; eligibility, as inclusion
+and exclusion criteria; the treatment — regimens, timing, what is done for
+toxicity, concomitant medication allowed and prohibited; the procedures and
+the **schedules of activities**, tables of activities by visit; safety
+reporting; statistics and analysis populations; the study medication; the
+organisation; appendices — a performance-status scale, contraception
+guidance, a regimen, a staging method. Its outline (§6.7) records every
+chapter, read or not, so that coverage shows what was left out.
+
+**Which places become claims.** A protocol has no marked recommendations, so
+§5.1's gate, which measures body text against the boxes of its section, has
+nothing to measure against. In its place, two steps. First, a chapter is
+chosen for extraction or left on the page: chosen are the chapters that say
+what is done with a patient in the trial — eligibility, allocation and the
+arms, the treatment and its modification, the procedures and the schedules,
+what the site does about adverse events and pregnancy, the study medication,
+and an appendix that instructs (a regimen, a dose-modification table, a scale
+or method a criterion uses). Background, rationale, statistics and
+organisation stay on the page — the duties of committees, of the sponsor and
+of the trials unit are organisation —, and the pages naming persons
+(committees, contacts, signatures) are never read
+(`.claude/rules/conventions/no-personal-information.md`). Which chapters a
+pass reads, its card names. Second, in every chapter chosen, **every binding
+place is a claim**:
+
+- a **sentence that instructs** an action within the trial — prescribes,
+  permits, forbids or delegates it —, whatever its form: a modal ("must",
+  "should", "may", "will"), the present or the passive of a procedure
+  ("Patients in Arms A and B receive neoadjuvant treatment for six weeks",
+  p. 15), an imperative ("Delay 1 week if …", p. 35);
+- **each bullet of a criteria list**, inclusion and exclusion alike;
+- **each footnote**, with the mark that ties it to its place;
+- **each cell of a schedule that prints a mark** — the row's activity at the
+  column's visit —, anchored by row and column rather than by a passage (card
+  #463, which specifies the reference and how it is verified); a row whose
+  mark spans the columns ("Monitor throughout the course of the study",
+  p. 17) is one cell.
+
+A place in a chosen chapter that instructs nothing stays on the page: one that
+explains, gives a reason or describes practice ("MRC COIN trial centres are
+familiar with these regimens", p. 15), reports a study (§5.1 G2), describes an
+effect or a mechanism, or refers to another place or work (§5.1 N4). Saying
+that an action is not needed is binding, against it ("This does not require
+treatment or dose reduction", p. 35). The protocol speaks for itself: the
+trial, its team and "we" are its voice, as a guideline's authors are its own
+(§5.1 G2). A lead-in over items each of which is a full sentence is no place
+of its own (§3.1). A rule printed inside a place, and a half a connective
+joins, is a narrower claim as §3.1 says. A protocol's tables are read by §5.1
+K: a table whose rows each give another action (a dose-modification table, a
+table of prohibited medication) is a claim per row; a schedule is read by its
+cells.
+
+**Kinds, by form** (§3.1, the first that holds). A place that says the
+protocol does not cover a question — "outside the protocol", "There are no
+proscriptive criteria for surgical resection of the primary tumour in this
+trial" (p. 16) — is a `gap_notice`. A directive is a **`recommendation`
+without a grade**: it instructs an action, which is the kind's form, and
+"recommendation" names that form, not a guideline's advice (a cell's mark is
+one, the row's activity at the column's visit). A definition the protocol
+marks as such — under a heading that calls it one ("General definitions",
+p. 19) — is a `definition`, the parts of a rule it gives `criterion` claims; a
+criterion bullet is a `criterion`; anything else is a `fact`. No protocol
+claim carries a `grade`, `basis`, `consensus` or `recommendation_no`.
+Objectives and hypotheses say what the trial asks, not what is done, and stay
+on the page; how an endpoint enters the pool is open (open question
+protocol-endpoints) and until it is settled the endpoints stay on the page
+too, the outline recording them.
+
+**Strength is the verb as printed.** A protocol prints no table of grades, and
+none is made for it: no scale of our own orders its words, and none is mapped
+onto another's — "must" is no *soll* and no ⇑⇑ (memory
+`grading-scheme-on-the-source`). Its source declares a **grading scheme of
+wordings only**, without grades or consensus classes: each wording its
+directives print — "must", "should", "may", "will", "at the discretion of …"
+—, its negated form as printed ("should not be used", p. 10), each quoted from
+a directive that prints it, since the source has no method table (card #446).
+A directive's `verb` is read off its predicate by §3.1's rule and lies in that
+scheme; one whose predicate prints no modal ("receive", "is given") has none.
+A protocol rates no evidence: its source declares no `rating_systems` and its
+claims carry no `evidence`, and no field says so — the card leaves the zone out
+because the source declares neither (`docs/publication.md` §3, "The view of a
+trial protocol"). Which wording, if any, reads as weighing (*abwägen*) is open
+(open question protocol-open-wordings).
+
+**A delegation is not a gap.** A directive that leaves a decision to someone —
+"at the discretion of the treating oncologist" (p. 15), "at the decision of the
+surgical and oncology teams" (p. 12), "as per usual practice", "as per local
+medical practice" — prescribes who decides: it is a `recommendation`, its
+delegating words its verb where they are its predicate's and always in its
+label, and the role it names places it on the role axis (below). A place that
+says the protocol does not cover the question at all is a gap (`gap_notice`,
+above). The two are never shown alike: a delegation is never *Lücke*.
+
+**Eligibility.** Each inclusion and each exclusion bullet is a `criterion`
+claim, one per answer (§5.1 K): a bullet that prints two values ("WBC >3.0
+x109/l; Plts >100 x109/l", p. 12) is a claim with a narrower claim per value
+under the combination the page prints, its parenthesis a narrower claim of its
+own (§3.1). The criteria **define a concept and support no statement**: the
+list's heading is quoted by a claim whose `combination` (§3.1) joins its
+bullets — `not_stated` where the page prints no connective between them, as
+FOxTROT's inclusion list does not, `all_of` only where it prints one —, and an
+exclusion list's claim joins its bullets by **`none_of`**: the rule holds
+where none of them does. The polarity is the combination's, never the
+criterion's: an exclusion bullet is labelled as printed ("Peritonitis
+(secondary to perforated tumour)"), its concept the excluding circumstance, and
+no concept is minted for its negation. The claim at the top joins the two
+lists by `all_of`, its connective their headings as printed ("Inclusion
+Criteria … Exclusion criteria"), its rationale reading them, and the concept
+the lists establish — the patients eligible for the trial — reaches it by its
+one `defined_by` edge (§5) and is derived (§3.2). A list of exclusions the
+protocol adds for one randomisation ("Additional exclusion criteria for
+panitumumab randomisation", p. 12) is a `none_of` of its own, and the concept
+eligible for that randomisation reaches a claim joining the trial's
+eligibility and that list the same way. No criterion `supports` a statement:
+a statement's population is the concept the rule establishes, never the rule's
+parts (card #445, decision 4). Schema and validator: card #446.
+
+**Footnotes and remarks.** A binding place that says which cases a term of
+another covers, takes cases out of it or adds a step to it, without
+instructing an action of its own, is joined to it by the first of D, R, L, S
+that holds (§5.1), as body text is joined to a box — a footnote to each claim
+whose place prints its mark, a mark on a column's head to each cell of the
+column. Footnote d of p. 18, "In women of childbearing potential, urine or
+serum pregnancy test within 72 hrs before initiating treatment", refines the
+cell that marks the pregnancy test. A place that instructs an action of its
+own supports a statement of its own, and what it says of another's statement
+is said between statements (§5.1 N1): `follows` where the outcome of one
+triggers the other (below), `complements` otherwise.
+
+**Statements.** A directive supports a statement of its own, one per action
+(§3.1); a cell's claim the statement of its row's activity at its column's
+visit. The statement's `population` is the arm or the trial population the
+place names — every patient of the trial where it names none —, its
+`condition` the circumstance it prints, its `action` what it prescribes. A
+dose, a duration or a time stays in the label, as in a guideline (§3.1,
+`threshold`); a time rule the place prints is data on its claim (below).
+
+**Time rules.** A place that prints when something is done — an offset from an
+anchor ("52 days after the start of treatment", p. 15), a window ("preferably
+in the interval 4-8 weeks"), a minimum interval ("no earlier than 4 weeks
+after surgery"), a maximum ("certainly before 70 days", "within 72 hrs before
+initiating treatment") — carries it on its claim as data, the way a criterion
+carries a `threshold`: each part as printed, its anchor named as printed
+(randomisation, the start of treatment, surgery, the last dose, an event),
+parsed into numbers and units where the text gives them, quoted and never
+from the extractor (card #450, which names the field). It is no statement slot
+and no axis, and nothing computes with it.
+
+**The tree.** A protocol's view is a decision tree like a guideline's
+(`docs/publication.md` §3), its patient path a grouping, never a view kind of
+its own and never a `pathways/` entity (card #443, decision 8):
+
+- The **scope root** (§4) is the trial population: the concept the
+  eligibility criteria establish, declared on the view, derived by its
+  `defined_by` edge. The anchor slot is `population`.
+- The **arms** are the populations the allocation gives ("patients allocated
+  pre- plus post-operative chemotherapy", p. 15), concepts of facet
+  `patient_state`, each joined by **`in_scope_of`** to the population it is
+  randomised from, its rationale quoting the allocation. A group the protocol
+  names over several arms ("Arms A and B") is a concept of its own between
+  them; a randomisation within a group — a second one, by a biomarker, say —
+  hangs its arms under the population it randomises. Never `broader`: being
+  allocated to an arm is a case of the trial's population only inside this
+  protocol (§5 `in_scope_of`). The first axis of the view's `group_by` is the
+  hierarchy over `population` that picks these edges (§4.1); what the protocol
+  prescribes for every patient (consent, staging) anchors on the root.
+- The **randomised comparison** is the arms side by side under the
+  population they are randomised from, each with what the protocol prescribes
+  for it, and the directive that randomises anchored on that population. The
+  tree compares nothing: no statement says one arm is better, no edge joins
+  one arm's statements to another's (`conflicts`, `contests`, `disagrees_with`
+  are for answers that differ to one question, not for prescriptions to
+  different groups), and the card says that what it shows is a trial
+  protocol, not a recommendation (`docs/publication.md` §3).
+- **Visits and phases** are a dimension axis (§4.1), its values the time
+  points the schedules and the text print ("Prior to patient entry", "Before
+  surgery"), concepts of facet `qualifier`, listed in the order the protocol
+  runs through them; a value for what holds throughout is a declared value
+  (§4.1). **Roles** are a dimension axis whose values are the roles the
+  protocol names as acting — a role, never a person —, a statement placed
+  where its place names who acts and unplaced where it names none, which
+  means "not distinguished". Both are proposed, tested and asserted per
+  protocol like any axis (§4.1); no list of visits or roles is fixed.
+- **Event chains** — a dose reduced, a cycle delayed, a drug omitted,
+  treatment stopped — are `follows` edges (§5) from the statement of the step
+  to the statement of the treatment it modifies, with `trigger`
+  `intolerance` where the protocol names a toxicity ("If mouth ulcers occur
+  despite this, reduce the 5FU doses", p. 36) and `finding` where it names a
+  value ("neutrophils < 1.5 x 109/l", p. 35), the circumstance the later
+  statement's `condition`, its threshold on the claim its concept's
+  `defined_by` edge reaches. They are drawn on the path view, unchanged
+  (`docs/publication.md` §3, "The path view").
+
+**A precedence clause the source prints.** A protocol may print which of its
+own printings prevails ("in case of discrepancies the protocol main text
+prevails over the synopsis"). Then the clause is a claim, the printing it
+designates is marked as valid on its card, citing the clause, the other
+stays visible as subordinate, and the `disagrees_with` edges between them
+stay as they are: the source picks the side, graph.med does not. Where a trial
+protocol prints no such clause, its main text prevails, the maintainer's
+explicit exception for trial protocols (card #443, decision 4). How the clause
+reaches what it ranks, the exception's record and the card's words are card
+#453's, which amends memory `source-disagreements-shown`. Recency still
+resolves nothing (§3.4).
+
+**Errors the protocol prints** — an inverted criterion (an exclusion list
+printing "Serum magnesium levels within the normal range at trial entry",
+p. 12), a reference number beyond the reference list, a cross-reference to an
+appendix or a criterion the protocol does not print — are recorded as printed
+and never corrected: the claim says what the page says. The judge (§8.1)
+reports each in the pull request that adds it. A place that answers one term
+otherwise than another place is a disagreement (§5.1 D), whatever error it
+looks like; a place that only names what nothing prints is none. Whether the
+card shows a notice that a place is printed so in the protocol is open (open
+question printed-error-notice).
+
+**Intended use, as for the guidelines** (card #443, decision 3). A view of a
+protocol answers what the protocol prescribes, for a described patient as a
+guideline's view does — the condition verbatim, its source cited, the judgment
+the reader's. Nothing compares a patient's value with a threshold, and no date
+is computed: what is due on a given day is no question the pool answers. No
+patient instance, overlay or due date enters the pool. Attestations by a study
+team are given per section (§8, "A section at once"); none is set in the
+pilot, and the card's line reads pending.
+
+**Concepts, and the guidelines.** A protocol's concepts are in its own
+language and minted new: never reused from, or merged with, a concept of
+another language, even where both name one drug or disease; sameness becomes
+an edge later (card #443, decision 6). A protocol's statements are its own,
+and no edge joins them to a guideline's: a protocol is no evidence for or
+against a recommendation — it prescribes what its trial compares —, so neither
+`supports` nor `contests` joins them, and no cross-source edge of §5 is
+written while the question is open (open question protocol-and-guideline). Its
+view stands alone and meets the guidelines only on the index
+(`docs/publication.md` §2).
+
 ---
 
 ## 6. Provenance
@@ -1597,6 +1874,24 @@ the first is first by its page, not because it is the cover's. The validator
 holds each printing to its own quotes, never to another's ("1" lies inside
 "Version 1.1"), and the site names every printing with its pages, none set
 below another. A field printed one way keeps its one value.
+
+**Kind and register numbers.** A source's `kind` says what kind of document it
+is: `leitlinie` for a guideline, `studienprotokoll` for a clinical trial
+protocol (§5.2). The value names the kind, not the language: an English
+protocol is a `studienprotokoll` too, the vocabulary keeping one value per
+meaning in the language it was first written in (§2), so that the index
+groups every protocol under one node and names the kind in the page chrome's
+words (`docs/publication.md` §2). An amended protocol is a new version, a
+source of its own (§2). A source records the numbers public registers give its
+document or its trial where the document prints them — a guideline's AWMF
+register number; a trial's EU CT, EudraCT, ISRCTN or NCT number —, each with
+the register's name and the number as printed and quoted where printed
+("EudraCT number: 2007-001987-55", "ISRCTN number: 87163246", FOxTROT p. 2).
+A number identifies the document in its register and is shown beside the
+title; it is no locator, no URL, and nothing is parsed out of it. The field is
+card #446's, which also says what becomes of `awmf_register`, recorded today
+without a quote. A protocol's grading scheme declares wordings only, and it
+declares no rating systems (§5.2).
 
 ### 6.2 A reference is a locator plus a verbatim quote
 
