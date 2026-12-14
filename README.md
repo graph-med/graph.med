@@ -3,10 +3,12 @@
 # graph.med
 
 **An open medical knowledge graph for agentic collaboration.** People and AI agents
-build it together and read it together: clinical guidelines taken apart into
-source-anchored claims, linked into statements and concepts, and drawn as decision
-trees. The site is **[graph.med](https://graph.med/)**; the first view, the POMGAT
-guideline, is at [graph.med/pomgat-lv-1.0](https://graph.med/pomgat-lv-1.0/).
+build it together and read it together: medical sources taken apart into
+source-anchored claims, linked into statements and concepts, and drawn as graphs you
+can walk. Clinical guidelines come first; standard operating procedures (SOPs),
+study protocols and other public medical documents follow the same path. The site
+is **[graph.med](https://graph.med/)**; the first view, the POMGAT guideline, is at
+[graph.med/pomgat-lv-1.0](https://graph.med/pomgat-lv-1.0/).
 
 > **In the Open Knowledge Format.** The whole pool under [`data/`](data/) is an
 > [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format)
@@ -21,8 +23,8 @@ to the graph and ends with every word the project uses. The model is specified i
 [`docs/graph-representation.md`](docs/graph-representation.md), the site in
 [`docs/publication.md`](docs/publication.md); the walk only explains.
 
-> **Status.** One source is in the pool (POMGAT, 90 recommendations), validated and
-> published. What exists is the design (`docs/`), the one schema of the pool
+> **Status.** One source is in the pool, a clinical guideline (POMGAT, 90
+> recommendations), validated and published. What exists is the design (`docs/`), the one schema of the pool
 > (`schema/schema.yaml`) and the schema of the JSON the site publishes
 > (`schema/published.yaml`), the validator that enforces it and the CI that runs it (see
 > "Checks"), the pool under `data/` as it lands through pull requests, and the build
@@ -37,20 +39,22 @@ Robert Schwarzenberg and Anton Zolkin and their agents.
 
 ### The question the project answers
 
-A clinical guideline is a long PDF. A physician wants one thing from it: *for this
-patient, in this situation, what does the guideline say, and where does it say
-that?* graph.med takes guidelines apart into pieces small enough to answer that
-question, keeps every piece tied to the exact passage it came from, and draws the
-pieces as a decision tree you can read on a phone.
+Medical knowledge lives in long documents: clinical guidelines, SOPs, study
+protocols. A physician wants one thing from them: *for this patient, in this
+situation, what do the sources say, and where do they say it?* graph.med takes such
+sources apart into pieces small enough to answer that question, keeps every piece
+tied to the exact passage it came from, and draws the pieces as a graph you can read
+on a phone — for a guideline, a decision tree. The first source is a guideline, and
+the walk below follows it.
 
 Two rules shape everything else:
 
 - **Nothing is invented.** Every piece of knowledge points at a passage in a
   public document, with a quote a machine can check. Where the project adds
   something of its own — a grouping, a wording — it says so.
-- **The document is not the knowledge.** A guideline's chapters are how one
-  publisher arranged one document. The knowledge is what the recommendations say,
-  for whom, under which condition. The pool models the second and remembers the
+- **The document is not the knowledge.** A source's chapters are how one
+  publisher arranged one document. The knowledge is what the source says (a
+  recommendation, a fact, a definition), for whom, under which condition. The pool models the second and remembers the
   first only as provenance.
 
 ### One recommendation, from the page to the graph
@@ -127,9 +131,10 @@ person or agent wrote it. What ties it to the guideline is an edge:
 - [claims/pomgat-lv-1.0/6b9239a9, supports, statements/fruehe-drainageentfernung-pankreasresektion, {source: modelling}]
 ```
 
-Why two layers? Because a second guideline will speak about the same thing. Its
-claim will `supports` — or `contests` — **the same statement**. The statement's
-evidence grows; the statement itself is untouched; and where two guidelines
+Why two layers? Because a second source — another guideline, an SOP, a study
+protocol — will speak about the same thing. Its claim will `supports` — or
+`contests` — **the same statement**. The statement's
+evidence grows; the statement itself is untouched; and where two sources
 disagree, the disagreement is visible on one node instead of being resolved by
 whoever edited last. A statement is deliberately the *smallest unit that can be
 supported or contested on its own*, which is why one guideline box with three
@@ -163,7 +168,7 @@ finding, an outcome. It is thin — a label, maybe a definition, a `facet` sayin
 what kind of thing it is — and it *means*; it never claims. A concept cannot be
 contested. Concepts are minted only after searching for an existing one, and
 where a classification has a code for it, the code becomes a node of its own,
-linked by a `codes_as` edge, so that two guidelines meet on the same code.
+linked by a `codes_as` edge, so that two sources meet on the same code.
 
 Concepts also carry a hierarchy:
 
@@ -172,13 +177,13 @@ Concepts also carry a hierarchy:
    rationale: "Die kolorektale Resektion ist der Eingriff der kolorektalen Chirurgie."}]
 ```
 
-`broader` means "is a special case of", and only what is true whatever guideline
+`broader` means "is a special case of", and only what is true whatever source
 you read. It carries **no evidence and no inheritance**: a recommendation for
-colorectal resection says nothing about a narrower resection unless the
-guideline says so. Where the guideline is silent, the gap stays visible. That
+colorectal resection says nothing about a narrower resection unless a
+source says so. Where the sources are silent, the gap stays visible. That
 rule is what keeps the graph from improvising.
 
-What a guideline stipulates for its own scope is a second kind of edge:
+What a source stipulates for its own scope is a second kind of edge:
 
 ```yaml
 - [concepts/leberresektion, in_scope_of, concepts/gastrointestinale-tumoroperation, {source: modelling, as_of: "2026-09-24", lang: de,
@@ -236,12 +241,12 @@ real section, and so the site can count which sections nobody has extracted yet.
 On the site, a chapter is a **filter**: the `§` panel narrows the tree to what one
 section supports. It is never a node in the graph. What a chapter *means*
 clinically — an organ, a phase — is a grouping **axis**, and an axis is never built
-in: a physician proposes one for a guideline, a tool tests whether the pool can
+in: a physician proposes one for a source, a tool tests whether the pool can
 carry it and reports, a linking pass asserts what holds, and only then does a view
 offer it as a way to fold the tree (`docs/graph-representation.md` §4.1). An axis
 lies over the pool rather than inside it: its own file says which statement has
 which value, or under which family each patient group hangs, choosing among the
-`broader` and scope edges the pool already holds. The next guideline, organised by
+`broader` and scope edges the pool already holds. The next source, organised by
 stage or by symptom, proposes its own axes through the same steps. The patient
 groups themselves fold by the scope tree the view declares (above), which is drawn
 by the view's first axis.
@@ -307,7 +312,7 @@ checks, the build, the page — not whether a claim, a statement or a label is m
 right. The checks are mechanical: among them, that every quote stands verbatim on the
 page it cites. That is by design: every statement leads to the claims it rests on, and
 every claim to the passage it quotes and the page of the source it is on, so that a
-reader can check it against the guideline. The review status every entity carries says
+reader can check it against its source. The review status every entity carries says
 the same: pending, until a clinical review is recorded.
 
 What is not decided yet lives in `docs/open-questions.md`, with the options and the
@@ -322,9 +327,9 @@ current leaning, so that nobody re-derives it. What was decided, and why, lives 
 | **claim** | one passage of one source and what it states: verbatim quote, page, grade, verb |
 | **statement** | a proposition in the pool's words, with slots; what claims support or contest |
 | **concept** | a thing statements talk about; has a facet; can be a special case of another (`broader`) |
-| **axis** | what a view's first question groups by — proposed by a person for a guideline, tested by a tool, asserted by a linking pass, then offered by the view; an overlay on the pool: its placements give each statement a value (a dimension) or pick for each concept the `broader` or `in_scope_of` edge it hangs by (a hierarchy — the tree of patient groups a view opens with is one) |
+| **axis** | what a view's first question groups by — proposed by a person for a source, tested by a tool, asserted by a linking pass, then offered by the view; an overlay on the pool: its placements give each statement a value (a dimension) or pick for each concept the `broader` or `in_scope_of` edge it hangs by (a hierarchy — the tree of patient groups a view opens with is one) |
 | **slot** | a statement's population, action, condition or outcome, filled with a concept (the condition with a list of them, all holding at once) |
-| **edge** | a typed link: `supports`/`contests` (claim → statement), `refines`/`supplements`/`limits` (claim → claim), `disagrees_with` (claim → claim: the same source says otherwise at another place, both shown), `broader`, `in_scope_of` (concept → concept, the second only within one guideline's scope), `codes_as` (concept), `specializes`/`complements`/`conflicts` (statement → statement) |
+| **edge** | a typed link: `supports`/`contests` (claim → statement), `refines`/`supplements`/`limits` (claim → claim), `disagrees_with` (claim → claim: the same source says otherwise at another place, both shown), `broader`, `in_scope_of` (concept → concept, the second only within one source's scope), `codes_as` (concept), `specializes`/`complements`/`conflicts` (statement → statement) |
 | **section** | where in its document a claim was found; on the claim only |
 | **view** | a named filter over the pool; a page on the site. A **cut** is a frozen view |
 | **modelling** | provenance meaning "no document says this; we asserted it" |
