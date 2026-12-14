@@ -27,7 +27,7 @@
 </ol>
 </section>
 {% if s.rationale %}<section class="zone step-why" aria-labelledby="step-why-h">
-<h3 id="step-why-h">{{ page.path.why }} <span class="origin origin-modelling" lang="{{ s.lang }}">{{ W("origin.modelling") }}</span>{% if s.as_of %} <small class="as-of" lang="{{ s.lang }}">{{ W("related.as_of").format(date=s.as_of | printed_date) }}</small>{% endif %}</h3>
+<h3 id="step-why-h">{{ page.path.why }} <span class="origin origin-modelling">{{ W("origin.modelling") }}</span>{% if s.as_of %} <small class="as-of">{{ W("related.as_of").format(date=s.as_of | printed_date) }}</small>{% endif %}</h3>
 <p lang="{{ s.rationale_lang }}">{{ s.rationale }}</p>
 </section>{% endif %}
 </div>

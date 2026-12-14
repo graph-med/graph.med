@@ -190,7 +190,7 @@ decision-graph-derivation):
    ┌─────────────────────┐
    │ the guideline       │                       root
    └─────────┬───────────┘
-        ◇ Welche Population?                     question (ours, source language)
+        ◇ Welche Population?                     question (ours, page language)
        ╱ Gastrektomie ╲ Kolorektale Resektion …  answers on the edges (population slot)
       ●                ●                          junction per group
       │                ├──── ◇ Welche Bedingung? question (ours)
@@ -208,8 +208,9 @@ decision-graph-derivation):
 
 - **The questions are ours; every answer is data.** "Welche Population?" and
   "Welche Bedingung?" are the only text the build adds, with the conjunction
-  below, in the view's source language (a language the build has no words for
-  fails the build; nothing falls back to English); the words of the root's line
+  below, in the page language whatever the view's source language (a page language
+  the build has no words for fails the build; nothing falls back to another language;
+  "Language" below); the words of the root's line
   for its source's version and date are the page chrome's (below). Each answer on an edge is a
   population or condition concept; each box is a statement with its claims' grade;
   each aim an outcome concept. Nothing else is invented — in particular no yes/no
@@ -605,7 +606,7 @@ verbs ("The view of a trial protocol", below).
   physician reads the judgement, then the wording, then for whom it holds, what
   limits it, whether anything contradicts it, and where to look it up. A zone
   with nothing shows its empty state or is absent; it never swaps place. Every
-  heading is a label in the statement's source language, from the build's
+  heading is a label in the page language, from the build's
   per-language words table (`CARD_WORDS` in `tools/build.py`), and none is a
   written-out question:
 
@@ -1113,25 +1114,35 @@ distribution. The page shows each claim's grade next to that claim and nothing o
 the statement. When the question is settled, the page follows the schema.
 
 **Language.** Content is rendered in its source language with the `lang` attribute
-set; nothing is translated. The chrome of the graph (its questions, the switch)
-and of the statement card (its headings, labels and buttons) is in the view's
-source language too, from per-language tables in the build with no fallback: a
-language the tables do not cover fails the build, naming the language and the
-missing keys, so that no English word ever stands on a German card. The detail
-sections of a concept, a claim and a source, and the entity page's link to its
-JSON (§4), take their words from the same table in the entity's own language.
+set; nothing is translated — a source's labels, quotes and sentences, the concepts
+and statements drawn from it, its grading scheme's words, its title and licence
+line. **Every word the build adds is the reader's, in the page language, whatever
+the source's** (the maintainer, 2026-11-27, card #447): an English source is shown
+inside German chrome. The chrome of the graph (its questions, the switch, the
+conjunction of an answer) and of the statement card (its headings, labels and
+buttons, its steps before and after) comes from per-language tables in the build
+(`WORDS`, `CARD_WORDS`), and so do the detail sections of a concept, a claim and a
+source and the entity page's link to its JSON (§4) — all in the page language,
+never chosen by the data. There is no fallback (the maintainer, 2026-12-01, #447):
+a page language a table does not cover, or a key it lacks, fails the build, naming
+the language and the missing words, so that a gap is seen at once. A card declares
+the page language and each part of it in another language carries its own — the
+title, the wording, a concept's label and definition, a claim's sentence and
+quote, a source's title and licence line, a grade, basis or consensus in its
+scheme's words —; a line the card frames around a source's word (the evidence line
+`moderat nach GRADE`, the verbs beside the direction word) stays in the card's.
 **The page's own chrome is the reader's, not the source's.** Every word a page adds
 outside the graph and the card is German, whatever the view's source language —
 what is seen and what is heard: visible text, `title`, `aria-label`, `placeholder`,
 `alt` and the meta description. That is the legend; the controls; the search
 counter and the chapter panel, which the script reads from the page; the sheet's
 home — its kind line, its counts (a pair per count, as the index's), its links and
-its hint; the index's words (§2); the line that says a source's version and date
+its hint, which stays there in the page language like every word around it; the
+index's words (§2); the line that says a source's version and date
 wherever a page names the source (its words, and the month names that write its
 date); the words of a statement's steps before and after on its card — zone 5's
 rows `Davor` and `Danach`, the transitions and the triggers (card #294, Decision 3)
-—, which stand among the card's source-language words as the version line stands
-in its citation, each carrying the page language, and the link to its path view;
+—, in the page language like the rest of the card's chrome, and the link to its path view;
 the path view's own — its kind line, the way back to the tree, the step's frame
 (`Bedingung: …`) and heading, the transitions and triggers on its labels ("The path
 view", below); the note beside every licence line that the
@@ -1152,7 +1163,7 @@ and an English site later changes values, never a key. The hint
 names the reader's gesture: CSS shows *antippen* by default, the page being read
 on a phone first, and *anklicken* where a fine pointer can hover
 (`(hover: hover) and (pointer: fine)`); no script reads the device and nothing is
-remembered. The facet filter's entries are the facets' words in the view's source
+remembered. The facet filter's entries are the facets' words in the page
 language, like the switch's — the card's table, not the page's. A German and an
 English site are a later phase; they will be a second table, not a second
 template. Translation of content is a build-layer concern and can be added without
@@ -2462,12 +2473,12 @@ pull request (`CLAUDE.md` "Checks"), and a deploy started by hand can ask for it
   whether a cut has a PDF export.
 - **Branch guards** — yes/no and value-range branches come with authored pathways
   (`branch` edges carry a `guard`); the derived tree has only slot answers.
-- **The page language** — the page chrome is German from the view layer's table
-  (§3 "Language"), but for what the index says about graph.med itself and the
-  banner, which are English; the questions and the direction words inside the
-  graph, and every word of the sheet — the statement card and the other entities'
-  sections — are in the source language. The maintainer decided on German now and a
-  German and an English site in a later phase; nothing selects a page language yet.
+- **The page language** — every word the build adds is German (§3 "Language"),
+  the page chrome from the view layer's table and the questions, the direction
+  words and the card's words from the build's, whatever the source's language, but
+  for what the index says about graph.med itself and the banner, which are English.
+  The maintainer decided on German now and a German and an English site in a later
+  phase; nothing selects a page language yet.
 - **Translation** — a build-layer projection, not started.
 - **Other projections** — FHIR, RDF, diagram formats (`graph-representation.md` §13).
   The projections for programs and assistants — the machine-readable site, a

@@ -218,7 +218,8 @@
       sw.className = "sw-band"; sw.setAttribute("aria-hidden", "true"); text.className = "peek-text"; t.className = "peek-title";
       var h = title.cloneNode(true);
       h.querySelectorAll(".origin").forEach(function (o) { o.remove(); });   /* the title alone, without its origin tag */
-      t.lang = card.lang; t.textContent = h.textContent.replace(/\s+/g, " ").trim();
+      var l = h.hasAttribute("lang") ? h : h.querySelector("[lang]");   /* the title's own language, not the card's chrome */
+      t.lang = l ? l.lang : card.lang; t.textContent = h.textContent.replace(/\s+/g, " ").trim();
       verdict.className = "verdict"; verdict.lang = card.lang;
       var answer = band && band.querySelector(".line1 .answer"), parts = [];
       if (answer && answer.textContent.trim()) {

@@ -128,18 +128,6 @@ and which card is next, is not a question and lives on the board (`uv run tools/
 **Leaning:** none; decide before the first gap notice is linked to a statement. (2026-09-24)
 **Settled by:** a gap notice linked to a statement (`gap-notices`), seen on the page.
 
-## page-hint-language  (publication.md §3 "Language"; card #155)
-**Question:** The sheet's home text carries one hint ("Ein Feld im Graphen antippen …"), which left the legend. It is page chrome, German from the view layer's table, but it stands in the sheet, whose chrome is in the *source* language. For the first view both are German and nothing shows the seam; in a view whose source is English the sheet would be English and its hint German.
-**Options:** harmless, keep it in the sheet · the hint in the source language, from `CARD_WORDS` · the hint elsewhere (the pill, the controls)
-**Leaning:** none. (2026-09-24)
-**Settled by:** the first view whose source language is not the page language.
-
-## page-words-missing-language  (publication.md §3 "Language"; card #155)
-**Question:** What happens when the view layer's table (`tools/site/words/<lang>.json`) lacks the page language, or a key? Today the build stops when the file is absent, as `card_words()` does for the source-language tables, and a missing key renders nothing.
-**Options:** fail the build, file and key alike · fall back to another page language · fall back per key
-**Leaning:** none; it matters only once there is a second page language. (2026-09-24)
-**Settled by:** the second page language.
-
 ## rule-across-sources  (graph-representation.md §3.1 `combination`, §3.2, §5 `defined_by`; card #204)
 **Question:** A concept has one `defined_by` edge, and a rule of several parts combines on one claim, read off one passage. What happens when a second guideline gives its own rule for a concept that already has one, such as another threshold for "geringes Pankreasfistelrisiko"? No page prints how the two guidelines' rules combine, so a combination across them would be a default. A second edge is refused for the same reason.
 **Options:** the second guideline's rule defines a concept of its own ("… nach <Leitlinie>"), related to the first by an edge saying they name the same state · a concept may have one `defined_by` edge per source, each rule shown under its source's name and never combined · both rules stay on one concept only where a page of either guideline says how they relate
@@ -271,12 +259,6 @@ and which card is next, is not a question and lives on the board (`uv run tools/
 **Leaning:** none. (2026-10-22)
 **Meanwhile:** #297's strip, #298's path view and #299's get entity show each step on its own, with its own transition and trigger, and join none (the first option's drawing, not its answer). The path view writes the later statement's condition on each of its steps, its entries joined by „und“ as the view page joins them: 8.1's two entries name the outcome of each earlier measure, so the two steps can read as "after both", which is the second option's reading.
 **Settled by:** the maintainer, with the review of the stack that carries #296–#299.
-
-## sequence-words-language  (publication.md §3 zone 5 and "Language"; memories `page-chrome-in-the-view-layer`, `sequences-are-edges`; cards #294, #297)
-**Question:** The words of a statement's steps before and after — zone 5's rows `Davor` and `Danach`, the transitions (`anstelle von`, `ersetzt durch`, …) and the triggers (`Anlass: Ziel nicht erreicht`, …) — are the page chrome's, from `tools/site/words/<lang>.json`, as card #294's Decision 3 placed them. Every other word of the card is the card's table (`CARD_WORDS`), in the statement's source language, `Verwandt` and its relation words beside these rows included. For the first views both are German and nothing shows the seam; in a view whose source is English the card would be English and these rows German. It is the seam of `page-hint-language`, inside the card.
-**Options:** harmless, keep them in the view layer's table (Decision 3 as it stands) · the card's table, in the source language, like `Verwandt` · decide with `page-hint-language`, by one rule for every word the sheet shows
-**Leaning:** none. (2026-10-22)
-**Settled by:** the first view whose source language is not the page language, with `page-hint-language`.
 
 ## step-wording-gate  (publication.md §8 "Guardrails, carried as data"; memories `quote-gate-follows-the-site`, `sequences-are-edges`; card #299)
 **Question:** A `follows` edge's rationale quotes the trigger's wording as printed, in „…“, as every modelling edge's rationale cites its passage (#294, Decision 4). Does the read-only server return it, and from which tool? The quote gate lets verbatim source text leave the server only through the provenance tool: each claim's sentence whole, quotes capped at 100 characters, and every other tool returning no claim sentence and no quote, a recommendation's wording withheld where it carries one word for word. The rationale is the project's modelling text, shown openly under each step on the site (publication.md §3 zone 5), but it carries source text: on the build of 2026-10-22, 6 of the 18 rationales carry a claim's whole sentence, 10 a claim's quote, and 5 a quoted passage longer than 100 characters. Card #299's own reading is that the trigger's wording "is a modelling rationale, not a source quote"; returning it from get entity would breach the gate as the check enforces it.
