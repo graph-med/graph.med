@@ -1,6 +1,6 @@
 ---
 name: page-chrome-in-the-view-layer
-description: Only what the viewer reads is German; the backend stays English, every key of the published JSON included. The page chrome's words (the legend, the sheet's hint) live in a per-language table under tools/site/words/, never in tools/build.py, and are not published; the legend is collapsed at every load on every screen and opened only by its pill, nothing remembered.
+description: Only what the viewer reads is German; the backend stays English, every key of the published JSON included. The page chrome's words (the legend, the sheet's hint) live in a per-language table under tools/site/words/, never in tools/build.py, and are not published; every word the build adds — page chrome, tree questions, card words — is in the page language whatever the source's, content never translated, a missing table or key failing the build (#447); the legend is collapsed at every load on every screen and opened only by its pill, nothing remembered.
 metadata:
   type: project
 ---
@@ -23,10 +23,15 @@ itself on a wide screen read as a pop-up over the graph.
 a table beside the templates, that switch is a second file, not a second
 template and not an edit to the build. An earlier draft of #155 put the words
 in `tools/build.py` beside `WORDS` and `CARD_WORDS`; the maintainer corrected
-it: only the viewer is German. `WORDS` and `CARD_WORDS` are not a precedent
-either way — they are chrome in the *guideline's* source language, chosen by
-the data and failing the build when a language is missing; page chrome is
-chosen by the reader. Remembering the legend's state would have given the site
+it: only the viewer is German. `WORDS` and `CARD_WORDS` were then chosen by the
+*source's* language, which a first English source (a study protocol, #443)
+showed to stop the build ("no words for language 'en'"). The maintainer
+decided (#447): German chrome around English content — the page chrome and the
+card's own words stay German, a source's content (labels, quotes, concept
+names) stays in its language and is never translated (2026-11-27); and a
+missing table or key fails the build, naming the missing words, with no
+fallback, so that a gap is seen at once (2026-12-01). The users are
+German-speaking teams. Remembering the legend's state would have given the site
 its first client state (`localStorage`) for a small convenience.
 
 **How to apply:** A word the viewer reads outside the graph and the card goes
@@ -43,9 +48,11 @@ directory copied into `assets/`. Since #254 (2026-10-11) every page follows it �
 `<html lang>`, the controls, what the script writes (read from the page's data
 attributes), the sheet's home, the footer, the note beside a licence line —
 and the hint's verb follows the reader's pointer by CSS alone, no script and no
-state. Do not move `WORDS` or `CARD_WORDS` on the
-strength of this. What a missing page language does (fail or fall back) and
-whether the sheet's hint belongs to page or source chrome are open
-(`docs/open-questions.md`). Related: [[direction-legend]],
+state. `WORDS` (the tree's questions, the conjunction) and `CARD_WORDS` (the
+card and the detail sections) stay in `tools/build.py` but are read in the page
+language (`PAGE_LANG`), never the source's; the sheet's hint and a statement's
+steps are page chrome like every word around them. A card declares the page
+language and every part in another language carries its own `lang` — a node of
+the tree likewise: a question carries the page language, a label its own. Related: [[direction-legend]],
 [[generic-over-guidelines]] — which keys a legend shows is computed from the
 pool, never declared.

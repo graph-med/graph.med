@@ -111,14 +111,16 @@ EVIDENCE_SCALES = {"grade": ("hoch", "moderat", "niedrig", "sehr niedrig")}
 # file holds no word of it.
 PAGE_LANG = "de"
 CARD_SLOTS = ("population", "condition", "action")   # the rows of zone 5 "Gilt für", in order; `outcome` is the dimension the certainty varies along (zone 4), not a row here
-# The only words the build adds inside the graph, in the view's source language (docs/publication.md §3):
+# The only words the build adds inside the graph, in the page language (PAGE_LANG; docs/publication.md §3 "Language"):
 # the two questions whose answers are the population and condition slots, the question a dimension axis
 # adds where it declares none of its own (its short label filled in), the chapter question, the switch's
 # entries for the chapters and for the unfolded patient groups of a view with no hierarchy axis first in its
 # `group_by`, the one answer for what a grouping cannot place (spec §4.1 "4. Shown"), and the conjunction
 # that joins the conditions of one answer, which all hold at once (spec §3.2). Keyed by structural key,
-# never by an axis: the build knows no axis by name. Add a row per language; a view in a language without
-# one fails the build rather than falling back to another language.
+# never by an axis: the build knows no axis by name. They are the reader's, like the page chrome, whatever the
+# language of the view's source, whose labels stand beside them as stored and are never translated (the maintainer,
+# 2026-11-27, #447). Add a row per page language; a page language without one fails the build rather than falling
+# back to another language (the maintainer, 2026-12-01, #447).
 WORDS = {"de": {"population": "Welche Population?", "condition": "Welche Bedingung?", "section": "Welches Kapitel?",
                 "axis": "Welche {label}?", "plain": "Population", "chapter": "Kapitel", "unplaced": "nicht zugeordnet",
                 "conjunction": "und"}}
@@ -128,12 +130,12 @@ CHAPTERS = "section"   # the URL token and grouping id of the built-in chapter g
 
 # The words of the statement card (docs/publication.md §3 "What the section shows"), and of the detail
 # sections of the other entities and the entity page (§4): every visible word of their chrome, in the
-# entity's source language, keyed structurally — the zone, the slot, the entity type, the concept's facet
+# page language (PAGE_LANG) whatever the entity's source language — the entity's own words keep theirs —, keyed structurally — the zone, the slot, the entity type, the concept's facet
 # and the claim's kind by the schema's own enum values, so that a new value is a missing key and never a
 # silent blank. A grade, a consensus class and a share are no keys: their words are the source's, from its
 # grading scheme, and the table holds only the frame they stand in (`grade`, `consensus.share`), so that no
 # grade stops the build. The values are fixed by the maintainer (WP-0024).
-# There is no fallback: a language that lacks any key of CARD_KEYS fails the build, naming the language
+# There is no fallback: a page language that lacks any key of CARD_KEYS fails the build, naming the language
 # and the keys (card_words()). A line that counts something
 # is a pair, `<key>.one` and `<key>.many`, chosen by the count at render time (card_words(): word(key, count));
 # the grammar sits in the pair, never in the code. The summary lines of zone 4's table (`evidence.by_outcome`,
@@ -906,12 +908,12 @@ class Pool:
         §3.1) — and none for a graded one, which the card names by its token in its own frame (`grade`); `basis`,
         the description of the basis it prints beside its grade (`bases`), else its token, and none without one —
         the token itself stays on the box's stamp; `consensus`, the name of the class as the scheme prints it, else
-        the value as stored."""
+        the value as stored; `lang`, the source's language, which these words are in."""
         g = self.grade_of(badge["source"], badge.get("grade"))
         cls = next((k for k in self.schemes.get(badge["source"], {}).get("consensus") or [] if k.get("class") == badge.get("consensus")), {})
         return {"grade": g.get("description") if g and not g.get("verb") else None,
                 "basis": (self.basis_of(badge["source"], badge["basis"]).get("description") or badge["basis"]) if badge.get("basis") else None,
-                "consensus": cls.get("name") or badge.get("consensus")}
+                "consensus": cls.get("name") or badge.get("consensus"), "lang": self.entities.get(badge["source"], {}).get("lang")}
 
     def no_key(self, c: dict) -> tuple:
         """Where a claim stands among its source's recommendations, for sorting (docs/publication.md §3): a numbered
@@ -1361,9 +1363,9 @@ def groupings_of(view: dict, members: dict[str, dict], pool: Pool, scope: dict |
     (chapters, a dimension axis), or the placements the families come from (a hierarchy axis other than
     the first), or neither (the tree of patient groups)."""
     lang = members[view["filter"]["sources"][0]]["lang"]
-    if lang not in WORDS:
-        raise SystemExit(f"{view['id']}: no words for language {lang!r} — add a row to WORDS in tools/build.py")
-    words = WORDS[lang]
+    if PAGE_LANG not in WORDS:
+        raise SystemExit(f"{view['id']}: no words for language {PAGE_LANG!r} — add a row to WORDS in tools/build.py")
+    words = WORDS[PAGE_LANG]   # the page language's, whatever the source's (docs/publication.md §3 "Language")
     statements = [m for m in members.values() if m["type"] == "statement"]
     short = lambda cid: members[cid].get("short_label") or members[cid]["label"] if cid in members else cid
     text_of = lambda cid: " ".join(filter(None, [members[cid]["label"], members[cid].get("short_label")])) if cid in members else cid
@@ -1395,14 +1397,15 @@ def groupings_of(view: dict, members: dict[str, dict], pool: Pool, scope: dict |
     # hierarchy code with nothing to fold (or the scope tree) — read by the files for programs, not by the page
     first = tree_axis(view, pool)
     head = {"axis": first["id"], "label": first["label"], "lang": first["lang"], "kind": first["carrier"], "short_label": first.get("short_label")} \
-        if first else {"axis": "", "label": words["plain"], "lang": lang, "kind": "hierarchy", "short_label": None}
+        if first else {"axis": "", "label": words["plain"], "lang": PAGE_LANG, "kind": "hierarchy", "short_label": None}
     rows = [{**head, **decision_tree_of(view, members, pool, scope=scope)},
-            {"axis": CHAPTERS, "label": words["chapter"], "lang": lang, "kind": "outline", "short_label": None,
-             **decision_tree_of(view, members, pool, question=(f"q:{view['id']}:{CHAPTERS}", words["section"]), partition=by_section(), scope=scope)}]
+            {"axis": CHAPTERS, "label": words["chapter"], "lang": PAGE_LANG, "kind": "outline", "short_label": None,
+             **decision_tree_of(view, members, pool, question=(f"q:{view['id']}:{CHAPTERS}", words["section"], PAGE_LANG), partition=by_section(), scope=scope)}]
     for aid in (view.get("group_by") or [])[1 if first else 0:]:
         axis = pool.entities[aid]
         asked = axis.get("question") or words["axis"].format(label=axis.get("short_label") or axis["label"])   # the axis's own, else the table's form
-        tree = (decision_tree_of(view, members, pool, question=(f"q:{view['id']}:{axis['slot']}", asked), partition=by_slot(axis), scope=scope)
+        asked_lang = axis["lang"] if axis.get("question") else PAGE_LANG
+        tree = (decision_tree_of(view, members, pool, question=(f"q:{view['id']}:{axis['slot']}", asked, asked_lang), partition=by_slot(axis), scope=scope)
                 if axis["carrier"] == "dimension" else decision_tree_of(view, members, pool, hierarchy_axis=axis))
         rows.append({"axis": aid, "label": axis["label"], "lang": axis["lang"], "kind": axis["carrier"], "short_label": axis.get("short_label"), **tree})
     return rows
@@ -1546,7 +1549,7 @@ def path_of(statement_id: str, pool: Pool, page: dict) -> dict:
         lang = later["lang"]
         short = lambda cid: (pool.entities[cid].get("short_label") or pool.entities[cid]["label"]) if cid in pool.entities else cid
         conds = [short(c) for c in fillers(later, "condition")]
-        lines = [page["path"]["condition"].format(condition=conds[0])] + [WORDS[lang]["conjunction"] + " " + c for c in conds[1:]] if conds else []
+        lines = [page["path"]["condition"].format(condition=conds[0])] + [WORDS[PAGE_LANG]["conjunction"] + " " + c for c in conds[1:]] if conds else []
         p = stored(e)
         words = {"transition": W["transitions"]["after"][e["transition"]], "trigger": W["triggers"][e["trigger"]]}
         steps.append({"id": f"step:{i}", "from": e["to"], "to": e["from"], "earlier": earlier, "later": at[e["from"]], "lang": lang,
@@ -1556,7 +1559,7 @@ def path_of(statement_id: str, pool: Pool, page: dict) -> dict:
     return {"nodes": nodes, "steps": steps}
 
 
-def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question: tuple[str, str] | None = None,
+def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question: tuple[str, str, str] | None = None,
                      partition: list[dict] | None = None, hierarchy_axis: dict | None = None, scope: dict | None = None) -> dict:
     """One decision tree for the whole view, derived from the statements' slots
     (docs/publication.md §3). The question nodes are ours; every answer on an edge and
@@ -1567,7 +1570,7 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
     (dagre).
 
     The grouping chosen (spec §4.1 "4. Shown", groupings_of): nothing for the view's tree of patient
-    groups, folded by its first axis (tree_axis) or unfolded without one; a `question` (node id, text)
+    groups, folded by its first axis (tree_axis) or unfolded without one; a `question` (node id, text, its language)
     with a `partition` of the statements into its answers — the chapters, or a dimension axis's values —
     asked first, the population question below each answer, folded by the same tree; or a
     `hierarchy_axis` whose placements replace the tree's as the families of the population question. Whatever the grouping cannot place is one answer, "not placed", last, at
@@ -1606,7 +1609,7 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
     first_no = pool.first_no
     sources = [members[s] for s in view["filter"]["sources"]]
     lang = sources[0]["lang"]
-    words = WORDS[lang]
+    words = WORDS[PAGE_LANG]   # the questions and the unplaced answer are the reader's; the root and every label the source's
     # the root names the view's one source by its title, its version and date on a line of their own below it
     # (edition_of); a section view's root names the section, and the sheet beside it the source
     edition = edition_of(sources[0]) if len(sources) == 1 and not view["filter"].get("section") else None
@@ -1643,7 +1646,7 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
         if conds:  # a further question, asked within the patient group
             q = f"q:{at}:condition"
             if q not in seen:
-                add(q, type="question", lang=lang, label=words["condition"])
+                add(q, type="question", lang=PAGE_LANG, label=words["condition"])
                 edge(at, q, "flow")
             # one answer names every condition, as stored, so the box is reached once and never through one
             # of them alone (spec §3.2: they hold at once): each on its own line, every line after the first
@@ -1665,7 +1668,7 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
         """The one answer for what the axis cannot place: last among the answers of `q`, a junction the
         reader unfolds like any group, counting the statements behind it; what hangs below it is
         built by the same rules."""
-        j = add(f"j:{prefix}unplaced", ref="", type="junction", label=str(len(sts)), lang=lang, group=words["unplaced"], facets=[], text=words["unplaced"])
+        j = add(f"j:{prefix}unplaced", ref="", type="junction", label=str(len(sts)), lang=PAGE_LANG, group=words["unplaced"], facets=[], text=words["unplaced"])
         edge(q, j, "answer", words["unplaced"])
         return j
 
@@ -1702,7 +1705,7 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
             """Every branching is a question (docs/publication.md §3): whatever forks into patient groups —
             the root into the families, a family into its members — asks "Welche Population?" first, and
             each answer leads to a group's junction. One rule for every level of the tree."""
-            q = add(f"q:{at}:population", type="question", lang=lang, label=words["population"])
+            q = add(f"q:{at}:population", type="question", lang=PAGE_LANG, label=words["population"])
             edge(at, q, "flow")
             # heaviest first, then by label with case folded: a label is in running-text case (spec §3.2), so
             # one that opens in lower case sorts among its siblings, not after every capitalised one
@@ -1736,8 +1739,8 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
         return q
 
     if partition is not None:
-        qid, text = question
-        q = add(qid, type="question", lang=lang, label=text)
+        qid, text, asked_lang = question   # the table's question in the page language, an axis's own in the axis's
+        q = add(qid, type="question", lang=asked_lang, label=text)
         edge(root, q, "flow")
         placed: set = set()
         for a in partition:   # the given order; an answer with no statement of the view behind it is not offered
@@ -1783,6 +1786,7 @@ def main(argv=None) -> int:
                        version=schema.get("x-version"), repo=REPO, licenses=LICENSES,
                        preview={"number": args.preview, "url": f"{REPO}/pull/{args.preview}"} if args.preview else None)
     env.filters["short"] = lambda eid: eid.split("/", 1)[-1]
+    env.filters["lang_of"] = lambda eid: pool.entities[eid]["lang"]   # an entity's language, for the `lang` of its words where a row names it by id
     # the page chrome's words and their language, for every page — the index, each view and each entity page, and
     # the sections a view embeds — so that each declares its language and its chrome reads from the one table
     words = page_words(PAGE_LANG)
@@ -1879,16 +1883,16 @@ def main(argv=None) -> int:
 
     def details(ent: dict, view: str | None = None, on_path: bool = False) -> dict:
         """What the sheet and the entity page show for one entity (docs/publication.md §3, §4). Every word
-        of the chrome is W(key) from CARD_WORDS in the entity's own language; an entity without `lang`
-        has no language to show its page in, so the build stops there rather than falling back. `view` is the
+        of the chrome is W(key) from CARD_WORDS in the page language (PAGE_LANG), whatever the entity's; its own words
+        carry its `lang`, and an entity without one has no language to mark them in, so the build stops there. `view` is the
         view whose page shows it (none on the entity's own page), `on_path` that the page is that view's path view:
         a statement on a `follows` edge links its path view from its card's steps — in the view shown, or on its own
         page in each view it belongs to —, and in the path view itself links back to the view's tree at itself."""
         d = {"entity": ent}
         t = ent["type"]
         if not ent.get("lang"):
-            raise SystemExit(f"{ent['id']}: no `lang` — the words of its page need one (tools/build.py, CARD_WORDS)")
-        W = d["W"] = card_words(ent["lang"])
+            raise SystemExit(f"{ent['id']}: no `lang` — its words on the page need one (docs/publication.md §3 \"Language\")")
+        W = d["W"] = card_words(PAGE_LANG)
         # where the entity's own words come from (docs/publication.md §3 "Where each part comes from"), by the kind
         # meta.provenance gives it: a claim is quoted from its passage, a statement or concept its stored `source`;
         # a list of statements (a concept's) is marked only where all of them share one kind
@@ -2159,11 +2163,11 @@ def main(argv=None) -> int:
         data["legend"] = legend_of([m for m in members.values() if m["type"] == "statement"], groupings, pool, view["filter"]["sources"])   # what the view draws, keyed
         if scope:   # the origin of what the page shows for each concept, own or applying generally, for a reader of the JSON
             data["scope"] = {k: scope[k] for k in ("anchor_slot", "root", "concepts")}
-        # the facet filter's entries: each facet the view draws by its word in the view's source language, like the
-        # switch's entries (docs/publication.md §3 "Language") — the card's table, which knows every facet of the schema
-        view_lang = sources[0]["lang"]
-        facet_word = card_words(view_lang)
-        facets = [{"value": f, "label": facet_word("facet." + f), "lang": view_lang} for f in data["facets"]]
+        # the facet filter's entries: each facet the view draws by its word in the page language, like the switch's
+        # entries (docs/publication.md §3 "Language") — the card's table, which knows every facet of the schema
+        facet_word = card_words(PAGE_LANG)
+        view_lang = sources[0]["lang"]   # the language of the view's title and graph, its source's
+        facets = [{"value": f, "label": facet_word("facet." + f), "lang": PAGE_LANG} for f in data["facets"]]
         (out / vid).mkdir(parents=True, exist_ok=True)
         (out / vid / "index.html").write_text(
             view_tpl.render(view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
@@ -2180,7 +2184,7 @@ def main(argv=None) -> int:
             key = tuple(n["id"] for n in chain["nodes"])
             if key not in drawn:
                 drawn[key] = {**{n["id"]: detail_tpl.render(**details(pool.entities[n["id"]], view=view["id"], on_path=True)) for n in chain["nodes"]},
-                              **{s["id"]: step_tpl.render(step=s, W=card_words(s["lang"])) for s in chain["steps"]}}
+                              **{s["id"]: step_tpl.render(step=s, W=card_words(PAGE_LANG)) for s in chain["steps"]}}
             boxes = [{**n, "type": "statement", "entered": n["id"] == sid} for n in chain["nodes"]]
             legend = legend_of([pool.entities[n["id"]] for n in boxes], [{"nodes": boxes, "edges": [{"kind": "step"}] if chain["steps"] else []}],
                                pool, view["filter"]["sources"])
