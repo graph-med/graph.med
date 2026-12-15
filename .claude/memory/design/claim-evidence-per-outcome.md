@@ -39,7 +39,10 @@ takes the system of its box's rated rows, and names none where no row of the
 box prints a rating. The entries are the box's evidence block and nothing
 else: a rating printed elsewhere is never an entry, and where it disagrees
 with the box it is a `fact` claim joined by `disagrees_with`
-([[source-disagreements-shown]]). Absent or empty means "not recorded".
+([[source-disagreements-shown]]) — of severity `minor` where the
+recommendation stays the same, and no disagreement at all where it names the
+same level in a synonym (GRADE's "gering" and "niedrig", "sehr gering" and
+"sehr niedrig"; #480). Absent or empty means "not recorded".
 Neither `system`, `value`, `note` nor `key` is an enum, and the list is the
 only shape — no scalar, no scalar-or-list alternative. The `system` is a
 slug its claim's source declares in `rating_systems`, beside its grading

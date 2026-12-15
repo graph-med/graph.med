@@ -12,6 +12,8 @@ rationale: 'Empfehlung 5.4 (S. 40), erster Spiegelstrich, bewertet ihre Evidenzz
   Aussagesicherheit für die Wirksamkeit einer oralen Antikoagulation zur Reduktion des Schlaganfallrisikos vor.“ Kasten und
   Text nennen für dieselbe Wirkung zwei Stufen, „moderat“ und „hoher“. Als Evidenz des Kastens ist seine Zeile erfasst; keine
   Stufe ist gewählt.'
+severity: minor
+severity_reason: 'Bewertung des Kastens gegen die der Begründung; die Empfehlung bleibt dieselbe.'
 ---
 
 # Bei einem ermittelten CHA2DS2-VA Score von ≥2 soll eine orale Antikoagulation empfohlen werden. — disagrees with → Prinzipiell liegt Evidenz von hoher Aussagesicherheit für die Wirksamkeit einer oralen Antikoagulation zur Reduktion des Schlaganfallrisikos vor.

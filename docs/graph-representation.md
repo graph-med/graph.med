@@ -1238,7 +1238,17 @@ the different jobs of edges apart:
   quotes both sides with their pages and says what they differ in, `lang` and
   `as_of`. It carries no evidence and decides nothing: each side keeps the
   edges the rules give it, and the site shows each on the other's card as the
-  source's own inconsistency (`docs/publication.md` §3). A side the page
+  source's own inconsistency (`docs/publication.md` §3). Each edge carries its
+  **`severity`**, with one line of `severity_reason` saying why: `critical`
+  where the two printings lead, for the same patient, to another decision —
+  **who** (another group, a threshold at its bound: a score "≥2" against
+  ">2"), **what** (another action or direction), **when or how** (order, time
+  limit, dose) —, `minor` otherwise: a box's rating against its Begründung's
+  while the recommendation stays the same, a refinement (one technique
+  against the imaging it belongs to), a misprint, bounds clinically the same
+  ("mehr als 12 Monate" against "über 1 Jahr"). A recommendation's card shows
+  the critical ones; a minor one stays in the pool and on the passage's page
+  (the maintainer and the physician, 2026-12-04 and 2026-12-15, #480). A side the page
   prints as a figure without a text layer cannot be quoted: the claim of the
   figure's caption is that side, and the rationale says what the image shows,
   as read off it and not quoted.
@@ -1448,14 +1458,15 @@ source that answers its question otherwise (D).
   is unknown ("unklar", "keine Studien") is N2.
 - **D `disagrees_with`** — it answers a term, case or action of the
   recommendation otherwise than the recommendation itself prints it: another
-  value, time or rating, a rating in other words included, or a group the
+  value, time or rating, a rating of another level included, or a group the
   recommendation answers differently (an hour for sepsis where the box gives
   the hour to septic shock alone). Ratings are compared by their words as
-  printed, never mapped onto each other (§3.1): the same word, capitalised or
-  inflected otherwise, is the same rating; another word is another rating,
-  though the two may name one level, since the page does not equate them
-  ("sehr niedrige" against the box's "sehr gering"), and the rationale quotes
-  both and says so (card #372). It is a claim, joined to the
+  printed, never mapped between systems (§3.1): the same word, capitalised or
+  inflected otherwise, is the same rating, and so is a synonym of one level of
+  the system the box names — GRADE's "gering" and "niedrig", "sehr gering" and
+  "sehr niedrig" (the physician, 2026-12-04, #480, revising card #372); a
+  word that names another level is another rating, and the rationale quotes
+  both. Its `severity` is the rule of §5 above. It is a claim, joined to the
   recommendation's claim by `disagrees_with` (§5) — where it rates the
   evidence, to every claim that carries a row it rates: each sentence with a
   statement of its own, as the row goes to each (§3.1), so that every
@@ -2255,8 +2266,9 @@ was left out:
   one answer, the rationale names the clause and the term, and the edge is
   not between sentences of marked recommendations. For each `disagrees_with`
   edge it reads both claims on their pages and asks whether they answer one
-  question differently as printed, and whether the rationale quotes both
-  sides and says what they differ in.
+  question differently as printed, whether the rationale quotes both
+  sides and says what they differ in, and whether its `severity` holds: a
+  critical edge names the decision it changes, a minor one changes none (§5).
 - **A page against the pool.** For every page a claim of the branch cites,
   the judge — already holding that page for the first question — reads it
   the other way round and asks whether everything on it that the pool's

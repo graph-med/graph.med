@@ -14,6 +14,8 @@ rationale: 'Empfehlung 7.3 (S. 72): die Schrittmachertherapie mit AV-Knoten Abla
   Das Bild führt damit schon nach der ersten Stufe zu Schrittmachertherapie plus AV-Knoten-Ablation, ohne die intensivierte
   Frequenzkontrolle der zweiten Stufe und ohne die Bedingung der Rhythmuskontrolle, die der Kasten druckt: für dieselbe Maßnahme
   zwei verschiedene Gruppen.'
+severity: critical
+severity_reason: 'Wer: Schrittmacher und AV-Knoten-Ablation schon nach der ersten Stufe gegen erst nach intensivierter Frequenzkontrolle und ohne Rhythmuskontrolle.'
 ---
 
 # Patient\*innen, die nicht adäquat auf eine intensivierte Frequenzkontrolle ansprechen und nicht für eine Rhythmuskontrolle infrage kommen, sollte zur Symptomreduktion eine Schrittmachertherapie mit AV-Knoten Ablation empfohlen werden. — disagrees with → Abbildung 5: Vereinfachtes Schema der Strategien zur adäquaten Frequenzkontrolle (AF = Vorhofflimmern, SM + AVN = Schrittmachertherapie plus AV-Knoten-Ablation, HF = Herzfrequenz).

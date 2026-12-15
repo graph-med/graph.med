@@ -1,6 +1,6 @@
 ---
 name: body-text-rule
-description: A body-text place (a sentence, a footnote, a table or figure, read in rows) earns a claim and an edge only through spec §5.1 — gate G1–G4 in its section (a float's is that of the box naming it; a section's own text also has its subsections' boxes, a boxless subsection its parent's, never a sibling's), then D (disagrees_with: it answers the recommendation otherwise than the recommendation prints it, a rating in other words included, a rating joined to every claim carrying its row, #341, #372) → R (refines) → L (limits) → S (supplements), first that holds, and `disagrees_with` to every place answering its question otherwise; a decline is a gap notice without an edge (an indication denied for the action is against it, whatever the verb, #372), an evidence gap nothing; a recommendation in the guideline's voice no box of its section covers is a claim without an edge in no statement (U); a definition a heading marks is a claim wherever it stands when a box uses its term; kind by form, never graded, one claim per answer (a table one per instrument or per row); no edge between sentences of marked recommendations, none for evidence certainty or effect data, and an edge never decides a statement's condition.
+description: A body-text place (a sentence, a footnote, a table or figure, read in rows) earns a claim and an edge only through spec §5.1 — gate G1–G4 in its section (a float's is that of the box naming it; a section's own text also has its subsections' boxes, a boxless subsection its parent's, never a sibling's), then D (disagrees_with: it answers the recommendation otherwise than the recommendation prints it, a rating of another level included — a synonym of the same level is none, #480 —, a rating joined to every claim carrying its row, #341, #372) → R (refines) → L (limits) → S (supplements), first that holds, and `disagrees_with` to every place answering its question otherwise; a decline is a gap notice without an edge (an indication denied for the action is against it, whatever the verb, #372), an evidence gap nothing; a recommendation in the guideline's voice no box of its section covers is a claim without an edge in no statement (U); a definition a heading marks is a claim wherever it stands when a box uses its term; kind by form, never graded, one claim per answer (a table one per instrument or per row); no edge between sentences of marked recommendations, none for evidence certainty or effect data, and an edge never decides a statement's condition.
 metadata:
   type: project
 ---
@@ -146,14 +146,16 @@ the third guideline's pilot (F3, F5 and F6 of #370) into G4 and D:
   joined to each, and every recommendation's card shows it (the maintainer:
   "Every claim with the row"). The edges grow with the sentences; the
   alternative, one edge to the first, would leave the other cards silent.
-- **A rating in other words is another rating (D).** Ratings are compared
-  by their words as printed and never mapped: "sehr niedrige" against the
-  box's "sehr gering" is a disagreement, shown, its rationale saying that
-  the page does not equate them (the maintainer: "Show it as a
-  disagreement"; equating them would be a reading the source does not
-  print). The same word capitalised or inflected otherwise is the same
-  rating, as the pilot left "moderater Aussagesicherheit" beside a row's
-  "moderat" on the page. This bears on the open question
+- **A rating that names another level is another rating (D).** Ratings are
+  compared by their words as printed and never mapped between systems: the
+  same word capitalised or inflected otherwise is the same rating, as the
+  pilot left "moderater Aussagesicherheit" beside a row's "moderat" on the
+  page, and so is a synonym of the same level — GRADE's "gering" and
+  "niedrig", "sehr gering" and "sehr niedrig" (the physician, 2026-12-04,
+  #480, revising #372's "a rating in other words is another rating"). A
+  rating the body text gives otherwise than the box under the same
+  recommendation is a disagreement of severity `minor`
+  ([[source-disagreements-shown]]). This bears on the open question
   rating-printed-as-symbols and does not settle it.
 
 **Why:** the first extraction read the relations differently from chapter to
