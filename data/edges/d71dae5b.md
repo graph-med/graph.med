@@ -14,7 +14,7 @@ rationale: 'Abschnitt 6.7 definiert das lang-persistierende AF zweimal: „(defi
   persistiert)“ (S. 61, Z. 58–59) und „(definiert als Dauer über 1 Jahr)“ (S. 62, Z. 36). Die eine Grenze schließt 12 Monate
   ein („mindestens“), die andere verlangt mehr als ein Jahr („über“); keine ist gewählt.'
 severity: minor
-severity_reason: '„mindestens 12 Monate“ und „über 1 Jahr“ ziehen klinisch dieselbe Grenze.'
+severity_reason: '„mindestens 12 Monate“ gegen „über 1 Jahr“: die Grenzen weichen nur bei genau 12 Monaten ab.'
 ---
 
 # lang-persistierendem AF (definiert als AF, das seit mindestens 12 Monaten persistiert) — disagrees with → langanhaltend persistierendem AF (definiert als Dauer über 1 Jahr)
