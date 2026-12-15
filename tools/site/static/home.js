@@ -203,7 +203,7 @@
       if (toggle) toggle.setAttribute("aria-pressed", "true");
       entries[ref] = alone.outerHTML;
       var link = entry.querySelector(".entry-title a"); if (link) links[ref] = link.getAttribute("href");
-      /* the levels it hangs under, each once: its language, then its sources' kind, as far as they agree */
+      /* the levels it hangs under, each once: its sources' kind, then their language, as far as they agree */
       var parent = "root", path = [];
       try { path = JSON.parse(entry.dataset.path || "[]"); } catch (e) { path = []; }
       path.forEach(function (level, i) {
