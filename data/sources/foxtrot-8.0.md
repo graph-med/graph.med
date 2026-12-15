@@ -1,0 +1,111 @@
+---
+# The FOxTROT trial protocol, version 8.0 (card #454): a public trial protocol, read by spec §5.2. Pages are
+# physical (physical = printed + 3: the front matter i, i, ii). The outline is the table of contents (p. 3), which
+# lists chapters and appendices only. The cover's names (trial management group, committees, contacts) and the PDF's
+# document properties are never read. The grading scheme holds the wordings the claims of F2–F4 will print; each part
+# adds the wordings its claims need. The two delegating wordings are open (the maintainer, 2026-12-15).
+id: sources/foxtrot-8.0
+type: source
+lang: en
+kind: studienprotokoll
+title: 'FOxTROT: Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer'
+short_label: FOxTROT protocol 8.0
+version: '8.0'
+date: '2016-09-18'
+provenance:
+  version:
+    at: sources/foxtrot-8.0#page=1
+    quote: Protocol – Version 8.0, 18 September 2016
+  date:
+    at: sources/foxtrot-8.0#page=1
+    quote: Protocol – Version 8.0, 18 September 2016
+register_numbers:
+- register: ISRCTN
+  number: '87163246'
+  source:
+    at: sources/foxtrot-8.0#page=2
+    quote: 'ISRCTN number: 87163246'
+- register: EudraCT
+  number: 2007-001987-55
+  source:
+    at: sources/foxtrot-8.0#page=2
+    quote: 'EudraCT number: 2007-001987-55'
+url: https://www.birmingham.ac.uk/documents/college-mds/trials/bctu/foxtrot/foxtrot-protocol-v8.0-18092016.pdf
+content_hash: sha256:79c769e97337e08cfa5157169a7a9e36992fed03db742d2c4f7787b80a9f9b4c
+media_type: application/pdf
+license: University of Birmingham (trial sponsor); publicly provided, no licence statement in the document
+outline:
+- section: '1'
+  title: BACKGROUND
+  page: 4
+- section: '2'
+  title: TRIAL DESIGN
+  page: 9
+- section: '3'
+  title: PATIENT ENTRY
+  page: 11
+- section: '4'
+  title: TREATMENT
+  page: 14
+- section: '5'
+  title: SAFETY MONITORING PROCEDURES
+  page: 19
+- section: '6'
+  title: SIZE, STATISTICS & DATA MONITORING
+  page: 22
+- section: '7'
+  title: ORGANISATION
+  page: 23
+- section: A
+  title: Panitumumab expected toxicities
+  page: 26
+- section: B
+  title: Pre-operative radiological staging for colon cancer
+  page: 27
+- section: C
+  title: Histological assessment
+  page: 28
+- section: D
+  title: The OxMdG regimen
+  page: 34
+- section: E
+  title: The 3-weekly OxCap (XelOx) regimen
+  page: 37
+- section: F
+  title: Administration of panitumumab
+  page: 40
+- section: G
+  title: References
+  page: 43
+grading_scheme:
+  wordings:
+  - verb: must
+    source:
+      at: sources/foxtrot-8.0#page=14
+      quote: The patient's written consent to participate in the trial must be obtained before randomisation
+  - verb: should
+    negated: should not
+    source:
+      at: sources/foxtrot-8.0#page=10
+      quote: efficacy to OxMdG but should not be used in patients randomised for panitumumab
+  - verb: at the decision of
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=12
+      quote: surgery and chemotherapy can be given at the decision of the surgical and oncology teams
+    provenance:
+      open: modelling
+    rationale: The wording leaves the decision to the teams it names, so a directive printing it hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: at the discretion of
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=15
+      quote: may, however, start later at the discretion of the treating oncologist
+    provenance:
+      open: modelling
+    rationale: The wording leaves the decision to the role it names, so a directive printing it hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+---
+
+# FOxTROT: Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer
+
+source `sources/foxtrot-8.0`
