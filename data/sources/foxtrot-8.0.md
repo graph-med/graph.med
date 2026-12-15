@@ -8,7 +8,7 @@ id: sources/foxtrot-8.0
 type: source
 lang: en
 kind: studienprotokoll
-title: 'FOxTROT: Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer'
+title: 'FOxTROT Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer'
 short_label: FOxTROT protocol 8.0
 version: '8.0'
 date: '2016-09-18'
@@ -33,7 +33,7 @@ register_numbers:
 url: https://www.birmingham.ac.uk/documents/college-mds/trials/bctu/foxtrot/foxtrot-protocol-v8.0-18092016.pdf
 content_hash: sha256:79c769e97337e08cfa5157169a7a9e36992fed03db742d2c4f7787b80a9f9b4c
 media_type: application/pdf
-license: University of Birmingham (trial sponsor); publicly provided, no licence statement in the document
+license: publicly provided, no licence statement in the document
 outline:
 - section: '1'
   title: BACKGROUND
@@ -106,6 +106,6 @@ grading_scheme:
     rationale: The wording leaves the decision to the role it names, so a directive printing it hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
 ---
 
-# FOxTROT: Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer
+# FOxTROT Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer
 
 source `sources/foxtrot-8.0`
