@@ -209,7 +209,8 @@
   },
   "index": {
     "kinds": {
-      "leitlinie": "Leitlinien"
+      "leitlinie": "Leitlinien",
+      "studienprotokoll": "Studienprotokolle"
     },
     "graphs": "Graphen",
     "holds": "{statements} für {groups}, gestützt auf {claims}.",
