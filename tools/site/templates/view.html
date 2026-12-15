@@ -13,7 +13,8 @@
 {% set llms %}<a href="{{ base }}llms.txt">llms.txt</a>{% endset %}
 <p class="visually-hidden" id="agent-note" lang="{{ page_lang }}">{{ page.agent.note | e | replace("{llms}", llms) }}</p>
 <section class="graph-wrap">
-  {# the graph is drawn in its source's language; the words the script writes outside it are the page chrome's #}
+  {# the graph's labels are its source's, in its language; its questions, and the words the script writes outside it, are
+     the page language's, each node carrying its own `lang` in the data (docs/publication.md §3 "Language") #}
   <div id="graph" role="img" aria-label="{{ title }}" lang="{{ sources[0].lang }}"
        data-words='{{ {"failed": page.view.failed, "missing": page.view.missing, "search": page.search, "chapters": page.chapters, "agent": page.agent} | tojson }}'></div>
   <div class="controls">
@@ -22,7 +23,7 @@
       <input type="search" id="search" placeholder="{{ page.search.placeholder }}" aria-label="{{ page.search.label }}" autocomplete="off">
       <span class="step" id="step" hidden><button type="button" id="step-back" title="{{ page.search.back.title }}" aria-label="{{ page.search.back.label }}">↑</button><button type="button" id="step-next" title="{{ page.search.next.title }}" aria-label="{{ page.search.next.label }}">↓</button></span>
       <select id="axis" aria-label="{{ page.controls.grouping }}" title="{{ page.controls.grouping }}" hidden></select>
-      {# the facet filter's entries are the facets' words in the view's source language, like the switch's (the card's table) #}
+      {# the facet filter's entries are the facets' words in the page language, like the switch's (the card's table) #}
       <select id="facet" aria-label="{{ page.controls.facet.label }}" hidden><option value="">{{ page.controls.facet.any }}</option>
         {%- for f in facets %}<option value="{{ f.value }}" lang="{{ f.lang }}">{{ f.label }}</option>{% endfor -%}
       </select>

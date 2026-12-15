@@ -16,7 +16,8 @@
 > file per view, §2 and §4), and the read-only server's tools (§8, Layer 1: `mcp/`)
 > with its hosted endpoint, deployed at `https://mcp.graph.med/mcp` since 2026-10-06.
 > Designed, not built: the rest of the pool in programs and assistants — a view
-> inside a conversation (§8, which carries each layer's status). Not built and not
+> inside a conversation (§8, which carries each layer's status), and the view of a
+> trial protocol (§3, "The view of a trial protocol"). Not built and not
 > registered: cuts (§7), pathway views, and everything under §9. The
 > domain `graph.med` points at GitHub Pages. This document fixes what the site is *meant*
 > to be so that the build is written to it, not the other way round. It is the
@@ -100,7 +101,8 @@ source prints two ways names every printing, in the order recorded, each with th
 its quotes name, under words that say the source gives it inconsistently — *Version
 uneinheitlich angegeben: 1.1 (S. 1, 93) und 1 (S. 4, 11), Stand 14.04.2025* —, none
 chosen and none set below another; its
-register number where the source records one (`awmf_register`); and what the graph holds: its recommendations (the
+register number where the source records one (`awmf_register`; a trial protocol's
+register numbers, each with its register's name, `graph-representation.md` §6.1); and what the graph holds: its recommendations (the
 statements), the patient groups a reader meets in its tree (the junctions of its first
 grouping, each concept once) and the claims they rest on, or, while it holds no claim,
 that none has been extracted, and while it holds claims but no statement, that none has
@@ -188,7 +190,7 @@ decision-graph-derivation):
    ┌─────────────────────┐
    │ the guideline       │                       root
    └─────────┬───────────┘
-        ◇ Welche Population?                     question (ours, source language)
+        ◇ Welche Population?                     question (ours, page language)
        ╱ Gastrektomie ╲ Kolorektale Resektion …  answers on the edges (population slot)
       ●                ●                          junction per group
       │                ├──── ◇ Welche Bedingung? question (ours)
@@ -206,8 +208,9 @@ decision-graph-derivation):
 
 - **The questions are ours; every answer is data.** "Welche Population?" and
   "Welche Bedingung?" are the only text the build adds, with the conjunction
-  below, in the view's source language (a language the build has no words for
-  fails the build; nothing falls back to English); the words of the root's line
+  below, in the page language whatever the view's source language (a page language
+  the build has no words for fails the build; nothing falls back to another language;
+  "Language" below); the words of the root's line
   for its source's version and date are the page chrome's (below). Each answer on an edge is a
   population or condition concept; each box is a statement with its claims' grade;
   each aim an outcome concept. Nothing else is invented — in particular no yes/no
@@ -593,7 +596,9 @@ top of the details carry it; the
 glyph (✓ ✗ ⚖ ∅) stands on the box, before its grade, in the judgement and in
 the legend; the legend lists the words this view has, each with its colour and
 glyph. Timing
-("innerhalb von 24 Stunden") is not a direction; it stays in the label.
+("innerhalb von 24 Stunden") is not a direction; it stays in the label. A source
+without grades — a trial protocol — is read by the same rule, its claims by their
+verbs ("The view of a trial protocol", below).
 
 **What the section shows.**
 
@@ -601,7 +606,7 @@ glyph. Timing
   physician reads the judgement, then the wording, then for whom it holds, what
   limits it, whether anything contradicts it, and where to look it up. A zone
   with nothing shows its empty state or is absent; it never swaps place. Every
-  heading is a label in the statement's source language, from the build's
+  heading is a label in the page language, from the build's
   per-language words table (`CARD_WORDS` in `tools/build.py`), and none is a
   written-out question:
 
@@ -850,7 +855,10 @@ glyph. Timing
      ✓ ⇑ sollte · Initial: Ruheherzfrequenz unter 110/min mit
      Symptomfreiheit` —, linked so that the graph moves to it. Every
      neighbour shows its grade, so that a chain of open recommendations
-     reads as what the guideline says, never as a protocol. Under it,
+     reads as what the guideline says, never as a protocol; a trial
+     protocol's chain, whose neighbours carry no grade, shows each one's verb
+     as printed and reads as what the protocol prescribes inside its trial
+     ("The view of a trial protocol", below). Under it,
      closed, the trigger in words — `Anlass: Ziel nicht erreicht`,
      `Anlass: Befund`, `sonstiger Anlass` — and, opened, the edge's
      `rationale`, which quotes the trigger's wording as printed, tagged
@@ -1106,25 +1114,35 @@ distribution. The page shows each claim's grade next to that claim and nothing o
 the statement. When the question is settled, the page follows the schema.
 
 **Language.** Content is rendered in its source language with the `lang` attribute
-set; nothing is translated. The chrome of the graph (its questions, the switch)
-and of the statement card (its headings, labels and buttons) is in the view's
-source language too, from per-language tables in the build with no fallback: a
-language the tables do not cover fails the build, naming the language and the
-missing keys, so that no English word ever stands on a German card. The detail
-sections of a concept, a claim and a source, and the entity page's link to its
-JSON (§4), take their words from the same table in the entity's own language.
+set; nothing is translated — a source's labels, quotes and sentences, the concepts
+and statements drawn from it, its grading scheme's words, its title and licence
+line. **Every word the build adds is the reader's, in the page language, whatever
+the source's** (the maintainer, 2026-11-27, card #447): an English source is shown
+inside German chrome. The chrome of the graph (its questions, the switch, the
+conjunction of an answer) and of the statement card (its headings, labels and
+buttons, its steps before and after) comes from per-language tables in the build
+(`WORDS`, `CARD_WORDS`), and so do the detail sections of a concept, a claim and a
+source and the entity page's link to its JSON (§4) — all in the page language,
+never chosen by the data. There is no fallback (the maintainer, 2026-12-01, #447):
+a page language a table does not cover, or a key it lacks, fails the build, naming
+the language and the missing words, so that a gap is seen at once. A card declares
+the page language and each part of it in another language carries its own — the
+title, the wording, a concept's label and definition, a claim's sentence and
+quote, a source's title and licence line, a grade, basis or consensus in its
+scheme's words —; a line the card frames around a source's word (the evidence line
+`moderat nach GRADE`, the verbs beside the direction word) stays in the card's.
 **The page's own chrome is the reader's, not the source's.** Every word a page adds
 outside the graph and the card is German, whatever the view's source language —
 what is seen and what is heard: visible text, `title`, `aria-label`, `placeholder`,
 `alt` and the meta description. That is the legend; the controls; the search
 counter and the chapter panel, which the script reads from the page; the sheet's
 home — its kind line, its counts (a pair per count, as the index's), its links and
-its hint; the index's words (§2); the line that says a source's version and date
+its hint, which stays there in the page language like every word around it; the
+index's words (§2); the line that says a source's version and date
 wherever a page names the source (its words, and the month names that write its
 date); the words of a statement's steps before and after on its card — zone 5's
 rows `Davor` and `Danach`, the transitions and the triggers (card #294, Decision 3)
-—, which stand among the card's source-language words as the version line stands
-in its citation, each carrying the page language, and the link to its path view;
+—, in the page language like the rest of the card's chrome, and the link to its path view;
 the path view's own — its kind line, the way back to the tree, the step's frame
 (`Bedingung: …`) and heading, the transitions and triggers on its labels ("The path
 view", below); the note beside every licence line that the
@@ -1145,7 +1163,7 @@ and an English site later changes values, never a key. The hint
 names the reader's gesture: CSS shows *antippen* by default, the page being read
 on a phone first, and *anklicken* where a fine pointer can hover
 (`(hover: hover) and (pointer: fine)`); no script reads the device and nothing is
-remembered. The facet filter's entries are the facets' words in the view's source
+remembered. The facet filter's entries are the facets' words in the page
 language, like the switch's — the card's table, not the page's. A German and an
 English site are a later phase; they will be a second table, not a second
 template. Translation of content is a build-layer concern and can be added without
@@ -1199,7 +1217,9 @@ its box in the view's tree reads: coloured by its direction, its label the glyph
 the grade as printed, a basis beside it, the verb where the grade does not carry it
 and the short label — one rule for both (`box_label` in the build) —, a dashed red
 border where it is contested; so every step shows how binding it is, and a chain of
-open recommendations reads as what the guideline says, never as a protocol. Each
+open recommendations reads as what the guideline says, never as a protocol — a trial
+protocol's steps, which carry no grade, by the verb each prints ("The view of a trial
+protocol", below). Each
 `follows` edge is a **step**: a line from the earlier box to the step's label, an
 arrow from the label to the later box. The label says, one to a line, the transition
 read from the earlier statement (`ersetzt durch`, `erweitert um`, `gefolgt von`,
@@ -1248,6 +1268,76 @@ lines, the later box —, so that the page reads without the script and to a scr
 reader; without the script it is the page. Its words are the page chrome's (`path`,
 "Language" above); the boxes', the conditions' and the rationales' are the data's, in
 their language.
+
+### The view of a trial protocol
+
+A clinical trial protocol is read into the pool as `graph-representation.md` §5.2
+says, and its view is a view page like a guideline's: one decision tree, one sheet,
+the same renderer, the same switch, nothing built for one trial. What differs follows
+from the data — a source of kind `studienprotokoll` (§6.1 there), claims without
+grades, a scope tree of arms — and from the words the page chrome gives a protocol;
+nothing in the build names a trial. Decided by the maintainer on 2026-11-27 (card
+#443, decisions 3, 5, 7, 8 and 9) and written here by card #445; the cards named below
+build it, and none of it is built yet.
+
+- **On the index** the protocol hangs under the node of its kind, named in the page
+  chrome's words (*Studienprotokolle*), under the node of its language (§2). Its box
+  carries its version and date as every source's does, and every register number it
+  records, each with its register's name as printed (`graph-representation.md` §6.1),
+  where a guideline's carries its AWMF number.
+- **The tree** is the scope tree of the trial (`graph-representation.md` §5.2, "The
+  tree"): the root names the protocol, with its version and date; under it the trial
+  population, then the arms the allocation gives and any randomisation within them,
+  each by its `in_scope_of` edge; under each the statements the protocol prescribes
+  for it. What it prescribes for every patient hangs from the trial population. The
+  randomised comparison is the arms side by side: the page draws no edge between
+  them, ranks none and says nothing about which is better. The visit axis and the
+  role axis, once asserted, are entries of the switch like any declared axis (§3, "The
+  axis is the reader's choice"); the patient path as a grouping read top to bottom on
+  a phone, with a card per visit, is card #459, and a page of the relative timeline is
+  card #460. A chain of steps — a dose reduced, a cycle delayed — is drawn on the path
+  view, unchanged ("The path view", above).
+- **The page chrome stays German, the content English**: every word the page adds is
+  the page language's, the protocol's labels, quotes and concepts its own language's,
+  never translated (the maintainer's answer on card #447, which builds it).
+- **The card** (card #452, which words it) keeps its zones and their order, with
+  these differences, each computed from the data and none written per protocol:
+  - **Judgement** (zone 2) gives the direction and the verb as printed — "must",
+    "should", "may", "at the discretion of the treating oncologist" — with no grade:
+    the verb is the strength (decision 7). A delegation names who decides; a gap says
+    the protocol does not cover the question; a delegation is never shown as a gap
+    (decision 9).
+  - **Evidence** (zone 4) is left out, not shown empty: a source that declares no
+    grades and no rating systems rates no evidence, so *nicht erfasst* would say
+    something false. No field marks this.
+  - **Applies to** (zone 5) names the arm, the condition and the action as for a
+    guideline, the visit and the role where those axes place the statement, and the
+    time rule its claims print, as printed (`graph-representation.md` §5.2, "Time
+    rules"; card #450).
+  - **Body text** (zone 6) is a protocol's footnotes and remarks, under a
+    heading worded for the source's kind, since a protocol has no guideline text.
+  - **Citation** (zone 8) gives section, table, footnote and page and the passage,
+    and a cell of a schedule by its row and column (card #463).
+  - **A notice** on every view and every card of a protocol says that it shows a trial
+    protocol, of its version and date, not a treatment recommendation.
+  - **The review line** at the foot reads pending until a study team attests a
+    section (`graph-representation.md` §8; card #443, decision 5); no attestation is
+    set in the pilot.
+- **The direction** is derived by the rule above ("Direction, in four words"), unchanged:
+  a claim without a grade is read by its verb and its direction, so nearly every
+  directive reads *für*, and that is what the protocol says — its strength is the verb
+  beside the word, which every box and every judgement shows because no grade carries
+  it. A gap reads *Lücke*. Which wording of a protocol, if any, reads *abwägen* is open
+  (`open-questions.md` → protocol-open-wordings).
+- **Intended use, as for the guidelines** (card #443, decision 3): nothing on the page
+  compares a patient's value with a threshold or computes a date; a time rule and a
+  threshold are shown as printed.
+- **The read-only server** serves a protocol's view as it serves a guideline's, from
+  the same files (§8; card #462).
+
+What a protocol that is not publicly available may show — on the site, in the files
+for programs, through the server — is not decided here (`open-questions.md` →
+protocol-not-public).
 
 ---
 
@@ -2383,12 +2473,12 @@ pull request (`CLAUDE.md` "Checks"), and a deploy started by hand can ask for it
   whether a cut has a PDF export.
 - **Branch guards** — yes/no and value-range branches come with authored pathways
   (`branch` edges carry a `guard`); the derived tree has only slot answers.
-- **The page language** — the page chrome is German from the view layer's table
-  (§3 "Language"), but for what the index says about graph.med itself and the
-  banner, which are English; the questions and the direction words inside the
-  graph, and every word of the sheet — the statement card and the other entities'
-  sections — are in the source language. The maintainer decided on German now and a
-  German and an English site in a later phase; nothing selects a page language yet.
+- **The page language** — every word the build adds is German (§3 "Language"),
+  the page chrome from the view layer's table and the questions, the direction
+  words and the card's words from the build's, whatever the source's language, but
+  for what the index says about graph.med itself and the banner, which are English.
+  The maintainer decided on German now and a German and an English site in a later
+  phase; nothing selects a page language yet.
 - **Translation** — a build-layer projection, not started.
 - **Other projections** — FHIR, RDF, diagram formats (`graph-representation.md` §13).
   The projections for programs and assistants — the machine-readable site, a
