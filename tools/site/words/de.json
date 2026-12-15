@@ -212,6 +212,10 @@
       "leitlinie": "Leitlinien",
       "studienprotokoll": "Studienprotokolle"
     },
+    "langs": {
+      "de": "Deutsch",
+      "en": "Englisch"
+    },
     "graphs": "Graphen",
     "holds": "{statements} für {groups}, gestützt auf {claims}.",
     "unlinked": "{claims} erfasst, noch keine Empfehlung verknüpft.",
