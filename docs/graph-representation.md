@@ -22,9 +22,10 @@
 > designed and defined only: the judge's definition exists (`.claude/agents/judge.md`)
 > and its report goes into the pull request; no helper and no judge's agent entity exist. Statements about those describe the model this repository is
 > being built to, not behaviour anyone can rely on today. How a clinical trial
-> protocol is read (§5.2) is designed only: its schema, validator, build and
-> data are cards of their own (#446, #450, #452, #453, #463 and the FOxTROT
-> parts), and no protocol is in the pool yet.
+> protocol is read (§5.2) is in the schema and the validator (0.28.0, #446), and
+> the build reads a scheme of wordings; its time rules, view, precedence, cell
+> locator and data are cards of their own (#450, #452, #453, #463 and the
+> FOxTROT parts), and no protocol is in the pool yet.
 
 This file explains the approach behind the knowledge in this repository. It is
 written for humans who review changes and for AI agents that read or write graph
@@ -1653,14 +1654,24 @@ onto another's — "must" is no *soll* and no ⇑⇑ (memory
 wordings only**, without grades or consensus classes: each wording its
 directives print — "must", "should", "may", "will", "at the discretion of …"
 —, its negated form as printed ("should not be used", p. 10), each quoted from
-a directive that prints it, since the source has no method table (card #446).
+a directive that prints it, since the source has no method table: the scheme's
+`wordings`, each a `verb` with its `negated` form and their quotes, beside
+which it lists no `grades`, `bases` or `consensus` (schema 0.28.0, #446).
 A directive's `verb` is read off its predicate by §3.1's rule and lies in that
 scheme; one whose predicate prints no modal ("receive", "is given") has none.
 A protocol rates no evidence: its source declares no `rating_systems` and its
 claims carry no `evidence`, and no field says so — the card leaves the zone out
 because the source declares neither (`docs/publication.md` §3, "The view of a
-trial protocol"). Which wording, if any, reads as weighing (*abwägen*) is open
-(open question protocol-open-wordings).
+trial protocol"). A wording that leaves the decision to a role — "at the
+discretion of …", "as per usual practice" — is marked **`open`** in the scheme,
+so that a delegation reads *abwägen* with its lean, never *für* as if the
+protocol prescribed the action: that is the project's reading, since a protocol
+prints no table saying which wording weighs, so the entry carries
+`provenance.open: modelling` and its reading in `rationale` (the maintainer,
+2026-12-15). "May" is not open: a protocol's "may" grants or restricts ("may
+enter the trial only after obstruction is relieved", p. 12) rather than weighs.
+The validator holds that no claim of a `studienprotokoll` carries a grade, a
+basis, a consensus or its share, a `recommendation_no` or `evidence`.
 
 **A delegation is not a gap.** A directive that leaves a decision to someone —
 "at the discretion of the treating oncologist" (p. 15), "at the decision of the
@@ -1691,9 +1702,14 @@ one `defined_by` edge (§5) and is derived (§3.2). A list of exclusions the
 protocol adds for one randomisation ("Additional exclusion criteria for
 panitumumab randomisation", p. 12) is a `none_of` of its own, and the concept
 eligible for that randomisation reaches a claim joining the trial's
-eligibility and that list the same way. No criterion `supports` a statement:
+eligibility and that list the same way. One passage anchors one claim (§6.2), so
+the two quote two passages: the list's `none_of` claim its heading, and the
+claim joining it to the trial's eligibility the place that names who enters
+that randomisation, its `all_of` connective the heading's word that says the
+list is added ("Additional"), quoted from the heading by the combination's own
+`source` (#446). No criterion `supports` a statement:
 a statement's population is the concept the rule establishes, never the rule's
-parts (card #445, decision 4). Schema and validator: card #446.
+parts (card #445, decision 4). Schema and validator: 0.28.0 (#446).
 
 **Footnotes and remarks.** A binding place that says which cases a term of
 another covers, takes cases out of it or adds a step to it, without
@@ -1889,8 +1905,12 @@ the register's name and the number as printed and quoted where printed
 ("EudraCT number: 2007-001987-55", "ISRCTN number: 87163246", FOxTROT p. 2).
 A number identifies the document in its register and is shown beside the
 title; it is no locator, no URL, and nothing is parsed out of it. The field is
-card #446's, which also says what becomes of `awmf_register`, recorded today
-without a quote. A protocol's grading scheme declares wordings only, and it
+**`register_numbers`**, each entry `{register, number, source}`, every word of
+the register's name and of the number lying in one of its quotes, which are the
+source's own (validator; schema 0.28.0, #446). `awmf_register`, a guideline's
+AWMF number recorded without a quote, stays as it is: recording the guidelines'
+numbers in `register_numbers`, quoted where they print them, is a data change of
+its own. A protocol's grading scheme declares wordings only, and it
 declares no rating systems (§5.2).
 
 ### 6.2 A reference is a locator plus a verbatim quote
