@@ -597,24 +597,20 @@ def review_line(citation: dict) -> str:
 
 
 def index_path(sources: list, page: dict) -> list[dict]:
-    """Where a view's box hangs in the index's tree (docs/publication.md §2): under graph.med, its sources' language,
-    then their kind — each level only as far as all of the view's sources agree on it, and only where they record it.
-    The language is written as recorded (its BCP 47 tag); the kind's word is the page chrome's (`index.kinds`), and a
-    kind without one stops the build, as a missing card word does."""
+    """Where a view's box hangs in the index's tree (docs/publication.md §2): under graph.med, its sources' kind, then
+    their language — each level only as far as all of the view's sources agree on it, and only where they record it.
+    Both levels are named in the page chrome's words: the kind by `index.kinds`, the language by `index.langs` (its
+    recorded BCP 47 tag the key); a value without a word stops the build, as a missing card word does (#447, #492)."""
     path = []
-    for field in ("lang", "kind"):
+    for field, table in (("kind", "kinds"), ("lang", "langs")):
         values = {s.get(field) for s in sources}
         if len(values) != 1 or None in values:
             break
         value = values.pop()
-        if field == "kind":
-            words = page["index"].get("kinds", {})
-            if value not in words:
-                raise SystemExit(f"no page word for source kind {value!r} — add it to index.kinds in tools/site/words/{PAGE_LANG}.json")
-            label = words[value]
-        else:
-            label = value
-        path.append({"id": "/".join([p["value"] for p in path] + [value]), "value": value, "label": label})
+        words = page["index"].get(table, {})
+        if value not in words:
+            raise SystemExit(f"no page word for source {field} {value!r} — add it to index.{table} in tools/site/words/{PAGE_LANG}.json")
+        path.append({"id": "/".join([p["value"] for p in path] + [value]), "value": value, "label": words[value]})
     return path
 
 
