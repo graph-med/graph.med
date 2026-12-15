@@ -49,7 +49,7 @@ rules a document schema cannot state because they span files:
     `combination`'s parts are claims of those kinds from the claim's own source,
     its connective's quotes are from that source too, each piece of the connective
     lies in one of them, `at_least` counts no more parts than it names, and
-    combinations nest through claims without a cycle; a `sum` — a points table —
+    combinations — `none_of`, an exclusion list, like any other — nest through claims without a cycle; a `sum` — a points table —
     gives each of its parts the points printed for it, one per entry of `of`,
     and is a part of no combination, since it yields a number, not whether a
     rule holds; a concept whose rule is a sum is a score, a quantity, which a
@@ -78,16 +78,26 @@ rules a document schema cannot state because they span files:
     one its own source's `grading_scheme` lists, its `basis` one of its bases
     and its `consensus` one of its classes; its `direction` is the one its grade
     fixes, where the grade fixes one; its `verb` is a wording some declared
-    scheme defines — its own source's, or others that read it alike (open or
+    scheme defines, under a grade or among a scheme of wordings only (spec
+    §5.2) — its own source's, or others that read it alike (open or
     not, one negated form); a printed `consensus_share` shows a number, carries
     the class where its source classes shares, and lies within that class's
     bounds where the scheme reads them as numbers; within a scheme a grade, a
     basis and a class are listed once, a wording once or under grades that each
-    fix another direction and read it alike, every word of a grade, wording,
+    fix another direction and read it alike, and a scheme of wordings lists each
+    wording once; every word of a grade, wording,
     negated form, basis, class name and bounds lies as a whole word in one of
     the quotes that give it — a token of no word character, a symbol, as a whole
     token, never inside a longer run of symbols —, and those quotes are the
     source's own;
+  - a trial protocol is read without a guideline's apparatus (spec §5.2): a claim
+    of a source of kind `studienprotokoll` carries no `grade`, `basis`,
+    `consensus`, `consensus_share`, `recommendation_no` or `evidence` (that the
+    source declares no rating systems and a grading scheme of wordings only is
+    the schema's);
+  - a source's register numbers are printed where it says (spec §6.1): every
+    word of an entry's register name and of its number lies as a whole word in
+    one of its quotes, which are the source's own;
   - an evidence row names its endpoint as `outcome` and anything else as its
     printed `key` (spec §3.1): an entry's `outcome` is a concept of facet
     `outcome`, so a component, a subgroup, an arm, a comparator, a device or a
@@ -397,6 +407,8 @@ def main(argv=None) -> int:
     errors += check_quote_form(docs)
     errors += check_version_and_date(ids, entities)
     errors += check_rating_systems(ids, entities)
+    errors += check_protocols(ids, entities)
+    errors += check_register_numbers(ids, entities)
     found, stale = check_attestations(entities)
     errors += found
     if any(e.get("type") == "view" and "scope_root" in e for e in entities.values()):
@@ -768,13 +780,15 @@ def check_grading(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
             continue
         rel, scheme = ids[sid], src["grading_scheme"]
         grades = [g for g in scheme.get("grades") or [] if isinstance(g, dict)]
+        wordings = [w for w in scheme.get("wordings") or [] if isinstance(w, dict)]   # a scheme of wordings only (spec §5.2)
         bases = [b for b in scheme.get("bases") or [] if isinstance(b, dict)]
         classes = [c for c in scheme.get("consensus") or [] if isinstance(c, dict)]
-        schemes[sid] = {"grades": [g.get("grade") for g in grades], "verbs": {g["verb"] for g in grades if "verb" in g},
+        schemes[sid] = {"grades": [g.get("grade") for g in grades], "verbs": {g["verb"] for g in grades + wordings if "verb" in g},
                         "bases": [b.get("basis") for b in bases], "classes": {c.get("class"): c for c in classes},
                         "fixed": {g["grade"]: g["direction"] for g in grades
                                   if isinstance(g.get("grade"), str) and g.get("direction") in ("for", "against")}}
-        for field, entries, what in (("grade", grades, "grade"), ("basis", bases, "basis"), ("class", classes, "consensus class")):
+        for field, entries, what in (("grade", grades, "grade"), ("verb", wordings, "wording"), ("basis", bases, "basis"),
+                                     ("class", classes, "consensus class")):
             values = [e[field] for e in entries if field in e]
             for value in sorted({v for v in values if values.count(v) > 1}, key=str):
                 errs.append(f"{rel}: the grading scheme lists the {what} {value!r} more than once")
@@ -791,9 +805,9 @@ def check_grading(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
             if len({(bool(g.get("open")), g.get("negated")) for g in under}) > 1:
                 errs.append(f"{rel}: the grading scheme reads the wording {verb!r} differently under the grades {names} "
                             f"(open or not, or another negated form)")
-        for entry, fields in ([(g, ("grade", "verb", "negated")) for g in grades] + [(b, ("basis",)) for b in bases]
-                              + [(c, ("name", "bounds")) for c in classes]):
-            name = entry.get("grade", entry.get("basis", entry.get("class")))
+        for entry, fields in ([(g, ("grade", "verb", "negated")) for g in grades] + [(w, ("verb", "negated")) for w in wordings]
+                              + [(b, ("basis",)) for b in bases] + [(c, ("name", "bounds")) for c in classes]):
+            name = entry.get("grade", entry.get("basis", entry.get("class", entry.get("verb"))))
             quoted = as_refs(entry.get("source")) + [r for v in (entry.get("provenance") or {}).values() for r in as_refs(v)]
             for other in sorted({source_of(r.get("at", "")) for r in quoted} - {sid}):
                 errs.append(f"{rel}: the grading scheme quotes {other} for {name!r}; a scheme is read off its own source")
@@ -808,7 +822,7 @@ def check_grading(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
                 if missing:
                     errs.append(f"{rel}: the {field} {entry[field]!r} of {name!r} in the grading scheme prints "
                                 f"{', '.join(map(repr, missing))}, which none of its quotes contains as a word")
-        for g in grades:
+        for g in grades + wordings:
             if "verb" in g:
                 readings.setdefault(g["verb"], {})[sid] = (bool(g.get("open")), g.get("negated"))
     for cid, claim in sorted(entities.items()):
@@ -997,6 +1011,56 @@ def check_rating_systems(ids: dict[str, str], entities: dict[str, dict]) -> list
                 has = ", ".join(sorted(map(str, declared[own]))) if own in declared else "none"
                 errs.append(f"{ids[cid]}: {cid} evidence {i} names the system {entry['system']!r}, which {own} does not "
                             f"declare in its `rating_systems` ({has})")
+    return errs
+
+
+# what a guideline's box prints and a trial protocol does not (spec §5.2): no grades, no votes, no numbered boxes, no
+# rating of evidence. A source's kind is schema vocabulary, so this names no source
+PROTOCOL_KIND = "studienprotokoll"
+PROTOCOL_ABSENT = ("grade", "basis", "consensus", "consensus_share", "recommendation_no", "evidence")
+
+
+def check_protocols(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
+    """A trial protocol's claims (spec §5.2): a protocol has no boxes, grades or votes, and rates no evidence, so a claim
+    of a source of kind `studienprotokoll` carries none of PROTOCOL_ABSENT — its strength is its `verb` as printed,
+    read in its source's scheme of wordings, and its `direction`. The schema cannot see a claim's source, so this is
+    where it is held; that the source declares no rating systems and a scheme of wordings only is the schema's."""
+    errs: list[str] = []
+    kind_of = {sid: e.get("kind") for sid, e in entities.items() if e.get("type") == "source"}
+    for cid, claim in sorted(entities.items()):
+        if claim.get("type") != "claim":
+            continue
+        own = str((claim.get("source") or {}).get("at", "")).split("#")[0]
+        if kind_of.get(own) != PROTOCOL_KIND:
+            continue
+        for field in PROTOCOL_ABSENT:
+            if field in claim:
+                errs.append(f"{ids[cid]}: {cid} carries {field}, and {own} is a trial protocol ({PROTOCOL_KIND}), which prints "
+                            f"no grades, votes or numbered boxes and rates no evidence; its strength is the verb as printed "
+                            f"(spec §5.2)")
+    return errs
+
+
+def check_register_numbers(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
+    """A source's register numbers (spec §6.1): each the register's name and the number as the source prints them, so
+    every word of both lies, as a whole word, in one of the entry's quotes, and the quotes are the source's own — as a
+    version's words lie in its quotes (check_version_and_date). Nothing is parsed out of a number and no register is
+    named here."""
+    errs: list[str] = []
+    for sid, src in sorted(entities.items()):
+        if src.get("type") != "source" or not isinstance(src.get("register_numbers"), list):
+            continue
+        rel = ids[sid]
+        for entry in (e for e in src["register_numbers"] if isinstance(e, dict)):
+            refs = as_refs(entry.get("source"))
+            for other in sorted({str(r.get("at", "")).split("#")[0] for r in refs} - {sid}):
+                errs.append(f"{rel}: the register number {entry.get('number')!r} is quoted from {other}; a source's register "
+                            f"numbers are read off the source itself")
+            for field in ("register", "number"):
+                missing = [w for w in str(entry.get(field, "")).split() if not any(printed(w, r.get("quote")) for r in refs)]
+                if missing:
+                    errs.append(f"{rel}: the {field} {entry.get(field)!r} of a register number prints "
+                                f"{', '.join(map(repr, missing))}, which none of its quotes contains as a word")
     return errs
 
 

@@ -76,7 +76,8 @@ LICENSES = {
 }
 CONTRACT = f"{REPO}/blob/main/docs/publication.md#4-entity-pages-and-json"   # where the JSON's keys are described
 MCP = "https://mcp.graph.med/mcp"   # the read-only MCP server (docs/publication.md §8), named in llms.txt beside the session tools
-REGISTER_FIELDS = ("awmf_register",)   # the schema's register fields of a source, carried by index.json as recorded
+REGISTER_FIELDS = ("awmf_register",)   # the schema's register fields of a source, carried by index.json as recorded;
+# `register_numbers` (spec §6.1) beside them, each its register's name and the number as printed, without its quotes
 
 CLAIM_EDGES = ("supports", "contests")   # how a claim bears on a statement (spec §5)
 STATEMENT_EDGES = ("specializes", "complements", "conflicts")
@@ -187,7 +188,7 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              # wherever the card or a page shows it: a counting pair, one other printing or several
              "disagrees.one", "disagrees.many", "disagrees.differ",
              # how a rule's parts combine (spec §3.1), by the schema's operators: the word the card says for each
-             "op.all_of", "op.any_of", "op.at_least", "op.not_stated", "op.sum",
+             "op.all_of", "op.any_of", "op.at_least", "op.none_of", "op.not_stated", "op.sum",
              # the line over the rule of a threshold's quantity where that quantity is itself derived (a score under its
              # bound); a sum's points have no word of their own: each part's label prints its row's points cell
              "derivation.quantity.rule", "derivation.quantity.rules",
@@ -246,7 +247,7 @@ CARD_WORDS = {"de": {
     "rule.claim": "Textstelle", "comparator.between": "zwischen",
     "disagrees.one": "Die Leitlinie nennt hierzu eine abweichende Angabe:", "disagrees.many": "Die Leitlinie nennt hierzu abweichende Angaben:",
     "disagrees.differ": "Worin die Angaben abweichen",
-    "op.all_of": "UND", "op.any_of": "ODER", "op.at_least": "mindestens {n} von {m}", "op.not_stated": "Verknüpfung nicht angegeben",
+    "op.all_of": "UND", "op.any_of": "ODER", "op.at_least": "mindestens {n} von {m}", "op.none_of": "keines von", "op.not_stated": "Verknüpfung nicht angegeben",
     "op.sum": "Summe der Punkte",
     "derivation.quantity.rule": "{quantity}: abgeleitet, nach der Regel",
     "derivation.quantity.rules": "{quantity}: abgeleitet; die Leitlinie gibt die Regel an {n} Stellen abweichend an:",
@@ -596,24 +597,20 @@ def review_line(citation: dict) -> str:
 
 
 def index_path(sources: list, page: dict) -> list[dict]:
-    """Where a view's box hangs in the index's tree (docs/publication.md §2): under graph.med, its sources' language,
-    then their kind — each level only as far as all of the view's sources agree on it, and only where they record it.
-    The language is written as recorded (its BCP 47 tag); the kind's word is the page chrome's (`index.kinds`), and a
-    kind without one stops the build, as a missing card word does."""
+    """Where a view's box hangs in the index's tree (docs/publication.md §2): under graph.med, its sources' kind, then
+    their language — each level only as far as all of the view's sources agree on it, and only where they record it.
+    Both levels are named in the page chrome's words: the kind by `index.kinds`, the language by `index.langs` (its
+    recorded BCP 47 tag the key); a value without a word stops the build, as a missing card word does (#447, #492)."""
     path = []
-    for field in ("lang", "kind"):
+    for field, table in (("kind", "kinds"), ("lang", "langs")):
         values = {s.get(field) for s in sources}
         if len(values) != 1 or None in values:
             break
         value = values.pop()
-        if field == "kind":
-            words = page["index"].get("kinds", {})
-            if value not in words:
-                raise SystemExit(f"no page word for source kind {value!r} — add it to index.kinds in tools/site/words/{PAGE_LANG}.json")
-            label = words[value]
-        else:
-            label = value
-        path.append({"id": "/".join([p["value"] for p in path] + [value]), "value": value, "label": label})
+        words = page["index"].get(table, {})
+        if value not in words:
+            raise SystemExit(f"no page word for source {field} {value!r} — add it to index.{table} in tools/site/words/{PAGE_LANG}.json")
+        path.append({"id": "/".join([p["value"] for p in path] + [value]), "value": value, "label": words[value]})
     return path
 
 
@@ -887,12 +884,14 @@ class Pool:
 
     def wording_of(self, source: str, verb) -> dict:
         """The scheme entry a claim's verb is read in (spec §3.1): the grade of its own source's scheme that gives
-        the wording, else of the first scheme by source id that does — the validator has checked that every scheme
-        defining a wording reads it alike (open or not, one negated form). {} for a wording no scheme gives."""
+        the wording — or, in a scheme of wordings only (spec §5.2), the wording's own entry —, else of the first scheme
+        by source id that does — the validator has checked that every scheme defining a wording reads it alike (open
+        or not, one negated form). {} for a wording no scheme gives."""
         if not verb:
             return {}
         for sid in [source] + sorted(s for s in self.schemes if s != source):
-            entry = next((g for g in self.schemes[sid].get("grades") or [] if g.get("verb") == verb), None) if sid in self.schemes else None
+            scheme = self.schemes.get(sid, {})
+            entry = next((g for g in (scheme.get("grades") or []) + (scheme.get("wordings") or []) if g.get("verb") == verb), None)
             if entry:
                 return entry
         return {}
@@ -2230,6 +2229,8 @@ def main(argv=None) -> int:
                         "root": {"id": scope["root"], "json": at(scope["root"] + ".json")} if scope else None,
                         "holds": views[-1]["holds"],
                         "sources": [{**{k: s[k] for k in ("id", "title", "lang", "url", "license", *REGISTER_FIELDS) if k in s},
+                                     **({"register_numbers": [{k: r[k] for k in ("register", "number")} for r in s["register_numbers"]]}
+                                        if s.get("register_numbers") else {}),
                                      "page": at(s["id"] + "/"), "json": at(s["id"] + ".json")} for s in sources]})
 
     # the index: the only page where the views meet — one question, a box and an entry per view, the box drawn by

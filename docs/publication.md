@@ -88,10 +88,15 @@ separate: no view links another, and the index combines nothing — it is built 
 views and their sources and names no guideline, so that a third guideline is a third
 box by a data change alone. **It is a graph like theirs**, a graph and a sheet (§3),
 drawn by the same renderer: a tree whose root is *graph.med*, under it one node per
-language of the views' sources (`lang`, as recorded: *de*), under each one node per
-kind of source (`kind`, its word from the view layer's table: *Leitlinien*), and under
-each one box per view that names its source — a level only as far as all of a view's
-sources agree on it and record it, the box hanging from the last. The box gives its title as the source
+kind of source of the views (`kind`, its word from the view layer's table:
+*Leitlinien*, *Studienprotokolle*), under each one node per language of those sources
+(`lang`, named by the view layer's table, not by its tag: *Deutsch*, *Englisch*), and
+under each one box per view that names its source — a level only as far as all of a
+view's sources agree on it and record it, the box hanging from the last. Kind comes
+first because a reader looks for the kind of document before its language, and every
+word the page adds is the page language's whatever the source's (§3 "Language"), so
+that each kind appears once whatever languages it gains (the maintainer, 2026-12-15,
+card #492); a kind or a language the table does not name stops the build, naming it. The box gives its title as the source
 prints it, in the source's language (`lang`); on a line of their own under it, its
 version and the date it prints for that version where the source records them
 (`version`, `date`; `graph-representation.md` §6.1), in the page chrome's words and
@@ -141,7 +146,7 @@ entries side by side where the width allows and one under the other on a phone. 
 the graph is drawn its boxes say what the entries say, so the entries' section is out
 of sight — still read by a screen reader, and shown while the keyboard is in it — and
 the sheet shows only the page's text. Every
-other word the index adds — the kinds of source included — is page chrome, from the view
+other word the index adds — the kinds of source and the languages included — is page chrome, from the view
 layer's table (§3 "Language"). Above the header, every page — the index, every graph
 page (§3) and every entity page (§4) — carries a yellow **banner** in English, the
 site's one notice (the maintainer, 2026-10-06, #291):
@@ -1281,7 +1286,8 @@ nothing in the build names a trial. Decided by the maintainer on 2026-11-27 (car
 build it, and none of it is built yet.
 
 - **On the index** the protocol hangs under the node of its kind, named in the page
-  chrome's words (*Studienprotokolle*), under the node of its language (§2). Its box
+  chrome's words (*Studienprotokolle*), and under it the node of its language
+  (*Englisch*) (§2). Its box
   carries its version and date as every source's does, and every register number it
   records, each with its register's name as printed (`graph-representation.md` §6.1),
   where a guideline's carries its AWMF number.
@@ -1327,8 +1333,10 @@ build it, and none of it is built yet.
   a claim without a grade is read by its verb and its direction, so nearly every
   directive reads *für*, and that is what the protocol says — its strength is the verb
   beside the word, which every box and every judgement shows because no grade carries
-  it. A gap reads *Lücke*. Which wording of a protocol, if any, reads *abwägen* is open
-  (`open-questions.md` → protocol-open-wordings).
+  it. A delegation — a wording its scheme marks `open` as the project's reading, "at the
+  discretion of …", "as per usual practice" (`graph-representation.md` §5.2) — reads
+  *abwägen* with its lean, by the same rule as an open grade's wording (the maintainer,
+  2026-12-15). A gap reads *Lücke*.
 - **Intended use, as for the guidelines** (card #443, decision 3): nothing on the page
   compares a patient's value with a threshold or computes a date; a time rule and a
   threshold are shown as printed.
