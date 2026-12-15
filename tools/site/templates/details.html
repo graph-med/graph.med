@@ -38,12 +38,14 @@
    or a page shows it, a line of its own worded as the source's own inconsistency, then each other printing — its
    sentence and where it stands, linked into the source by its quote, a link to its claim's page, and, closed, what
    the two differ in — the edge's rationale, generated and tagged so. Every side is shown and none is marked as the
-   right one; the same macro on each side's card. #}
-{% macro disagreements(x) -%}
-{% if x.disagrees_with %}<div class="disagrees">
-<p class="disagrees-head"><span class="glyph" aria-hidden="true">≠</span> {{ W("disagrees", x.disagrees_with | length) }}</p>
+   right one; the same macro on each side's card. A card and a concept's rule show the critical disagreements, those
+   that lead to another decision for the same patient; the passage's own page (`every`) shows every one (#480). #}
+{% macro disagreements(x, every=false) -%}
+{% set shown = (x.disagrees_with or []) if every else (x.disagrees_with or []) | selectattr("severity", "equalto", "critical") | list %}
+{% if shown %}<div class="disagrees">
+<p class="disagrees-head"><span class="glyph" aria-hidden="true">≠</span> {{ W("disagrees", shown | length) }}</p>
 <ul class="plain">
-{% for d in x.disagrees_with %}  <li><p lang="{{ d.lang }}">{{ d.label }}</p><p class="cite">{{ where(d, no=true) }} · <a href="{{ base }}{{ d.id }}/">{{ W("rule.claim") }}</a></p>
+{% for d in shown %}  <li><p lang="{{ d.lang }}">{{ d.label }}</p><p class="cite">{{ where(d, no=true) }} · <a href="{{ base }}{{ d.id }}/">{{ W("rule.claim") }}</a></p>
 {% if d.rationale %}<details class="differ"><summary>{{ W("disagrees.differ") }} {{ from_tag("modelling") }}</summary><p lang="{{ d.rationale_lang }}">{{ d.rationale }}</p></details>{% endif %}</li>
 {% endfor %}</ul>
 </div>{% endif %}
@@ -369,7 +371,7 @@
 {% set ed = edition(c.source) %}<p class="cite"><span lang="{{ c.source_lang }}">{{ c.source_title }}</span>{% if ed %} · <span lang="{{ page_lang }}">{{ ed }}</span>{% endif %}{% if c.recommendation_no %} · {{ no_of(c) }}{% endif %}{% if c.page %} · {{ W("cite.page").format(no=c.page) }}{% endif %}{% if c.section %} · {{ W("cite.section").format(no=c.section) }}{% endif %}</p>
 <blockquote lang="{{ c.lang }}">{{ excerpt_of(c.excerpt) }}</blockquote>
 <p class="actions"><a class="btn" href="{{ c.link }}" target="_blank" rel="noopener">{{ W("cite.open") }}<span class="ext" aria-hidden="true">↗</span></a> <button type="button" class="copy" data-copy="{{ c.quote }}">{{ W("cite.quote") }}</button></p>
-{{ disagreements(c) }}
+{{ disagreements(c, every=true) }}
 {% if c.statements %}
 <section class="zone" aria-labelledby="zone-statements-h">
 <h3 id="zone-statements-h">{{ W("claim.statements") }}</h3>
