@@ -52,6 +52,15 @@ verb) went from für to abwägen, eher für. The negated form a claim says is re
 from its own grade's entry where that entry gives its verb (a wording two arrows
 share, `soll` under ⇑⇑ and ⇓⇓), otherwise from the scheme that defines the wording.
 
+**A scheme of wordings only (2026-12-15, #446, the maintainer).** A trial protocol
+prints no grades; its source declares the wordings its directives print
+(`grading_scheme.wordings`), and a claim without a grade is read by its verb as
+above. A delegating wording ("at the discretion of …", "as per usual practice")
+is marked `open` there — the project's reading, `provenance.open: modelling` with
+a rationale, since no table of the protocol says so — so a delegation reads
+abwägen with its lean, never für; "may" is not open. The build reads a wording's
+entry as it reads a grade's (`Pool.wording_of`).
+
 **How to apply:** Never store a direction on a statement; derive it. Never name a
 verb in the build: which wording is open, and its negated form, come from the
 source's `grading_scheme`. Keep the four words and glyphs (✓ ✗ ⚖ ∅; `⚖` with U+FE0E
