@@ -188,7 +188,7 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              # wherever the card or a page shows it: a counting pair, one other printing or several
              "disagrees.one", "disagrees.many", "disagrees.differ",
              # how a rule's parts combine (spec §3.1), by the schema's operators: the word the card says for each
-             "op.all_of", "op.any_of", "op.at_least", "op.not_stated", "op.sum",
+             "op.all_of", "op.any_of", "op.at_least", "op.none_of", "op.not_stated", "op.sum",
              # the line over the rule of a threshold's quantity where that quantity is itself derived (a score under its
              # bound); a sum's points have no word of their own: each part's label prints its row's points cell
              "derivation.quantity.rule", "derivation.quantity.rules",
@@ -247,7 +247,7 @@ CARD_WORDS = {"de": {
     "rule.claim": "Textstelle", "comparator.between": "zwischen",
     "disagrees.one": "Die Leitlinie nennt hierzu eine abweichende Angabe:", "disagrees.many": "Die Leitlinie nennt hierzu abweichende Angaben:",
     "disagrees.differ": "Worin die Angaben abweichen",
-    "op.all_of": "UND", "op.any_of": "ODER", "op.at_least": "mindestens {n} von {m}", "op.not_stated": "Verknüpfung nicht angegeben",
+    "op.all_of": "UND", "op.any_of": "ODER", "op.at_least": "mindestens {n} von {m}", "op.none_of": "keines von", "op.not_stated": "Verknüpfung nicht angegeben",
     "op.sum": "Summe der Punkte",
     "derivation.quantity.rule": "{quantity}: abgeleitet, nach der Regel",
     "derivation.quantity.rules": "{quantity}: abgeleitet; die Leitlinie gibt die Regel an {n} Stellen abweichend an:",
