@@ -76,7 +76,8 @@ LICENSES = {
 }
 CONTRACT = f"{REPO}/blob/main/docs/publication.md#4-entity-pages-and-json"   # where the JSON's keys are described
 MCP = "https://mcp.graph.med/mcp"   # the read-only MCP server (docs/publication.md §8), named in llms.txt beside the session tools
-REGISTER_FIELDS = ("awmf_register",)   # the schema's register fields of a source, carried by index.json as recorded
+REGISTER_FIELDS = ("awmf_register",)   # the schema's register fields of a source, carried by index.json as recorded;
+# `register_numbers` (spec §6.1) beside them, each its register's name and the number as printed, without its quotes
 
 CLAIM_EDGES = ("supports", "contests")   # how a claim bears on a statement (spec §5)
 STATEMENT_EDGES = ("specializes", "complements", "conflicts")
@@ -887,12 +888,14 @@ class Pool:
 
     def wording_of(self, source: str, verb) -> dict:
         """The scheme entry a claim's verb is read in (spec §3.1): the grade of its own source's scheme that gives
-        the wording, else of the first scheme by source id that does — the validator has checked that every scheme
-        defining a wording reads it alike (open or not, one negated form). {} for a wording no scheme gives."""
+        the wording — or, in a scheme of wordings only (spec §5.2), the wording's own entry —, else of the first scheme
+        by source id that does — the validator has checked that every scheme defining a wording reads it alike (open
+        or not, one negated form). {} for a wording no scheme gives."""
         if not verb:
             return {}
         for sid in [source] + sorted(s for s in self.schemes if s != source):
-            entry = next((g for g in self.schemes[sid].get("grades") or [] if g.get("verb") == verb), None) if sid in self.schemes else None
+            scheme = self.schemes.get(sid, {})
+            entry = next((g for g in (scheme.get("grades") or []) + (scheme.get("wordings") or []) if g.get("verb") == verb), None)
             if entry:
                 return entry
         return {}
@@ -2230,6 +2233,8 @@ def main(argv=None) -> int:
                         "root": {"id": scope["root"], "json": at(scope["root"] + ".json")} if scope else None,
                         "holds": views[-1]["holds"],
                         "sources": [{**{k: s[k] for k in ("id", "title", "lang", "url", "license", *REGISTER_FIELDS) if k in s},
+                                     **({"register_numbers": [{k: r[k] for k in ("register", "number")} for r in s["register_numbers"]]}
+                                        if s.get("register_numbers") else {}),
                                      "page": at(s["id"] + "/"), "json": at(s["id"] + ".json")} for s in sources]})
 
     # the index: the only page where the views meet — one question, a box and an entry per view, the box drawn by

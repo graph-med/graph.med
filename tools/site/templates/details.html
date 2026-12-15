@@ -391,7 +391,7 @@
    linked, never served (docs/publication.md §5) — in the page language, like the card around it #}
 <div class="source-meta">
 <p><span lang="{{ e.lang }}">{{ e.license }}</span> — <span class="licence-note" lang="{{ page_lang }}">{{ page.source.licence_note }}</span></p>
-<p>{% if e.awmf_register %}AWMF {{ e.awmf_register }} · {% endif %}{{ W("source.claims", claim_count).format(n=claim_count) }}</p>
+<p>{% if e.awmf_register %}AWMF {{ e.awmf_register }} · {% endif %}{% for r in e.register_numbers or [] %}<span lang="{{ e.lang }}">{{ r.register }} {{ r.number }}</span> · {% endfor %}{{ W("source.claims", claim_count).format(n=claim_count) }}</p>
 <p class="hash">{{ e.content_hash }}</p>
 {# the third-party notice (README "License", data/LICENSE; #483), in the page language: the passages this source's
    claims carry are excluded from graph.med's licences #}
