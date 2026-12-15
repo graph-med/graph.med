@@ -1293,9 +1293,9 @@ build it, and none of it is built yet.
   these differences, each computed from the data and none written per protocol:
   - **Judgement** (zone 2) gives the direction and the verb as printed — "must",
     "should", "may", "at the discretion of the treating oncologist" — with no grade:
-    the verb is the strength (decision 7). A delegation names who decides; a gap says
-    the protocol does not cover the question; a delegation is never shown as a gap
-    (decision 9).
+    the verb is the strength (decision 7). A delegation names who decides and reads
+    *abwägen*; a gap says the protocol does not cover the question and reads *Lücke*;
+    a delegation is never shown as a gap (decision 9; the maintainer, 2026-12-15).
   - **Evidence** (zone 4) is left out, not shown empty: a source that declares no
     grades and no rating systems rates no evidence, so *nicht erfasst* would say
     something false. No field marks this.
@@ -1316,8 +1316,9 @@ build it, and none of it is built yet.
   a claim without a grade is read by its verb and its direction, so nearly every
   directive reads *für*, and that is what the protocol says — its strength is the verb
   beside the word, which every box and every judgement shows because no grade carries
-  it. A gap reads *Lücke*. Which wording of a protocol, if any, reads *abwägen* is open
-  (`open-questions.md` → protocol-open-wordings).
+  it. A delegation ("at the discretion of the treating oncologist") reads *abwägen*
+  with its lean, because the protocol's scheme marks its delegating wordings `open`
+  (`graph-representation.md` §5.2, "A delegation is not a gap"); a gap reads *Lücke*.
 - **Intended use, as for the guidelines** (card #443, decision 3): nothing on the page
   compares a patient's value with a threshold or computes a date; a time rule and a
   threshold are shown as printed.

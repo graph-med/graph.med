@@ -1659,8 +1659,8 @@ scheme; one whose predicate prints no modal ("receive", "is given") has none.
 A protocol rates no evidence: its source declares no `rating_systems` and its
 claims carry no `evidence`, and no field says so — the card leaves the zone out
 because the source declares neither (`docs/publication.md` §3, "The view of a
-trial protocol"). Which wording, if any, reads as weighing (*abwägen*) is open
-(open question protocol-open-wordings).
+trial protocol"). Only the delegating wordings are `open` in that scheme (the
+next paragraph); every other wording reads by its claim's direction.
 
 **A delegation is not a gap.** A directive that leaves a decision to someone —
 "at the discretion of the treating oncologist" (p. 15), "at the decision of the
@@ -1669,7 +1669,18 @@ medical practice" — prescribes who decides: it is a `recommendation`, its
 delegating words its verb where they are its predicate's and always in its
 label, and the role it names places it on the role axis (below). A place that
 says the protocol does not cover the question at all is a gap (`gap_notice`,
-above). The two are never shown alike: a delegation is never *Lücke*.
+above). The two are never shown alike: **a delegation reads *abwägen*, a gap
+*Lücke*** (the maintainer, 2026-12-15). The source's scheme marks each
+delegating wording `open`, a `modelling` reading whose rationale is that the
+words leave the decision to the role they name — the protocol hands the weighing
+to that person, as an open grade hands it to the reader. A directive printing
+it reads *abwägen* with its lean by its direction ("eher für" where it hands
+over whether to do the action), by the rule of the other open wordings
+(`docs/publication.md` §3, "Direction, in four words"): no marker on the claim,
+no rule in the build. "May" is not open: a protocol's "may" grants or restricts
+("may enter the trial only after obstruction is relieved", p. 12) rather than
+weighs. How the scheme's entry carries a reading the source prints no table for
+is card #446's.
 
 **Eligibility.** Each inclusion and each exclusion bullet is a `criterion`
 claim, one per answer (§5.1 K): a bullet that prints two values ("WBC >3.0
