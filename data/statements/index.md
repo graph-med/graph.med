@@ -69,6 +69,8 @@
 * [Erythrozyten bei Hb \< 7.0 g/dl oder physiol. Kriterien](erythrozytenkonzentrate-bei-hb-unter-7-g-dl-oder-physiologischen-kriterien.md)
 * [Externe Pankreasgangdrainage erwägbar](externe-pankreasgangdrainage-pankreaskopfresektion.md)
 * [Flüssigkeit nach Bolus nur bei Hypoperfusion fortsetzen](fluessigkeitsgaben-nach-bolus-nur-bei-hypoperfusion.md)
+* [Correct anaemia by transfusion before treatment](foxtrot-correct-anaemia-by-transfusion.md)
+* [Low Hb despite transfusion: the teams decide](foxtrot-surgery-and-chemotherapy-despite-low-hb.md)
 * [Frequenzkontrolle anstelle einer Rhythmuskontrolle](frequenzkontrolle-anstelle-einer-rhythmuskontrolle.md)
 * [Frühe Drainageentfernung bei geringem Fistelrisiko](fruehe-drainageentfernung-pankreasresektion.md)
 * [Frühe enterale oder parenterale Ernährung](fruehe-ernaehrung-nach-haemodynamischer-stabilisierung.md)
