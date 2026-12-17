@@ -33,6 +33,7 @@
 * [radiological high risk (rT4 or rT3 tumour with extramural extension ≥ 5 mm)](b35e4056.md)
 * [Serum magnesium levels within the normal range at trial entry (which can include intravenous correction)](b9288927.md)
 * [Have a negative pregnancy test ≤ 72 hours prior to initiating study treatment](ba435e95.md)
+* [Patients with RAS-wildtype tumours who have been allocated preoperative CT will then be randomised to receive panitumumab or not (i.e. arms A or B)](bee1ce4c.md)
 * [History of interstitial pneumonitis or pulmonary fibrosis](c9f1640f.md)
 * [Anaemia (Hb \< 10.0 g/dl) is not an exclusion](cf507cea.md)
 * [rT4 tumour](d22ff49e.md)
