@@ -1,7 +1,7 @@
 ---
 id: claims/foxtrot-8.0/9cc0ff4b
 type: claim
-order: 19
+order: 20
 lang: en
 kind: criterion
 section: '3'
