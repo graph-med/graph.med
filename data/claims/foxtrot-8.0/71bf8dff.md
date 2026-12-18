@@ -3,7 +3,7 @@
 # by all_of, the connective their headings as printed. The concept of the trial population reaches it by defined_by.
 id: claims/foxtrot-8.0/71bf8dff
 type: claim
-order: 1
+order: 2
 lang: en
 kind: criterion
 section: '3'

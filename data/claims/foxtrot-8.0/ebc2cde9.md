@@ -3,7 +3,7 @@
 # own, carrying the threshold; the anaemia concept reaches it by defined_by (judge).
 id: claims/foxtrot-8.0/ebc2cde9
 type: claim
-order: 16
+order: 17
 lang: en
 kind: criterion
 section: '3'
