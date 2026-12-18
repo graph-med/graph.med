@@ -2,7 +2,7 @@
 # The inclusion list: the page prints a bullet before each criterion and no word between them (spec §5.2: not_stated).
 id: claims/foxtrot-8.0/dd50f2ee
 type: claim
-order: 2
+order: 3
 lang: en
 kind: criterion
 section: '3'

@@ -2,7 +2,7 @@
 # The parenthesis gives the cases "within the normal range" covers (spec §5.2 'Eligibility'): a claim of its own.
 id: claims/foxtrot-8.0/5fa5aa6e
 type: claim
-order: 50
+order: 51
 lang: en
 kind: criterion
 section: '3'

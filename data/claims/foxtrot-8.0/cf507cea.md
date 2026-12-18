@@ -3,7 +3,7 @@
 # cases the criterion does not exclude, so it refines the bullet. Its parenthesis is a claim of its own.
 id: claims/foxtrot-8.0/cf507cea
 type: claim
-order: 15
+order: 16
 lang: en
 kind: criterion
 section: '3'

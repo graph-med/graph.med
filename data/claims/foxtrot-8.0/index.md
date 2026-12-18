@@ -9,6 +9,7 @@
 * [WBC \> 3.0 ×10⁹/l](1b573c14.md)
 * [Serious medical comorbidity, eg uncontrolled inflammatory bowel disease, uncontrolled angina or recent (\< 6 months) MI](1daa5a83.md)
 * [rT3 tumour with extramural extension ≥ 5 mm](2304b941.md)
+* [Patients with signs of peritonitis or evidence of distant metastases are, however, excluded](23eed9bb.md)
 * [Any other malignant disease within the preceding 5 years with the exception of non-melanomatous skin cancer, carcinoma in situ and early stage disease with a recurrence risk \< 5%](30e37df9.md)
 * [younger age/good general health](372e839c.md)
 * [Histologically proven adenocarcinoma of the colon or high grade dysplasia on histology plus unequivocal radiological evidence of invasive cancer](39f936c1.md)

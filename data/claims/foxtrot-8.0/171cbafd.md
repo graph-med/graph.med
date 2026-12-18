@@ -2,7 +2,7 @@
 # Label and units as the page prints them (×10⁹/l); the quote as the text layer flattens it (x109/l), spec §3.1.
 id: claims/foxtrot-8.0/171cbafd
 type: claim
-order: 12
+order: 13
 lang: en
 kind: criterion
 section: '3'
