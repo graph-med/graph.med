@@ -42,7 +42,10 @@
 # wordings once; and every word of a
 # scheme lies in the quotes of its entry, a symbol as a whole token), a claim
 # of a trial protocol carries no grade, basis, consensus, share, number or
-# evidence (spec §5.2), a source's register numbers are printed in its own
+# evidence (spec §5.2), a claim's time rule is read off its passage (spec §3.1
+# `timing`: every part's printed words and its circumstance lie in the claim's own
+# quote, its anchor there or, with a rationale, in the timing's own quotes from the
+# same source, and the numbers a part prints in digits are the ones parsed), a source's register numbers are printed in its own
 # quotes (spec §6.1: every word of the register's name and of the number), an
 # evidence row's `outcome` is an endpoint (spec §3.1: a concept of facet
 # `outcome`; whatever else the row
@@ -72,7 +75,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://graph.med/schema/schema.yaml
 title: graph.med pool
-x-version: 0.28.0
+x-version: 0.29.0
 
 # ── layout: which definition each data file validates against ────────────────
 # (data/README.md). Globs are relative to the repository root. The pool is an
@@ -251,6 +254,48 @@ $defs:
       unit:        {$ref: '#/$defs/text'}          # as printed ("U/L", "ml/Tag"); absent where the source prints none
       when:        {$ref: '#/$defs/text'}          # the time point of the measurement as printed ("am postop. Tag 1 und 3"); absent where none is printed
       relative_to: {$ref: '#/$defs/concept_ref'}   # a relative threshold: the reference quantity, another than `quantity`, a concept of facet `finding` (validator)
+  # one part of a time rule a claim's passage prints (spec §3.1 `timing`, §5.2): when something is done, read off
+  # the page like a threshold — never inferred, computed against a patient or a date, rounded or completed. The
+  # kinds are closed because they are the logic of time, like the comparators: an offset from an anchor ("52 days
+  # after"), a window ("in the interval 4-8 weeks", "as soon as possible thereafter"), a minimum ("no earlier than
+  # 4 weeks after surgery"), a maximum ("certainly before 70 days", "within 72 hrs before"), a duration ("for six
+  # weeks") and a recurrence ("every 6 months", "annually"); a recurrence's end ("for the first 3 years") is a
+  # duration of its own. Nothing else is enumerated: the anchor is the words the page prints, never a concept;
+  # the unit list is the calendar's, a parse beside the words as printed, which stay in `printed`. Field names
+  # follow CDISC USDM's Timing where they mean the same (`value`, `unit`, before/after as `relation`); USDM's
+  # window bounds are offsets around a nominal time, so a range here is `lower` and `upper`, as printed. No export
+  timing_part:
+    type: object
+    required: [kind, printed]
+    additionalProperties: false
+    properties:
+      kind:       {enum: [offset, window, minimum, maximum, duration, recurrence]}
+      printed:    {$ref: '#/$defs/text'}   # the part's words as printed ("certainly before 70 days"), lying whole in the claim's own quote (validator)
+      relation:   {enum: [before, after]}  # which side of its anchor the part lies, where the passage says ("after", "prior to"); absent where it does not
+      anchor:     {$ref: '#/$defs/text'}   # what the part counts from, as printed ("the start of treatment", "randomisation"); absent where none is printed.
+                                           # In the claim's own quote, or else in a quote of the claim's `provenance.timing`, from its own
+                                           # source, with `rationale` (validator): an anchor printed earlier in the sentence or in another clause
+      rationale:  {$ref: '#/$defs/text'}   # where the anchor lies outside the claim's own quote: how the part is read to count from it (modelling)
+      value:      {type: number}           # the number the part prints, parsed ("52"); where it prints one in words ("six"), the judge reads it
+      values:     {type: array, items: {type: number}, minItems: 2}   # several numbers the part lists ("6th and 12th week"), in their order
+      lower:      {type: number}           # a range's lower bound as printed ("4" of "4-8 weeks")
+      upper:      {type: number}           # a range's upper bound as printed ("8" of "4-8 weeks")
+      unit:       {enum: [minute, hour, day, week, month, year]}   # the parse of the printed unit ("hrs", "days"); required with any number
+      inclusive:  {type: boolean}          # a bound printed as reaching its value (true: "≤72hours", "at the latest") or not (false: "before 70 days");
+                                           # absent where the page does not say ("within 72 hrs"); a minimum, maximum or window only
+      preferred:  {type: boolean}          # true where the page prints the part as a preference ("preferably", "ideally"); absent otherwise
+      applies_if: {$ref: '#/$defs/text'}   # the circumstance the part alone holds under, as printed ("if on standard chemotherapy"), in the claim's
+                                           # own quote (validator); never a concept and never the statement's condition
+    allOf:
+      - not: {required: [value, values]}
+      - if: {anyOf: [{required: [lower]}, {required: [upper]}]}
+        then: {properties: {value: {not: {}}, values: {not: {}}}}
+      - if: {anyOf: [{required: [value]}, {required: [values]}, {required: [lower]}, {required: [upper]}]}
+        then: {required: [unit]}
+      - if: {required: [inclusive]}
+        then: {properties: {kind: {enum: [minimum, maximum, window]}}}
+      - if: {required: [rationale]}
+        then: {required: [anchor]}
   # how the parts of a rule combine (spec §3.1), read off the passage like a threshold: never a default,
   # never inferred from a word alone. The operator is the reading, from a closed set because it is logic
   # and arithmetic, like the comparators: all_of (UND), any_of (ODER), at_least with `n` (mindestens n von),
@@ -654,6 +699,14 @@ $defs:
         $ref: '#/$defs/combination'
         x-provenance: required   # each operator carries its own `source`, the connective's quotes; its reading is its `rationale`;
                                  # a sum's points lie in no quote, read against their rows by the judge (spec §3.1)
+      timing:      # the time rule the passage prints (spec §3.1, §5.2): one entry per part, in the order the page prints
+                   # them; any kind of claim, a guideline's as well as a protocol's. It says when, never for whom (that is a
+                   # threshold), and nothing computes with it; a dose, a duration or a time stays in the label too
+        type: array
+        minItems: 1
+        items: {$ref: '#/$defs/timing_part'}
+        x-provenance: required   # the time on the page, like a threshold; never from the extractor. Its own quotes
+                                 # (`provenance.timing`) give an anchor printed outside the claim's quote
       source: {$ref: '#/$defs/reference'}
       provenance:
         description: Per-property overrides. A `required`-provenance property may only be overridden with a passage.
@@ -671,6 +724,7 @@ $defs:
           consensus_share:   {$ref: '#/$defs/references'}
           evidence:          {$ref: '#/$defs/references'}
           threshold:         {$ref: '#/$defs/references'}
+          timing:            {$ref: '#/$defs/references'}
     allOf:
       - if: {anyOf: [{required: [threshold]}, {required: [combination]}]}   # a rule says for whom (the case a term covers), never how (a dose, a duration)
         then: {properties: {kind: {enum: [criterion, definition]}}}

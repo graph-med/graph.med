@@ -95,6 +95,12 @@ rules a document schema cannot state because they span files:
     `consensus`, `consensus_share`, `recommendation_no` or `evidence` (that the
     source declares no rating systems and a grading scheme of wordings only is
     the schema's);
+  - a claim's time rule is read off its passage (spec §3.1 `timing`, §5.2): every part's `printed`
+    words and its `applies_if` lie whole in the claim's own quote; its `anchor` lies there too, or else
+    in a quote of the claim's `provenance.timing` with a `rationale` saying how it is read; those quotes
+    are the claim's own source's; and where a part prints numbers in digits, they are exactly the ones
+    it parses (`value`, `values`, `lower`, `upper`) — a number printed in words is the judge's to read,
+    so no number word of any language is held here, and nothing computes with a time rule;
   - a source's register numbers are printed where it says (spec §6.1): every
     word of an entry's register name and of its number lies as a whole word in
     one of its quotes, which are the source's own;
@@ -408,6 +414,7 @@ def main(argv=None) -> int:
     errors += check_version_and_date(ids, entities)
     errors += check_rating_systems(ids, entities)
     errors += check_protocols(ids, entities)
+    errors += check_timing(ids, entities)
     errors += check_register_numbers(ids, entities)
     found, stale = check_attestations(entities)
     errors += found
@@ -1038,6 +1045,57 @@ def check_protocols(ids: dict[str, str], entities: dict[str, dict]) -> list[str]
                 errs.append(f"{ids[cid]}: {cid} carries {field}, and {own} is a trial protocol ({PROTOCOL_KIND}), which prints "
                             f"no grades, votes or numbered boxes and rates no evidence; its strength is the verb as printed "
                             f"(spec §5.2)")
+    return errs
+
+
+DIGITS = re.compile(r"\d+(?:[.,]\d+)?")   # a number printed in digits, with a decimal mark ("4", "1,5"); "4-8" is two
+
+
+def check_timing(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
+    """A claim's time rule (spec §3.1 `timing`, §5.2): each part as printed, read off the claim's passage like a
+    threshold. A part's `printed` words and its `applies_if` lie whole in the claim's own quote, which is where the
+    part is printed; its `anchor` lies there as well, or — printed earlier in the sentence or in another clause — in
+    a quote of the claim's `provenance.timing`, from the claim's own source, with a `rationale`, the reading being
+    modelling. Where a part prints numbers in digits, the numbers it parses are exactly those, in any order; a part
+    that prints its number in words ("six weeks") is read by the judge, so no number word of any language and no unit
+    word is named here. Whitespace is compared as one space, as a quote reads a line break."""
+    def flat(text) -> str:
+        return " ".join(str(text or "").split())
+
+    errs: list[str] = []
+    for cid, claim in sorted(entities.items()):
+        if claim.get("type") != "claim" or not isinstance(claim.get("timing"), list):
+            continue
+        rel, own = ids[cid], claim.get("source") or {}
+        own_source = str(own.get("at", "")).split("#")[0]
+        own_quote = flat(own.get("quote"))
+        given = as_refs((claim.get("provenance") or {}).get("timing"))
+        for other in sorted({str(r.get("at", "")).split("#")[0] for r in given} - {own_source}):
+            errs.append(f"{rel}: the time rule of {cid} is quoted from {other}; a claim's time rule is read off its own "
+                        f"source ({own_source})")
+        elsewhere = [flat(r.get("quote")) for r in given]
+        for i, part in enumerate(p for p in claim["timing"] if isinstance(p, dict)):
+            for field in ("printed", "applies_if"):
+                if field in part and not printed(flat(part[field]), own_quote):
+                    errs.append(f"{rel}: {cid} timing {i}: its {field} {part[field]!r} does not lie, as whole words, in the "
+                                f"claim's quote; a part of a time rule is printed where its claim is")
+            if "anchor" in part:
+                anchor = flat(part["anchor"])
+                if not printed(anchor, own_quote):
+                    if not any(printed(anchor, q) for q in elsewhere):
+                        errs.append(f"{rel}: {cid} timing {i}: its anchor {part['anchor']!r} lies neither in the claim's "
+                                    f"quote nor in a quote of its provenance.timing; an anchor is named as printed")
+                    elif "rationale" not in part:
+                        errs.append(f"{rel}: {cid} timing {i}: its anchor {part['anchor']!r} is printed outside the "
+                                    f"claim's quote, so the part says in `rationale` how it is read to count from it")
+            shown = sorted(float(n.replace(",", ".")) for n in DIGITS.findall(flat(part.get("printed"))))
+            parsed = sorted(float(n) for n in ([part.get("value")] + list(part.get("values") or [])
+                                               + [part.get("lower"), part.get("upper")])
+                            if isinstance(n, (int, float)) and not isinstance(n, bool))
+            if shown and shown != parsed:
+                errs.append(f"{rel}: {cid} timing {i}: {part.get('printed')!r} prints "
+                            f"{', '.join(f'{n:g}' for n in shown)}, and the part parses "
+                            f"{', '.join(f'{n:g}' for n in parsed) or 'none'}; the numbers parsed are the ones printed")
     return errs
 
 
