@@ -167,7 +167,14 @@ lower case.
    `recommendation_no`, a recommendation outside the marked ones (spec §5.1
    U) included. A `threshold` is
    the quantity, comparator, value, unit and time point the page prints, one
-   per claim. A claim with a `combination` quotes the passage its parts come
+   per claim. A claim's `timing` is the time rule its passage prints, a part
+   per piece in the page's order: is each part's `kind` what its words say
+   (an offset, a window, a minimum, a maximum, a duration, a recurrence), its
+   `relation` and `anchor` the ones printed, its number and `unit` the ones
+   the words give — a number printed in words ("six weeks") is yours alone to
+   read —, and `inclusive`, `preferred` and `applies_if` set only where the
+   page says so? Where an anchor is quoted from another clause, does its
+   `rationale` read the sentence as printed? A claim with a `combination` quotes the passage its parts come
    from, and each part is one member the passage joins, a narrower place in
    the sentence. Is the `connective` what the page prints between them? Does
    `of` hold every member it joins and no other? Is the `operator` the
