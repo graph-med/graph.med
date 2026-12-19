@@ -23,9 +23,10 @@
 > and its report goes into the pull request; no helper and no judge's agent entity exist. Statements about those describe the model this repository is
 > being built to, not behaviour anyone can rely on today. How a clinical trial
 > protocol is read (§5.2) is in the schema and the validator (0.28.0, #446), and
-> the build reads a scheme of wordings; its time rules, view, precedence, cell
-> locator and data are cards of their own (#450, #452, #453, #463 and the
-> FOxTROT parts), and no protocol is in the pool yet.
+> the build reads a scheme of wordings; its time rules are in the schema and the
+> validator (`timing`, 0.29.0, #450), which no claim carries yet; its view,
+> precedence, cell locator and data are cards of their own (#452, #453, #463 and
+> the FOxTROT parts), and no protocol is in the pool yet.
 
 This file explains the approach behind the knowledge in this repository. It is
 written for humans who review changes and for AI agents that read or write graph
@@ -655,6 +656,43 @@ neither points nor a sum ("1 Keine … 4 behindernd") is no combination: its
 classes are values of one quantity, a bound on one a threshold whose value is
 the class as printed. The validator refuses `points` beside another
 operator, a count of points other than of parts, and a sum as a part.
+
+A place may print **when** something is done — "booked for 52 days after
+starting treatment", "preferably in the interval 4-8 weeks", "no earlier than
+4 weeks after surgery", "≤72hours prior to initiating study treatment". The
+claim carries that as **`timing`**, a list of the parts the passage prints in
+its order, read off the page like a threshold, never inferred and never
+computed against a patient or a date (card #450; card #443, decision 3).
+Each part has a **`kind`**, from a set closed because it is the logic of
+time: `offset` from an anchor, `window`, `minimum`, `maximum`, `duration` and
+`recurrence` ("every 6 months"), a recurrence's end ("for the first 3
+years") a duration of its own. It has the words as **`printed`**, lying whole
+in the claim's quote; the **`relation`** to its anchor (`before`, `after`)
+where the page says it; the **`anchor`** it counts from as printed — "the
+start of treatment", "randomisation", "surgery", "the last dose", an event
+— never a concept; and the numbers it prints, parsed: a **`value`**, several
+**`values`** ("6th and 12th week"), or a range's **`lower`** and **`upper`**
+("4-8 weeks"), each with its **`unit`**, from the calendar's units (`minute`
+to `year`), a parse beside the words, which stay as printed. Where the page
+says so, a bound is **`inclusive`** or not ("≤72hours" against "before 70
+days"), a part is **`preferred`** ("preferably"), and a part holds only
+**`applies_if`** a circumstance it prints ("if on standard chemotherapy"), as
+printed and never a concept: an edge or a part never decides a statement's
+condition (§5.1). An anchor the sentence prints in another clause ("…
+starting treatment, … certainly before 70 days") is named as printed, quoted
+under the claim's `provenance.timing` from the same source, with a
+**`rationale`** saying how the part counts from it, the reading being
+modelling. Like the threshold, it is the number on the page: its provenance
+is required (§6.5). A time rule says when, never for whom — that is a
+threshold — and it is no statement slot, no axis and no `follows`: what
+happens when a time is missed is a step of its own (§5). It is open to any
+claim, a guideline's as well as a protocol's. The validator holds every
+part's printed words and circumstance in the claim's quote, its anchor there
+or, with a rationale, in the timing's own quotes, and the numbers a part
+prints in digits to be exactly the ones it parses; a number printed in words
+("for six weeks") is the judge's to read (§8.1), so no number word of any
+language enters the validator. The field names follow CDISC USDM's Timing
+where they mean the same; nothing is exported.
 
 ### 3.2 The semantic layer
 
@@ -1739,8 +1777,8 @@ initiating treatment") — carries it on its claim as data, the way a criterion
 carries a `threshold`: each part as printed, its anchor named as printed
 (randomisation, the start of treatment, surgery, the last dose, an event),
 parsed into numbers and units where the text gives them, quoted and never
-from the extractor (card #450, which names the field). It is no statement slot
-and no axis, and nothing computes with it.
+from the extractor: the claim's `timing` (§3.1; schema 0.29.0, #450). It is no
+statement slot and no axis, and nothing computes with it.
 
 **The tree.** A protocol's view is a decision tree like a guideline's
 (`docs/publication.md` §3), its patient path a grouping, never a view kind of
@@ -2218,7 +2256,10 @@ was left out:
   a threshold — is the number on the page, and a reference mark the page
   prints is left out of it, and out of an evidence `key` (§3.1) — which
   number is a mark is the judge's reading. A `threshold` is what the page
-  prints, one per claim; a `combination` (§3.1) joins every member the passage
+  prints, one per claim; a `timing` part is the kind, relation, anchor,
+  number and unit its words print, a number printed in words read by the
+  judge alone, and an anchor quoted from another clause read as its rationale
+  says (§3.1); a `combination` (§3.1) joins every member the passage
   joins and no other, its connective is what the page prints between them,
   and its operator is the reading the connective bears in its sentence, never
   decided by the word alone; a list the page does not combine is marked
@@ -2678,6 +2719,17 @@ POMGAT S3 guideline (AWMF 088-010OL), quotes verified against the document.
   threshold:                                # as printed (§3.1), one per claim; provenance required, here the claim's own quote
     {quantity: concepts/amylase-drainagesekret, comparator: "<", value: "5000", unit: "U/L", when: "am ersten postop. Tag"}
   source: {at: sources/pomgat-lv-1.0#page=64, quote: "unter 5000 U/L am ersten postop. Tag"}
+
+- id: claims/foxtrot-8.0/ba435e95
+  type: claim
+  lang: en
+  kind: criterion
+  section: "3"
+  label: "Have a negative pregnancy test ≤ 72 hours prior to initiating study treatment"
+  timing:                                   # as printed (§3.1), a part per piece; provenance required, here the claim's own quote
+    - {kind: maximum, printed: "≤72hours prior to", relation: before, anchor: "initiating study treatment",
+       value: 72, unit: hour, inclusive: true}
+  source: {at: sources/foxtrot-8.0#page=12, quote: "Have a negative pregnancy test ≤72hours prior to initiating study treatment"}
 
 # ── semantic layer (phase two: linking, all modelling) ────────────────────
 - id: concepts/pankreasresektion

@@ -1318,8 +1318,8 @@ build it, and none of it is built yet.
     something false. No field marks this.
   - **Applies to** (zone 5) names the arm, the condition and the action as for a
     guideline, the visit and the role where those axes place the statement, and the
-    time rule its claims print, as printed (`graph-representation.md` §5.2, "Time
-    rules"; card #450).
+    time rule its claims print, as printed (their `timing`, `graph-representation.md`
+    §3.1 and §5.2, "Time rules").
   - **Body text** (zone 6) is a protocol's footnotes and remarks, under a
     heading worded for the source's kind, since a protocol has no guideline text.
   - **Citation** (zone 8) gives section, table, footnote and page and the passage,
