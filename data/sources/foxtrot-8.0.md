@@ -104,6 +104,46 @@ grading_scheme:
     provenance:
       open: modelling
     rationale: The wording leaves the decision to the role it names, so a directive printing it hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: will
+    source:
+      at: sources/foxtrot-8.0#page=17
+      quote: Surgical morbidity will be recorded intra-operatively
+  - verb: as per usual practice
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: Follow-up after surgery will include regular clinical follow-up as per usual practice
+    provenance:
+      open: modelling
+    rationale: The wording leaves the decision to the practice of whoever follows the patient up, so a directive printing it
+      hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: as per standard clinical practice
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: CT scans will be performed as per standard clinical practice
+    provenance:
+      open: modelling
+    rationale: The wording leaves the decision to the practice of whoever orders the scan, so a directive printing it hands
+      over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: left to clinical discretion
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: The use of investigations after 3 years is left to clinical discretion
+    provenance:
+      open: modelling
+    rationale: The wording leaves the decision to the clinicians, so a directive printing it hands over the weighing rather
+      than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: optional
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: colonoscopy for metachronous disease is optional as long as full bowel examination was performed prior to surgery
+  - verb: mandatory
+    negated: not mandatory
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: 2 year colonoscopy is not mandatory if full bowel examination has been performed prior to surgery
 ---
 
 # FOxTROT Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer

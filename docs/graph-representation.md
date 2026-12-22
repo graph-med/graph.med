@@ -24,7 +24,7 @@
 > being built to, not behaviour anyone can rely on today. How a clinical trial
 > protocol is read (§5.2) is in the schema and the validator (0.29.0, #446), and
 > the build reads a scheme of wordings; its time rules are in the schema and the
-> validator (`timing`, 0.30.0, #450), which no claim carries yet; its view,
+> validator (`timing`, 0.30.0, #450); its view,
 > precedence and remaining data are cards of their own (#452, #453 and
 > the FOxTROT parts); a claim's anchor on a table's cell is in the schema and
 > the validator (§6.2, 0.31.0, #463).
@@ -670,7 +670,8 @@ Each part has a **`kind`**, from a set closed because it is the logic of
 time: `offset` from an anchor, `window`, `minimum`, `maximum`, `duration` and
 `recurrence` ("every 6 months"), a recurrence's end ("for the first 3
 years") a duration of its own. It has the words as **`printed`**, lying whole
-in the claim's quote; the **`relation`** to its anchor (`before`, `after`)
+in the claim's quote, or for a table's cell in one of its heads or its mark
+(§6.2, "A cell"); the **`relation`** to its anchor (`before`, `after`)
 where the page says it; the **`anchor`** it counts from as printed — "the
 start of treatment", "randomisation", "surgery", "the last dose", an event
 — never a concept; and the numbers it prints, parsed: a **`value`**, several
@@ -1662,7 +1663,10 @@ place is a claim**:
   ("Patients in Arms A and B receive neoadjuvant treatment for six weeks",
   p. 15), an imperative ("Delay 1 week if …", p. 35);
 - **each bullet of a criteria list**, inclusion and exclusion alike;
-- **each footnote**, with the mark that ties it to its place;
+- **each footnote**, with the mark that ties it to its place — in the quote,
+  not in the label —, except one that only refers to another place ("See
+  section 5, Safety Monitoring Procedures.", p. 17), which stays on the page
+  while the cell's anchor records its mark;
 - **each cell of a schedule that prints a mark** — the row's activity at the
   column's visit —, anchored by row and column rather than by a passage (§6.2, "A
   cell"); a row whose
@@ -1767,8 +1771,16 @@ parts (card #445, decision 4). Schema and validator: 0.29.0 (#446).
 another covers, takes cases out of it or adds a step to it, without
 instructing an action of its own, is joined to it by the first of D, R, L, S
 that holds (§5.1), as body text is joined to a box — a footnote to each claim
-whose place prints its mark, a mark on a column's head to each cell of the
-column. Footnote d of p. 18, "In women of childbearing potential, urine or
+whose place prints its mark, a mark on a row's or a column's head to each cell of
+that row or column, less a cell its words do not speak of: footnote g of p. 18
+has a sentence on the scans "annually for the first 3 years" and one on "The
+pre-randomisation CT scan", and each is joined to the cells of its own time. A
+footnote instructs an action of its own only where the action is not its row's: one
+that says how, when, on whom or by whom the row's activity is done, or what it
+includes, is joined even where it is a full sentence with a verb ("Performance
+status (WHO criteria) will be assessed", on the clinical evaluations); one that
+prescribes something else ("Blood samples … will be analysed for biomarkers", on
+the histopathology) supports a statement. Footnote d of p. 18, "In women of childbearing potential, urine or
 serum pregnancy test within 72 hrs before initiating treatment", refines the
 cell that marks the pregnancy test. A place that instructs an action of its
 own supports a statement of its own, and what it says of another's statement
@@ -1777,7 +1789,14 @@ triggers the other (below), `complements` otherwise.
 
 **Statements.** A directive supports a statement of its own, one per action
 (§3.1); a cell's claim the statement of its row's activity at its column's
-visit. The statement's `population` is the arm or the trial population the
+visit. Where the text around a schedule — not its footnotes, which are joined as
+above — prints a schedule's activity at a visit the schedule marks
+("Quality of life forms will be completed prior to surgery, …", p. 17), its
+sentence supports that cell's statement, each of them where it names several,
+rather than one of its own, so that one visit's activity is one statement with
+both printings; a sentence that gives the activity a time no column names
+("every 6 months", p. 18; "intra-operatively", p. 17) supports a statement of its
+own (card #455). The statement's `population` is the arm or the trial population the
 place names — every patient of the trial where it names none —, its
 `condition` the circumstance it prints, its `action` what it prescribes. A
 dose, a duration or a time stays in the label, as in a guideline (§3.1,
@@ -1791,8 +1810,11 @@ initiating treatment") — carries it on its claim as data, the way a criterion
 carries a `threshold`: each part as printed, its anchor named as printed
 (randomisation, the start of treatment, surgery, the last dose, an event),
 parsed into numbers and units where the text gives them, quoted and never
-from the extractor: the claim's `timing` (§3.1; schema 0.30.0, #450). It is no
-statement slot and no axis, and nothing computes with it.
+from the extractor: the claim's `timing` (§3.1; schema 0.30.0, #450). A cell's
+claim carries one where its column's head prints a measured time ("2 yrs post
+rand", "After each 6-week treatment cycle"); a head that only names the visit
+("Before surgery") is the visit itself, which the visit axis holds (below). It
+is no statement slot and no axis, and nothing computes with it.
 
 **The tree.** A protocol's view is a decision tree like a guideline's
 (`docs/publication.md` §3), its patient path a grouping, never a view kind of
