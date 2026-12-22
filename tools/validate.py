@@ -15,7 +15,8 @@ rules a document schema cannot state because they span files:
   - an edge's id is edges/<first 8 hex of sha256("<from>|<kind>|<to>|<discriminator>")>;
   - every entity reference in the data resolves (terminology codes excepted), each entry
     of a list on its own — a statement's conditions, say;
-  - a claim's id is claims/<source-id>/<first 8 hex of sha256("<at>|<quote>")>;
+  - a claim's id is claims/<source-id>/<first 8 hex of sha256("<at>|<quote>")>, or for a claim on a table's
+    cell of sha256("<at>|<table>|<row>|<column>") (spec §6.2);
   - edges are unique per (from, kind, to, discriminator);
   - a view id is not a namespace name, `schema` or `index` (views are served at the site root, beside
     schema/ and index.json);
@@ -152,7 +153,10 @@ claim's quote lies there once, counted the way the link's search counts
 (`places`): pdf.js ignores case, matches inside a word too, and lands on the
 page's first match. Any other quote that lies on its page more than once is
 reported, not refused: a claim's grade, consensus or evidence row is fixed by
-its anchor (spec §6.2). Exit status 1 on any error.
+its anchor (spec §6.2). A claim anchored on a cell is checked against the
+page's ruled tables, read from its geometry (tools/tables.py): its table and its
+heads each named once, the cell where they cross holding the mark, and every
+footnote mark they print recorded. Exit status 1 on any error.
 """
 
 from __future__ import annotations
@@ -171,6 +175,8 @@ import yaml
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bundle   # noqa: E402
+import tables   # noqa: E402
 from bundle import FrontmatterError, as_tuple, edge_id, entity_id, read, staleness   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -342,11 +348,11 @@ def main(argv=None) -> int:
             if ent.get("type") == "view" and eid.split("/", 1)[-1] in reserved:
                 errors.append(f"{rel}: view id {eid} collides with a reserved name (a namespace, schema, index or about); it would shadow that path on the site")
             if ent.get("type") == "claim" and isinstance(ent.get("source"), dict):
-                at, quote = ent["source"].get("at", ""), ent["source"].get("quote", "")
-                digest = hashlib.sha256(f"{at}|{quote}".encode("utf-8")).hexdigest()[:8]
+                at = str(ent["source"].get("at", ""))
+                digest = hashlib.sha256(bundle.anchor_of(ent["source"]).encode("utf-8")).hexdigest()[:8]
                 expected = f"claims/{at.split('/', 1)[-1].split('#')[0]}/{digest}"
                 if eid != expected:
-                    errors.append(f"{rel}: claim {eid} should be {expected} (sha256 of locator|quote)")
+                    errors.append(f"{rel}: claim {eid} should be {expected} (sha256 of its anchor, spec §2)")
 
     # a claim's section must be a section of its source's outline (spec §6.7)
     outlines: dict[str, set[str]] = {}
@@ -1068,7 +1074,7 @@ def check_timing(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
             continue
         rel, own = ids[cid], claim.get("source") or {}
         own_source = str(own.get("at", "")).split("#")[0]
-        own_quote = flat(own.get("quote"))
+        own_quote = flat(bundle.printed_at(own)) if own else ""
         given = as_refs((claim.get("provenance") or {}).get("timing"))
         for other in sorted({str(r.get("at", "")).split("#")[0] for r in given} - {own_source}):
             errs.append(f"{rel}: the time rule of {cid} is quoted from {other}; a claim's time rule is read off its own "
@@ -1255,7 +1261,25 @@ def verify_quotes(docs, sources: dict[str, dict], cache: Path) -> tuple[list[str
             pages[(source_id, page)] = page_reading(out.stdout)
         return pages[(source_id, page)]
 
+    ruled: dict[tuple[str, int], tuple] = {}   # a page's words and its ruled tables (tools/tables.py)
+
+    def cell_error(ref: dict) -> str | None:
+        """What is wrong with a reference to a table's cell (spec §6.2), read from the page's geometry."""
+        source_id, _, page = str(ref["at"]).partition("#page=")
+        pdf = pdf_for(source_id) if source_id in sources else None
+        if pdf is None:
+            return None   # an unknown source, or one that cannot be read, is reported once elsewhere
+        key = (source_id, int(page))
+        if key not in ruled:
+            words = tables.page_words(pdf, key[1])
+            ruled[key] = words, tables.page_tables(words, *tables.page_rules(pdf, key[1]))
+        return tables.check_cell(ref, *ruled[key], reads)
+
     for rel, doc, _ in docs:
+        if doc.get("type") == "claim" and bundle.is_cell(doc.get("source")):
+            wrong = cell_error(doc["source"])
+            if wrong:
+                errors.append(f"{rel} at source: {wrong} (page {str(doc['source']['at']).partition('=')[2]}, spec §6.2)")
         for path, value in walk(doc):
             if not (isinstance(value, dict) and "at" in value and "quote" in value):
                 continue
@@ -1374,6 +1398,12 @@ def quote_pattern(quote: str) -> re.Pattern:
         if ch == "-" and i < len(quote) - 1:
             out.append(f"{BREAK}?")
     return re.compile(f"(?=({''.join(out)}))")
+
+
+def reads(text: str, reading: str) -> bool:
+    """Whether a text is a reading, whole, a line-end hyphen read either way (`quote_pattern`)."""
+    m = quote_pattern(text).match(reading)
+    return m is not None and m.end(1) == len(reading)
 
 
 def places(quote: str, reading: str) -> int:

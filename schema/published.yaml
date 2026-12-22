@@ -99,6 +99,21 @@ $defs:
       lang:  {$ref: '#/$defs/maybe_lang'}
 
   # ── a claim as a card names it, and what the source says otherwise ─────────
+  cell:
+    description: >
+      Beside a claim's `quote` where the claim is anchored on one cell of a table (spec §6.2): the passage that names
+      the table, the heads as printed — a path of heads one text —, the last head where the cell spans several, and the
+      mark the cell prints. The claim's `quote` is then the row's head, which its link searches for.
+    type: object
+    required: [table, row, column, mark]
+    additionalProperties: false
+    properties:
+      table:     {$ref: '#/$defs/text'}
+      row:       {$ref: '#/$defs/text'}
+      to_row:    {$ref: '#/$defs/text'}
+      column:    {$ref: '#/$defs/text'}
+      to_column: {$ref: '#/$defs/text'}
+      mark:      {$ref: '#/$defs/text'}
   passage:
     description: A claim as a card names it beside another (Pool.passage_of) — its sentence, where it stands and the link into its source, searching its quote.
     type: object
@@ -113,6 +128,7 @@ $defs:
       page:              {$ref: '#/$defs/maybe_text'}
       section:           {$ref: '#/$defs/maybe_text'}
       quote:             {$ref: '#/$defs/text'}
+      cell:              {$ref: '#/$defs/cell'}
       link:              {$ref: '#/$defs/text'}
   disagreement:
     description: >
@@ -152,6 +168,7 @@ $defs:
       section:        {$ref: '#/$defs/maybe_text'}
       link:           {$ref: '#/$defs/text'}
       quote:          {$ref: '#/$defs/text'}
+      cell:           {$ref: '#/$defs/cell'}
       disagrees_with: {$ref: '#/$defs/disagreements'}
       threshold:
         oneOf:
@@ -367,6 +384,7 @@ $defs:
             section:           {$ref: '#/$defs/maybe_text'}
             link:              {$ref: '#/$defs/text'}
             quote:             {$ref: '#/$defs/text'}
+            cell:              {$ref: '#/$defs/cell'}
       citation:
         description: Zone 8 — each source named once, its supporting claims under it, and the review status.
         type: object
@@ -403,6 +421,7 @@ $defs:
                       section:           {$ref: '#/$defs/maybe_text'}
                       link:              {$ref: '#/$defs/maybe_text'}
                       quote:             {$ref: '#/$defs/maybe_text'}
+                      cell:              {$ref: '#/$defs/cell'}
                       lang:              {$ref: '#/$defs/maybe_lang'}
                       excerpt:
                         oneOf:
@@ -451,6 +470,7 @@ $defs:
         section:        {$ref: '#/$defs/maybe_text'}
         link:           {$ref: '#/$defs/text'}
         quote:          {$ref: '#/$defs/text'}
+        cell:           {$ref: '#/$defs/cell'}
         disagrees_with: {$ref: '#/$defs/disagreements'}
   related:
     description: A statement related to this one along `specializes`, `complements` or `conflicts` — `to` where the edge runs from this one, `from` where it runs to it —, with the edge's rationale, its language and date.

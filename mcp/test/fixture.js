@@ -76,14 +76,19 @@ export function files(base) {
     'claims/fx-a/aaaa0001': 'X should be done when the stage is one.',
     'claims/fx-b/bbbb0001': 'Y soll nicht angewendet werden.',
     'claims/fx-a/aaaa0002': 'Z may be considered in the first stage.',
-    'claims/fx-a/aaaa0003': 'Z may be continued in the second stage.',
+    'claims/fx-a/aaaa0003': 'Continue Z (extended course) × Stage two: X',
   };
   const claimQuote = {
     'claims/fx-a/aaaa0001': 'X should be done when',
     'claims/fx-b/bbbb0001': 'Y soll nicht angewendet',
     'claims/fx-a/aaaa0002': 'Z may be considered in the first',
-    'claims/fx-a/aaaa0003': 'Z may be continued in the second',
+    'claims/fx-a/aaaa0003': 'Continue Z (extended course)', // the row's head: anchored on a table's cell
   };
+  const cells = {
+    'claims/fx-a/aaaa0003': { table: 'Schedule of stages', row: 'Continue Z (extended course)', column: ['Stages', 'Stage two'], mark: 'X' },
+  };
+  // as the build writes it beside a claim's quote: a path of heads one text
+  const cellRow = (claim) => (cells[claim] ? { cell: { ...cells[claim], column: cells[claim].column.join(' / ') } } : {});
   const concepts = {
     'concepts/fx-x': { label: 'X', lang: 'en', facet: 'procedure', slots: ['action'] },
     'concepts/fx-y': { label: 'Y', lang: 'de', facet: 'medication', slots: ['action'] },
@@ -289,7 +294,7 @@ export function files(base) {
       card: {
         title: s.short_label,
         wording: [{ id: s.claim, label: claimLabel[s.claim], lang: s.lang }],
-        citation: { review: 'pending', sources: [{ id: s.src.id, lang: s.src.lang, title: s.src.title, claims: [{ id: s.claim, lang: s.lang, page: s.page, section: s.section, recommendation_no: s.section, quote: claimQuote[s.claim], link: `${s.src.url}#page=${s.page}&search=${encodeURIComponent(claimQuote[s.claim])}&phrase=true` }] }] },
+        citation: { review: 'pending', sources: [{ id: s.src.id, lang: s.src.lang, title: s.src.title, claims: [{ id: s.claim, lang: s.lang, page: s.page, section: s.section, recommendation_no: s.section, quote: claimQuote[s.claim], ...cellRow(s.claim), link: `${s.src.url}#page=${s.page}&search=${encodeURIComponent(claimQuote[s.claim])}&phrase=true` }] }] },
         judgement: { badges: [{ consensus: 'konsens', count: 1, grade: s.grade, share: null, source: s.src.id }], direction: s.direction, glyph: glyph[s.direction], contested: false, verbs: [s.verb] },
         ...(id === 'statements/fx-s3' ? {} : { evidence: zone4(s.claim, s.src) }),
         more: { slots: Object.fromEntries(Object.entries(s.slots).map(([k, v]) => [k, { id: v, label: concepts[v].label, lang: concepts[v].lang }])) },
@@ -310,7 +315,7 @@ export function files(base) {
       consensus: 'konsens',
       section: s.section,
       recommendation_no: s.section,
-      source: { at: `${s.src.id}#page=${s.page}`, quote: claimQuote[s.claim] },
+      source: { at: `${s.src.id}#page=${s.page}`, ...(cells[s.claim] || { quote: claimQuote[s.claim] }) },
       ...(evidence[s.claim]
         ? {
             evidence: evidence[s.claim].map(([x]) => x),

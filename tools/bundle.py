@@ -122,6 +122,39 @@ def under(section: str, s) -> bool:
     return s is not None and (str(s) == str(section) or str(s).startswith(str(section) + "."))
 
 
+def is_cell(ref) -> bool:
+    """Whether a reference anchors a claim on a table's cell rather than on a passage (spec §6.2, "A cell")."""
+    return isinstance(ref, dict) and "row" in ref and "quote" not in ref
+
+
+def heads(value) -> list[str]:
+    """A row's or a column's head as a list: the one printed, or the heads that name it one inside the other."""
+    return [str(value)] if isinstance(value, str) else [str(v) for v in value or []]
+
+
+def quote_of(ref: dict) -> str:
+    """The words a link into the source searches for: a passage's quote, or a cell's row head."""
+    return heads(ref["row"])[-1] if is_cell(ref) else str(ref.get("quote", ""))
+
+
+def anchor_of(ref: dict) -> str:
+    """What a claim's id hashes (spec §2): "<at>|<quote>", or for a cell "<at>|<table>|<row>|<column>", each head
+    path joined by " / ". A cell spanning several columns or rows is named by its first, which no other cell has."""
+    if is_cell(ref):
+        return "|".join([str(ref.get("at", "")), str(ref.get("table", "")), " / ".join(heads(ref["row"])),
+                         " / ".join(heads(ref.get("column")))])
+    return f"{ref.get('at', '')}|{ref.get('quote', '')}"
+
+
+def printed_at(ref: dict) -> str:
+    """The words a claim's anchor holds, for what must be printed there: its quote, or its cell's heads and mark,
+    kept apart so that no phrase reads across two of them."""
+    if is_cell(ref):
+        return " | ".join([*heads(ref["row"]), *heads(ref.get("to_row")), *heads(ref.get("column")), *heads(ref.get("to_column")),
+                           str(ref.get("mark", ""))])
+    return str(ref.get("quote", ""))
+
+
 def source_of_claim(claim: dict) -> str | None:
     """The source a claim is anchored in: its locator without the page."""
     at = (claim.get("source") or {}).get("at") if isinstance(claim.get("source"), dict) else None

@@ -52,7 +52,7 @@ from referencing.jsonschema import DRAFT202012
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bundle import as_tuple, covered, read, staleness, under   # noqa: E402 — the one reader of the pool's files (ADR-0011)
+from bundle import as_tuple, covered, heads, is_cell, quote_of, read, staleness, under   # noqa: E402 — the one reader of the pool's files (ADR-0011)
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "schema.yaml"
@@ -149,7 +149,7 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              "zone.citation", "zone.more", "slot.population", "slot.condition", "slot.action", "slot.count", "slot.families",
              # the word joining concepts that hold at once — a statement's conditions, the conditions of a scope path (spec §3.2)
              "conjunction",
-             "cite.open", "cite.quote", "cite.no", "cite.page", "cite.section",
+             "cite.open", "cite.quote", "cite.cell", "cite.no", "cite.page", "cite.section",
              "grade", "consensus.share",
              # a share the source prints where its scheme declares no class: named, never bare (a bare number does not
              # say what it counts, and "Konsens" alone is a class of other schemes)
@@ -205,7 +205,7 @@ CARD_WORDS = {"de": {
     "zone.contested.many": "Widersprechende Empfehlungen", "zone.citation": "Beleg", "zone.more": "Mehr zu dieser Aussage",
     "slot.population": "Patientengruppe", "slot.condition": "Bedingung", "slot.action": "Maßnahme", "slot.count": "({n} Empfehlungen)",
     "slot.families": "gehört zu:", "conjunction": "und",
-    "cite.open": "In der Leitlinie öffnen", "cite.quote": "Suchtext kopieren",
+    "cite.open": "In der Leitlinie öffnen", "cite.quote": "Suchtext kopieren", "cite.cell": "Tabellenzelle, Zeile × Spalte",
     "cite.no": "Empf. {no}", "cite.page": "S. {no}", "cite.section": "Abschnitt {no}",
     "grade": "Grad {grade}", "consensus.share": "{name}, {share}", "consensus.unclassed": "Konsensstärke {share}",
     "marker.contested": "umstritten", "body.limits": "Grenzt ein", "body.refines": "Präzisiert", "body.supplements": "Ergänzt",
@@ -322,13 +322,26 @@ def badges_of(claims: list[dict]) -> list[dict]:
     return rows
 
 
-def excerpt(quote: str | None, sentence: str | None) -> dict | None:
+def cell_of(ref: dict) -> dict:
+    """The key a claim's row carries beside its `quote` where the claim is anchored on a table's cell (spec §6.2): the
+    table, the heads and the mark as printed, a head path one text. Its `quote` is then the row's head, which is what
+    the link searches for; {} for a passage."""
+    if not is_cell(ref):
+        return {}
+    return {"cell": {"table": ref["table"], **{k: " / ".join(heads(ref[k])) for k in ("row", "to_row", "column", "to_column") if k in ref},
+                     "mark": ref["mark"]}}
+
+
+def excerpt(quote: str | None, sentence: str | None, cell: dict | None = None) -> dict | None:
     """How zone 8 shows a claim's quote (docs/publication.md §3): the quote is the search text that finds the
     passage in the source, often the head of a sentence and cut where a line of the PDF breaks it ("eine empi-"),
     so shown bare it reads as a mistake. The card shows it as an excerpt: a word the line break cut at its end
     dropped with its hyphen, and an ellipsis on each side where the sentence goes on — before it when the claim's sentence does not
     begin with it, after it when it does not end the sentence. The quote itself, the search text that is copied
-    and linked, is never changed."""
+    and linked, is never changed. A cell is shown by its heads and its mark, whole."""
+    if cell:
+        to = lambda k: f" – {cell['to_' + k]}" if "to_" + k in cell else ""
+        return {"text": f"{cell['row']}{to('row')} × {cell['column']}{to('column')}: {cell['mark']}", "lead": False, "tail": False}
     if not quote:
         return None
     text = quote.strip()
@@ -355,7 +368,7 @@ def contests_of(claims: list[dict]) -> list[dict]:
     """Zone 7 of the card: the claims that contest the statement, each with its own badge by zone 2's rules,
     its wording and its own citation. Its existence is what the ⚠ marker in the judgement announces."""
     return [{"id": c["id"], "label": c["label"], "lang": c["lang"], "badge": badge_of(c),
-             "recommendation_no": c.get("recommendation_no"), "page": c["page"], "section": c.get("section"), "link": c["link"], "quote": c["quote"]}
+             "recommendation_no": c.get("recommendation_no"), "page": c["page"], "section": c.get("section"), "link": c["link"], "quote": c["quote"], **({"cell": c["cell"]} if "cell" in c else {})}
             for c in claims if c["edge"] == "contests"]
 
 
@@ -1026,7 +1039,7 @@ class Pool:
         url = self.entities.get(self.source_of(claim), {}).get("url", "")
         return {"id": claim["id"], "kind": claim.get("kind"), "label": claim["label"], "lang": claim["lang"], "source": self.source_of(claim),
                 "recommendation_no": claim.get("recommendation_no"), "page": page, "section": claim.get("section"),
-                "quote": claim["source"]["quote"], "link": source_link(url, page, claim["source"]["quote"])}
+                "quote": quote_of(claim["source"]), "link": source_link(url, page, quote_of(claim["source"])), **cell_of(claim["source"])}
 
     def disagreements_of(self, claim_id: str, besides=frozenset()) -> list[dict]:
         """The other printings a claim disagrees with (spec §5 `disagrees_with`): the edge is symmetric, so both
@@ -1051,12 +1064,12 @@ class Pool:
         src = self.entities.get(src_id, {})
         link = src.get("url", "")
         if link and page:
-            link = source_link(link, page, claim["source"]["quote"])
+            link = source_link(link, page, quote_of(claim["source"]))
         row = {k: claim.get(k) for k in ("id", "kind", "recommendation_no", "section", "label", "grade", "verb", "direction", "consensus",
                                          "consensus_share", "evidence", "lang")}
         if claim.get("basis"):   # what the box prints beside its grade (spec §3.1); only where the claim carries one
             row["basis"] = claim["basis"]
-        row.update({"quote": claim["source"]["quote"], "page": page, "source": src_id, "source_title": src.get("title"), "source_short": src.get("short_label"), "source_lang": src.get("lang"), "link": link})
+        row.update({"quote": quote_of(claim["source"]), **cell_of(claim["source"]), "page": page, "source": src_id, "source_title": src.get("title"), "source_short": src.get("short_label"), "source_lang": src.get("lang"), "link": link})
         # the claim read in its grading scheme (spec §3.1). Whether it is open: its grade decides where the scheme makes
         # the grade one for or one against (never open, whatever its verb) or open (open, with or without a verb), its
         # verb's wording otherwise — a grade that fixes neither, or no grade. The verb as the sentence says it: the
@@ -1072,9 +1085,9 @@ class Pool:
             if kind in BODY_TEXT and frm in self.entities:
                 b = self.entities[frm]
                 frag = b["source"]["at"].partition("#")[2]
-                row.setdefault("body", []).append({"kind": kind, "id": frm, "label": b["label"], "quote": b["source"]["quote"], "lang": b["lang"],
+                row.setdefault("body", []).append({"kind": kind, "id": frm, "label": b["label"], "quote": quote_of(b["source"]), **cell_of(b["source"]), "lang": b["lang"],
                                                    "page": frag.split("=", 1)[1] if frag.startswith("page=") else None, "section": b.get("section"),
-                                                   "link": source_link(src.get("url", ""), frag.split("=", 1)[1] if frag.startswith("page=") else None, b["source"]["quote"]),
+                                                   "link": source_link(src.get("url", ""), frag.split("=", 1)[1] if frag.startswith("page=") else None, quote_of(b["source"])),
                                                    **({"disagrees_with": d} if (d := self.disagreements_of(frm)) else {})})
         disagree = self.disagreements_of(claim["id"])   # the source's other printings of what this claim says (spec §5)
         if disagree:
@@ -1140,6 +1153,8 @@ def derivation_of(pool: "Pool", cid: str) -> dict:
         claim = pool.entities[claim_id]
         view = pool.claim_view(claim)
         row = {k: view.get(k) for k in ("id", "kind", "label", "lang", "page", "section", "link", "quote")}
+        if "cell" in view:
+            row["cell"] = view["cell"]
         disagree = pool.disagreements_of(claim_id, besides=frozenset(printings))   # the concept's other printings stand beside it
         if disagree:
             row["disagrees_with"] = disagree
@@ -1924,7 +1939,7 @@ def main(argv=None) -> int:
             d.update(derivation_of(pool, ent["id"]))   # its rule, when it is derived (spec §3.2)
         elif t == "claim":
             d["claim"] = pool.claim_view(ent)
-            d["claim"]["excerpt"] = excerpt(d["claim"].get("quote"), d["claim"].get("label"))
+            d["claim"]["excerpt"] = excerpt(d["claim"].get("quote"), d["claim"].get("label"), d["claim"].get("cell"))
             j = direction_of([{"edge": "supports", **d["claim"]}])   # the claim's own judgement, in the card's four words (zone 2)
             d["claim"]["judgement"] = {"direction": j["word"], "glyph": j["glyph"], "verbs": j["verbs"]} if j else None
         elif t == "source":
@@ -1989,7 +2004,7 @@ def main(argv=None) -> int:
                 row["axis"] = {"id": a["id"], "label": a.get("short_label") or a["label"], "lang": a["lang"]}
             return row
 
-        passage = lambda b: {k: b[k] for k in ("id", "label", "lang", "page", "section", "link", "quote", "disagrees_with") if k in b}
+        passage = lambda b: {k: b[k] for k in ("id", "label", "lang", "page", "section", "link", "quote", "cell", "disagrees_with") if k in b}
         # the card's slots, then every slot a dimension axis adds that the statement fills, by slot key (spec §4.1),
         # each in the shape the pool stores it: the conditions a list, one row per condition
         applies = {role: as_stored(st, role, lambda cid, role=role: slot_row(role, cid), slots)
@@ -1999,7 +2014,8 @@ def main(argv=None) -> int:
             if not cited or cited[-1]["id"] != c["source"]:
                 cited.append({"id": c["source"], "title": c["source_title"], "short_label": c["source_short"], "lang": c["source_lang"], "claims": []})
             cited[-1]["claims"].append({**{k: c.get(k) for k in ("id", "recommendation_no", "page", "section", "link", "quote", "lang")},
-                                        "excerpt": excerpt(c.get("quote"), c.get("label"))})
+                                        **({"cell": c["cell"]} if "cell" in c else {}),
+                                        "excerpt": excerpt(c.get("quote"), c.get("label"), c.get("cell"))})
         rel = lambda eid: {"label": pool.entities[eid]["label"], "title": pool.entities[eid].get("short_label") or pool.entities[eid]["label"], "lang": pool.entities[eid]["lang"]}
         # why two statements are related is the edge's own rationale, as stored, with its language and date: a reading
         # (always `modelling`, schema `modelling_edge_props`), shown on the card closed and tagged so, never composed

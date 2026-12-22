@@ -75,7 +75,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://graph.med/schema/schema.yaml
 title: graph.med pool
-x-version: 0.30.0
+x-version: 0.31.0
 
 # ── layout: which definition each data file validates against ────────────────
 # (data/README.md). Globs are relative to the repository root. The pool is an
@@ -100,7 +100,7 @@ x-layout:
 # terminology codes are ids by construction and are not checked for existence.
 x-namespaces:
   sources:      slug-with-version          # e.g. pomgat-lv-1.0
-  claims:       derived                    # claims/<source-id>/<hash8>, hash8 = sha256("<at>|<quote>")[:8]
+  claims:       derived                    # claims/<source-id>/<hash8>, hash8 = sha256("<at>|<quote>")[:8]; a cell's: spec §6.2
   edges:        derived                    # edges/<hash8>, hash8 = sha256("<from>|<kind>|<to>|<discriminator>")[:8] (ADR-0011)
   concepts:     minted                     # search before minting; code if possible
   statements:   minted
@@ -543,6 +543,34 @@ $defs:
     properties:
       at:    {$ref: '#/$defs/locator'}
       quote: {type: string, minLength: 1, pattern: '^[^\n]+$'}
+  head:   # what names a row or a column of a table, as printed: its head, or the heads that name it one inside the other, outermost first
+    anyOf:
+      - {type: string, minLength: 1, pattern: '^[^\n"]+$'}
+      - {type: array, minItems: 2, items: {type: string, minLength: 1, pattern: '^[^\n"]+$'}}
+  cell_reference:
+    description: >
+      A claim's anchor on one cell of a ruled table (spec §6.2, "A cell"): the mark printed where a row meets a column.
+      `table` is a passage naming the table — in it, or the nearest above it; `row` and `column` are its heads as
+      printed, without their footnote marks, which `notes` records by the place that prints them. A cell that spans
+      several columns or rows names the first and the last (`to_column`, `to_row`). --verify-quotes reads the table
+      from the page's geometry and refuses a head that is not one cell of it, an empty cell and another mark.
+    type: object
+    required: [at, table, row, column, mark]
+    additionalProperties: false
+    properties:
+      at:        {type: string, pattern: '^sources/[A-Za-z0-9._-]+#page=[1-9][0-9]*$'}
+      table:     {type: string, minLength: 1, pattern: '^[^\n]+$'}
+      row:       {$ref: '#/$defs/head'}
+      to_row:    {$ref: '#/$defs/head'}
+      column:    {$ref: '#/$defs/head'}
+      to_column: {$ref: '#/$defs/head'}
+      mark:      {type: string, minLength: 1, pattern: '^[^\n]+$'}   # what the cell prints ("X"), its footnote marks left out
+      notes:     # the footnote marks printed raised beside a head or the mark, each at the place that prints it
+        type: object
+        additionalProperties: false
+        minProperties: 1
+        patternProperties:
+          '^(row|to_row|column|to_column|mark)$': {type: array, minItems: 1, items: {type: string, minLength: 1}}
   references:
     description: A reference, or a non-empty list of them (a single one is shorthand for a list of one).
     anyOf:
@@ -638,9 +666,10 @@ $defs:
   claim:
     description: >
       Immutable, source-anchored extraction unit (spec §3.1). `source` is the
-      anchor — always one passage, never `modelling` — and the id derives from
-      it: claims/<source-id>/<hash8>, hash8 = first 8 hex of
-      sha256("<at>|<quote>"), computed by tooling, checked by the validator.
+      anchor — always one passage or one table cell, never `modelling` — and the id
+      derives from it: claims/<source-id>/<hash8>, hash8 = first 8 hex of
+      sha256("<at>|<quote>"), or for a cell sha256("<at>|<table>|<row>|<column>"),
+      a head path joined by " / ", computed by tooling, checked by the validator.
     type: object
     required: [id, type, order, lang, label, kind, source]
     additionalProperties: false
@@ -707,7 +736,10 @@ $defs:
         items: {$ref: '#/$defs/timing_part'}
         x-provenance: required   # the time on the page, like a threshold; never from the extractor. Its own quotes
                                  # (`provenance.timing`) give an anchor printed outside the claim's quote
-      source: {$ref: '#/$defs/reference'}
+      source:   # a passage, or the cell of a table (spec §6.2)
+        if: {required: [row]}
+        then: {$ref: '#/$defs/cell_reference'}
+        else: {$ref: '#/$defs/reference'}
       provenance:
         description: Per-property overrides. A `required`-provenance property may only be overridden with a passage.
         type: object

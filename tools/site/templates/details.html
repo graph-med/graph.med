@@ -23,7 +23,8 @@
 {% macro from_tag(kind) -%}
 {% if kind %}<span class="origin origin-{{ kind }}">{{ W("origin." ~ kind) }}</span>{% endif %}
 {%- endmacro %}
-{# a quote as an excerpt of its sentence (excerpt() in the build): an ellipsis where the sentence goes on #}
+{# a quote as an excerpt of its sentence (excerpt() in the build): an ellipsis where the sentence goes on;
+   a table's cell by its heads and its mark #}
 {% macro excerpt_of(q) -%}
 {% if q %}„{% if q.lead %}… {% endif %}{{ q.text }}{% if q.tail %} …{% endif %}“{% endif %}
 {%- endmacro %}
@@ -296,6 +297,7 @@
 {% endif %}<ol class="claims">
 {% for x in s.claims %}  <li>
 {% set at = where(x, no=true, link=false) %}{% if at %}    <p class="cite">{{ at }}</p>
+{% endif %}{% if x.cell %}    <p class="cite">{{ W("cite.cell") }}</p>
 {% endif %}    <blockquote lang="{{ x.lang }}">{{ excerpt_of(x.excerpt) }}</blockquote>
     <p class="actions"><a class="btn" href="{{ x.link }}" target="_blank" rel="noopener">{{ W("cite.open") }}<span class="ext" aria-hidden="true">↗</span></a> <button type="button" class="copy" data-copy="{{ x.quote }}">{{ W("cite.quote") }}</button></p>
   </li>
@@ -369,7 +371,8 @@
 {% endif %}
 <p class="label" lang="{{ c.lang }}">{{ c.label }}</p>
 {% set ed = edition(c.source) %}<p class="cite"><span lang="{{ c.source_lang }}">{{ c.source_title }}</span>{% if ed %} · <span lang="{{ page_lang }}">{{ ed }}</span>{% endif %}{% if c.recommendation_no %} · {{ no_of(c) }}{% endif %}{% if c.page %} · {{ W("cite.page").format(no=c.page) }}{% endif %}{% if c.section %} · {{ W("cite.section").format(no=c.section) }}{% endif %}</p>
-<blockquote lang="{{ c.lang }}">{{ excerpt_of(c.excerpt) }}</blockquote>
+{% if c.cell %}<p class="cite">{{ W("cite.cell") }}</p>
+{% endif %}<blockquote lang="{{ c.lang }}">{{ excerpt_of(c.excerpt) }}</blockquote>
 <p class="actions"><a class="btn" href="{{ c.link }}" target="_blank" rel="noopener">{{ W("cite.open") }}<span class="ext" aria-hidden="true">↗</span></a> <button type="button" class="copy" data-copy="{{ c.quote }}">{{ W("cite.quote") }}</button></p>
 {{ disagreements(c, every=true) }}
 {% if c.statements %}

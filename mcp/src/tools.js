@@ -1222,12 +1222,15 @@ function cap(q) {
 }
 
 // Every object with a `quote` in an entity, outside its `meta` and `edges`,
-// with the path of keys that leads to it.
+// with the path of keys that leads to it. A claim's own anchor on a table's cell
+// has no quote: it is read as the site's rows give one, its quote the row's head,
+// which the link searches for, beside the `cell`.
 function quotesIn(obj, path = []) {
   const out = [];
   if (Array.isArray(obj)) obj.forEach((x, i) => out.push(...quotesIn(x, [...path, i])));
   else if (obj && typeof obj === 'object') {
     if (typeof obj.quote === 'string' && obj.quote) out.push({ path, o: obj });
+    else if (path.length === 1 && path[0] === 'source' && obj.row && obj.mark) out.push({ path, o: cellAnchor(obj) });
     for (const [k, v] of Object.entries(obj)) {
       if (path.length === 0 && (k === 'meta' || k === 'edges')) continue;
       if (k === 'quote') continue;
@@ -1235,6 +1238,14 @@ function quotesIn(obj, path = []) {
     }
   }
   return out;
+}
+
+function cellAnchor(source) {
+  const text = (head) => (Array.isArray(head) ? head.join(' / ') : head);
+  const cell = { table: source.table };
+  for (const k of ['row', 'to_row', 'column', 'to_column']) if (source[k]) cell[k] = text(source[k]);
+  cell.mark = source.mark;
+  return { at: source.at, quote: [].concat(source.row).at(-1), cell, own: true };
 }
 
 // Every claim sentence an entity carries, as the site shows it: each object
@@ -1277,13 +1288,14 @@ export async function getProvenance(L, { entity, graph }) {
     const at = o.at ?? null;
     const pg = o.page ?? pageOf(at);
     let link = o.link ?? null;
-    if (!link && e.type === 'claim' && o === e.source) link = e.meta?.provenance?.link ?? null;
-    const key = o.quote + '|' + pg;
+    if (!link && e.type === 'claim' && (o === e.source || o.own)) link = e.meta?.provenance?.link ?? null;
+    const key = o.quote + '|' + pg + (o.cell ? '|' + o.cell.column : '');
     if (seen.has(key)) continue;
     seen.add(key);
     const src = (at || '').split('#')[0] || null;
     quotes.push({
       ...cap(o.quote),
+      ...(o.cell ? { cell: o.cell } : {}),
       of: path.filter((p) => typeof p === 'string').join('.') || 'source',
       ...(o.id ? { claim: o.id, claim_url: L.entityUrl(o.id) } : {}),
       page: pg ?? null,

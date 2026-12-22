@@ -25,8 +25,9 @@
 > protocol is read (§5.2) is in the schema and the validator (0.29.0, #446), and
 > the build reads a scheme of wordings; its time rules are in the schema and the
 > validator (`timing`, 0.30.0, #450), which no claim carries yet; its view,
-> precedence, cell locator and data are cards of their own (#452, #453, #463 and
-> the FOxTROT parts), and no protocol is in the pool yet.
+> precedence and remaining data are cards of their own (#452, #453 and
+> the FOxTROT parts); a claim's anchor on a table's cell is in the schema and
+> the validator (§6.2, 0.31.0, #463).
 
 This file explains the approach behind the knowledge in this repository. It is
 written for humans who review changes and for AI agents that read or write graph
@@ -131,7 +132,8 @@ impossible by construction, while minted identity requires judgment and review:
 2. **Claims** derive their id from what anchors them:
    `claims/<source-id>/<hash>` where the hash is computed (by the validator, never
    by hand) over the locator and the verbatim quote. Two agents extracting the
-   same passage produce the same claim.
+   same passage produce the same claim. A claim on one cell of a table hashes
+   the cell's names in place of a quote (§6.2, "A cell").
 3. **Edges** derive their id from `(from, kind, to)` plus an explicit
    discriminator only when parallel edges of the same kind exist:
    `edges/<hash>`, the first 8 hex of the sha256 of
@@ -198,8 +200,8 @@ The pool separates *what sources say* from *what we hold to be the knowledge*.
 ### 3.1 Claims — the evidence layer
 
 A **claim** is a source-anchored extraction unit: one place in one source,
-carrying the locator, the verbatim quote, and the structured content readable at
-that place — a recommendation's grade, verb and direction, a criterion's
+carrying the locator, the verbatim quote (for one cell of a table its row, its
+column and its mark, §6.2), and the structured content readable at that place — a recommendation's grade, verb and direction, a criterion's
 threshold, a definition. Claims are **immutable** once extracted (a correction
 is an edit with history, §7; the source said what it said), their identity is
 deterministic (§2), and they are **never merged**. A claim asserts nothing on
@@ -212,8 +214,9 @@ clinical trial protocol — is read by the same order, without grades, and which
 of its places are claims at all is the rule of §5.2.
 
 A claim's **`label`** is the sentence at its quote as printed — for a table,
-the row or group §5.1 K reads ("Kopf: Zelle; …") — with its **reference marks
-left out**, and an evidence `key` (below) is read the same way. A reference
+the row or group §5.1 K reads ("Kopf: Zelle; …"), for one cell its row's head,
+its column's and its mark ("Vital signs × Prior to patient entry: X", §6.2) —
+with its **reference marks left out**, and an evidence `key` (below) is read the same way. A reference
 mark is a number, or a range of numbers, that the source prints to point into
 its own reference list: glued to a word ("erfolgen55", "Caironi et al.249"),
 set in brackets ("[274]", "[14,15]", "[73–75]") or in parentheses ("(19)").
@@ -1661,8 +1664,8 @@ place is a claim**:
 - **each bullet of a criteria list**, inclusion and exclusion alike;
 - **each footnote**, with the mark that ties it to its place;
 - **each cell of a schedule that prints a mark** — the row's activity at the
-  column's visit —, anchored by row and column rather than by a passage (card
-  #463, which specifies the reference and how it is verified); a row whose
+  column's visit —, anchored by row and column rather than by a passage (§6.2, "A
+  cell"); a row whose
   mark spans the columns ("Monitor throughout the course of the study",
   p. 17) is one cell.
 
@@ -2044,6 +2047,45 @@ is the sentence as printed, whole, its reference marks left out (§3.1), and is
 no quote. Since a claim's id is derived from its quote (§2), re-cutting an
 existing quote renames the claim and every reference to it: an edit with
 history (§7), never a silent one.
+
+**A cell.** A schedule prints an activity's mark where a row meets a column, and
+no passage of the text holds the three: the extracted text sets heads and marks
+apart, a head recurs on its page, and a row with several marks would give its
+claims one quote and one id. A claim on such a place is therefore anchored on the
+**cell**:
+
+```yaml
+source:
+  at: sources/foxtrot-8.0#page=18
+  table: Clinical follow-up          # a passage naming the table: in it, or the nearest above it
+  row: CT scan
+  column: 2 yrs post rand
+  mark: X
+  notes: {row: [g], mark: [h]}       # the footnote marks printed there, each at its place
+```
+
+`row` and `column` are the heads as printed, whole, line breaks read as in a
+quote. Where one head stands over several, the path is a list, outermost first
+(`[Treatment, Week 2]`); so is it where a head recurs under different ones. A
+cell that spans several columns or rows names the first and the last
+(`to_column`, `to_row`): "Monitor throughout the course of the study" runs from
+"Prior to patient entry" to "2+ years post rand". The **footnote marks** are left
+out of the heads and of `mark` and recorded in `notes` under the place that prints
+them, because a footnote is joined to its claims by that place (§5.2). The
+claim's id hashes `"<at>|<table>|<row>|<column>"`, a path joined by " / ".
+
+`--verify-quotes` reads the table from the page's geometry (`tools/tables.py`):
+the rules the page draws bound its cells, and the words lie in them, so nothing is
+guessed from spacing. It refuses a passage that names no table or several, a head
+that is no cell of the table or more than one, a footnote mark not recorded or
+not printed, a cell that is empty, one wider or higher than the heads named, and
+another mark than the one given. A table drawn without rules is not read, and a
+reference to one is refused; a table printed as an image is a figure without text
+(§5.1 F). A table read in rows is quoted as before (§5.1 K): the cell is for a
+claim one row and one column make. Only a claim's own `source` takes this form.
+The link into the source opens the page and searches for the row's head, which may
+find an earlier place of it: the claim's page and its card name the cell beside
+the link. (Schema 0.31.0, card #463.)
 
 ### 6.3 Two kinds of provenance value
 

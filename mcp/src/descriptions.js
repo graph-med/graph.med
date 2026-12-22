@@ -145,7 +145,7 @@ export const tools = {
   get_provenance: {
     title: 'Get provenance',
     description:
-      "Returns where a claim, a recommendation or a concept comes from in its source: the only tool that returns verbatim source text. The sentence of each claim involved, whole, as graph.med's pages show it; and the quotes that anchor them, each short (capped, marked when shortened). Each comes with its page and its link into the source document at its publisher, with the source's licence line. For a recommendation, the sentences and quotes of the claims it rests on.",
+      "Returns where a claim, a recommendation or a concept comes from in its source: the only tool that returns verbatim source text. The sentence of each claim involved, whole, as graph.med's pages show it; and the quotes that anchor them, each short (capped, marked when shortened) — for a claim read from one cell of a table, its row's head, with the cell's table, row, column and mark. Each comes with its page and its link into the source document at its publisher, with the source's licence line. For a recommendation, the sentences and quotes of the claims it rests on.",
     args: {
       entity: 'The id or URL of a claim, a recommendation or a concept.',
       graph: 'Optional: the graph (id or page URL) to keep to.',

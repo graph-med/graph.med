@@ -1044,7 +1044,10 @@ verbs ("The view of a trial protocol", below).
      text that finds the passage, often a sentence's head cut where a line
      breaks it, so the card drops a word the line break cut with its hyphen
      and sets `…` where the sentence goes on, before or after; the quote copied
-     and linked is never changed —, and two
+     and linked is never changed; a claim anchored on one cell of a table
+     (`graph-representation.md` §6.2) shows, under `Tabellenzelle, Zeile × Spalte`,
+     the row's head, the column's and the mark, and its search text is the row's
+     head —, and two
      actions that do not look alike — `In der Leitlinie öffnen`, the primary
      one (the link into the cited page, §5), opening in a new tab and marked
      `↗`, so that following the citation keeps the reader's open groups,
@@ -1561,8 +1564,8 @@ the same commit.
 
 The site never hosts a source document
 (`.claude/memory/design/sources-referenced-never-rehosted.md`). A claim's locator
-becomes a link to the source's public URL with the page fragment and the quote as
-a search, `<url>#page=<N>&search=<quote>&phrase=true`. Every PDF viewer lands on
+becomes a link to the source's public URL with the page fragment and the quote —
+for a table's cell, the row's head — as a search, `<url>#page=<N>&search=<quote>&phrase=true`. Every PDF viewer lands on
 the cited physical page; those that understand the search highlight the passage —
 Firefox's pdf.js and Acrobat do, Chrome, Edge and Safari do not. No link form
 highlights in every browser and the document is never rehosted in a viewer of our

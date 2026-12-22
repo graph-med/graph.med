@@ -15,7 +15,8 @@ file, the design documentation under `docs/`, the one schema for the data pool
 CI workflow that runs it (`.github/workflows/validate.yml`), the pool itself under
 `data/` (layout in `data/README.md`), the site build (`tools/build.py`, see "Build"),
 the feasibility test of a grouping axis (`tools/axes.py`, see "Checks"), the reader of the
-pool's files (`tools/bundle.py`, see "Checks"), the generator of their bodies and index
+pool's files (`tools/bundle.py`, see "Checks"), the reader of a page's ruled tables
+(`tools/tables.py`, see "Checks"), the generator of their bodies and index
 files (`tools/generate.py`, see "Checks"), the installer of the OKF tool
 (`tools/install-okf.sh`, its version pinned in `tools/okf-version`), the
 screenshot runner (`tools/screenshot.py` with its driver `tools/screenshot.js` and the
@@ -56,7 +57,9 @@ uv run tools/validate.py --verify-quotes  # also downloads each source and check
 ```
 
 `--verify-quotes` needs `pdftotext` (poppler) and network access to the sources; it
-caches downloads under `~/.cache/graph.med/sources/` by content hash. CI runs both forms of
+caches downloads under `~/.cache/graph.med/sources/` by content hash. A claim anchored on a
+table's cell (spec §6.2) it reads from the page's geometry through `tools/tables.py`, with poppler's
+`pdftotext -bbox` and `pdftocairo`. CI runs both forms of
 the validator on every pull request and on every push to `main` (`.github/workflows/validate.yml`).
 Run the generator and the validator's offline form before proposing a change (the contribution workflow’s "run the
 checks locally").

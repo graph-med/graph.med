@@ -74,8 +74,9 @@ function parseArgs(argv) {
   return targets;
 }
 
+// No host: Node binds `::` where the machine has IPv6, and 0.0.0.0 where it has none.
 function listen(server, port = 0) {
-  return new Promise((resolve) => server.listen(port, '::', () => resolve(server.address().port)));
+  return new Promise((resolve) => server.listen(port, () => resolve(server.address().port)));
 }
 
 // Every URL the static server is asked for, for the request log of a Worker
@@ -804,6 +805,17 @@ async function runTarget(target) {
           C.ok(!pc.error && pc.quotes.every((q) => q.quote.length <= QUOTE_CAP), `get_provenance ${c.id}`);
           if (pc.error) continue;
           C.ok(pc.sentences.length >= 1 && pc.sentences[0].claim === c.id, `get_provenance ${c.id}: its own sentence missing`);
+          // a claim anchored on a table's cell: the cell named by its heads and its mark, its quote the row's head
+          const anchor = (await raw(base + c.id + '.json')).source;
+          if (anchor.row) {
+            const text = (h) => [].concat(h).join(' / ');
+            const q = pc.quotes.find((x) => x.of === 'source');
+            C.ok(q?.cell && q.cell.table === anchor.table && q.cell.mark === anchor.mark && q.quote === [].concat(anchor.row).at(-1) &&
+              ['row', 'to_row', 'column', 'to_column'].every((k) => (anchor[k] ? q.cell[k] === text(anchor[k]) : !(k in q.cell))),
+              `get_provenance ${c.id}: its table cell is not named as the claim records it`);
+            C.ok(!!q?.link && q.link.includes('search=' + encodeURIComponent(q.quote)), `get_provenance ${c.id}: the cell's link does not search its row`);
+            C.count('claims anchored on a table cell');
+          }
           await checkSentences(C, `get_provenance ${c.id}`, pc, raw, base);
         }
       }
@@ -883,7 +895,7 @@ async function runTarget(target) {
   for (const [key, text] of resultTexts) {
     let result = JSON.parse(text);
     if (key.startsWith('get_provenance')) {
-      const bare = (list) => (list || []).map(({ quote, sentence, link, ...rest }) => rest);
+      const bare = (list) => (list || []).map(({ quote, cell, sentence, link, ...rest }) => rest);
       const { link, ...provenance } = result.about?.provenance || {};
       result = { ...result, quotes: bare(result.quotes), sentences: bare(result.sentences), about: { ...result.about, provenance } };
     } else {
