@@ -11,6 +11,8 @@ rationale: 'Empfehlung 6.14 (S. 64): „ein Thrombenausschluss mittels transöso
   Z. 19–20): „Bei unklarer Dauer sollte aus Sicherheitsgründen immer eine Bildgebung (in der Regel eine transösophageale Echokardiographie)
   erwogen werden.“ Der Kasten nennt eine Technik, der Text die Bildgebung allgemein, die transösophageale Echokardiographie
   „in der Regel“.'
+severity: minor
+severity_reason: 'Präzisierung: die Bildgebung, in der Regel die transösophageale Echokardiographie, gegen den transösophagealen Ultraschall.'
 ---
 
 # Vor elektiver Kardioversion (medikamentös oder elektrisch) soll eine 3-wöchige ununterbrochene orale Antikoagulation oder ein Thrombenausschluss mittels transösophagealem Ultraschall erfolgen. — disagrees with → Bei unklarer Dauer sollte aus Sicherheitsgründen immer eine Bildgebung (in der Regel eine transösophageale Echokardiographie) erwogen werden.

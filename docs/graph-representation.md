@@ -22,9 +22,9 @@
 > designed and defined only: the judge's definition exists (`.claude/agents/judge.md`)
 > and its report goes into the pull request; no helper and no judge's agent entity exist. Statements about those describe the model this repository is
 > being built to, not behaviour anyone can rely on today. How a clinical trial
-> protocol is read (§5.2) is in the schema and the validator (0.28.0, #446), and
+> protocol is read (§5.2) is in the schema and the validator (0.29.0, #446), and
 > the build reads a scheme of wordings; its time rules are in the schema and the
-> validator (`timing`, 0.29.0, #450), which no claim carries yet; its view,
+> validator (`timing`, 0.30.0, #450), which no claim carries yet; its view,
 > precedence, cell locator and data are cards of their own (#452, #453, #463 and
 > the FOxTROT parts), and no protocol is in the pool yet.
 
@@ -1277,7 +1277,17 @@ the different jobs of edges apart:
   quotes both sides with their pages and says what they differ in, `lang` and
   `as_of`. It carries no evidence and decides nothing: each side keeps the
   edges the rules give it, and the site shows each on the other's card as the
-  source's own inconsistency (`docs/publication.md` §3). A side the page
+  source's own inconsistency (`docs/publication.md` §3). Each edge carries its
+  **`severity`**, with one line of `severity_reason` saying why: `critical`
+  where the two printings lead, for the same patient, to another decision —
+  **who** (another group, a threshold at its bound: a score "≥2" against
+  ">2"), **what** (another action or direction), **when or how** (order, time
+  limit, dose) —, `minor` otherwise: a box's rating against its Begründung's
+  while the recommendation stays the same, a refinement (one technique
+  against the imaging it belongs to), a misprint, bounds clinically the same
+  ("mehr als 12 Monate" against "über 1 Jahr"). A recommendation's card shows
+  the critical ones; a minor one stays in the pool and on the passage's page
+  (the maintainer and the physician, 2026-12-04 and 2026-12-15, #480). A side the page
   prints as a figure without a text layer cannot be quoted: the claim of the
   figure's caption is that side, and the rationale says what the image shows,
   as read off it and not quoted.
@@ -1487,14 +1497,15 @@ source that answers its question otherwise (D).
   is unknown ("unklar", "keine Studien") is N2.
 - **D `disagrees_with`** — it answers a term, case or action of the
   recommendation otherwise than the recommendation itself prints it: another
-  value, time or rating, a rating in other words included, or a group the
+  value, time or rating, a rating of another level included, or a group the
   recommendation answers differently (an hour for sepsis where the box gives
   the hour to septic shock alone). Ratings are compared by their words as
-  printed, never mapped onto each other (§3.1): the same word, capitalised or
-  inflected otherwise, is the same rating; another word is another rating,
-  though the two may name one level, since the page does not equate them
-  ("sehr niedrige" against the box's "sehr gering"), and the rationale quotes
-  both and says so (card #372). It is a claim, joined to the
+  printed, never mapped between systems (§3.1): the same word, capitalised or
+  inflected otherwise, is the same rating, and so is a synonym of one level of
+  the system the box names — GRADE's "gering" and "niedrig", "sehr gering" and
+  "sehr niedrig" (the physician, 2026-12-04, #480, revising card #372); a
+  word that names another level is another rating, and the rationale quotes
+  both. Its `severity` is the rule of §5 above. It is a claim, joined to the
   recommendation's claim by `disagrees_with` (§5) — where it rates the
   evidence, to every claim that carries a row it rates: each sentence with a
   statement of its own, as the row goes to each (§3.1), so that every
@@ -1694,7 +1705,7 @@ directives print — "must", "should", "may", "will", "at the discretion of …"
 —, its negated form as printed ("should not be used", p. 10), each quoted from
 a directive that prints it, since the source has no method table: the scheme's
 `wordings`, each a `verb` with its `negated` form and their quotes, beside
-which it lists no `grades`, `bases` or `consensus` (schema 0.28.0, #446).
+which it lists no `grades`, `bases` or `consensus` (schema 0.29.0, #446).
 A directive's `verb` is read off its predicate by §3.1's rule and lies in that
 scheme; one whose predicate prints no modal ("receive", "is given") has none.
 A protocol rates no evidence: its source declares no `rating_systems` and its
@@ -1747,7 +1758,7 @@ that randomisation, its `all_of` connective the heading's word that says the
 list is added ("Additional"), quoted from the heading by the combination's own
 `source` (#446). No criterion `supports` a statement:
 a statement's population is the concept the rule establishes, never the rule's
-parts (card #445, decision 4). Schema and validator: 0.28.0 (#446).
+parts (card #445, decision 4). Schema and validator: 0.29.0 (#446).
 
 **Footnotes and remarks.** A binding place that says which cases a term of
 another covers, takes cases out of it or adds a step to it, without
@@ -1777,7 +1788,7 @@ initiating treatment") — carries it on its claim as data, the way a criterion
 carries a `threshold`: each part as printed, its anchor named as printed
 (randomisation, the start of treatment, surgery, the last dose, an event),
 parsed into numbers and units where the text gives them, quoted and never
-from the extractor: the claim's `timing` (§3.1; schema 0.29.0, #450). It is no
+from the extractor: the claim's `timing` (§3.1; schema 0.30.0, #450). It is no
 statement slot and no axis, and nothing computes with it.
 
 **The tree.** A protocol's view is a decision tree like a guideline's
@@ -1945,7 +1956,7 @@ A number identifies the document in its register and is shown beside the
 title; it is no locator, no URL, and nothing is parsed out of it. The field is
 **`register_numbers`**, each entry `{register, number, source}`, every word of
 the register's name and of the number lying in one of its quotes, which are the
-source's own (validator; schema 0.28.0, #446). `awmf_register`, a guideline's
+source's own (validator; schema 0.29.0, #446). `awmf_register`, a guideline's
 AWMF number recorded without a quote, stays as it is: recording the guidelines'
 numbers in `register_numbers`, quoted where they print them, is a data change of
 its own. A protocol's grading scheme declares wordings only, and it
@@ -2316,8 +2327,9 @@ was left out:
   one answer, the rationale names the clause and the term, and the edge is
   not between sentences of marked recommendations. For each `disagrees_with`
   edge it reads both claims on their pages and asks whether they answer one
-  question differently as printed, and whether the rationale quotes both
-  sides and says what they differ in.
+  question differently as printed, whether the rationale quotes both
+  sides and says what they differ in, and whether its `severity` holds: a
+  critical edge names the decision it changes, a minor one changes none (§5).
 - **A page against the pool.** For every page a claim of the branch cites,
   the judge — already holding that page for the first question — reads it
   the other way round and asks whether everything on it that the pool's

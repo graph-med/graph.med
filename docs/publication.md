@@ -692,11 +692,14 @@ verbs ("The view of a trial protocol", below).
      sources (zone 7). The same line stands under a passage of zone 6, under
      a node of a rule in zone 5 (for a printing that is not the concept's own,
      below) and on a claim's page, so that each side's card shows the other.
-     In the statement JSON a `wording` entry and a passage of
-     `body_text` carry `disagrees_with`, the other printings, each with
-     `id`, `kind`, `label`, `lang`, `source`, `recommendation_no`, `page`,
-     `section`, `quote`, `link`, `rationale` and `rationale_lang`, only where
-     there is one.
+     The card and a concept's rule show the **critical** disagreements alone,
+     those that lead to another decision for the same patient
+     (`graph-representation.md` §5); a claim's page shows every one, minor
+     ones included (#480). In the statement JSON a `wording` entry and a
+     passage of `body_text` carry `disagrees_with`, every other printing,
+     each with `id`, `kind`, `label`, `lang`, `source`, `recommendation_no`,
+     `page`, `section`, `quote`, `link`, `rationale`, `rationale_lang`,
+     `severity` and `severity_reason`, only where there is one.
   4. **Evidence.** How certain the evidence is, separately from how binding
      the recommendation is (zone 2), from the supporting claims' `evidence`
      entries. The heading says `Evidenz` once, and no line under it starts

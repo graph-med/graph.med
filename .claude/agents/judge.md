@@ -249,10 +249,13 @@ lower case.
    every step. For each `disagrees_with` edge, read both claims on their
    pages: do they answer one question differently as printed (spec §5.1 D:
    a distinction one draws and the other erases is a disagreement, an ideal
-   time beside a latest one is none; a rating in another word is another
-   rating, the same word capitalised or inflected otherwise is not), and does
-   the `rationale` quote both sides and say what they differ in — for a
-   rating in another word, that the page does not equate them? Where one side
+   time beside a latest one is none; a rating that names another level is
+   another rating, the same word capitalised or inflected otherwise is not,
+   nor a synonym of the same level — GRADE's „gering“ and „niedrig“, „sehr
+   gering“ and „sehr niedrig“), does the `rationale` quote both sides and say
+   what they differ in, and does its `severity` hold — `critical` where the
+   two lead, for the same patient, to another decision (who, what, when or
+   how), `minor` otherwise, its `severity_reason` saying which? Where one side
    rates a row of a marked recommendation's evidence, does an edge join it to
    every claim that carries that row? Where one side is a footnote of a
    figure printed as an image, does it print, in the text layer, a rule the

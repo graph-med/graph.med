@@ -115,14 +115,19 @@ $defs:
       quote:             {$ref: '#/$defs/text'}
       link:              {$ref: '#/$defs/text'}
   disagreement:
-    description: Another printing of the same source that says otherwise (spec §5 `disagrees_with`), with the edge's rationale and its language.
+    description: >
+      Another printing of the same source that says otherwise (spec §5 `disagrees_with`), with the edge's rationale,
+      its language, and its severity with the reason: critical where the two lead, for the same patient, to another
+      decision, minor otherwise. Every one is listed; the card of a recommendation shows the critical ones (#480).
     type: object
     allOf: [{$ref: '#/$defs/passage'}]
-    required: [rationale, rationale_lang]
+    required: [rationale, rationale_lang, severity, severity_reason]
     unevaluatedProperties: false
     properties:
-      rationale:      {$ref: '#/$defs/maybe_text'}
-      rationale_lang: {$ref: '#/$defs/maybe_lang'}
+      rationale:       {$ref: '#/$defs/maybe_text'}
+      rationale_lang:  {$ref: '#/$defs/maybe_lang'}
+      severity:        {enum: [critical, minor]}
+      severity_reason: {$ref: '#/$defs/text'}
   disagreements: {type: array, items: {$ref: '#/$defs/disagreement'}}
 
   # ── a derived concept's rule (spec §3.2; docs/publication.md §3 zone 5) ────
