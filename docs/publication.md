@@ -88,15 +88,18 @@ separate: no view links another, and the index combines nothing — it is built 
 views and their sources and names no guideline, so that a third guideline is a third
 box by a data change alone. **It is a graph like theirs**, a graph and a sheet (§3),
 drawn by the same renderer: a tree whose root is *graph.med*, under it one node per
-kind of source of the views (`kind`, its word from the view layer's table:
-*Leitlinien*, *Studienprotokolle*), under each one node per language of those sources
-(`lang`, named by the view layer's table, not by its tag: *Deutsch*, *Englisch*), and
-under each one box per view that names its source — a level only as far as all of a
-view's sources agree on it and record it, the box hanging from the last. Kind comes
-first because a reader looks for the kind of document before its language, and every
-word the page adds is the page language's whatever the source's (§3 "Language"), so
-that each kind appears once whatever languages it gains (the maintainer, 2026-12-15,
-card #492); a kind or a language the table does not name stops the build, naming it. The box gives its title as the source
+language of the views' sources (`lang`, named in its own language by that language's
+table of the view layer, not by its tag: *Deutsch*, *English*), under each one node per
+kind of source (`kind`, its word from the same table: *Leitlinien*; *Trial protocols*),
+and under each one box per view that names its source — a level only as far as all of
+a view's sources agree on it and record it, the box hanging from the last. **Beneath a
+language every word is that language's**: the kind's node, and the box's and the
+entry's words — what the graph holds, its version and date line, its links, the note
+beside its licence line — come from that language's table (`tools/site/words/<lang>.json`),
+a view whose sources agree on no language from the page language's; the words about
+graph.med itself above the languages — its heading, its lead, *About* — are not under
+a language (the maintainer, 2026-12-22, card #504, replacing kind first, then language,
+of card #492); a kind or a language the table does not name stops the build, naming it. The box gives its title as the source
 prints it, in the source's language (`lang`); on a line of their own under it, its
 version and the date it prints for that version where the source records them
 (`version`, `date`; `graph-representation.md` §6.1), in the page chrome's words and
@@ -1304,9 +1307,9 @@ levels (#447) and the card with its words and its notice (#452); the tree of arm
 the visit and role axes wait for their data (#458), the visit view and the timeline for
 their cards (#459, #460).
 
-- **On the index** the protocol hangs under the node of its kind, named in the page
-  chrome's words (*Studienprotokolle*), and under it the node of its language
-  (*Englisch*) (§2). Its box
+- **On the index** the protocol hangs under the node of its language, named in that
+  language (*English*), and under it the node of its kind in that language's words
+  (*Trial protocols*) (§2). Its box
   carries its version and date as every source's does, and every register number it
   records, each with its register's name as printed (`graph-representation.md` §6.1),
   where a guideline's carries its AWMF number.

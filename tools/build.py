@@ -603,19 +603,20 @@ def session_tools() -> dict:
     return {k: v for k, v in spec.items() if k != "_"}   # the file's own note stays in the repository
 
 
-def edition_of(source: dict) -> str | None:
+def edition_of(source: dict, lang: str = PAGE_LANG) -> str | None:
     """A source's version and the date it prints for it, as the page says them wherever it names the source
     (docs/publication.md §2, §3): one line, each half only where the source records it, None where it records
     neither. The words are the page chrome's (tools/site/words/<lang>.json, `source`), and so is the date's
     printed form (printed_date()). A half the source prints two ways or more (spec §6.1) names every printing, in the
     order recorded — the pages that first print them —, each with the pages its quotes name, under the words that say
     the source gives it inconsistently: none is chosen, none is set below another. Nothing is parsed out of a title,
-    and a date is shown, never compared or ranked by."""
-    words = page_words(PAGE_LANG).get("source")
+    and a date is shown, never compared or ranked by. `lang` is the language of the page or the part of it that
+    names the source (the index's entries are in their branch's language, #504)."""
+    words = page_words(lang).get("source")
     if not words:
-        raise SystemExit(f"no page words for a source's version and date — add `source` to tools/site/words/{PAGE_LANG}.json")
+        raise SystemExit(f"no page words for a source's version and date — add `source` to tools/site/words/{lang}.json")
     parts = []
-    for field, shown in (("version", str), ("date", printed_date)):
+    for field, shown in (("version", str), ("date", lambda v: printed_date(v, lang))):
         value = source.get(field)
         if isinstance(value, list):   # printed two ways or more: each printing, with its own quotes
             several = words["printings"]
@@ -633,13 +634,13 @@ def edition_of(source: dict) -> str | None:
     return words["separator"].join(parts) or None
 
 
-def printed_date(value) -> str:
+def printed_date(value, lang: str = PAGE_LANG) -> str:
     """A date as the page prints it, wherever it prints one (a source's date, the date of a reading): the page
     chrome's form (tools/site/words/<lang>.json, `source.dates`), read at the precision recorded (ISO 8601: a year,
     a month or a day; spec §6.1), the month's name from the table. Shown, never compared or ranked by."""
-    words = page_words(PAGE_LANG).get("source")
+    words = page_words(lang).get("source")
     if not words:
-        raise SystemExit(f"no page words for a date — add `source` to tools/site/words/{PAGE_LANG}.json")
+        raise SystemExit(f"no page words for a date — add `source` to tools/site/words/{lang}.json")
     year, month, day = (str(value).split("-") + [None, None])[:3]
     form = "day" if day else "month" if month else "year"
     named = words["months"][int(month) - 1] if month else None
@@ -666,21 +667,31 @@ def review_line(citation: dict) -> str:
     return words["separator"].join(parts)
 
 
-def index_path(sources: list, page: dict) -> list[dict]:
-    """Where a view's box hangs in the index's tree (docs/publication.md §2): under graph.med, its sources' kind, then
-    their language — each level only as far as all of the view's sources agree on it, and only where they record it.
-    Both levels are named in the page chrome's words: the kind by `index.kinds`, the language by `index.langs` (its
-    recorded BCP 47 tag the key); a value without a word stops the build, as a missing card word does (#447, #492)."""
+def sources_lang(sources: list) -> str | None:
+    """The language a view's sources agree on and all record (BCP 47), None where they differ or one records none."""
+    values = {s.get("lang") for s in sources}
+    return None if len(values) != 1 or None in values else values.pop()
+
+
+def index_path(sources: list) -> list[dict]:
+    """Where a view's box hangs in the index's tree (docs/publication.md §2): under graph.med, its sources' language,
+    then their kind — each level only as far as all of the view's sources agree on it, and only where they record it.
+    Beneath a language every word is that language's: the language is named in its own table
+    (tools/site/words/<lang>.json, `index.langs`, its recorded tag the key), and the kind by the same table's
+    `index.kinds`; a value without a word stops the build, as a missing card word does (#447, #504)."""
+    lang = sources_lang(sources)
+    if lang is None:
+        return []
+    words = page_words(lang)["index"]
     path = []
-    for field, table in (("kind", "kinds"), ("lang", "langs")):
+    for field, table in (("lang", "langs"), ("kind", "kinds")):
         values = {s.get(field) for s in sources}
         if len(values) != 1 or None in values:
             break
         value = values.pop()
-        words = page["index"].get(table, {})
-        if value not in words:
-            raise SystemExit(f"no page word for source {field} {value!r} — add it to index.{table} in tools/site/words/{PAGE_LANG}.json")
-        path.append({"id": "/".join([p["value"] for p in path] + [value]), "value": value, "label": words[value]})
+        if value not in words.get(table, {}):
+            raise SystemExit(f"no page word for source {field} {value!r} — add it to index.{table} in tools/site/words/{lang}.json")
+        path.append({"id": "/".join([p["value"] for p in path] + [value]), "value": value, "label": words[table][value], "lang": lang})
     return path
 
 
@@ -1881,7 +1892,8 @@ def main(argv=None) -> int:
     # a source's version and date wherever a page names it, by its id, in the page chrome's words (edition_of)
     env.globals["review_line"] = review_line
     env.globals["notice"] = lambda sid: notice_of(pool.entities[sid]) if sid in pool.entities else None   # a protocol's view and cards
-    env.globals["edition"] = lambda sid: edition_of(pool.entities[sid]) if sid in pool.entities else None
+    env.globals["edition"] = lambda sid, lang=PAGE_LANG: edition_of(pool.entities[sid], lang) if sid in pool.entities else None
+    env.globals["page_words"] = page_words
     env.filters["printed_date"] = printed_date      # a date in the page chrome's printed form (the date of a reading)
     env.tests["numbered"] = numbered                 # a recommendation number the card cites after its word, else as printed
     env.tests["numeral"] = numeral                   # a threshold's value the card joins to its reference quantity by "×"
@@ -2323,7 +2335,12 @@ def main(argv=None) -> int:
         print(f"{view['id']}: {len(steps)} follows edge(s), {sum(1 for p in steps if p.get('trigger') == 'other')} with trigger: other")
         groups = len({n["ref"] for n in groupings[0]["nodes"] if n["type"] == "junction" and n.get("ref")})
         views.append({"id": view["id"], "vid": vid, "title": title, "lang": sources[0].get("lang") if len(sources) == 1 else None, "sources": sources,
-                      "holds": {"statement": counts["statement"], "group": groups, "claim": counts["claim"]}, "path": index_path(sources, words), "counts": own_words["index"]["counts"], "unlinked": own_words["index"]["unlinked"]})
+                      "holds": {"statement": counts["statement"], "group": groups, "claim": counts["claim"]}, "path": index_path(sources),
+                      # the entry's words are its branch's: the language its sources agree on, else the page's (#504),
+                      # worded for the kind of its sources (#452)
+                      "words_lang": sources_lang(sources) or PAGE_LANG,
+                      "counts": page_words(sources_lang(sources) or PAGE_LANG, kind)["index"]["counts"],
+                      "unlinked": page_words(sources_lang(sources) or PAGE_LANG, kind)["index"]["unlinked"]})
 
         # the files for programs (docs/publication.md §4 "Files for programs"): a tree file per grouping, the
         # per-view file — the view JSON minus content and minus its groupings, which it lists by their tree

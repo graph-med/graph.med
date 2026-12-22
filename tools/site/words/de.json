@@ -216,8 +216,7 @@
       "studienprotokoll": "Studienprotokolle"
     },
     "langs": {
-      "de": "Deutsch",
-      "en": "Englisch"
+      "de": "Deutsch"
     },
     "graphs": "Graphen",
     "holds": "{statements} für {groups}, gestützt auf {claims}.",
