@@ -11,6 +11,8 @@ rationale: 'Tabelle 4 (S. 19): „Somatische Komorbiditäten (insbesondere bei k
   die Begründung der Empfehlung 2.3 (S. 18, Z. 46–47): Untersuchungen hinsichtlich „eines Diabetes mellitus empfiehlt die
   Leitliniengruppe nur bei begründetem Verdacht“. Die Tabelle nennt den Verdacht mit „insbesondere“, der Text mit „nur“: die
   eine Stelle beschränkt die Untersuchung auf den Verdacht, die andere nicht.'
+severity: minor
+severity_reason: 'Die Untersuchung auf Diabetes „insbesondere“ gegen „nur“ bei Verdacht: ein Unterschied von geringer Tragweite (der Maintainer, 2026-12-15).'
 ---
 
 # Somatische Komorbiditäten (insbesondere bei klinischem Verdacht evaluieren): Adipositas, Diabetes, Herzinsuffizienz, Hypertonie, obstruktive Schlafapnoe, PAVK, Schilddrüsenerkrankungen, Schlaganfall, KHK — disagrees with → eines Diabetes mellitus empfiehlt die Leitliniengruppe nur bei begründetem Verdacht in Abhängigkeit von typischen Symptomen beziehungsweise in Abhängigkeit des kardiovaskulären Risikos.

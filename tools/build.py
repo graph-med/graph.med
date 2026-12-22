@@ -1033,11 +1033,15 @@ class Pool:
         """The other printings a claim disagrees with (spec §5 `disagrees_with`): the edge is symmetric, so both
         directions count, each other claim once, as passage_of() names it, in the source's order — by page, then
         recommendation number —, with the edge's `rationale`, which quotes both sides and says what they differ in
-        (modelling, so the card tags it), and its language. `besides` leaves out claims the caller shows beside this
-        one already (a concept's other printings). Read off the edges, never composed: no side is marked as the right one."""
+        (modelling, so the card tags it), its language, and the edge's `severity` with its `severity_reason`: critical
+        where the two lead, for the same patient, to another decision, minor otherwise. Every one is returned; the card
+        of a recommendation shows the critical ones, the passage's page every one (#480). `besides` leaves out claims
+        the caller shows beside this one already (a concept's other printings). Read off the edges, never composed: no
+        side is marked as the right one."""
         edges = {to: props for kind, to, props in self.out.get(claim_id, []) if kind == "disagrees_with"}
         edges.update({frm: props for kind, frm, props in self.inc.get(claim_id, []) if kind == "disagrees_with"})
-        rows = [{**self.passage_of(self.entities[o]), "rationale": edges[o].get("rationale"), "rationale_lang": edges[o].get("lang")}
+        rows = [{**self.passage_of(self.entities[o]), "rationale": edges[o].get("rationale"), "rationale_lang": edges[o].get("lang"),
+                 "severity": edges[o].get("severity"), "severity_reason": edges[o].get("severity_reason")}
                 for o in set(edges) - set(besides) - {claim_id} if o in self.entities]
         return sorted(rows, key=lambda r: (int(r["page"]) if r["page"] else 0, self.no_key(r), r["id"]))
 

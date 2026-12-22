@@ -1039,11 +1039,12 @@ function sourceRefs(src) {
 function claimEntity(L, e, views, searches, meta, ev, form = 'full') {
   const supports = (e.edges?.out || []).filter((x) => x.kind === 'supports' || x.kind === 'contests');
   // where the same source says otherwise (spec §5 `disagrees_with`): symmetric,
-  // so both directions, each other claim once, by URL — its text is provenance's
+  // so both directions, each other claim once, by URL — its text is provenance's —
+  // with the edge's severity: critical where the two lead to another decision (#480)
   const others = [
-    ...(e.edges?.out || []).filter((x) => x.kind === 'disagrees_with').map((x) => x.to),
-    ...(e.edges?.in || []).filter((x) => x.kind === 'disagrees_with').map((x) => x.from),
-  ].filter((id, i, all) => id !== e.id && all.indexOf(id) === i);
+    ...(e.edges?.out || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.to, x.severity]),
+    ...(e.edges?.in || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.from, x.severity]),
+  ].filter(([id], i, all) => id !== e.id && all.findIndex(([o]) => o === id) === i);
   return {
     entity: {
       id: e.id,
@@ -1062,7 +1063,7 @@ function claimEntity(L, e, views, searches, meta, ev, form = 'full') {
       evidence: evidenceOf(L, e, searches, ev, form),
       text: null,
       text_note: words.about.verbatim,
-      ...(others.length ? { disagrees_with: others.map((id) => ({ claim: id, url: L.entityUrl(id) })) } : {}),
+      ...(others.length ? { disagrees_with: others.map(([id, severity]) => ({ claim: id, url: L.entityUrl(id), severity: severity ?? null })) } : {}),
     },
     graphs: views.map((v, i) => {
       const S = searchIndex(searches[i]);

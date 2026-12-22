@@ -1,6 +1,6 @@
 ---
 name: source-disagreements-shown
-description: The graph reflects the text — where a source disagrees with itself (two printings of one rule, two places' answers to one question, a rating's word against its symbols or its text, a rating in other words included), each printing is a claim as printed and `disagrees_with` (claim → claim, one source, symmetric, once per pair, modelling with a rationale quoting both sides) joins every pair, a disagreeing rating every claim that carries its row (#372); a concept reaches each printing of its rule by `defined_by` only where every pair is so joined; each side's card shows the other; nothing picks a side, smooths it over or names it only in a pull request. The maintainer, 2026-10-11 (#341).
+description: The graph reflects the text — where a source disagrees with itself (two printings of one rule, two places' answers to one question, a rating's word against its symbols or its text, a rating of another level included, a synonym of the same level none (#480)), each printing is a claim as printed and `disagrees_with` (claim → claim, one source, symmetric, once per pair, modelling with a rationale quoting both sides) joins every pair, a disagreeing rating every claim that carries its row (#372); a concept reaches each printing of its rule by `defined_by` only where every pair is so joined; each side's card shows the other where it is critical — another decision for the same patient (who, what, when or how) —, a minor one (a box's rating against its Begründung's, a refinement, a misprint, bounds clinically the same) only on the passage's page, the edge carrying its `severity` and why; a synonym of one rating level is no disagreement; nothing picks a side, smooths it over or names it only in a pull request. The maintainer, 2026-10-11 (#341); its severity, 2026-12-15 (#480).
 metadata:
   type: project
 ---
@@ -31,6 +31,21 @@ delegation:
    worded as the source's own inconsistency ("Die Leitlinie nennt hierzu
    abweichende Angaben:"), with the other side's sentence, page and the link
    into the source; a concept page with several printings lists them all.
+4. **Its severity** (the physician's review, 2026-12-04, answering D1 on
+   #397; the rule confirmed by the maintainer and the borderline cases
+   decided by him for now, 2026-12-15, #480). Each edge carries `severity`
+   and one line of `severity_reason`. **Critical**: the two printings lead,
+   for the same patient, to another decision — who (another group, a
+   threshold at its bound: CHA2DS2-VA "≥2" against ">2"), what (another
+   action or direction), when or how (order, time limit, dose). **Minor**:
+   everything else — a box's rating against its Begründung's while the
+   recommendation stays the same, a refinement (6.14's transoesophageal
+   ultrasound against "Bildgebung"), a misprint, bounds clinically the same
+   ("mehr als 12 Monate" against "über 1 Jahr"). A recommendation's card and
+   a concept's rule show the critical ones; a minor one stays in the pool and
+   on the passage's page, which shows every one. The physician found the card
+   too noisy when it showed all of them: of about 84, some 30 were
+   differences in an evidence rating.
 
 How the rules read it (spec §3.1, §5, §5.1):
 
@@ -51,13 +66,14 @@ How the rules read it (spec §3.1, §5, §5.1):
 - **Which claims a disagreeing rating joins, and when it disagrees** (card
   #372, the maintainer's answers to the third guideline's pilot, 2026-10-11):
   every claim that carries the row, each sentence of the box with a
-  statement of its own, so that every recommendation's card shows it
-  ("Every claim with the row"); and a rating in other words is another
-  rating, compared by its words as printed and never mapped ("sehr niedrige"
-  against "sehr gering": "Show it as a disagreement"), its rationale saying
-  that the page does not equate them, while the same word capitalised or
-  inflected otherwise is the same rating. Equating two words the source
-  does not equate would be a reading.
+  statement of its own ("Every claim with the row"); a rating that names
+  another level is another rating, compared by its words as printed and
+  never mapped between systems, while the same word capitalised or inflected
+  otherwise is the same rating — and so is a synonym of the same level,
+  GRADE's "gering" and "niedrig", "sehr gering" and "sehr niedrig" (the
+  physician, 2026-12-04, #480, revising #372's "Show it as a
+  disagreement"). A rating the body text gives otherwise than the box under
+  the same recommendation is minor.
 - **Two marked recommendations** that answer one question differently keep
   their statements as §3.1 links them, and their claims are joined as well.
 - **A figure without a text layer** cannot be quoted: the claim of its caption
