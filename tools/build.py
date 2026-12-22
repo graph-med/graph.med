@@ -187,6 +187,8 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              # the other side of a disagreement the source has with itself (spec §5 `disagrees_with`), under a claim
              # wherever the card or a page shows it: a counting pair, one other printing or several
              "disagrees.one", "disagrees.many", "disagrees.differ",
+             # a claim whose place reads as printed in error (spec §5.2): the call for expert review, and its reason
+             "suspected.head", "suspected.text", "suspected.why",
              # how a rule's parts combine (spec §3.1), by the schema's operators: the word the card says for each
              "op.all_of", "op.any_of", "op.at_least", "op.none_of", "op.not_stated", "op.sum",
              # the line over the rule of a threshold's quantity where that quantity is itself derived (a score under its
@@ -247,6 +249,8 @@ CARD_WORDS = {"de": {
     "rule.claim": "Textstelle", "comparator.between": "zwischen",
     "disagrees.one": "Die Leitlinie nennt hierzu eine abweichende Angabe:", "disagrees.many": "Die Leitlinie nennt hierzu abweichende Angaben:",
     "disagrees.differ": "Worin die Angaben abweichen",
+    "suspected.head": "Expertenprüfung nötig", "suspected.why": "Warum",
+    "suspected.text": "Diese Stelle liest sich wie ein Fehler im Quelldokument. Sie ist hier unverändert wiedergegeben; graph.med kann sie nicht abschließend beurteilen.",
     "op.all_of": "UND", "op.any_of": "ODER", "op.at_least": "mindestens {n} von {m}", "op.none_of": "keines von", "op.not_stated": "Verknüpfung nicht angegeben",
     "op.sum": "Summe der Punkte",
     "derivation.quantity.rule": "{quantity}: abgeleitet, nach der Regel",
@@ -1088,7 +1092,10 @@ class Pool:
                 row.setdefault("body", []).append({"kind": kind, "id": frm, "label": b["label"], "quote": quote_of(b["source"]), **cell_of(b["source"]), "lang": b["lang"],
                                                    "page": frag.split("=", 1)[1] if frag.startswith("page=") else None, "section": b.get("section"),
                                                    "link": source_link(src.get("url", ""), frag.split("=", 1)[1] if frag.startswith("page=") else None, quote_of(b["source"])),
+                                                   **({"suspected_error": b["suspected_error"]} if b.get("suspected_error") else {}),
                                                    **({"disagrees_with": d} if (d := self.disagreements_of(frm)) else {})})
+        if claim.get("suspected_error"):   # the project's reading that the place is printed in error (spec §5.2)
+            row["suspected_error"] = claim["suspected_error"]
         disagree = self.disagreements_of(claim["id"])   # the source's other printings of what this claim says (spec §5)
         if disagree:
             row["disagrees_with"] = disagree
@@ -1153,8 +1160,7 @@ def derivation_of(pool: "Pool", cid: str) -> dict:
         claim = pool.entities[claim_id]
         view = pool.claim_view(claim)
         row = {k: view.get(k) for k in ("id", "kind", "label", "lang", "page", "section", "link", "quote")}
-        if "cell" in view:
-            row["cell"] = view["cell"]
+        row.update({k: view[k] for k in ("cell", "suspected_error") if k in view})
         disagree = pool.disagreements_of(claim_id, besides=frozenset(printings))   # the concept's other printings stand beside it
         if disagree:
             row["disagrees_with"] = disagree
@@ -2004,7 +2010,7 @@ def main(argv=None) -> int:
                 row["axis"] = {"id": a["id"], "label": a.get("short_label") or a["label"], "lang": a["lang"]}
             return row
 
-        passage = lambda b: {k: b[k] for k in ("id", "label", "lang", "page", "section", "link", "quote", "cell", "disagrees_with") if k in b}
+        passage = lambda b: {k: b[k] for k in ("id", "label", "lang", "page", "section", "link", "quote", "cell", "suspected_error", "disagrees_with") if k in b}
         # the card's slots, then every slot a dimension axis adds that the statement fills, by slot key (spec §4.1),
         # each in the shape the pool stores it: the conditions a list, one row per condition
         applies = {role: as_stored(st, role, lambda cid, role=role: slot_row(role, cid), slots)
@@ -2040,7 +2046,7 @@ def main(argv=None) -> int:
             "title": st.get("short_label") or st["label"], "label": st["label"],
             "judgement": {"direction": d["word"] if d else None, "glyph": d["glyph"] if d else None, "verbs": d["verbs"] if d else [],
                        "badges": d["badges"] if d else badges_of(claims), "contested": d["contested"] if d else any(c["edge"] == "contests" for c in claims)},
-            "wording": [{k: c[k] for k in ("id", "label", "lang", "disagrees_with") if k in c} for c in sup],
+            "wording": [{k: c[k] for k in ("id", "label", "lang", "suspected_error", "disagrees_with") if k in c} for c in sup],
             "evidence": evidence_of(claims, concept, pool.system_name),
             "applies": applies if any(applies.values()) else None,
             "body_text": {k: [passage(b) for c in claims for b in c.get("body", []) if b["kind"] == k] for k in BODY_TEXT},

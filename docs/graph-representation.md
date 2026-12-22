@@ -1858,9 +1858,16 @@ appendix or a criterion the protocol does not print — are recorded as printed
 and never corrected: the claim says what the page says. The judge (§8.1)
 reports each in the pull request that adds it. A place that answers one term
 otherwise than another place is a disagreement (§5.1 D), whatever error it
-looks like; a place that only names what nothing prints is none. Whether the
-card shows a notice that a place is printed so in the protocol is open (open
-question printed-error-notice).
+looks like; a place that only names what nothing prints is none. Where
+the place reads as an error by itself, its claim may carry **`suspected_error`**:
+the project's reading that the source printed it in error, always `modelling`,
+with a `rationale` that quotes the place and says why it reads so, its date and
+its language (schema 0.32.0, card #500; the maintainer, 2026-12-18). A linking
+pass writes it and its pull request reviews it; the judge's report alone never
+does. It is a call for an expert's review, not a finding: it changes neither
+label, quote, kind nor combination, no statement follows from it, and nothing is
+computed with it. The card and the claim's page show it beside the sentence
+(`docs/publication.md` §3). It holds for any source, a guideline's claim as well.
 
 **Intended use, as for the guidelines** (card #443, decision 3). A view of a
 protocol answers what the protocol prescribes, for a described patient as a

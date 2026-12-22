@@ -1063,6 +1063,9 @@ function claimEntity(L, e, views, searches, meta, ev, form = 'full') {
       evidence: evidenceOf(L, e, searches, ev, form),
       text: null,
       text_note: words.about.verbatim,
+      // the project's reading that the source printed this place in error (spec §5.2):
+      // said here, its reason quotes the page and stays on the claim's page
+      ...(e.suspected_error ? { suspected_error: { as_of: e.suspected_error.as_of, note: words.about.suspectedError } } : {}),
       ...(others.length ? { disagrees_with: others.map(([id, severity]) => ({ claim: id, url: L.entityUrl(id), severity: severity ?? null })) } : {}),
     },
     graphs: views.map((v, i) => {

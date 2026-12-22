@@ -36,6 +36,8 @@ export const about = {
   graphProvenance: 'A graph is a view: a filter over the pool its authors write.',
   searchProvenance: "Labels are the site's modelling words; grades and verbs are the guideline's own.",
   places: 'The entity stands at several nodes of this grouping; each node id selects one.',
+  suspectedError:
+    "The place reads as printed in error in the source. It is recorded as printed, never corrected; graph.med cannot fully evaluate it, and it needs an expert's review. The reason is on the claim's page.",
   wordingWithheld: 'The wording carries source text word for word; the provenance tool returns source text.',
   verbatimProvenance:
     "Holds verbatim source text: each claim's sentence whole, as graph.med's pages show it, and quotes of at most the stated number of characters; each with its link into the source or its page.",

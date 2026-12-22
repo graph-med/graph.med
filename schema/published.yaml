@@ -170,6 +170,7 @@ $defs:
       quote:          {$ref: '#/$defs/text'}
       cell:           {$ref: '#/$defs/cell'}
       disagrees_with: {$ref: '#/$defs/disagreements'}
+      suspected_error: {$ref: 'schema.yaml#/$defs/claim/properties/suspected_error'}
       threshold:
         oneOf:
           - type: 'null'
@@ -317,6 +318,7 @@ $defs:
             label:          {$ref: '#/$defs/text'}
             lang:           {$ref: '#/$defs/lang'}
             disagrees_with: {$ref: '#/$defs/disagreements'}
+            suspected_error: {$ref: 'schema.yaml#/$defs/claim/properties/suspected_error'}
       evidence:
         description: Zone 4 — how certain the evidence is, in one of four states; a group per rating system, its rows the claims' entries in their order.
         type: object
@@ -472,6 +474,7 @@ $defs:
         quote:          {$ref: '#/$defs/text'}
         cell:           {$ref: '#/$defs/cell'}
         disagrees_with: {$ref: '#/$defs/disagreements'}
+        suspected_error: {$ref: 'schema.yaml#/$defs/claim/properties/suspected_error'}
   related:
     description: A statement related to this one along `specializes`, `complements` or `conflicts` — `to` where the edge runs from this one, `from` where it runs to it —, with the edge's rationale, its language and date.
     type: object

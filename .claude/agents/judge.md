@@ -141,7 +141,10 @@ lower case.
    the `label` the one sentence at the quote
    — one sentence, not the whole marked recommendation; for a table, the row
    or group spec §5.1 K names, for one cell its row's head, its column's and its
-   mark (spec §6.2)? Does `kind` follow
+   mark (spec §6.2)? Where the claim carries a `suspected_error`, does its
+   `rationale` quote the place as printed, say why it reads as an error, and
+   claim no more than the page bears — the reading named a reading, nothing
+   corrected (spec §5.2)? Does `kind` follow
    the sentence's form — a sentence that denies the action an indication
    against it, whatever the verb, its words kept in the label, since an
    indication for an action is no need for a recommendation, and a decline

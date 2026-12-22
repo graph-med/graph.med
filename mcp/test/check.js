@@ -779,6 +779,11 @@ async function runTarget(target) {
           const cc = await call('get_entity', { entity: c.id, graph: v.id });
           compareCompactEntity(C, `get_entity ${c.id}`, cc, cf);
           checkAbout(C, 'get_entity', cf.about);
+          // a place that reads as printed in error: said, its date with it, its reason left to the claim's page
+          const doubt = cj.suspected_error;
+          C.ok(doubt ? cf.entity.suspected_error?.as_of === doubt.as_of && !!cf.entity.suspected_error.note && !JSON.stringify(cf).includes(doubt.rationale) : !('suspected_error' in cf.entity),
+            `get_entity ${c.id}: its suspected error is not said as the claim records it`);
+          if (doubt) C.count('claims that read as printed in error');
           const own = new Set(outcomesOf(cj));
           checkIds(C, `get_entity ${c.id}`, cf, (id) => isMember(id) || own.has(id));
           C.ok(cf.graphs.length === 1 && cf.graphs[0].graph.id === v.id, `get_entity ${c.id}: not kept to ${v.id}`);

@@ -315,6 +315,7 @@ export function files(base) {
       consensus: 'konsens',
       section: s.section,
       recommendation_no: s.section,
+      ...(s.claim === 'claims/fx-a/aaaa0002' ? { suspected_error: { source: 'modelling', rationale: '"Z may be considered in the first stage" reads inverted.', as_of: '2026-01-01', lang: 'en' } } : {}),
       source: { at: `${s.src.id}#page=${s.page}`, ...(cells[s.claim] || { quote: claimQuote[s.claim] }) },
       ...(evidence[s.claim]
         ? {

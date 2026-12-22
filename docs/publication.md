@@ -700,6 +700,17 @@ verbs ("The view of a trial protocol", below).
      each with `id`, `kind`, `label`, `lang`, `source`, `recommendation_no`,
      `page`, `section`, `quote`, `link`, `rationale`, `rationale_lang`,
      `severity` and `severity_reason`, only where there is one.
+
+     **Where a place reads as printed in error.** A claim that carries a
+     `suspected_error` (`graph-representation.md` §5.2) shows, wherever its
+     sentence stands — here, under a node of a rule in zone 5, under a passage
+     of zone 6, on its own page —, `? Expertenprüfung nötig`: that the place
+     reads as an error of the source document, that it is given unchanged and
+     that graph.med cannot fully evaluate it, and closed, under `Warum`, the
+     reason, tagged *KI-erzeugt*. The sentence itself is never changed. The
+     JSON carries the entry as stored beside the claim (`suspected_error`),
+     only where there is one; the read-only server says that there is one and
+     leaves the reason, which quotes the page, to the claim's page.
   4. **Evidence.** How certain the evidence is, separately from how binding
      the recommendation is (zone 2), from the supporting claims' `evidence`
      entries. The heading says `Evidenz` once, and no line under it starts
@@ -1365,7 +1376,8 @@ on. Both are generated; neither is authored. A derived concept's page shows its
 rule under its label — every printing, where the source prints it differently —
 as zone 5 of the card does (§3), and its JSON carries `derivation` and `rules`.
 A claim's page shows, under its quote, the claims where the source says
-otherwise, as zone 3 does. An axis's page is where a grouping shows as data, since
+otherwise, as zone 3 does, and before them, where the claim carries a
+`suspected_error` (`graph-representation.md` §5.2), the call for expert review. An axis's page is where a grouping shows as data, since
 an axis lies over the pool rather than in it (`graph-representation.md` §4.1): its
 carrier, its rule, its own question where it declares one, its status and date per
 view, and its placements grouped by where they place — a dimension's statements

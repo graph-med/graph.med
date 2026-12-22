@@ -51,6 +51,16 @@
 {% endfor %}</ul>
 </div>{% endif %}
 {%- endmacro %}
+{# a claim whose place the project reads as printed in error (spec §5.2 "Errors the protocol prints"): that it needs an
+   expert's review, that it stands as printed, and, closed, why it reads so — modelling, tagged. Beside the claim's
+   sentence wherever a card or a page shows it, before what the source says otherwise; it corrects nothing #}
+{% macro suspected(x) -%}
+{% if x.suspected_error %}<div class="disagrees suspected">
+<p class="disagrees-head"><span class="glyph" aria-hidden="true">?</span> {{ W("suspected.head") }}</p>
+<p>{{ W("suspected.text") }}</p>
+<details class="differ"><summary>{{ W("suspected.why") }} {{ from_tag("modelling") }}</summary><p lang="{{ x.suspected_error.lang }}">{{ x.suspected_error.rationale }}</p></details>
+</div>{% endif %}
+{%- endmacro %}
 {# a derived concept's rule (docs/publication.md §3 zone 5, §4): one line saying it is derived, then the rule its
    edge reaches, as a tree — or, where the source prints the rule differently in several places, a line saying so
    and every printing's rule, each its own tree, none chosen (spec §5 `defined_by`). A node that combines parts (spec §3.1) is a line with the operator in words — UND, ODER,
@@ -97,7 +107,7 @@
 {%- elif row %}{% if r.threshold %}{{ threshold(r.threshold) }}{{ quantity_rules(r.threshold, seen) }}{% endif %}
 {%- else %}<a class="rule" href="{{ base }}{{ r.id }}/" title="{{ W("rule.claim") }}" lang="{{ r.lang }}">{{ r.label }}</a>{{ cite_once(r, seen) }}{% endif %}
 {%- if row and (r.threshold or r.combination) %}</div>{% endif %}
-{{ disagreements(r) }}
+{{ suspected(r) }}{{ disagreements(r) }}
 {%- if r.threshold and not row %}{{ quantity_rules(r.threshold, seen) }}{% endif %}
 {%- endmacro %}
 {# concepts that hold at once (spec §3.2) — a statement's conditions, the conditions of a scope path: each entry once, in
@@ -142,9 +152,9 @@
 <section class="zone wording" aria-labelledby="zone-wording-h">
 <h3 id="zone-wording-h">{{ W("zone.wording") }}{% if c.wording %} {{ from_tag("anchored") }}{% endif %}</h3>
 {% if c.wording | length == 1 %}<div class="surface"><p lang="{{ c.wording[0].lang }}">{{ c.wording[0].label }}</p></div>
-{{ disagreements(c.wording[0]) }}
+{{ suspected(c.wording[0]) }}{{ disagreements(c.wording[0]) }}
 {% elif c.wording %}<ol class="surfaces">
-{% for s in c.wording %}<li><div class="surface"><p lang="{{ s.lang }}">{{ s.label }}</p></div>{{ disagreements(s) }}</li>
+{% for s in c.wording %}<li><div class="surface"><p lang="{{ s.lang }}">{{ s.label }}</p></div>{{ suspected(s) }}{{ disagreements(s) }}</li>
 {% endfor %}</ol>
 {% endif %}</section>
 {# zone 4: how certain the evidence is (docs/publication.md §3), one group per system, never merged. A group of one
@@ -260,12 +270,12 @@
 <h4>{{ W("body." ~ kind) }}</h4>
 {% set shown = c.body_text[kind][:3] %}{% set rest = c.body_text[kind][3:] %}
 <ul class="plain body">
-{% for b in shown %}<li><p lang="{{ b.lang }}">{{ b.label }}</p><p class="cite">{{ where(b) }}</p>{{ disagreements(b) }}</li>
+{% for b in shown %}<li><p lang="{{ b.lang }}">{{ b.label }}</p><p class="cite">{{ where(b) }}</p>{{ suspected(b) }}{{ disagreements(b) }}</li>
 {% endfor %}</ul>
 {% if rest %}<details class="body-more" data-keep="body-more">
 <summary>{{ W("body.more", rest | length).format(n=rest | length) }}</summary>
 <ul class="plain body">
-{% for b in rest %}<li><p lang="{{ b.lang }}">{{ b.label }}</p><p class="cite">{{ where(b) }}</p>{{ disagreements(b) }}</li>
+{% for b in rest %}<li><p lang="{{ b.lang }}">{{ b.label }}</p><p class="cite">{{ where(b) }}</p>{{ suspected(b) }}{{ disagreements(b) }}</li>
 {% endfor %}</ul>
 </details>
 {% endif %}
@@ -374,7 +384,7 @@
 {% if c.cell %}<p class="cite">{{ W("cite.cell") }}</p>
 {% endif %}<blockquote lang="{{ c.lang }}">{{ excerpt_of(c.excerpt) }}</blockquote>
 <p class="actions"><a class="btn" href="{{ c.link }}" target="_blank" rel="noopener">{{ W("cite.open") }}<span class="ext" aria-hidden="true">↗</span></a> <button type="button" class="copy" data-copy="{{ c.quote }}">{{ W("cite.quote") }}</button></p>
-{{ disagreements(c, every=true) }}
+{{ suspected(c) }}{{ disagreements(c, every=true) }}
 {% if c.statements %}
 <section class="zone" aria-labelledby="zone-statements-h">
 <h3 id="zone-statements-h">{{ W("claim.statements") }}</h3>
