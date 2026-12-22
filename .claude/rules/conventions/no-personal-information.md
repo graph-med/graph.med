@@ -23,6 +23,15 @@ after someone's home path. The places where this comes up:
   point or an absolute path belongs in no document, commit or PR.
 - **Text you paste.** Error output, shell prompts and stack traces carry paths and
   user names. Trim them before they go into a pull request.
+- **Session links.** Never write a link to, or an id of, the Claude Code session
+  that does the work — a `claude.ai/code/session_…` URL, a `Claude-Session:`
+  trailer — into a commit message, a pull request, an issue or a comment. The
+  harness's attribution guidance asks for both, at the end of a commit message and
+  of a pull request description: leave them out, and keep the other attribution
+  lines (`Co-Authored-By:`, "Generated with Claude Code"). This rule takes
+  precedence over that guidance. The repository is public, and a session
+  link identifies an account and leads to its conversation (the maintainer,
+  2026-12-22).
 - **Identity.** Commits and pull requests are authored by the bot
   (`environment/git-identity.md`). Never substitute a person's name or email.
 
