@@ -1,5 +1,5 @@
 /* graph.med index: where the graphs meet, drawn as they are (docs/publication.md §2) — a tree from graph.med through
-   the language of each view's sources and their kind ("Leitlinien") to one box per view, each naming its source,
+   the language of each view's sources ("Deutsch", "English") and their kind, worded in that language, to one box per view, each naming its source,
    drawn by the view page's renderer (Cytoscape.js with the dagre layout, self-hosted, see
    assets/vendor/LICENSES.md). Nothing is written here: the graph is read from the page, where the build rendered
    one entry per view in the sheet's home — each box from an entry (its data-ref), the levels it hangs under from
@@ -203,7 +203,7 @@
       if (toggle) toggle.setAttribute("aria-pressed", "true");
       entries[ref] = alone.outerHTML;
       var link = entry.querySelector(".entry-title a"); if (link) links[ref] = link.getAttribute("href");
-      /* the levels it hangs under, each once: its sources' kind, then their language, as far as they agree */
+      /* the levels it hangs under, each once: its sources' language, then their kind, as far as they agree */
       var parent = "root", path = [];
       try { path = JSON.parse(entry.dataset.path || "[]"); } catch (e) { path = []; }
       path.forEach(function (level, i) {

@@ -1,0 +1,43 @@
+{
+  "source": {
+    "licence_note": "linked at its public URL, never hosted on graph.med; verbatim passages are excluded from graph.med's licences, and the rights remain with their holders",
+    "version": "Version {version}",
+    "date": "as of {date}",
+    "separator": ", ",
+    "printings": {
+      "version": "Version given inconsistently: {printings}",
+      "date": "Date given inconsistently: {printings}",
+      "at": "{value} (p. {pages})",
+      "pages": ", ",
+      "list": ", ",
+      "last": " and "
+    },
+    "dates": {
+      "year": "{year}",
+      "month": "{month_name} {year}",
+      "day": "{year}-{month}-{day}"
+    },
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
+  "index": {
+    "kinds": {
+      "leitlinie": "Clinical guidelines",
+      "studienprotokoll": "Trial protocols"
+    },
+    "langs": {
+      "en": "English"
+    },
+    "holds": "{statements} for {groups}, supported by {claims}.",
+    "unlinked": "{claims} recorded, no recommendation linked yet.",
+    "empty": "No passage recorded yet.",
+    "counts": {
+      "statement": { "one": "recommendation", "many": "recommendations" },
+      "group": { "one": "patient group", "many": "patient groups" },
+      "claim": { "one": "passage", "many": "passages" }
+    },
+    "open": "Open graph",
+    "select": "Show in graph",
+    "awmf_register": "AWMF register number {no}",
+    "source": "To the source"
+  }
+}
