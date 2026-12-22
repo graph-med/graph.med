@@ -288,7 +288,7 @@ CARD_WORDS = {"de": {
     "zone.contested.many": "Conflicting recommendations", "zone.citation": "Citation", "zone.more": "More on this statement",
     "slot.population": "Patient group", "slot.condition": "Condition", "slot.action": "Action", "slot.count": "({n} recommendations)",
     "slot.families": "belongs to:", "conjunction": "and",
-    "cite.open": "Open in the source", "cite.quote": "Copy search text",
+    "cite.open": "Open in the source", "cite.quote": "Copy search text", "cite.cell": "Table cell, row × column",
     "cite.no": "Rec. {no}", "cite.page": "p. {no}", "cite.section": "Section {no}",
     "grade": "Grade {grade}", "consensus.share": "{name}, {share}", "consensus.unclassed": "Strength of consensus {share}",
     "marker.contested": "contested", "body.limits": "Limits", "body.refines": "Refines", "body.supplements": "Supplements",
@@ -342,6 +342,8 @@ CARD_WORDS = {"de": {
     "origin.modelling": "AI-generated", "origin.sourced": "AI-generated, with its place", "origin.anchored": "Quoted from the source",
     "lean.for": "leaning for", "lean.against": "leaning against",
     "slot.timing": "Timing", "timing.applies_if": "{printed} ({applies_if})",
+    "suspected.head": "Expert review needed", "suspected.why": "Why",
+    "suspected.text": "This place reads like an error in the source document. It is shown here unchanged; graph.med cannot judge it conclusively.",
 }}
 # The words of CARD_WORDS that name the kind of document, worded for a source of another kind (docs/publication.md §3 "The
 # view of a trial protocol"; card #452): per language and per source `kind`, only the keys that differ — the table above is
@@ -360,6 +362,19 @@ CARD_WORDS_OF_KIND = {"de": {"studienprotokoll": {
     "derivation.rules": "abgeleitet; das Protokoll gibt die Regel an {n} Stellen abweichend an:",
     "derivation.quantity.rules": "{quantity}: abgeleitet; das Protokoll gibt die Regel an {n} Stellen abweichend an:",
     "disagrees.one": "Das Protokoll nennt hierzu eine abweichende Angabe:", "disagrees.many": "Das Protokoll nennt hierzu abweichende Angaben:",
+}}, "en": {"studienprotokoll": {
+    "zone.wording": "Wording of the protocol", "zone.body_text": "Footnotes and notes of the protocol",
+    "body.empty": "No footnote and no note limits, supplements or refines this requirement.",
+    "zone.contested.one": "Conflicting statement", "zone.contested.many": "Conflicting statements",
+    "zone.more": "More on this requirement", "slot.count": "({n} requirements)", "cite.open": "Open in the protocol",
+    "kind.recommendation": "Requirement", "concept.general": "Requirements that apply generally",
+    "related.specializes.to": "more general requirement", "related.specializes.from": "more specific requirement",
+    "related.complements.to": "complementary requirement", "related.complements.from": "complementary requirement",
+    "related.conflicts.to": "opposing requirement", "related.conflicts.from": "opposing requirement",
+    "related.more.one": "{n} more related requirement", "related.more.many": "{n} more related requirements",
+    "derivation.rules": "derived; the protocol gives the rule differently in {n} places:",
+    "derivation.quantity.rules": "{quantity}: derived; the protocol gives the rule differently in {n} places:",
+    "disagrees.one": "The protocol gives a differing statement on this:", "disagrees.many": "The protocol gives differing statements on this:",
 }}}
 # The five questions a physician brings to a recommendation, kept as the semantic mapping of the card's keys
 # — what each zone answers, read by an answering layer from the statement's JSON — and never rendered
