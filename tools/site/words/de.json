@@ -42,7 +42,11 @@
       "touch": "Ein Feld im Graphen antippen: hier erscheinen seine Details.",
       "pointer": "Ein Feld im Graphen anklicken: hier erscheinen seine Details."
     },
-    "close": "Details schließen"
+    "close": "Details schließen",
+    "quotes": {
+      "open": "„",
+      "close": "“"
+    }
   },
   "view": {
     "kind": "Graph",

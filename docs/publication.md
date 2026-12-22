@@ -216,7 +216,7 @@ decision-graph-derivation):
 
 - **The questions are ours; every answer is data.** "Welche Population?" and
   "Welche Bedingung?" are the only text the build adds, with the conjunction
-  below, in the page language whatever the view's source language (a page language
+  below, in the page language, the view's (a page language
   the build has no words for fails the build; nothing falls back to another language;
   "Language" below); the words of the root's line
   for its source's version and date are the page chrome's (below). Each answer on an edge is a
@@ -1141,14 +1141,17 @@ the statement. When the question is settled, the page follows the schema.
 **Language.** Content is rendered in its source language with the `lang` attribute
 set; nothing is translated — a source's labels, quotes and sentences, the concepts
 and statements drawn from it, its grading scheme's words, its title and licence
-line. **Every word the build adds is the reader's, in the page language, whatever
-the source's** (the maintainer, 2026-11-27, card #447): an English source is shown
-inside German chrome. The chrome of the graph (its questions, the switch, the
+line. **Every word the build adds is in the page language, and the page language
+is the graph's**: beneath `en` everything is English, beneath `de` everything German
+(the maintainer, 2026-12-22, card #505, replacing German chrome around an English
+source, card #447). A view's page, its sections and its path views speak the
+language its sources agree on; an entity's own page speaks the entity's `lang`; the
+pages above every graph — the index's own words (§2), the about page — and a view
+whose sources agree on no language speak German. The chrome of the graph (its questions, the switch, the
 conjunction of an answer) and of the statement card (its headings, labels and
 buttons, its steps before and after) comes from per-language tables in the build
 (`WORDS`, `CARD_WORDS`), and so do the detail sections of a concept, a claim and a
-source and the entity page's link to its JSON (§4) — all in the page language,
-never chosen by the data. There is no fallback (the maintainer, 2026-12-01, #447):
+source and the entity page's link to its JSON (§4) — all in the page language. There is no fallback (the maintainer, 2026-12-01, #447):
 a page language a table does not cover, or a key it lacks, fails the build, naming
 the language and the missing words, so that a gap is seen at once. A card declares
 the page language and each part of it in another language carries its own — the
@@ -1156,8 +1159,8 @@ title, the wording, a concept's label and definition, a claim's sentence and
 quote, a source's title and licence line, a grade, basis or consensus in its
 scheme's words —; a line the card frames around a source's word (the evidence line
 `moderat nach GRADE`, the verbs beside the direction word) stays in the card's.
-**The page's own chrome is the reader's, not the source's.** Every word a page adds
-outside the graph and the card is German, whatever the view's source language —
+**The page's own chrome is in the page language.** Every word a page adds
+outside the graph and the card comes from that language's table (`tools/site/words/<lang>.json`) —
 what is seen and what is heard: visible text, `title`, `aria-label`, `placeholder`,
 `alt` and the meta description. That is the legend; the controls; the search
 counter and the chapter panel, which the script reads from the page; the sheet's
@@ -2515,12 +2518,12 @@ pull request (`CLAUDE.md` "Checks"), and a deploy started by hand can ask for it
   whether a cut has a PDF export.
 - **Branch guards** — yes/no and value-range branches come with authored pathways
   (`branch` edges carry a `guard`); the derived tree has only slot answers.
-- **The page language** — every word the build adds is German (§3 "Language"),
-  the page chrome from the view layer's table and the questions, the direction
-  words and the card's words from the build's, whatever the source's language, but
-  for what the index says about graph.med itself and the banner, which are English.
-  The maintainer decided on German now and a German and an English site in a later
-  phase; nothing selects a page language yet.
+- **The page language** — a graph's pages speak its language (§3 "Language", card
+  #505): German and English today, the page chrome from the view layer's tables and
+  the questions and the card's words from the build's. Still German whatever the
+  graph: the pages above every graph, and the inline view (§8), whose words are one
+  table for every graph; what the index says about graph.med itself and the banner
+  are English. Nothing lets a reader choose another language than the graph's.
 - **Translation** — a build-layer projection, not started.
 - **Other projections** — FHIR, RDF, diagram formats (`graph-representation.md` §13).
   The projections for programs and assistants — the machine-readable site, a
