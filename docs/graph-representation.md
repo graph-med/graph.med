@@ -1812,7 +1812,11 @@ carries a `threshold`: each part as printed, its anchor named as printed
 parsed into numbers and units where the text gives them, quoted and never
 from the extractor: the claim's `timing` (§3.1; schema 0.30.0, #450). A cell's
 claim carries one where its column's head prints a measured time ("2 yrs post
-rand", "After each 6-week treatment cycle"); a head that only names the visit
+rand", "After each 6-week treatment cycle"). A sentence that instructs two actions with
+a time each ("CEA should be assessed every 6 months and abdominal CT scans annually
+for the first 3 years", p. 18) is a claim per action, each with its own time, so that
+no action shows the other's; what follows both and may reach either stays with the
+half it is printed in, the claim's comment saying so. A head that only names the visit
 ("Before surgery") is the visit itself, which the visit axis holds (below). It
 is no statement slot and no axis, and nothing computes with it.
 

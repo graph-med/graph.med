@@ -2,7 +2,7 @@
 id: statements/foxtrot-supplement-with-national-records
 type: statement
 lang: en
-label: Supplement this information, where possible, by the use of national mortality records and hospitals episodes statistics.
+label: The recorded information is supplemented, where possible, by the use of national mortality records and hospitals episodes statistics.
 short_label: Supplement with mortality records and episodes statistics
 slots:
   population: concepts/patients-eligible-for-foxtrot
@@ -10,7 +10,7 @@ slots:
 source: modelling
 ---
 
-# Supplement this information, where possible, by the use of national mortality records and hospitals episodes statistics.
+# The recorded information is supplemented, where possible, by the use of national mortality records and hospitals episodes statistics.
 
 statement `statements/foxtrot-supplement-with-national-records`
 

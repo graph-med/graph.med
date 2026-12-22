@@ -270,7 +270,7 @@ $defs:
     additionalProperties: false
     properties:
       kind:       {enum: [offset, window, minimum, maximum, duration, recurrence]}
-      printed:    {$ref: '#/$defs/text'}   # the part's words as printed ("certainly before 70 days"), lying whole in the claim's own quote (validator)
+      printed:    {$ref: '#/$defs/text'}   # the part's words as printed ("certainly before 70 days"), lying whole in the claim's own quote, or a cell's heads and mark (validator)
       relation:   {enum: [before, after]}  # which side of its anchor the part lies, where the passage says ("after", "prior to"); absent where it does not
       anchor:     {$ref: '#/$defs/text'}   # what the part counts from, as printed ("the start of treatment", "randomisation"); absent where none is printed.
                                            # In the claim's own quote, or else in a quote of the claim's `provenance.timing`, from its own
