@@ -22,9 +22,11 @@
 > designed and defined only: the judge's definition exists (`.claude/agents/judge.md`)
 > and its report goes into the pull request; no helper and no judge's agent entity exist. Statements about those describe the model this repository is
 > being built to, not behaviour anyone can rely on today. How a clinical trial
-> protocol is read (§5.2) is designed only: its schema, validator, build and
-> data are cards of their own (#446, #450, #452, #453, #463 and the FOxTROT
-> parts), and no protocol is in the pool yet.
+> protocol is read (§5.2) is in the schema and the validator (0.29.0, #446), and
+> the build reads a scheme of wordings; its time rules are in the schema and the
+> validator (`timing`, 0.30.0, #450), which no claim carries yet; its view,
+> precedence, cell locator and data are cards of their own (#452, #453, #463 and
+> the FOxTROT parts), and no protocol is in the pool yet.
 
 This file explains the approach behind the knowledge in this repository. It is
 written for humans who review changes and for AI agents that read or write graph
@@ -654,6 +656,43 @@ neither points nor a sum ("1 Keine … 4 behindernd") is no combination: its
 classes are values of one quantity, a bound on one a threshold whose value is
 the class as printed. The validator refuses `points` beside another
 operator, a count of points other than of parts, and a sum as a part.
+
+A place may print **when** something is done — "booked for 52 days after
+starting treatment", "preferably in the interval 4-8 weeks", "no earlier than
+4 weeks after surgery", "≤72hours prior to initiating study treatment". The
+claim carries that as **`timing`**, a list of the parts the passage prints in
+its order, read off the page like a threshold, never inferred and never
+computed against a patient or a date (card #450; card #443, decision 3).
+Each part has a **`kind`**, from a set closed because it is the logic of
+time: `offset` from an anchor, `window`, `minimum`, `maximum`, `duration` and
+`recurrence` ("every 6 months"), a recurrence's end ("for the first 3
+years") a duration of its own. It has the words as **`printed`**, lying whole
+in the claim's quote; the **`relation`** to its anchor (`before`, `after`)
+where the page says it; the **`anchor`** it counts from as printed — "the
+start of treatment", "randomisation", "surgery", "the last dose", an event
+— never a concept; and the numbers it prints, parsed: a **`value`**, several
+**`values`** ("6th and 12th week"), or a range's **`lower`** and **`upper`**
+("4-8 weeks"), each with its **`unit`**, from the calendar's units (`minute`
+to `year`), a parse beside the words, which stay as printed. Where the page
+says so, a bound is **`inclusive`** or not ("≤72hours" against "before 70
+days"), a part is **`preferred`** ("preferably"), and a part holds only
+**`applies_if`** a circumstance it prints ("if on standard chemotherapy"), as
+printed and never a concept: an edge or a part never decides a statement's
+condition (§5.1). An anchor the sentence prints in another clause ("…
+starting treatment, … certainly before 70 days") is named as printed, quoted
+under the claim's `provenance.timing` from the same source, with a
+**`rationale`** saying how the part counts from it, the reading being
+modelling. Like the threshold, it is the number on the page: its provenance
+is required (§6.5). A time rule says when, never for whom — that is a
+threshold — and it is no statement slot, no axis and no `follows`: what
+happens when a time is missed is a step of its own (§5). It is open to any
+claim, a guideline's as well as a protocol's. The validator holds every
+part's printed words and circumstance in the claim's quote, its anchor there
+or, with a rationale, in the timing's own quotes, and the numbers a part
+prints in digits to be exactly the ones it parses; a number printed in words
+("for six weeks") is the judge's to read (§8.1), so no number word of any
+language enters the validator. The field names follow CDISC USDM's Timing
+where they mean the same; nothing is exported.
 
 ### 3.2 The semantic layer
 
@@ -1664,14 +1703,24 @@ onto another's — "must" is no *soll* and no ⇑⇑ (memory
 wordings only**, without grades or consensus classes: each wording its
 directives print — "must", "should", "may", "will", "at the discretion of …"
 —, its negated form as printed ("should not be used", p. 10), each quoted from
-a directive that prints it, since the source has no method table (card #446).
+a directive that prints it, since the source has no method table: the scheme's
+`wordings`, each a `verb` with its `negated` form and their quotes, beside
+which it lists no `grades`, `bases` or `consensus` (schema 0.29.0, #446).
 A directive's `verb` is read off its predicate by §3.1's rule and lies in that
 scheme; one whose predicate prints no modal ("receive", "is given") has none.
 A protocol rates no evidence: its source declares no `rating_systems` and its
 claims carry no `evidence`, and no field says so — the card leaves the zone out
 because the source declares neither (`docs/publication.md` §3, "The view of a
-trial protocol"). Which wording, if any, reads as weighing (*abwägen*) is open
-(open question protocol-open-wordings).
+trial protocol"). A wording that leaves the decision to a role — "at the
+discretion of …", "as per usual practice" — is marked **`open`** in the scheme,
+so that a delegation reads *abwägen* with its lean, never *für* as if the
+protocol prescribed the action: that is the project's reading, since a protocol
+prints no table saying which wording weighs, so the entry carries
+`provenance.open: modelling` and its reading in `rationale` (the maintainer,
+2026-12-15). "May" is not open: a protocol's "may" grants or restricts ("may
+enter the trial only after obstruction is relieved", p. 12) rather than weighs.
+The validator holds that no claim of a `studienprotokoll` carries a grade, a
+basis, a consensus or its share, a `recommendation_no` or `evidence`.
 
 **A delegation is not a gap.** A directive that leaves a decision to someone —
 "at the discretion of the treating oncologist" (p. 15), "at the decision of the
@@ -1702,9 +1751,14 @@ one `defined_by` edge (§5) and is derived (§3.2). A list of exclusions the
 protocol adds for one randomisation ("Additional exclusion criteria for
 panitumumab randomisation", p. 12) is a `none_of` of its own, and the concept
 eligible for that randomisation reaches a claim joining the trial's
-eligibility and that list the same way. No criterion `supports` a statement:
+eligibility and that list the same way. One passage anchors one claim (§6.2), so
+the two quote two passages: the list's `none_of` claim its heading, and the
+claim joining it to the trial's eligibility the place that names who enters
+that randomisation, its `all_of` connective the heading's word that says the
+list is added ("Additional"), quoted from the heading by the combination's own
+`source` (#446). No criterion `supports` a statement:
 a statement's population is the concept the rule establishes, never the rule's
-parts (card #445, decision 4). Schema and validator: card #446.
+parts (card #445, decision 4). Schema and validator: 0.29.0 (#446).
 
 **Footnotes and remarks.** A binding place that says which cases a term of
 another covers, takes cases out of it or adds a step to it, without
@@ -1734,8 +1788,8 @@ initiating treatment") — carries it on its claim as data, the way a criterion
 carries a `threshold`: each part as printed, its anchor named as printed
 (randomisation, the start of treatment, surgery, the last dose, an event),
 parsed into numbers and units where the text gives them, quoted and never
-from the extractor (card #450, which names the field). It is no statement slot
-and no axis, and nothing computes with it.
+from the extractor: the claim's `timing` (§3.1; schema 0.30.0, #450). It is no
+statement slot and no axis, and nothing computes with it.
 
 **The tree.** A protocol's view is a decision tree like a guideline's
 (`docs/publication.md` §3), its patient path a grouping, never a view kind of
@@ -1900,8 +1954,12 @@ the register's name and the number as printed and quoted where printed
 ("EudraCT number: 2007-001987-55", "ISRCTN number: 87163246", FOxTROT p. 2).
 A number identifies the document in its register and is shown beside the
 title; it is no locator, no URL, and nothing is parsed out of it. The field is
-card #446's, which also says what becomes of `awmf_register`, recorded today
-without a quote. A protocol's grading scheme declares wordings only, and it
+**`register_numbers`**, each entry `{register, number, source}`, every word of
+the register's name and of the number lying in one of its quotes, which are the
+source's own (validator; schema 0.29.0, #446). `awmf_register`, a guideline's
+AWMF number recorded without a quote, stays as it is: recording the guidelines'
+numbers in `register_numbers`, quoted where they print them, is a data change of
+its own. A protocol's grading scheme declares wordings only, and it
 declares no rating systems (§5.2).
 
 ### 6.2 A reference is a locator plus a verbatim quote
@@ -2209,7 +2267,10 @@ was left out:
   a threshold — is the number on the page, and a reference mark the page
   prints is left out of it, and out of an evidence `key` (§3.1) — which
   number is a mark is the judge's reading. A `threshold` is what the page
-  prints, one per claim; a `combination` (§3.1) joins every member the passage
+  prints, one per claim; a `timing` part is the kind, relation, anchor,
+  number and unit its words print, a number printed in words read by the
+  judge alone, and an anchor quoted from another clause read as its rationale
+  says (§3.1); a `combination` (§3.1) joins every member the passage
   joins and no other, its connective is what the page prints between them,
   and its operator is the reading the connective bears in its sentence, never
   decided by the word alone; a list the page does not combine is marked
@@ -2670,6 +2731,17 @@ POMGAT S3 guideline (AWMF 088-010OL), quotes verified against the document.
   threshold:                                # as printed (§3.1), one per claim; provenance required, here the claim's own quote
     {quantity: concepts/amylase-drainagesekret, comparator: "<", value: "5000", unit: "U/L", when: "am ersten postop. Tag"}
   source: {at: sources/pomgat-lv-1.0#page=64, quote: "unter 5000 U/L am ersten postop. Tag"}
+
+- id: claims/foxtrot-8.0/ba435e95
+  type: claim
+  lang: en
+  kind: criterion
+  section: "3"
+  label: "Have a negative pregnancy test ≤ 72 hours prior to initiating study treatment"
+  timing:                                   # as printed (§3.1), a part per piece; provenance required, here the claim's own quote
+    - {kind: maximum, printed: "≤72hours prior to", relation: before, anchor: "initiating study treatment",
+       value: 72, unit: hour, inclusive: true}
+  source: {at: sources/foxtrot-8.0#page=12, quote: "Have a negative pregnancy test ≤72hours prior to initiating study treatment"}
 
 # ── semantic layer (phase two: linking, all modelling) ────────────────────
 - id: concepts/pankreasresektion

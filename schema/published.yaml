@@ -1025,6 +1025,14 @@ $defs:
                   license: {$ref: '#/$defs/text'}
                   page:    {$ref: '#/$defs/url'}
                   json:    {$ref: '#/$defs/url'}
+                  register_numbers:   # the source's register numbers (schema.yaml `register_number`), without their quotes
+                    type: array
+                    minItems: 1
+                    items:
+                      type: object
+                      required: [register, number]
+                      additionalProperties: false
+                      properties: {register: {$ref: '#/$defs/text'}, number: {$ref: '#/$defs/text'}}
                 additionalProperties: {type: string}   # a register field of the source, as recorded (schema.yaml `source`)
   schema_link:
     type: object

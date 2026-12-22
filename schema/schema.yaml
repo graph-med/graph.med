@@ -35,10 +35,18 @@
 # edge between two statements whose claims `disagrees_with` joins left out),
 # a claim is read in its source's grading scheme (spec §3.1: its grade, basis and
 # consensus are of its own source's `grading_scheme`, its direction the one its
-# grade fixes, its verb one a declared scheme defines, a printed share lies in
+# grade fixes, its verb one a declared scheme defines — under a grade or among
+# a scheme's wordings —, a printed share lies in
 # its class's bounds; a wording stands under several grades of a scheme only
-# where each fixes another direction and all read it alike; and every word of a
-# scheme lies in the quotes of its entry, a symbol as a whole token), an
+# where each fixes another direction and all read it alike, and among a scheme's
+# wordings once; and every word of a
+# scheme lies in the quotes of its entry, a symbol as a whole token), a claim
+# of a trial protocol carries no grade, basis, consensus, share, number or
+# evidence (spec §5.2), a claim's time rule is read off its passage (spec §3.1
+# `timing`: every part's printed words and its circumstance lie in the claim's own
+# quote, its anchor there or, with a rationale, in the timing's own quotes from the
+# same source, and the numbers a part prints in digits are the ones parsed), a source's register numbers are printed in its own
+# quotes (spec §6.1: every word of the register's name and of the number), an
 # evidence row's `outcome` is an endpoint (spec §3.1: a concept of facet
 # `outcome`; whatever else the row
 # names is its printed `key`) and each entry has its quote (one quote per entry,
@@ -67,7 +75,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://graph.med/schema/schema.yaml
 title: graph.med pool
-x-version: 0.28.0
+x-version: 0.30.0
 
 # ── layout: which definition each data file validates against ────────────────
 # (data/README.md). Globs are relative to the repository root. The pool is an
@@ -181,8 +189,9 @@ $defs:
            modalitaetsbezogen, stadien_schweregrad, populationsbezogen, settingbezogen,
            leitsymptombezogen, berufsgruppen_prozessbezogen, querschnittskapitel]
   # what kind of document a source is: the index groups its graphs by it, under their language (docs/publication.md §2)
+  # (spec §6.1): one value per meaning, in the language it was first written in — an English protocol is a studienprotokoll
   source_kind:
-    enum: [leitlinie]
+    enum: [leitlinie, studienprotokoll]
   # one entry of a source's table of contents (spec §6.7); page is the physical PDF page
   outline_entry:
     type: object
@@ -245,9 +254,53 @@ $defs:
       unit:        {$ref: '#/$defs/text'}          # as printed ("U/L", "ml/Tag"); absent where the source prints none
       when:        {$ref: '#/$defs/text'}          # the time point of the measurement as printed ("am postop. Tag 1 und 3"); absent where none is printed
       relative_to: {$ref: '#/$defs/concept_ref'}   # a relative threshold: the reference quantity, another than `quantity`, a concept of facet `finding` (validator)
+  # one part of a time rule a claim's passage prints (spec §3.1 `timing`, §5.2): when something is done, read off
+  # the page like a threshold — never inferred, computed against a patient or a date, rounded or completed. The
+  # kinds are closed because they are the logic of time, like the comparators: an offset from an anchor ("52 days
+  # after"), a window ("in the interval 4-8 weeks", "as soon as possible thereafter"), a minimum ("no earlier than
+  # 4 weeks after surgery"), a maximum ("certainly before 70 days", "within 72 hrs before"), a duration ("for six
+  # weeks") and a recurrence ("every 6 months", "annually"); a recurrence's end ("for the first 3 years") is a
+  # duration of its own. Nothing else is enumerated: the anchor is the words the page prints, never a concept;
+  # the unit list is the calendar's, a parse beside the words as printed, which stay in `printed`. Field names
+  # follow CDISC USDM's Timing where they mean the same (`value`, `unit`, before/after as `relation`); USDM's
+  # window bounds are offsets around a nominal time, so a range here is `lower` and `upper`, as printed. No export
+  timing_part:
+    type: object
+    required: [kind, printed]
+    additionalProperties: false
+    properties:
+      kind:       {enum: [offset, window, minimum, maximum, duration, recurrence]}
+      printed:    {$ref: '#/$defs/text'}   # the part's words as printed ("certainly before 70 days"), lying whole in the claim's own quote (validator)
+      relation:   {enum: [before, after]}  # which side of its anchor the part lies, where the passage says ("after", "prior to"); absent where it does not
+      anchor:     {$ref: '#/$defs/text'}   # what the part counts from, as printed ("the start of treatment", "randomisation"); absent where none is printed.
+                                           # In the claim's own quote, or else in a quote of the claim's `provenance.timing`, from its own
+                                           # source, with `rationale` (validator): an anchor printed earlier in the sentence or in another clause
+      rationale:  {$ref: '#/$defs/text'}   # where the anchor lies outside the claim's own quote: how the part is read to count from it (modelling)
+      value:      {type: number}           # the number the part prints, parsed ("52"); where it prints one in words ("six"), the judge reads it
+      values:     {type: array, items: {type: number}, minItems: 2}   # several numbers the part lists ("6th and 12th week"), in their order
+      lower:      {type: number}           # a range's lower bound as printed ("4" of "4-8 weeks")
+      upper:      {type: number}           # a range's upper bound as printed ("8" of "4-8 weeks")
+      unit:       {enum: [minute, hour, day, week, month, year]}   # the parse of the printed unit ("hrs", "days"); required with any number
+      inclusive:  {type: boolean}          # a bound printed as reaching its value (true: "≤72hours", "at the latest") or not (false: "before 70 days");
+                                           # absent where the page does not say ("within 72 hrs"); a minimum, maximum or window only
+      preferred:  {type: boolean}          # true where the page prints the part as a preference ("preferably", "ideally"); absent otherwise
+      applies_if: {$ref: '#/$defs/text'}   # the circumstance the part alone holds under, as printed ("if on standard chemotherapy"), in the claim's
+                                           # own quote (validator); never a concept and never the statement's condition
+    allOf:
+      - not: {required: [value, values]}
+      - if: {anyOf: [{required: [lower]}, {required: [upper]}]}
+        then: {properties: {value: {not: {}}, values: {not: {}}}}
+      - if: {anyOf: [{required: [value]}, {required: [values]}, {required: [lower]}, {required: [upper]}]}
+        then: {required: [unit]}
+      - if: {required: [inclusive]}
+        then: {properties: {kind: {enum: [minimum, maximum, window]}}}
+      - if: {required: [rationale]}
+        then: {required: [anchor]}
   # how the parts of a rule combine (spec §3.1), read off the passage like a threshold: never a default,
   # never inferred from a word alone. The operator is the reading, from a closed set because it is logic
   # and arithmetic, like the comparators: all_of (UND), any_of (ODER), at_least with `n` (mindestens n von),
+  # none_of (keines von) for a list each of whose parts excludes — the rule holds where none of them does, an exclusion
+  # list's polarity, never a negated concept (spec §5.2); its connective quoted where the page prints one —,
   # not_stated for a passage that lists parts without saying how they combine, and sum for a points
   # table, where each part adds the points its row prints. A sum yields a number, not whether a rule
   # holds: `points` are the points as printed, strings, one per entry of `of` and in its order, never a
@@ -268,7 +321,7 @@ $defs:
     required: [operator, rationale]
     additionalProperties: false
     properties:
-      operator:   {enum: [all_of, any_of, at_least, not_stated, sum]}
+      operator:   {enum: [all_of, any_of, at_least, none_of, not_stated, sum]}
       n:          {type: integer, minimum: 1}         # at_least only
       points:     {type: array, minItems: 2, items: {$ref: '#/$defs/text'}}   # sum only: each part's points as printed ("2", "jeweils 1 Punkt"), one per entry of `of`, in its order (validator)
       of:         {type: array, minItems: 2, uniqueItems: true, items: {$ref: '#/$defs/claim_ref'}}
@@ -287,17 +340,24 @@ $defs:
         else: {properties: {points: {not: {}}}}
       - if: {required: [operator], properties: {operator: {enum: [all_of, any_of, at_least, sum]}}}
         then: {required: [of, connective]}   # an operator the page states: its parts, and the words it states it with
+      - if: {required: [operator], properties: {operator: {const: none_of}}}
+        then: {required: [of]}               # an exclusion list: its parts; a connective only where the page prints one
 
   # a source's grading scheme (spec §3.1): how binding its recommendations are, what its recommendations
   # print beside the grade, and how it classes the agreement of its panel, in its own words, quoted from its
   # pages. A claim's grade, verb, direction, basis and consensus are checked against it (validator); the
   # schema enumerates no grade, verb, basis or class, and no value is mapped between schemes. The build
   # reads the order, the words, the negated forms, the open grade and the fixed directions from here, never
-  # from literals
+  # from literals. A source that prints no table of grades — a trial protocol (spec §5.2) — declares the
+  # wordings its directives print instead (`wordings`), and nothing else: a scheme has grades or wordings
   grading_scheme:
     type: object
-    required: [grades]
     additionalProperties: false
+    oneOf:
+      - required: [grades]
+        properties: {wordings: {not: {}}}
+      - required: [wordings]
+        properties: {grades: {not: {}}, bases: {not: {}}, consensus: {not: {}}}
     properties:
       grades:      # in the order the legend follows: the table's rows in the table's order; a grade that fixes
                    # no wording (an expert consensus whose strength its wording carries) after them
@@ -314,6 +374,37 @@ $defs:
         type: array
         minItems: 1
         items: {$ref: '#/$defs/consensus_class'}
+      wordings:    # a scheme of wordings only (spec §5.2): each wording the source's directives print, with no grade, no
+                   # basis and no class — no scale of ours orders them and none is mapped onto another's
+        type: array
+        minItems: 1
+        items: {$ref: '#/$defs/scheme_wording'}
+  # one wording of a scheme of wordings only (spec §5.2): the wording as the directives print it ("must", "at the
+  # discretion of"), quoted from a directive that prints it, since the source has no method table; its negated form
+  # as printed, quoted where printed. Every word of `verb` and `negated` lies in one of the quotes that give it, as a
+  # grade's does; a wording is listed once per scheme (validator). `open` is the project's reading, never the
+  # source's: a wording that leaves the decision to a named role ("at the discretion of …", "as per usual practice")
+  # weighs, so a directive printing it reads abwägen with its lean (docs/publication.md §3) — `provenance.open:
+  # modelling`, with the reading in `rationale`. A wording fixes no direction: the claim's own direction says it
+  scheme_wording:
+    type: object
+    required: [verb, source]
+    additionalProperties: false
+    properties:
+      verb:        {$ref: '#/$defs/text'}      # as the directives print it, without a negation printed with it
+      negated:     {$ref: '#/$defs/text'}      # negated, as the source prints it ("should not"), never the verb with a word appended
+      open:        {type: boolean}             # the wording weighs: a claim with it reads neither for nor against
+      source:      {$ref: '#/$defs/references'}   # a directive that prints the wording
+      provenance:  # where the negated form is printed, when not in `source`; `open` is always a reading
+        type: object
+        additionalProperties: false
+        properties:
+          negated: {$ref: '#/$defs/references'}
+          open:    {const: modelling}
+      rationale:   {$ref: '#/$defs/text'}      # the reading of `open`, in the source's language
+    allOf:
+      - if: {required: [open], properties: {open: {const: true}}}
+        then: {required: [provenance, rationale], properties: {provenance: {required: [open]}}}
   # one grade of a scheme. Every word of `grade`, `verb` and `negated` lies in one of the quotes that give
   # it — `source`, or the entry's `provenance` for its negated form — as a whole word, and a token of no
   # word character (a symbol) as a whole token, never inside a longer run of symbols (validator); the
@@ -404,6 +495,17 @@ $defs:
       source:    {$ref: '#/$defs/references'}    # the line that prints the name
       rationale: {$ref: '#/$defs/text'}          # in the source's language, where the quotes alone do not carry it
 
+  # a number a public register gives a document or its trial (spec §6.1), as the document prints it: the register's
+  # name and the number, every word of each in one of the quotes of `source`, which are the source's own (validator)
+  register_number:
+    type: object
+    required: [register, number, source]
+    additionalProperties: false
+    properties:
+      register: {$ref: '#/$defs/text'}         # the register's name as printed ("EudraCT", "ISRCTN")
+      number:   {$ref: '#/$defs/text'}         # as printed ("2007-001987-55"), a string, never a number the loader may reshape
+      source:   {$ref: '#/$defs/references'}   # where the document prints it
+
   # one printing of a source's version, where the source prints its version two ways or more (spec §6.1): the label as
   # those places print it, without the word for it, and their quotes. The source lists every printing, none chosen,
   # each label once — one label printed in several places is one printing with a quote for each —, in the order of the
@@ -485,7 +587,15 @@ $defs:
         properties:
           version: {$ref: '#/$defs/references'}
           date:    {$ref: '#/$defs/references'}
-      awmf_register: {$ref: '#/$defs/text',   x-provenance: not_applicable}
+      awmf_register: {$ref: '#/$defs/text',   x-provenance: not_applicable}   # the AWMF register's number, as recorded; unquoted
+      register_numbers:   # the numbers public registers give the document or its trial, where the document prints them (spec
+                          # §6.1): each with the register's name and the number as printed and quoted; shown beside the
+                          # title, never a locator, a URL or parsed. The source's own quotes (validator)
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items: {$ref: '#/$defs/register_number'}
+        x-provenance: optional   # carried by each entry: its quotes
       lang:          {$ref: '#/$defs/lang',   x-provenance: not_applicable}
       kind:          {$ref: '#/$defs/source_kind', x-provenance: not_applicable}
       outline:       # the complete table of contents, sections without a recommendation included (spec §6.7)
@@ -520,6 +630,10 @@ $defs:
         then: {required: [version], properties: {version: {type: string}}}
       - if: {required: [provenance], properties: {provenance: {required: [date]}}}
         then: {required: [date], properties: {date: {type: string}}}
+      # a trial protocol rates no evidence and prints no table of grades (spec §5.2): no rating systems, and a grading
+      # scheme of wordings only
+      - if: {required: [kind], properties: {kind: {const: studienprotokoll}}}
+        then: {properties: {rating_systems: {not: {}}, grading_scheme: {required: [wordings]}}}
 
   claim:
     description: >
@@ -548,6 +662,8 @@ $defs:
              # source's outline (validator). Document structure, on the claim only (spec §6.7)
       grade:     {$ref: '#/$defs/text', x-provenance: required}   # never from the extractor
              # as printed, one of the grades its own source's `grading_scheme` lists (validator; spec §3.1)
+             # a trial protocol's claim carries none, nor a basis, a consensus, a share, a recommendation_no or evidence:
+             # a protocol prints no grades, votes or numbered boxes and rates no evidence (validator; spec §5.2)
       verb:      {$ref: '#/$defs/text', x-provenance: required}
              # the wording the sentence uses, in the form a scheme gives it (never inflected, never negated): one
              # some declared `grading_scheme` defines — its own source's, or another's (validator)
@@ -583,6 +699,14 @@ $defs:
         $ref: '#/$defs/combination'
         x-provenance: required   # each operator carries its own `source`, the connective's quotes; its reading is its `rationale`;
                                  # a sum's points lie in no quote, read against their rows by the judge (spec §3.1)
+      timing:      # the time rule the passage prints (spec §3.1, §5.2): one entry per part, in the order the page prints
+                   # them; any kind of claim, a guideline's as well as a protocol's. It says when, never for whom (that is a
+                   # threshold), and nothing computes with it; a dose, a duration or a time stays in the label too
+        type: array
+        minItems: 1
+        items: {$ref: '#/$defs/timing_part'}
+        x-provenance: required   # the time on the page, like a threshold; never from the extractor. Its own quotes
+                                 # (`provenance.timing`) give an anchor printed outside the claim's quote
       source: {$ref: '#/$defs/reference'}
       provenance:
         description: Per-property overrides. A `required`-provenance property may only be overridden with a passage.
@@ -600,6 +724,7 @@ $defs:
           consensus_share:   {$ref: '#/$defs/references'}
           evidence:          {$ref: '#/$defs/references'}
           threshold:         {$ref: '#/$defs/references'}
+          timing:            {$ref: '#/$defs/references'}
     allOf:
       - if: {anyOf: [{required: [threshold]}, {required: [combination]}]}   # a rule says for whom (the case a term covers), never how (a dose, a duration)
         then: {properties: {kind: {enum: [criterion, definition]}}}

@@ -9,9 +9,9 @@ license: ODbL-1.0
 
 * [agents](agents/index.md) - 1 entity
 * [axes](axes/index.md) - 6 entities
-* [claims](claims/index.md) - 904 entities
-* [concepts](concepts/index.md) - 572 entities
-* [edges](edges/index.md) - 1033 entities
-* [sources](sources/index.md) - 3 entities
-* [statements](statements/index.md) - 252 entities
-* [views](views/index.md) - 3 entities
+* [claims](claims/index.md) - 956 entities
+* [concepts](concepts/index.md) - 588 entities
+* [edges](edges/index.md) - 1045 entities
+* [sources](sources/index.md) - 4 entities
+* [statements](statements/index.md) - 254 entities
+* [views](views/index.md) - 4 entities
