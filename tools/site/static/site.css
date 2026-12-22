@@ -191,6 +191,7 @@ ul.graph-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1re
 .kind { margin: .2rem 0; color: var(--mute); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
 .label { font-size: 1.15rem; margin: .2rem 0 .6rem; }
 .label + .edition { margin: -.4rem 0 .6rem; font-size: .85rem; color: var(--mute); }   /* a source's version and date, a line of their own under its title */
+.notice { margin: 0 0 .6rem; padding: .3rem .6rem; border-left: 3px solid var(--mute); font-size: .85rem; }   /* what kind of document this is: a trial protocol */
 dl.slots { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: 0 0 .5rem; }
 dl.slots dt { color: var(--mute); font-size: .85rem; }
 dl.slots dd { margin: 0; }

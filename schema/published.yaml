@@ -320,8 +320,8 @@ $defs:
             disagrees_with: {$ref: '#/$defs/disagreements'}
             suspected_error: {$ref: 'schema.yaml#/$defs/claim/properties/suspected_error'}
       evidence:
-        description: Zone 4 — how certain the evidence is, in one of four states; a group per rating system, its rows the claims' entries in their order.
-        type: object
+        description: Zone 4 — how certain the evidence is, in one of four states; a group per rating system, its rows the claims' entries in their order. Null where the sources of the supporting claims declare neither grades nor rating systems, a trial protocol's (spec §5.2).
+        type: [object, 'null']
         required: [state, groups]
         additionalProperties: false
         properties:
@@ -360,6 +360,27 @@ $defs:
                 - type: 'null'
                 - $ref: '#/$defs/slot_row'
                 - {type: array, items: {$ref: '#/$defs/slot_row'}}
+      timing:
+        description: Zone 5 — when it is done, as the supporting claims print it (spec §3.1 `timing`), each part's words and the circumstance it holds under; absent where none prints a time. The parse is on the claim.
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required: [claim, lang, parts]
+          additionalProperties: false
+          properties:
+            claim: {$ref: 'schema.yaml#/$defs/claim_ref'}
+            lang:  {$ref: '#/$defs/lang'}
+            parts:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                required: [printed]
+                additionalProperties: false
+                properties:
+                  printed:    {$ref: '#/$defs/text'}
+                  applies_if: {$ref: '#/$defs/text'}
       body_text:
         description: Zone 6 — what the surrounding text adds to the supporting claims, by the kind of its edge.
         type: object

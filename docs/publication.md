@@ -620,8 +620,8 @@ verbs ("The view of a trial protocol", below).
   | 1 | Title | none | `short_label`, else `label` | never |
   | 2 | Judgement | none | supporting claims; whether a contesting claim exists | never |
   | 3 | Wording | `Wortlaut der Empfehlung` | `claim.label` per supporting claim | never |
-  | 4 | Evidence | `Evidenz` | the supporting claims' `evidence`, per row; else `nicht erfasst` | never |
-  | 5 | Applies to | `Gilt für` | the `population`, `condition`, `action` slots, then the value of every dimension axis that places the statement, named by that axis's `short_label` (else `label`); then the steps before and after it, `follows` (`Davor`, `Danach`), and the statements related to it, `specializes`, `complements`, `conflicts` (`Verwandt`), each row absent without an edge | no slot filled, no step and no related statement |
+  | 4 | Evidence | `Evidenz` | the supporting claims' `evidence`, per row; else `nicht erfasst` | no source of a supporting claim declares grades or rating systems |
+  | 5 | Applies to | `Gilt für` | the `population`, `condition`, `action` slots, then the value of every dimension axis that places the statement, named by that axis's `short_label` (else `label`); then the steps before and after it, `follows` (`Davor`, `Danach`), and the statements related to it, `specializes`, `complements`, `conflicts` (`Verwandt`), each row absent without an edge | no slot filled, no time rule, no step and no related statement |
   | 6 | Body text | `Hinweise aus dem Begleittext` | `limits`, `refines`, `supplements` | never (empty state) |
   | 7 | Contradiction | `Widersprechende Empfehlung(en)` | `contests` | no contesting claim |
   | 8 | Citation | `Beleg` | the supporting claims' `source`, the source's title, `version` and `date` | never |
@@ -1299,8 +1299,10 @@ the same renderer, the same switch, nothing built for one trial. What differs fo
 from the data — a source of kind `studienprotokoll` (§6.1 there), claims without
 grades, a scope tree of arms — and from the words the page chrome gives a protocol;
 nothing in the build names a trial. Decided by the maintainer on 2026-11-27 (card
-#443, decisions 3, 5, 7, 8 and 9) and written here by card #445; the cards named below
-build it, and none of it is built yet.
+#443, decisions 3, 5, 7, 8 and 9) and written here by card #445. Built are the index's
+levels (#447) and the card with its words and its notice (#452); the tree of arms and
+the visit and role axes wait for their data (#458), the visit view and the timeline for
+their cards (#459, #460).
 
 - **On the index** the protocol hangs under the node of its kind, named in the page
   chrome's words (*Studienprotokolle*), and under it the node of its language
@@ -1323,8 +1325,14 @@ build it, and none of it is built yet.
 - **The page chrome stays German, the content English**: every word the page adds is
   the page language's, the protocol's labels, quotes and concepts its own language's,
   never translated (the maintainer's answer on card #447, which builds it).
-- **The card** (card #452, which words it) keeps its zones and their order, with
-  these differences, each computed from the data and none written per protocol:
+- **The card** (card #452) keeps its zones and their order. Its words that name the
+  kind of document are chosen by the `kind` the sources of its supporting claims share
+  (`CARD_WORDS_OF_KIND` in `tools/build.py`, and `by_kind` in the page chrome's table),
+  each only where it differs from a guideline's: *Vorgabe* for *Empfehlung*, *Im
+  Protokoll öffnen* for *In der Leitlinie öffnen*. A concept, a claim and a view choose
+  theirs the same way, and a set of sources of several kinds reads the general words.
+  Beyond the words it has these differences, each computed from the data and none
+  written per protocol:
   - **Judgement** (zone 2) gives the direction and the verb as printed — "must",
     "should", "may", "at the discretion of the treating oncologist" — with no grade:
     the verb is the strength (decision 7). A delegation names who decides; a gap says
@@ -1332,17 +1340,22 @@ build it, and none of it is built yet.
     (decision 9).
   - **Evidence** (zone 4) is left out, not shown empty: a source that declares no
     grades and no rating systems rates no evidence, so *nicht erfasst* would say
-    something false. No field marks this.
+    something false. No field marks this; the card's JSON carries `evidence: null`.
   - **Applies to** (zone 5) names the arm, the condition and the action as for a
-    guideline, the visit and the role where those axes place the statement, and the
-    time rule its claims print, as printed (their `timing`, `graph-representation.md`
-    §3.1 and §5.2, "Time rules").
+    guideline, the visit and the role where those axes place the statement, and in a
+    row *Zeitangabe* the time rule its supporting claims print, as printed (their
+    `timing`, `graph-representation.md` §3.1 and §5.2, "Time rules"): each claim's parts
+    on a line, a part's circumstance in parentheses after it, no parsed number and
+    nothing computed. The row shows wherever a claim carries `timing`, a guideline's too.
   - **Body text** (zone 6) is a protocol's footnotes and remarks, under a
     heading worded for the source's kind, since a protocol has no guideline text.
   - **Citation** (zone 8) gives section, table, footnote and page and the passage,
     and a cell of a schedule by its row and column (card #463).
   - **A notice** on every view and every card of a protocol says that it shows a trial
-    protocol, of its version and date, not a treatment recommendation.
+    protocol, of its version and date, not a treatment recommendation — on the view
+    under the title, on the card under its source line, on a claim's page above its
+    sentence. Its words are the page chrome's, by the source's kind
+    (`source.notices`); a kind without words there shows none.
   - **The review line** at the foot reads pending until a study team attests a
     section (`graph-representation.md` §8; card #443, decision 5); no attestation is
     set in the pilot.

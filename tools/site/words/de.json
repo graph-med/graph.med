@@ -171,6 +171,9 @@
     "version": "Version {version}",
     "date": "Stand {date}",
     "separator": ", ",
+    "notices": {
+      "studienprotokoll": "Studienprotokoll ({edition}), keine Behandlungsempfehlung."
+    },
     "printings": {
       "version": "Version uneinheitlich angegeben: {printings}",
       "date": "Stand uneinheitlich angegeben: {printings}",
@@ -290,5 +293,47 @@
     "ask_card": "Erkläre mir die Empfehlung „{label}“ aus graph.med ({id}).",
     "ask_node": "Was empfiehlt die Leitlinie für „{label}“? (graph.med, Knoten {id})",
     "fullscreen": "Vollbild"
+  },
+  "by_kind": {
+    "studienprotokoll": {
+      "legend": {
+        "forms": {
+          "junction": "Patientengruppe (Zahl: Vorgaben)",
+          "statement": "Vorgabe"
+        }
+      },
+      "view": {
+        "counts": {
+          "statement": {
+            "one": "Vorgabe",
+            "many": "Vorgaben"
+          }
+        }
+      },
+      "chapters": {
+        "recommendations": {
+          "one": "{n} Vorgabe",
+          "many": "{n} Vorgaben"
+        },
+        "empty": "Aus diesem Abschnitt ist keine Vorgabe erfasst"
+      },
+      "path": {
+        "reading": "Jeder Pfeil ist ein Schritt für sich: von einer Vorgabe zu der, die das Protokoll auf ihr Ergebnis folgen lässt, mit dem Übergang, dem Anlass und der Bedingung der späteren."
+      },
+      "site": {
+        "types": {
+          "statement": "Vorgabe"
+        }
+      },
+      "index": {
+        "unlinked": "{claims} erfasst, noch keine Vorgabe verknüpft.",
+        "counts": {
+          "statement": {
+            "one": "Vorgabe",
+            "many": "Vorgaben"
+          }
+        }
+      }
+    }
   }
 }

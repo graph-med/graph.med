@@ -200,7 +200,9 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              "placement.broader", "placement.in_scope_of", "placement.none",
              # where a part of a card or an entity's section comes from (docs/publication.md §3 "Where each part comes
              # from"), by the provenance kinds of meta.provenance (§4): generated (`modelling`, `sourced`), or quoted (a claim)
-             "origin.modelling", "origin.sourced", "origin.anchored")
+             "origin.modelling", "origin.sourced", "origin.anchored",
+             # the time rule a supporting claim prints (spec §3.1 `timing`), a row of zone 5
+             "slot.timing", "timing.applies_if")
 CARD_WORDS = {"de": {
     "zone.wording": "Wortlaut der Empfehlung", "zone.evidence": "Evidenz", "zone.applies": "Gilt für",
     "zone.body_text": "Hinweise aus dem Begleittext", "zone.contested.one": "Widersprechende Empfehlung",
@@ -261,7 +263,26 @@ CARD_WORDS = {"de": {
     "axis.placements": "Platzierungen", "placement.broader": "Sonderfall", "placement.in_scope_of": "im Geltungsbereich",
     "placement.none": "ohne Kante",
     "origin.modelling": "KI-erzeugt", "origin.sourced": "KI-erzeugt, mit Fundstelle", "origin.anchored": "Zitat aus der Quelle",
+    "slot.timing": "Zeitangabe", "timing.applies_if": "{printed} ({applies_if})",
 }}
+# The words of CARD_WORDS that name the kind of document, worded for a source of another kind (docs/publication.md §3 "The
+# view of a trial protocol"; card #452): per language and per source `kind`, only the keys that differ — the table above is
+# a guideline's. A card whose supporting claims' sources share one kind reads it there first (kind_of_sources()); a key
+# here that CARD_KEYS does not list stops the build. Nothing names a source.
+CARD_WORDS_OF_KIND = {"de": {"studienprotokoll": {
+    "zone.wording": "Wortlaut des Protokolls", "zone.body_text": "Fußnoten und Anmerkungen des Protokolls",
+    "body.empty": "Keine Fußnote und keine Anmerkung schränkt diese Vorgabe ein, ergänzt oder präzisiert sie.",
+    "zone.contested.one": "Widersprechende Aussage", "zone.contested.many": "Widersprechende Aussagen",
+    "zone.more": "Mehr zu dieser Vorgabe", "slot.count": "({n} Vorgaben)", "cite.open": "Im Protokoll öffnen",
+    "kind.recommendation": "Vorgabe", "concept.general": "Allgemein geltende Vorgaben",
+    "related.specializes.to": "allgemeinere Vorgabe", "related.specializes.from": "speziellere Vorgabe",
+    "related.complements.to": "ergänzende Vorgabe", "related.complements.from": "ergänzende Vorgabe",
+    "related.conflicts.to": "gegenläufige Vorgabe", "related.conflicts.from": "gegenläufige Vorgabe",
+    "related.more.one": "{n} weitere verwandte Vorgabe", "related.more.many": "{n} weitere verwandte Vorgaben",
+    "derivation.rules": "abgeleitet; das Protokoll gibt die Regel an {n} Stellen abweichend an:",
+    "derivation.quantity.rules": "{quantity}: abgeleitet; das Protokoll gibt die Regel an {n} Stellen abweichend an:",
+    "disagrees.one": "Das Protokoll nennt hierzu eine abweichende Angabe:", "disagrees.many": "Das Protokoll nennt hierzu abweichende Angaben:",
+}}}
 # The five questions a physician brings to a recommendation, kept as the semantic mapping of the card's keys
 # — what each zone answers, read by an answering layer from the statement's JSON — and never rendered
 # (docs/publication.md §3 "The card").
@@ -269,10 +290,15 @@ CARD_QUESTIONS = {"judgement": "Was soll ich tun, und wie verbindlich ist das?",
                   "evidence": "Wie gut ist das belegt?", "applies": "Gilt das für meine Patientin oder meinen Patienten?",
                   "body_text": "Was ändert oder ergänzt der umgebende Leitlinientext?", "contested": "Gibt es eine gegenläufige Empfehlung?",
                   "citation": "Wo steht es, und wie prüfe ich es nach?"}
+CARD_QUESTIONS_OF_KIND = {"studienprotokoll": {"judgement": "Was schreibt das Protokoll vor, und mit welchem Wort?", "wording": "Was steht genau im Protokoll?",
+                                               "evidence": "Wie gut ist das belegt? (Ein Studienprotokoll bewertet keine Evidenz.)",
+                                               "applies": "Für welche Teilnehmenden gilt das, und wann?",
+                                               "body_text": "Was ändern oder ergänzen die Fußnoten und Anmerkungen des Protokolls?",
+                                               "contested": "Gibt es eine gegenläufige Aussage?"}}
 
 
-def card_words(lang: str):
-    """The card's words for one language, or the build stops naming the language and every missing key —
+def card_words(lang: str, kind: str | None = None):
+    """The card's words for one language, and for a source of `kind` the ones CARD_WORDS_OF_KIND words for it, or the build stops naming the language and every missing key —
     nothing falls back to another language. The function returned resolves one key and stops the same
     way on a key outside CARD_KEYS (an enum value the table does not know), so a template never renders
     a blank where a word should be. With `count`, the key names a counting line and resolves to its
@@ -282,6 +308,10 @@ def card_words(lang: str):
     missing = [k for k in CARD_KEYS if k not in have]
     if missing:
         raise SystemExit(f"no card words for language {lang!r}: missing {', '.join(missing)} — add them to CARD_WORDS in tools/build.py")
+    own = CARD_WORDS_OF_KIND.get(lang, {}).get(kind, {})
+    if set(own) - set(CARD_KEYS):
+        raise SystemExit(f"card words for source kind {kind!r} in {lang!r} name no card key: {', '.join(sorted(set(own) - set(CARD_KEYS)))}")
+    have = {**have, **own}
     def word(key: str, count: int | None = None) -> str:
         if count is not None:
             key = f"{key}.{'one' if count == 1 else 'many'}"
@@ -504,13 +534,36 @@ def implied_verbs(pool) -> dict[tuple[str, str], str]:
 
 
 @cache
-def page_words(lang: str) -> dict:
+def page_words(lang: str, kind: str | None = None) -> dict:
     """The view layer's table of the page chrome's words in `lang` (tools/site/words/<lang>.json). A language
-    without a table stops the build, as the card's words do. Read once per language; never written to."""
+    without a table stops the build, as the card's words do. Read once per language; never written to. With `kind`, the words its `by_kind` gives a
+    source of that kind lie over the others, key by key (docs/publication.md §3 "The view of a trial protocol"); a
+    word there that the table does not have elsewhere stops the build."""
     path = SITE_SRC / "words" / f"{lang}.json"
     if not path.exists():
         raise SystemExit(f"no page words for language {lang!r} — add {path.relative_to(ROOT)}")
-    return json.loads(path.read_text(encoding="utf-8"))
+    table = json.loads(path.read_text(encoding="utf-8"))
+    def over(words: dict, own: dict, at: str) -> dict:
+        for key in own:
+            if key not in words or isinstance(own[key], dict) != isinstance(words[key], dict):
+                raise SystemExit(f"{path.relative_to(ROOT)}: by_kind.{kind}{at}.{key} words nothing the table has")
+        return {k: over(v, own[k], f"{at}.{k}") if isinstance(v, dict) and k in own else own.get(k, v) for k, v in words.items()}
+    return over(table, table.get("by_kind", {}).get(kind, {}), "")
+
+
+def kind_of_sources(sources) -> str | None:
+    """The one `kind` a set of sources shares, None where they differ or there is none: what a card, a page and a view
+    choose their words by, never a source's name."""
+    kinds = {s.get("kind") for s in sources}
+    return kinds.pop() if len(kinds) == 1 else None
+
+
+def notice_of(source: dict) -> str | None:
+    """What a view and a card of a source say about the kind of document they show, with its version and date — a trial
+    protocol, not a treatment recommendation —, from the page chrome's words (`source.notices`, by the source's kind);
+    None for a kind the table words no notice for."""
+    text = page_words(PAGE_LANG)["source"]["notices"].get(source.get("kind"))
+    return text.format(title=source.get("short_label") or source["title"], edition=edition_of(source) or "") if text else None
 
 
 def sequence_words(words: dict, schema: dict) -> None:
@@ -912,6 +965,11 @@ class Pool:
             if entry:
                 return entry
         return {}
+
+    def rates_evidence(self, source: str) -> bool:
+        """Whether a source rates anything: it declares grades or rating systems. A trial protocol declares neither
+        (spec §5.2), and no field says so."""
+        return bool(self.schemes.get(source, {}).get("grades") or self.rating_names.get(source))
 
     def system_name(self, source: str, system: str) -> str:
         """An evidence system's name as the claim's source declares it (`rating_systems`, spec §3.1), or the slug for
@@ -1822,6 +1880,7 @@ def main(argv=None) -> int:
     disclaimer = str(env.get_template("banner.html").module.text).strip()
     # a source's version and date wherever a page names it, by its id, in the page chrome's words (edition_of)
     env.globals["review_line"] = review_line
+    env.globals["notice"] = lambda sid: notice_of(pool.entities[sid]) if sid in pool.entities else None   # a protocol's view and cards
     env.globals["edition"] = lambda sid: edition_of(pool.entities[sid]) if sid in pool.entities else None
     env.filters["printed_date"] = printed_date      # a date in the page chrome's printed form (the date of a reading)
     env.tests["numbered"] = numbered                 # a recommendation number the card cites after its word, else as printed
@@ -1900,6 +1959,22 @@ def main(argv=None) -> int:
                         rows.append({**ref(cid), "view": vid, "via": g["via"], "direct": g["via"] == cid, "condition": [ref(c) for c in g["condition"]]})
         return rows
 
+    def sources_of(ent: dict) -> set[str]:
+        """The sources an entity rests on: a source itself, a claim's, a statement's by its supporting claims (all its
+        claims where none supports it), a concept's by the statements that hold it and the claims of its rule."""
+        t = ent["type"]
+        if t == "source":
+            return {ent["id"]}
+        if t == "claim":
+            return {pool.source_of(ent)}
+        if t == "statement":
+            claims = pool.claims_for(ent["id"])
+            return {c["source"] for c in claims if c["edge"] == "supports"} or {c["source"] for c in claims}
+        if t == "concept":
+            return {s for u in pool.uses_of(ent["id"]) for s in sources_of(pool.entities[u["id"]])} \
+                | {pool.source_of(pool.entities[to]) for k, to, _ in pool.out.get(ent["id"], []) if k == "defined_by" and to in pool.entities}
+        return set()
+
     def origin_of_all(ids) -> str | None:
         """The one provenance kind the statements of a list share, or None where they do not share one."""
         kinds = {kind_of(pool.entities[i].get("source")) for i in ids if i in pool.entities}
@@ -1916,7 +1991,11 @@ def main(argv=None) -> int:
         t = ent["type"]
         if not ent.get("lang"):
             raise SystemExit(f"{ent['id']}: no `lang` — its words on the page need one (docs/publication.md §3 \"Language\")")
-        W = d["W"] = card_words(PAGE_LANG)
+        # the words are chosen by the kind of the sources the entity rests on: a statement's supporting claims, a concept's
+        # statements, a claim's or a source's own (docs/publication.md §3 "The view of a trial protocol"; card #452)
+        kind = kind_of_sources([pool.entities[s] for s in sources_of(ent) if s in pool.entities])
+        W = d["W"] = card_words(PAGE_LANG, kind)
+        d["page"] = page_words(PAGE_LANG, kind)
         # where the entity's own words come from (docs/publication.md §3 "Where each part comes from"), by the kind
         # meta.provenance gives it: a claim is quoted from its passage, a statement or concept its stored `source`;
         # a list of statements (a concept's) is marked only where all of them share one kind
@@ -1931,7 +2010,7 @@ def main(argv=None) -> int:
                               for v in ([view] if view else views_of.get(ent["id"], [])) if ent["id"] in on_chain.get(v, ())]
             # zone 4's expert-consensus state names what each supporting claim rests on, in its scheme's words; read
             # here for the template, not stored in the card, whose `evidence` keeps its state alone
-            d["consensus_words"] = pool.consensus_words(pool.claims_for(ent["id"])) if d["card"]["evidence"]["state"] == "ek_only" else []
+            d["consensus_words"] = pool.consensus_words(pool.claims_for(ent["id"])) if (d["card"]["evidence"] or {}).get("state") == "ek_only" else []
         elif t == "concept":
             # the statements that hold the concept, each under the name of its slot: the card's own word for
             # the card's slots, the axis's short label for a slot a dimension axis adds — never a slot key
@@ -2015,6 +2094,11 @@ def main(argv=None) -> int:
         # each in the shape the pool stores it: the conditions a list, one row per condition
         applies = {role: as_stored(st, role, lambda cid, role=role: slot_row(role, cid), slots)
                    for role in list(CARD_SLOTS) + sorted(s for s in slots if s in dimension_axes and s not in CARD_SLOTS)}
+        times = []
+        for c in sup:
+            parts = [{k: p[k] for k in ("printed", "applies_if") if k in p} for p in pool.entities[c["id"]].get("timing") or []]
+            if parts and parts not in [x["parts"] for x in times]:
+                times.append({"claim": c["id"], "lang": c["lang"], "parts": parts})
         cited = []   # zone 8: each source named once, its supporting claims' entries under it, in `sup`'s order
         for c in sup:
             if not cited or cited[-1]["id"] != c["source"]:
@@ -2042,13 +2126,17 @@ def main(argv=None) -> int:
                     "trigger": props.get("trigger"), **({"discriminator": props["discriminator"]} if props.get("discriminator") else {}), **why(props)}
         follows = [step(*s) for s in pool.steps_of(st["id"])]
         return {
-            "lang": st["lang"], "questions": CARD_QUESTIONS,
+            "lang": st["lang"], "questions": {**CARD_QUESTIONS, **CARD_QUESTIONS_OF_KIND.get(kind_of_sources([pool.entities[s] for s in sources_of(st)]), {})},
             "title": st.get("short_label") or st["label"], "label": st["label"],
             "judgement": {"direction": d["word"] if d else None, "glyph": d["glyph"] if d else None, "verbs": d["verbs"] if d else [],
                        "badges": d["badges"] if d else badges_of(claims), "contested": d["contested"] if d else any(c["edge"] == "contests" for c in claims)},
             "wording": [{k: c[k] for k in ("id", "label", "lang", "suspected_error", "disagrees_with") if k in c} for c in sup],
-            "evidence": evidence_of(claims, concept, pool.system_name),
+            # a source that declares neither grades nor rating systems rates no evidence: the zone is left out, not empty
+            "evidence": evidence_of(claims, concept, pool.system_name) if not sup or any(pool.rates_evidence(c["source"]) for c in sup) else None,
             "applies": applies if any(applies.values()) else None,
+            # when it is done, as its supporting claims print it (spec §3.1 `timing`): each part's words and the
+            # circumstance it holds under, never its parse, each claim's parts together and the same words once
+            **({"timing": times} if times else {}),
             "body_text": {k: [passage(b) for c in claims for b in c.get("body", []) if b["kind"] == k] for k in BODY_TEXT},
             "contested": contests_of(claims),
             # the review status (spec §8): its token, and the attestations that cover the statement where any does
@@ -2191,11 +2279,13 @@ def main(argv=None) -> int:
         # the facet filter's entries: each facet the view draws by its word in the page language, like the switch's
         # entries (docs/publication.md §3 "Language") — the card's table, which knows every facet of the schema
         facet_word = card_words(PAGE_LANG)
+        kind = kind_of_sources(sources)
+        own_words = page_words(PAGE_LANG, kind)   # the page chrome's words for a view of this kind of source
         view_lang = sources[0]["lang"]   # the language of the view's title and graph, its source's
         facets = [{"value": f, "label": facet_word("facet." + f), "lang": PAGE_LANG} for f in data["facets"]]
         (out / vid).mkdir(parents=True, exist_ok=True)
         (out / vid / "index.html").write_text(
-            view_tpl.render(view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
+            view_tpl.render(page=own_words, view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
                             graph_json=dumps(data).replace("</", "<\\/"),   # safe inside <script>
                             tools_json=dumps({k: v for k, v in session_tools().items() if k != "index"}).replace("</", "<\\/")), encoding="utf-8")
         published.write(out, vid + ".json", data, "view")
@@ -2209,7 +2299,7 @@ def main(argv=None) -> int:
             key = tuple(n["id"] for n in chain["nodes"])
             if key not in drawn:
                 drawn[key] = {**{n["id"]: detail_tpl.render(**details(pool.entities[n["id"]], view=view["id"], on_path=True)) for n in chain["nodes"]},
-                              **{s["id"]: step_tpl.render(step=s, W=card_words(PAGE_LANG)) for s in chain["steps"]}}
+                              **{s["id"]: step_tpl.render(page=own_words, step=s, W=card_words(PAGE_LANG, kind)) for s in chain["steps"]}}
             boxes = [{**n, "type": "statement", "entered": n["id"] == sid} for n in chain["nodes"]]
             legend = legend_of([pool.entities[n["id"]] for n in boxes], [{"nodes": boxes, "edges": [{"kind": "step"}] if chain["steps"] else []}],
                                pool, view["filter"]["sources"])
@@ -2218,7 +2308,7 @@ def main(argv=None) -> int:
                        "steps": [{k: s[k] for k in ("id", "from", "to", "trigger", "label")} for s in chain["steps"]]}
             slug = sid.split("/", 1)[1]
             (out / vid / PATH_SEGMENT / slug).mkdir(parents=True, exist_ok=True)
-            (out / vid / PATH_SEGMENT / slug / "index.html").write_text(path_tpl.render(
+            (out / vid / PATH_SEGMENT / slug / "index.html").write_text(path_tpl.render(page=own_words,
                 vid=vid, slug=slug, segment=PATH_SEGMENT, title=title, sources=sources, lang=view_lang, legend=legend,
                 entered=next(n for n in chain["nodes"] if n["id"] == sid), steps=chain["steps"],
                 path_json=dumps(drawing).replace("</", "<\\/")), encoding="utf-8")   # safe inside <script>
@@ -2233,7 +2323,7 @@ def main(argv=None) -> int:
         print(f"{view['id']}: {len(steps)} follows edge(s), {sum(1 for p in steps if p.get('trigger') == 'other')} with trigger: other")
         groups = len({n["ref"] for n in groupings[0]["nodes"] if n["type"] == "junction" and n.get("ref")})
         views.append({"id": view["id"], "vid": vid, "title": title, "lang": sources[0].get("lang") if len(sources) == 1 else None, "sources": sources,
-                      "holds": {"statement": counts["statement"], "group": groups, "claim": counts["claim"]}, "path": index_path(sources, words)})
+                      "holds": {"statement": counts["statement"], "group": groups, "claim": counts["claim"]}, "path": index_path(sources, words), "counts": own_words["index"]["counts"], "unlinked": own_words["index"]["unlinked"]})
 
         # the files for programs (docs/publication.md §4 "Files for programs"): a tree file per grouping, the
         # per-view file — the view JSON minus content and minus its groupings, which it lists by their tree

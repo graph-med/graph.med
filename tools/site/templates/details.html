@@ -135,12 +135,15 @@
    vocabulary (ids, edge names) only in zone 9. #}
 {% set c = card %}
 <div class="card" lang="{{ page_lang }}">
+{# the kind of document, where its source's kind needs saying (notice_of: a trial protocol, not a recommendation) #}
+{% macro notices(ids) %}{% for sid in ids %}{% set note = notice(sid) %}{% if note %}<p class="notice" lang="{{ page_lang }}">{{ note }}</p>
+{% endif %}{% endfor %}{% endmacro %}
 {# zone 1: the title, and under it each source by its short label with the recommendation numbers of its supporting
    claims, each number once — the sentences of one box (its recommendation and its fact) name one box (#384) #}
 <section class="zone title" aria-labelledby="zone-title-h">
 <h2 class="title" id="zone-title-h"><span lang="{{ c.lang }}">{{ c.title }}</span> {{ from_tag(origin_kind) }}</h2>
 {% if c.citation.sources %}<p class="source-line">{% for s in c.citation.sources %}<span lang="{{ s.lang }}">{{ s.short_label or s.title }}{% set nos = s.claims | selectattr("recommendation_no") | unique(case_sensitive=true, attribute="recommendation_no") | list %}{% if nos %} · {% for x in nos %}{{ no_of(x) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</span>{% if not loop.last %}; {% endif %}{% endfor %}</p>
-{% endif %}</section>
+{% endif %}{{ notices(c.citation.sources | map(attribute="id")) }}</section>
 {# zone 2, the band: one block in the direction colour — line 1 the glyph, the direction word and the verbs; line 2
    the grade and the consensus as chips on their own light fill (a fill means grade, the block means direction);
    only where a contesting claim exists, a third line with the contested marker, linking to zone 7 #}
@@ -180,9 +183,9 @@
 {% if r.value or not r.note %}{% set value = r.value or W("evidence.row.missing") %}{% if r.key and r.outcome %}{{ W("evidence.one_row.key_outcome").format(value=value, system=g.system_name, key=r.key, outcome=r.outcome.label) }}{% elif r.key %}{{ W("evidence.one_row.key").format(value=value, system=g.system_name, key=r.key) }}{% elif r.outcome %}{{ W("evidence.one_row.outcome").format(value=value, system=g.system_name, outcome=r.outcome.label) }}{% else %}{{ W("evidence.single").format(value=value, system=g.system_name) }}{% endif %}{% if r.note %} · {{ r.note }}{% endif %}
 {%- elif r.key and r.outcome %}{{ W("evidence.note_row.key_outcome").format(note=r.note, key=r.key, outcome=r.outcome.label) }}{% elif r.key %}{{ W("evidence.note_row.key").format(note=r.note, key=r.key) }}{% elif r.outcome %}{{ W("evidence.note_row.outcome").format(note=r.note, outcome=r.outcome.label) }}{% else %}{{ r.note }}{% endif %}
 {%- endmacro %}
-<section class="zone evidence" aria-labelledby="zone-evidence-h">
+{# left out, not empty, where the source rates no evidence at all (Pool.rates_evidence): "nicht erfasst" would be false #}
+{% if c.evidence %}{% set ev = c.evidence %}<section class="zone evidence" aria-labelledby="zone-evidence-h">
 <h3 id="zone-evidence-h">{{ W("zone.evidence") }}</h3>
-{% set ev = c.evidence %}
 {% if ev.state in ("single", "by_outcome") %}
 {% for g in ev.groups %}
 {% for r in g.box %}<p class="value">{{ rated(r, g) }}</p>
@@ -212,7 +215,8 @@
 <p class="none">{{ W("evidence.missing") }}</p>
 {% endif %}
 </section>
-{% if c.applies or c.more.follows or c.more.related %}
+{% endif %}
+{% if c.applies or c.timing or c.more.follows or c.more.related %}
 <section class="zone applies" aria-labelledby="zone-applies-h">
 <h3 id="zone-applies-h">{{ W("zone.applies") }} {{ from_tag(origin_kind) }}</h3>
 <dl class="slots">
@@ -236,7 +240,10 @@
 </table></div>
 </details></dd>
 {% endif %}{% endif %}{% endif %}{% endfor %}
-{# the steps before and after (spec §5 `follows`; docs/publication.md §3 zone 5): a row `Davor` for the statements this
+{# when it is done, in the words its supporting claims print (spec §3.1 `timing`), a claim's parts on one line; nothing is
+   computed, and an anchor or a parse is not shown #}
+{% if c.timing %}  <dt>{{ W("slot.timing") }}</dt><dd class="timing">{% for x in c.timing %}<div lang="{{ x.lang }}">{% for p in x.parts %}{{ W("timing.applies_if").format(printed=p.printed, applies_if=p.applies_if) if p.applies_if else p.printed }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endfor %} {{ from_tag("anchored") }}</dd>
+{% endif %}{# the steps before and after (spec §5 `follows`; docs/publication.md §3 zone 5): a row `Davor` for the statements this
    one follows and a row `Danach` for those that follow it, each absent without such an edge, as `Verwandt` is — one
    neighbour to a line, every one shown: the transition as a word, read from this card's side ("anstelle von", "ersetzt
    durch"), then the neighbour as its box names it — the chip of its direction, the grade and basis as printed and the
@@ -373,7 +380,8 @@
 {% set c = claim %}
 <div class="card" lang="{{ page_lang }}">
 <p class="kind">{{ W("type.claim") }} · {{ W("kind." ~ c.kind) }} {{ from_tag(origin_kind) }}</p>
-{% if c.judgement or c.grade or c.basis or c.consensus or c.consensus_share %}
+{% set note = notice(c.source) %}{% if note %}<p class="notice" lang="{{ page_lang }}">{{ note }}</p>
+{% endif %}{% if c.judgement or c.grade or c.basis or c.consensus or c.consensus_share %}
 <section class="zone judgement{% if c.judgement %} dir-{{ c.judgement.direction }}{% endif %}">
 {% if c.judgement %}<p class="line1"><span class="answer"><span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ c.judgement.direction }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}</span></p>
 {% endif %}{% if c.grade or c.basis or c.consensus or c.consensus_share %}<p class="badges">{{ badge({"source": c.source, "grade": c.grade, "basis": c.basis, "consensus": c.consensus, "share": c.consensus_share}) }}</p>

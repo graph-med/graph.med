@@ -20,8 +20,8 @@
 {# a page that can run the script says so before it is painted: without it there is no graph, and the sheet is the
    page (site.css, `:root:not(.js) main.home`) #}
 {% block head %}<script>document.documentElement.classList.add("js");</script>{% endblock %}
-{# a count and its word, the pair chosen by the count (`one` for 1, else `many`) #}
-{% macro n(key, count) %}<b>{{ count }}</b> {{ W.counts[key].one if count == 1 else W.counts[key].many }}{% endmacro %}
+{# a count and its word, the pair chosen by the count (`one` for 1, else `many`), in the words of the view's kind of source #}
+{% macro n(v, key, count) %}<b>{{ count }}</b> {{ v.counts[key].one if count == 1 else v.counts[key].many }}{% endmacro %}
 {% block main %}
 {# for whoever reads the page's text — a screen reader, an assistant — first in <main>, in the page chrome's words: that
    this page offers no session tools, and that each graph's page does (§8), a fact and no request #}
@@ -51,8 +51,8 @@
     <h3 class="entry-title"><a id="entry-{{ v.vid }}" href="{{ base }}{{ v.vid }}/"{% if v.lang %} lang="{{ v.lang }}"{% endif %} data-box="1">{{ v.title }}</a></h3>
     <p class="entry-holds" data-box="4">
     {%- if not v.holds.claim %}{{ W.empty }}
-    {%- elif not v.holds.statement %}{{ W.unlinked | e | replace("{claims}", n("claim", v.holds.claim)) }}
-    {%- else %}{{ W.holds | e | replace("{statements}", n("statement", v.holds.statement)) | replace("{groups}", n("group", v.holds.group)) | replace("{claims}", n("claim", v.holds.claim)) }}
+    {%- elif not v.holds.statement %}{{ v.unlinked | e | replace("{claims}", n(v, "claim", v.holds.claim)) }}
+    {%- else %}{{ W.holds | e | replace("{statements}", n(v, "statement", v.holds.statement)) | replace("{groups}", n(v, "group", v.holds.group)) | replace("{claims}", n(v, "claim", v.holds.claim)) }}
     {%- endif %}</p>
     <div class="entry-actions">
       <span class="entry-open" aria-hidden="true">{{ W.open }}</span>
