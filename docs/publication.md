@@ -1371,7 +1371,8 @@ visit and role axes (#458), the patient path with its visit card (#459), the tim
   it. A delegation — a wording its scheme marks `open` as the project's reading, "at the
   discretion of …", "as per usual practice" (`graph-representation.md` §5.2) — reads
   *abwägen* with its lean, by the same rule as an open grade's wording (the maintainer,
-  2026-12-15). A gap reads *Lücke*.
+  2026-12-15). So does a wording that leaves the action to choice, "optional" or "not
+  mandatory" (the maintainer, 2026-12-23). A gap reads *Lücke*.
 - **Intended use, as for the guidelines** (card #443, decision 3): nothing on the page
   compares a patient's value with a threshold or computes a date; a time rule and a
   threshold are shown as printed.

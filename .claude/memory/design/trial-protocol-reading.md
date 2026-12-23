@@ -18,7 +18,7 @@ scale of ours, no mapping, no evidence zone. A delegating wording ("at the
 discretion of …", "as per usual practice") is marked `open` there as the
 project's reading (`provenance.open: modelling`, with a rationale), so a
 delegation reads abwägen with its lean; "may" is not open (the maintainer,
-2026-12-15). Eligibility bullets are `criterion` claims;
+2026-12-15); "optional" and "not mandatory" are (2026-12-23, [[direction-legend]]). Eligibility bullets are `criterion` claims;
 the inclusion list combines as printed (`not_stated` where no connective is
 printed), the exclusion list by `none_of`, and the eligible population reaches
 the top claim by `defined_by`; a criterion supports no statement. The view's

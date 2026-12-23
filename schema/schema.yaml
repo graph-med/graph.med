@@ -75,7 +75,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://graph.med/schema/schema.yaml
 title: graph.med pool
-x-version: 0.34.0
+x-version: 0.35.0
 
 # ── layout: which definition each data file validates against ────────────────
 # (data/README.md). Globs are relative to the repository root. The pool is an
@@ -385,7 +385,9 @@ $defs:
   # grade's does; a wording is listed once per scheme (validator). `open` is the project's reading, never the
   # source's: a wording that leaves the decision to a named role ("at the discretion of …", "as per usual practice")
   # weighs, so a directive printing it reads abwägen with its lean (docs/publication.md §3) — `provenance.open:
-  # modelling`, with the reading in `rationale`. A wording fixes no direction: the claim's own direction says it
+  # modelling`, with the reading in `rationale`. So does a wording that leaves the action itself to choice ("optional").
+  # Where only the negated form does ("not mandatory" beside "mandatory"), the entry carries `negated_open` instead: a
+  # claim against with that wording weighs, a claim for does not. A wording fixes no direction: the claim's own says it
   scheme_wording:
     type: object
     required: [verb, source]
@@ -394,6 +396,7 @@ $defs:
       verb:        {$ref: '#/$defs/text'}      # as the directives print it, without a negation printed with it
       negated:     {$ref: '#/$defs/text'}      # negated, as the source prints it ("should not"), never the verb with a word appended
       open:        {type: boolean}             # the wording weighs: a claim with it reads neither for nor against
+      negated_open: {const: true}              # the negated form alone weighs: a claim against with it reads neither
       source:      {$ref: '#/$defs/references'}   # a directive that prints the wording
       provenance:  # where the negated form is printed, when not in `source`; `open` is always a reading
         type: object
@@ -401,10 +404,13 @@ $defs:
         properties:
           negated: {$ref: '#/$defs/references'}
           open:    {const: modelling}
-      rationale:   {$ref: '#/$defs/text'}      # the reading of `open`, in the source's language
+          negated_open: {const: modelling}
+      rationale:   {$ref: '#/$defs/text'}      # the reading of `open` or `negated_open`, in the source's language
     allOf:
       - if: {required: [open], properties: {open: {const: true}}}
-        then: {required: [provenance, rationale], properties: {provenance: {required: [open]}}}
+        then: {required: [provenance, rationale], properties: {provenance: {required: [open]}, negated_open: false}}
+      - if: {required: [negated_open]}
+        then: {required: [negated, provenance, rationale], properties: {provenance: {required: [negated_open]}}}
   # one grade of a scheme. Every word of `grade`, `verb` and `negated` lies in one of the quotes that give
   # it — `source`, or the entry's `provenance` for its negated form — as a whole word, and a token of no
   # word character (a symbol) as a whole token, never inside a longer run of symbols (validator); the
