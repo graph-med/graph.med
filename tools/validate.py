@@ -810,7 +810,7 @@ def check_grading(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
     errs: list[str] = []
     source_of = lambda at: str(at).split("#")[0]
     schemes: dict[str, dict] = {}
-    readings: dict[str, dict[str, tuple]] = {}   # a wording → {source: (open, negated)}
+    readings: dict[str, dict[str, tuple]] = {}   # a wording → {source: (open, negated_open, negated)}
     for sid, src in sorted(entities.items()):
         if src.get("type") != "source" or not isinstance(src.get("grading_scheme"), dict):
             continue
@@ -860,7 +860,7 @@ def check_grading(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
                                 f"{', '.join(map(repr, missing))}, which none of its quotes contains as a word")
         for g in grades + wordings:
             if "verb" in g:
-                readings.setdefault(g["verb"], {})[sid] = (bool(g.get("open")), g.get("negated"))
+                readings.setdefault(g["verb"], {})[sid] = (bool(g.get("open")), bool(g.get("negated_open")), g.get("negated"))
     for cid, claim in sorted(entities.items()):
         if claim.get("type") != "claim":
             continue

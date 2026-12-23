@@ -59,7 +59,10 @@ above. A delegating wording ("at the discretion of …", "as per usual practice"
 is marked `open` there — the project's reading, `provenance.open: modelling` with
 a rationale, since no table of the protocol says so — so a delegation reads
 abwägen with its lean, never für; "may" is not open. The build reads a wording's
-entry as it reads a grade's (`Pool.wording_of`).
+entry as it reads a grade's (`Pool.wording_of`). A wording that leaves the action
+to choice weighs too: "optional" is `open`, and "not mandatory" is `negated_open`
+on the entry of "mandatory", which itself stays *für* (the maintainer, 2026-12-23,
+#509): read as *gegen*, an optional colonoscopy looked like advice against it.
 
 **How to apply:** Never store a direction on a statement; derive it. Never name a
 verb in the build: which wording is open, and its negated form, come from the

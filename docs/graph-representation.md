@@ -1733,6 +1733,13 @@ prints no table saying which wording weighs, so the entry carries
 `provenance.open: modelling` and its reading in `rationale` (the maintainer,
 2026-12-15). "May" is not open: a protocol's "may" grants or restricts ("may
 enter the trial only after obstruction is relieved", p. 12) rather than weighs.
+A wording that leaves the action itself to choice is `open` by the same reading,
+whether or not it names who chooses: "optional" (p. 18) neither prescribes the
+action nor advises against it, and a choice is not a prohibition. Where only the
+negated form does so — "not mandatory" (p. 18) beside "mandatory" (p. 13) — the
+entry carries **`negated_open`** in place of `open`: a claim `against` with that
+wording weighs, a claim `for` does not (schema 0.35.0; the maintainer,
+2026-12-23, card #509).
 The validator holds that no claim of a `studienprotokoll` carries a grade, a
 basis, a consensus or its share, a `recommendation_no` or `evidence`.
 

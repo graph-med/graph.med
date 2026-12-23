@@ -1273,7 +1273,9 @@ class Pool:
         # gives the claim's verb, else the entry the verb is read in —, never the wording with a word appended, and
         # none where the scheme gives no negated form. Whether its grade is one that fixes no wording (an expert consensus)
         wording, grade = self.wording_of(src_id, claim.get("verb")), self.grade_of(src_id, claim.get("grade"))
-        row["open"] = False if grade.get("direction") else True if grade.get("open") else bool(wording.get("open"))
+        # A wording whose negated form alone is open ("not mandatory", spec §5.2) weighs only in a claim against
+        weighs = wording.get("open") or (claim.get("direction") == "against" and wording.get("negated_open"))
+        row["open"] = False if grade.get("direction") else True if grade.get("open") else bool(weighs)
         said = grade if claim.get("verb") and grade.get("verb") == claim["verb"] else wording
         row["says"] = (said.get("negated") if claim.get("direction") == "against" else claim["verb"]) if claim.get("verb") else None
         row["unworded"] = bool(grade) and not grade.get("verb")

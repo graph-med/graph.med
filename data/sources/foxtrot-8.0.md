@@ -3,7 +3,8 @@
 # physical (physical = printed + 3: the front matter i, i, ii). The outline is the table of contents (p. 3), which
 # lists chapters and appendices only. The cover's names (trial management group, committees, contacts) and the PDF's
 # document properties are never read. The grading scheme holds the wordings the claims of F2–F4 will print; each part
-# adds the wordings its claims need. The two delegating wordings are open (the maintainer, 2026-12-15).
+# adds the wordings its claims need. The delegating wordings are open (the maintainer, 2026-12-15), and so are
+# "optional" and "not mandatory", which leave the action to choice (the maintainer, 2026-12-23, #509).
 id: sources/foxtrot-8.0
 type: source
 lang: en
@@ -139,14 +140,24 @@ grading_scheme:
     rationale: The wording leaves the decision to the clinicians, so a directive printing it hands over the weighing rather
       than prescribing the action (spec §5.2, a delegation is not a gap).
   - verb: optional
+    open: true
     source:
       at: sources/foxtrot-8.0#page=18
       quote: colonoscopy for metachronous disease is optional as long as full bowel examination was performed prior to surgery
+    provenance:
+      open: modelling
+    rationale: The wording leaves the action to choice, so a directive printing it neither prescribes the action nor advises
+      against it (spec §5.2, a choice is not a prohibition).
   - verb: mandatory
     negated: not mandatory
+    negated_open: true
     source:
       at: sources/foxtrot-8.0#page=18
       quote: 2 year colonoscopy is not mandatory if full bowel examination has been performed prior to surgery
+    provenance:
+      negated_open: modelling
+    rationale: Only the negated form weighs. "Not mandatory" lifts the obligation and leaves the action to choice, so a directive
+      printing it does not advise against the action; "mandatory" prescribes it (spec §5.2, a choice is not a prohibition).
   - verb: recommended
     negated: not recommended
     source:
