@@ -336,7 +336,9 @@ lower case.
      which stays a condition? A state worded "despite", "under" or "after" a
      measure, or after one given, is a sequence only where that measure is the
      earlier statement's and the page names it, in the box or the
-     recommendation's own background, never as a study's arm; a contraindication only where it arises under the earlier
+     recommendation's own background, never as a study's arm; a finding
+     during the earlier measure only where the page makes that measure last
+     until it; a contraindication only where it arises under the earlier
      measure, not one the patient had before; a value only where it measures
      the response to the earlier measure, not one that selects the patients.
    - Does the edge run the page's way, from the step that depends to the

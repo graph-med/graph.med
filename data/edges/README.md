@@ -49,14 +49,15 @@ rationale names the clause and the term as printed), and the cross-statement edg
 
 Edges minted with the claims of sections 3.1-3.3 of sources/sepsis-lf-4.0 (card #219): each box claim
 supports its statement (spec §3.1), each body-text claim carries the edge spec §5.1 gives it (the
-gap notice on p. 43 none), and the statements of one box, or of 3.4 and 3.5, are related (§5.1 N1).
+gap notice on p. 43 none), and the statements of one box, or of 3.4 and 3.5, are related (§5.1 N1), 3.3's two by the sequence edge
+`follows` since 2026-12-23.
 No defined_by edge: the part's condition concepts are stated (#213 checklist, #217 ledger).
 
 ## `sepsis-lf-4.0/ch03b`
 
 Edges minted with the claims of sources/sepsis-lf-4.0, sections 3.4–3.5 (pp. 51–56), card #221:
 supports from the box claims (spec §3.1), the body-text relations (spec §5.1), and the edges between
-the statements of these sections. No defined_by edge: #217's ledger assigns none to this part, and
+the statements of these sections; since 2026-12-23 also the sequence edges `follows` (spec §5) of 3.8, to 3.1 and 3.4. No defined_by edge: #217's ledger assigns none to this part, and
 no concept minted here is established by a rule.
 
 ## `sepsis-lf-4.0/ch04`
@@ -74,7 +75,8 @@ sentence are gap notices and stay unlinked
 Edges of chapter 5 „Beatmungstherapie“ of sources/sepsis-lf-4.0 (card #223), all modelling: each box sentence's
 supports edge; the body-text relations of spec §5.1; the defined_by edges of the two ARDS severities whose rule
 the chapter prints, and of the three concepts whose rule a box sentence prints (#355); the ARDS family's broader
-edges within the chapter; and the cross-statement edges between boxes of the chapter (§5.1 N1).
+edges within the chapter; and the cross-statement edges between boxes of the chapter (§5.1 N1), 5.16 → 5.14 by the sequence edge
+`follows` since 2026-12-23.
 
 ## `sepsis-lf-4.0/ch06`
 
@@ -115,7 +117,7 @@ of these pages is established by a rule.
 Edges between statements or concepts of two chapters of sources/sepsis-lf-4.0 (card #227), all modelling: what a
 chapter part could not see, asserted once after all of them (card #210, Decision 6). Two kinds:
   - cross-statement semantics (spec §5), statement → statement, each rationale naming both boxes — card #296 added
-    the sequence edges `follows` of box 8.1;
+    the sequence edges `follows` of box 8.1, the reading of the whole guideline (2026-12-23) 7.1 → 2.4's;
   - subsumption (spec §5 `broader`), the families across chapters of concepts that fill no population or condition
     slot of a statement in views/sepsis-lf-4.0 (those that do are card #228's, in broader-edges.yaml).
 No `broader` edge runs from a concept the first source also uses (open question scope-edge-pinning); one into

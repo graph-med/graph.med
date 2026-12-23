@@ -57,6 +57,16 @@ Where it meets what the pool already has:
   test 2 was sharpened: a measure worded as given, in the box or its
   background, is "after" it; a state said to be present, a study's arm and a
   measure the page does not name are not.
+- **The whole sepsis guideline read** (2026-12-23). Sixteen candidate pairs
+  beyond the pilot; the five uncertain ones discussed with a person, the
+  agent's reading named first, so no agreement was measured. A finding that
+  arrives during a measure triggers the next step where the page makes the
+  measure last until it (3.8 → 3.4, „initial …, bis“). Conditions: a finding
+  not worded as the earlier measure's result (4.9, 2.12), a value whatever
+  raised it (8.13, 7.1), a failure given only as part of a background's example
+  (3.6, 3.4), „therapieresistent“ without its measure (6.2, 6.4). 2.8 → 2.5
+  reads as a sequence but is refused by the population check
+  (`docs/open-questions.md`, sequence-population-check).
 - **Wording** (Decision 4). The rationale quotes, as every modelling edge's
   does; there is no free-text wording field and no second reference to the
   claim, which already carries the sentence and is checked by

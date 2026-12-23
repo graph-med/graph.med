@@ -1405,7 +1405,10 @@ the different jobs of edges apart:
     vor“) stays a state whatever brought it about. A study's arm („zusätzlich
     zu X“ in a trial) is no wording against X, and a measure the page does not
     name, in its own or a more general word, earns no edge, however plausible
-    the order;
+    the order: a failure worded without its measure („therapieresistent“)
+    names none. A finding that arrives while the earlier measure runs is its
+    trigger where the page makes that measure last until the finding
+    („initial …, bis der Erreger bekannt ist“);
   - a contraindication the patient has before the first measure is a
     condition; one arising under the previous measure is a sequence;
   - a value that selects the patients is a condition; one that measures their
@@ -2487,7 +2490,8 @@ was left out:
   or on a state of the patient, which stays a condition — a state worded
   "despite", "under" or "after" a measure, or after one given, only where
   that measure is the earlier statement's and the page names it, in the box
-  or the recommendation's own background, never as a study's arm, a contraindication only where it arises under it, a
+  or the recommendation's own background, never as a study's arm, a finding during the measure only where the page makes
+  the measure last until it, a contraindication only where it arises under it, a
   value only where it measures the response to it? Does the edge run the
   page's way, from the step that depends to the measure it depends on? Are
   `transition` and `trigger` the ones the passage bears — `concurrent` only
