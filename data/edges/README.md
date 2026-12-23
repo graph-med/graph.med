@@ -64,7 +64,8 @@ no concept minted here is established by a rule.
 Edges minted with chapter 4 of sources/sepsis-lf-4.0 (card #222): the box claims' supports, the body-text
 relations of spec §5.1 (the clause that decided each edge and the term as printed, in the rationale), and the
 relations between the chapter's statements. No defined_by: the chapter prints no rule for a concept it mints. Card
-#296 replaced 4.6 → 4.5's `complements` by the sequence edge `follows` (spec §5).
+#296 replaced 4.6 → 4.5's `complements` by the sequence edge `follows` (spec §5), and the second reading of its
+candidates (2026-12-23) 4.2 → 4.1's.
 evidence — each box sentence of recommendation form supports its own statement; 4.7 and 4.11's second
 sentence are gap notices and stay unlinked
 

@@ -1,9 +1,8 @@
 ---
 # sequences (spec §5 `follows`; #294, #295; card #296): within chapter 4, each candidate read by the four tests of
 # spec §5. 4.6 follows 4.5, the edge replacing the `complements` the pair carried (#294 Decision 3); 8.1's edges to
-# 4.5 and 4.1 are in cross-chapter.yaml. No edge, each candidate named in the pull request: 4.2 → 4.1 keeps
-# `complements` above (its „wenn große Mengen an Flüssigkeit benötigt werden“ is a state worded without a measure,
-# test 2); 4.6 → 4.1 (p. 64's caution for patients „die nicht euvolämisch sind“: a state, and a limit); 4.9 → 4.1 and
+# 4.5 and 4.1 are in cross-chapter.yaml. 4.2 follows 4.1 since the second reading (2026-12-23): p. 59 words it after
+# 4.1's measure, „erhalten haben“ (test 2). No edge, each candidate named in the pull request: 4.6 → 4.1 (p. 64's caution for patients „die nicht euvolämisch sind“: a state, and a limit); 4.9 → 4.1 and
 # 4.9 → 4.5 („trotz angemessenem Flüssigkeitsstatus und arteriellem Blutdruck“: states, test 2); 4.11 → 4.5
 # („therapierefraktären“ names no measure, test 2). The steps only the body text gives stay as §5.1 links them, no
 # node of a chain (#294 Decision 7): higher vasopressin doses where alternative vasopressors failed (p. 64, limits),

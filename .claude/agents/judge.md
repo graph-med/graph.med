@@ -334,8 +334,8 @@ lower case.
    - Does the page make the later recommendation's step depend on the
      outcome of the earlier one's measure, or on a state of the patient,
      which stays a condition? A state worded "despite", "under" or "after" a
-     measure is a sequence only where that measure is the earlier
-     statement's; a contraindication only where it arises under the earlier
+     measure, or after one given or completed, is a sequence only where that
+     measure is the earlier statement's, and never on a study's arm; a contraindication only where it arises under the earlier
      measure, not one the patient had before; a value only where it measures
      the response to the earlier measure, not one that selects the patients.
    - Does the edge run the page's way, from the step that depends to the
