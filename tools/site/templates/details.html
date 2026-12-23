@@ -242,7 +242,7 @@
 {% endif %}{% endif %}{% endif %}{% endfor %}
 {# when it is done, in the words its supporting claims print (spec §3.1 `timing`), a claim's parts on one line; nothing is
    computed, and an anchor or a parse is not shown #}
-{% if c.timing %}  <dt>{{ W("slot.timing") }}</dt><dd class="timing">{% for x in c.timing %}<div lang="{{ x.lang }}">{% for p in x.parts %}{{ W("timing.applies_if").format(printed=p.printed, applies_if=p.applies_if) if p.applies_if else p.printed }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endfor %} {{ from_tag("anchored") }}</dd>
+{% if c.timing %}  <dt>{{ W("slot.timing") }}</dt><dd class="timing">{% for x in c.timing %}<div lang="{{ x.lang }}">{% for p in x.parts %}{{ W("timing.applies_if").format(printed=p.printed, applies_if=p.applies_if) if p.applies_if and p.applies_if not in p.printed else p.printed }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endfor %} {{ from_tag("anchored") }}</dd>
 {% endif %}{# the steps before and after (spec §5 `follows`; docs/publication.md §3 zone 5): a row `Davor` for the statements this
    one follows and a row `Danach` for those that follow it, each absent without such an edge, as `Verwandt` is — one
    neighbour to a line, every one shown: the transition as a word, read from this card's side ("anstelle von", "ersetzt
@@ -344,7 +344,25 @@
 {% if e.definition %}<p lang="{{ e.lang }}">{{ e.definition }}</p>{% endif %}
 {% if codes %}<p>{{ W("concept.codes") }} {% for c in codes %}<code>{{ c }}</code> {% endfor %}</p>{% endif %}
 {% if derivation == "derived" %}{{ rules_of({"derivation": derivation, "rules": rules}) }}
-{% endif %}{% if uses %}
+{% endif %}{# a station on a view's path (docs/publication.md §3 "The patient path"): what is due there, by patient group, each
+   entry with its conditions, the times as printed, who acts, the notes that bear on it, and its place in the source #}
+{% for v in stations %}
+<section class="zone station" aria-labelledby="zone-station-h{{ loop.index }}">
+<h3 id="zone-station-h{{ loop.index }}">{{ W("station.due") }} <span class="count">({{ v.n }})</span></h3>
+{% for g in v.groups %}<div class="grouped">
+{% if g.group %}<p class="from"><a class="node-link" data-node="{{ g.group.id }}" href="{{ base }}{{ g.group.id }}/" lang="{{ g.group.lang }}">{{ g.group.label }}</a> <span class="count">({{ g.statements | length }})</span></p>
+{% endif %}<ul class="plain grouped">
+{% for s in g.statements %}  <li>{% if s.direction %}<span class="chip d-{{ s.direction }}" role="img" aria-label="{{ page.legend.directions[s.direction] }}">{{ s.glyph }}</span> {% endif %}<a class="node-link" data-node="{{ s.id }}" href="{{ base }}{{ s.id }}/" lang="{{ s.lang }}">{{ s.label }}</a>
+{%- if s.at %} <span class="cite"><a href="{{ s.at.link }}" target="_blank" rel="noopener">{{ W("cite.page").format(no=s.at.page) }}<span class="ext" aria-hidden="true">↗</span></a></span>{% endif %}
+{%- if s.condition %}<small>{{ W("slot.condition") }}: {% call(x) all_of(s.condition) %}<span lang="{{ x.lang }}">{{ x.label }}</span>{% endcall %}</small>{% endif %}
+{%- for t in s.timing %}<small lang="{{ t.lang }}">{{ W("slot.timing") }}: {% for p in t.parts %}{{ W("timing.applies_if").format(printed=p.printed, applies_if=p.applies_if) if p.applies_if and p.applies_if not in p.printed else p.printed }}{% if not loop.last %} · {% endif %}{% endfor %}</small>{% endfor %}
+{%- for o in s.others %}<small><span lang="{{ o.axis.lang }}">{{ o.axis.label }}</span>: <span lang="{{ o.lang }}">{{ o.label }}</span></small>{% endfor %}
+{%- for b in s.notes %}<small>{{ W("body." ~ b.kind) }}: <a class="node-link" data-node="{{ b.id }}" href="{{ base }}{{ b.id }}/" lang="{{ b.lang }}">{{ b.label }}</a></small>{% endfor %}</li>
+{% endfor %}</ul>
+</div>
+{% endfor %}
+</section>
+{% endfor %}{% if uses %}
 <section class="zone" aria-labelledby="zone-uses-h">
 <h3 id="zone-uses-h">{{ W("concept.uses") }} {{ from_tag(origin_of_all(uses | map(attribute="id"))) }}</h3>
 {# one group per slot, its statements listed under it — as an axis's placements are: a labelled list of one term

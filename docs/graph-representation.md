@@ -1166,8 +1166,15 @@ one and otherwise the per-language form filled with its short label; the
 chapter question, "not placed" and the word for unfolded patient groups come
 from the per-language table like the questions.
 
+A view may also declare **`path_by`**, one dimension axis asserted for it: its
+first tree then asks that axis's question inside every patient group, the
+group's own statements under its values in the declared order — the way through
+the source, a trial's visits and phases (§5.2). It adds a question to that one
+tree and changes no other grouping (`docs/publication.md` §3, "The patient path";
+schema 0.33.0, card #459).
+
 The validator holds this together: a `group_by` entry names an existing axis
-asserted for that view; an axis asserted for any view places each statement or
+asserted for that view, `path_by` a dimension among those; an axis asserted for any view places each statement or
 concept once (unless a hierarchy says `several`), a dimension's placements are
 statements holding one of its `values`, and a hierarchy's are edges the pool
 holds; a statement has no slot beyond its own; a placement references entities
@@ -1850,7 +1857,8 @@ its own and never a `pathways/` entity (card #443, decision 8):
   points the schedules and the text print ("Prior to patient entry", "Before
   surgery"), concepts of facet `qualifier`, listed in the order the protocol
   runs through them; a value for what holds throughout is a declared value
-  (§4.1). **Roles** are a dimension axis whose values are the roles the
+  (§4.1); the view names it in `path_by`, so that its tree runs through them
+  inside every arm. **Roles** are a dimension axis whose values are the roles the
   protocol names as acting — a role, never a person —, a statement placed
   where its place names who acts and unplaced where it names none, which
   means "not distinguished". Both are proposed, tested and asserted per
