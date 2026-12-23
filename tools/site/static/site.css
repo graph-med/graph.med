@@ -614,3 +614,7 @@ button.copy.done { color: var(--fg); border-color: var(--fg); background: var(--
   .card .general-for details::details-content, .card details.rules::details-content, .card details.body-more::details-content,
   .card .evidence details::details-content, .card details.related-more::details-content { content-visibility: visible; display: block; }
 }
+/* a station on a view's path: under each statement, what its card says of it there, a line each */
+.card .station ul.grouped li > small { display: block; color: var(--mute); font-size: .85rem; margin-left: 1.4rem; }
+.card .station a { display: inline; min-height: 0; padding: 0; }
+.card .station ul.grouped li { padding: .45rem 0; }

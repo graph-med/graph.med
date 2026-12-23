@@ -1385,6 +1385,35 @@ protocol-not-public).
 
 ---
 
+### The patient path
+
+*(card #459; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #459)*
+
+A view may declare **`path_by`** (`graph-representation.md` §4.1, "4. Shown"): one
+dimension axis asserted for it, whose values the source runs through in order —
+a protocol's visits and phases. The view's first tree then reads as the way
+through the source: under each patient group its own recommendations hang below
+that axis's question ("At which point of the trial?"), one answer per point that
+holds any, in the axis's declared order, each with its count, what the axis
+places nowhere last. The member groups below a group keep their own population
+question beside it. The answers stand in a column, first point at the top, so
+the path is read downwards, on a phone too; what one point holds is listed in the
+order the source prints it. It is no view kind and no exception to Option B ("The
+path view"): it adds one question to the tree the page opens with, folds like
+every question, and leaves the switch, the other groupings and every view that
+declares no `path_by` as they are. Any view with an ordered dimension may
+declare it; the build names no axis and no source.
+
+**The visit card.** Tapping a point selects the axis's value, whose section is
+that point's card: "Due at this point", every recommendation placed there, by
+patient group, the scope root first. Each entry carries its direction's glyph, its
+short label, the page linked into the source, its conditions, the times as its
+claims print them, the values other dimension axes give it (the role that acts),
+and the passages that limit, refine or supplement it — a schedule's footnotes —,
+each linked to its claim. Nothing in it is new: it is what the statements' own
+cards say, gathered. The value's own page shows the same card for each view whose
+path it lies on. No date is computed and no patient is known to it.
+
 ## 4. Entity pages and JSON
 
 Every entity gets a page whose content is the same as its sheet section, so that

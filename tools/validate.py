@@ -30,7 +30,7 @@ rules a document schema cannot state because they span files:
     once an axis is asserted for any view, it places each statement or concept
     once (unless a hierarchy says `several`), and every hierarchy placement is a
     `broader` or `in_scope_of` edge the pool holds — the axis chooses, the pool
-    states; a view's `group_by` names axes asserted for that view;
+    states; a view's `group_by` names axes asserted for that view, its `path_by` a dimension among those;
   - a view that declares a scope tree holds together (spec §4, §5), the four rules
     of the scope tree: (1) its `anchor_slot` is one of the statement's own slots
     and every member statement fills it with exactly one concept; (2) the first
@@ -532,6 +532,12 @@ def check_axes(schema: dict, ids: dict[str, str], entities: dict[str, dict],
             status = {e.get("view"): e.get("status") for e in axes[axis].get("views") or [] if isinstance(e, dict)}.get(vid)
             if status != "asserted":
                 errs.append(f"{ids[vid]}: group_by names {axis}, which is {status or 'not proposed'} for {vid}; only an asserted axis groups a view")
+        # the path inside its patient groups (spec §4.1 "4. Shown"): a dimension, asserted for it like any axis it draws
+        if view.get("path_by") in axes:
+            path = axes[view["path_by"]]
+            status = {e.get("view"): e.get("status") for e in path.get("views") or [] if isinstance(e, dict)}.get(vid)
+            if path.get("carrier") != "dimension" or status != "asserted":
+                errs.append(f"{ids[vid]}: path_by names {view['path_by']}, a {path.get('carrier')} axis {status or 'not proposed'} for {vid}; it takes a dimension axis asserted for the view")
     return errs
 
 

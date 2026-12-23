@@ -218,6 +218,8 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              "origin.modelling", "origin.sourced", "origin.anchored",
              # the time rule a supporting claim prints (spec §3.1 `timing`), a row of zone 5
              "slot.timing", "timing.applies_if",
+             # a value of a view's path, as a station on it: the heading over what is due there
+             "station.due",
              # the lean of an open recommendation (abwägen) whose claims share one direction, after its verbs
              "lean.for", "lean.against")
 CARD_WORDS = {"de": {
@@ -280,7 +282,7 @@ CARD_WORDS = {"de": {
     "axis.placements": "Platzierungen", "placement.broader": "Sonderfall", "placement.in_scope_of": "im Geltungsbereich",
     "placement.none": "ohne Kante",
     "origin.modelling": "KI-erzeugt", "origin.sourced": "KI-erzeugt, mit Fundstelle", "origin.anchored": "Zitat aus der Quelle",
-    "slot.timing": "Zeitangabe", "timing.applies_if": "{printed} ({applies_if})",
+    "slot.timing": "Zeitangabe", "timing.applies_if": "{printed} ({applies_if})", "station.due": "An dieser Stelle vorgesehen",
     "lean.for": "eher für", "lean.against": "eher gegen",
 }, "en": {
     "zone.wording": "Wording of the recommendation", "zone.evidence": "Evidence", "zone.applies": "Applies to",
@@ -341,7 +343,7 @@ CARD_WORDS = {"de": {
     "placement.none": "no edge",
     "origin.modelling": "AI-generated", "origin.sourced": "AI-generated, with its place", "origin.anchored": "Quoted from the source",
     "lean.for": "leaning for", "lean.against": "leaning against",
-    "slot.timing": "Timing", "timing.applies_if": "{printed} ({applies_if})",
+    "slot.timing": "Timing", "timing.applies_if": "{printed} ({applies_if})", "station.due": "Due at this point",
     "suspected.head": "Expert review needed", "suspected.why": "Why",
     "suspected.text": "This place reads like an error in the source document. It is shown here unchanged; graph.med cannot judge it conclusively.",
 }}
@@ -1117,6 +1119,12 @@ class Pool:
         page = int(c["page"]) if str(c.get("page") or "").isdigit() else 0
         return (self.no_key(c), page, self.entities.get(c["id"], {}).get("order", 0), c["id"])
 
+    def first_place(self, st: dict) -> tuple:
+        """Where a statement first stands in its source: the page and the place on it of its first supporting claim,
+        the order a view's path (`path_by`) lists what one point of it holds."""
+        return min(((page_number(self.entities[c["id"]]), self.entities[c["id"]].get("order") or 0) for c in self.claims_for(st["id"]) if c["edge"] == "supports"),
+                   default=(0, 0)) + (st["id"],)
+
     def first_no(self, st: dict) -> tuple:
         """A statement's place in its guideline: the first recommendation number among its claims (no_key), for sorting."""
         return min((self.no_key(c) for c in self.claims_for(st["id"]) if c.get("recommendation_no")), default=(natural(""), 0, []))
@@ -1589,7 +1597,11 @@ def groupings_of(view: dict, members: dict[str, dict], pool: Pool, scope: dict |
     first = tree_axis(view, pool)
     head = {"axis": first["id"], "label": first["label"], "lang": first["lang"], "kind": first["carrier"], "short_label": first.get("short_label")} \
         if first else {"axis": "", "label": words["plain"], "lang": page_lang, "kind": "hierarchy", "short_label": None}
-    rows = [{**head, **decision_tree_of(view, members, pool, scope=scope)},
+    # a view that declares `path_by` asks that dimension inside every patient group of its first tree, and in no other
+    path = pool.entities.get(view.get("path_by") or "")
+    path = {"slot": path["slot"], "question": path.get("question") or words["axis"].format(label=path.get("short_label") or path["label"]),
+            "lang": path["lang"] if path.get("question") else page_lang, "answers": by_slot(path)} if path else None
+    rows = [{**head, **decision_tree_of(view, members, pool, scope=scope, path=path)},
             {"axis": CHAPTERS, "label": words["chapter"], "lang": page_lang, "kind": "outline", "short_label": None,
              **decision_tree_of(view, members, pool, question=(f"q:{view['id']}:{CHAPTERS}", words["section"], page_lang), partition=by_section(), scope=scope)}]
     for aid in (view.get("group_by") or [])[1 if first else 0:]:
@@ -1751,7 +1763,7 @@ def path_of(statement_id: str, pool: Pool, page: dict) -> dict:
 
 
 def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question: tuple[str, str, str] | None = None,
-                     partition: list[dict] | None = None, hierarchy_axis: dict | None = None, scope: dict | None = None) -> dict:
+                     partition: list[dict] | None = None, hierarchy_axis: dict | None = None, scope: dict | None = None, path: dict | None = None) -> dict:
     """One decision tree for the whole view, derived from the statements' slots
     (docs/publication.md §3). The question nodes are ours; every answer on an edge and
     every box is a slot value or a claim's grade. Patient groups are the population
@@ -1772,7 +1784,11 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
     its scope tree: the families are the concepts below the `scope_root`, reached along `broader` and
     `in_scope_of` alike, and the root itself is no family — its own statements, if any, are one answer
     among the families, with nothing below it. A junction carries `general`, the statements that apply
-    generally to its concept (they hang where they were made for, never here, and are not counted)."""
+    generally to its concept (they hang where they were made for, never here, and are not counted).
+
+    With a `path` (the view's `path_by`: a dimension axis's question and its values with their statements), a
+    patient group's own recommendations hang below that question, asked inside the group, its answers in the
+    declared order: the way through the source, read top to bottom (spec §4.1 "4. Shown")."""
     nodes: list[dict] = []
     edges: list[dict] = []
     seen: set = set()
@@ -1925,10 +1941,38 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
             left = [st for c in rest for st in own[c]]
             hierarchy(unplaced(q, prefix, left), left, prefix + "unplaced:", None)
         order = lambda st: (-weight.get(slots(st).get("population"), 0), label(slots(st).get("population") or "").casefold(), first_no(st), st["id"])
-        for st in sorted((st for st in sts if slots(st).get("population") not in rest), key=order):   # the not-placed subtree hung its own
+        ordered = sorted((st for st in sts if slots(st).get("population") not in rest), key=order)   # the not-placed subtree hung its own
+        if path:
+            for pop in dict.fromkeys(slots(st).get("population") for st in ordered):
+                along(f"j:{prefix}{pop}" if pop in members else q, [st for st in ordered if slots(st).get("population") == pop])
+            return q
+        for st in ordered:
             pop = slots(st).get("population")
             hang(st, f"j:{prefix}{pop}" if pop in members else q)   # its own group's junction, never a family's
         return q
+
+    def along(at, sts):
+        """The recommendations of one patient group along the view's path: its question under the group's junction
+        `at`, an answer per value that places any of them, in the declared order, then what it places nowhere."""
+        q = add(f"q:{at}:{path['slot']}", type="question", lang=path["lang"], label=path["question"])
+        edge(at, q, "flow")
+        sts = sorted(sts, key=pool.first_place)
+        left = {st["id"] for st in sts}
+        for a in path["answers"]:
+            here = {st["id"] for st in a["statements"]} & left
+            if not here:
+                continue
+            j = add(f"{at}:{a['id']}", ref=a["ref"], type="junction", label=str(len(here)), lang=a["lang"], group=a["label"], facets=a["facets"], text=a["text"])
+            edge(q, j, "answer", a["label"], refs=[a["ref"]])
+            for st in sts:
+                if st["id"] in here:
+                    hang(st, j)
+            left -= here
+        if left:
+            j = unplaced(q, f"{at}:", [st for st in sts if st["id"] in left])
+            for st in sts:
+                if st["id"] in left:
+                    hang(st, j)
 
     if partition is not None:
         qid, text, asked_lang = question   # the table's question in the page language, an axis's own in the axis's
@@ -2151,6 +2195,9 @@ def main(argv=None) -> int:
                                key=lambda u: (order.index(u["slot"]) if u["slot"] in order else len(order), u["id"]))
             d["codes"] = [to for k, to, _ in pool.out.get(ent["id"], []) if k == "codes_as"]
             d["general"] = general_of(ent["id"])
+            d["stations"] = stations_of(ent["id"], view)
+            shown = {(v["slot"], ent["id"]) for v in d["stations"]}
+            d["uses"] = [u for u in d["uses"] if (u["slot"], ent["id"]) not in shown]   # listed there, with what each says
             d.update(derivation_of(pool, ent["id"]))   # its rule, when it is derived (spec §3.2)
         elif t == "claim":
             d["claim"] = pool.claim_view(ent)
@@ -2162,6 +2209,38 @@ def main(argv=None) -> int:
         elif t == "axis":
             d.update(placements_of(ent))
         return d
+
+    def stations_of(cid: str, view: str | None) -> list[dict]:
+        """A value of a view's path (`path_by`) as a station on it (docs/publication.md §3 "The patient path"): per view
+        whose path has the value — the one shown, or on the value's own page each —, its statements by patient group,
+        the scope root first and each group after the one it hangs from, and of each what its card says: conditions, the printed times, the values the
+        other dimension axes give it, the body text that refines, limits or supplements it, and where it stands."""
+        rows = []
+        for vid in [view] if view else sorted(scopes):
+            v = pool.entities[vid]
+            axis = pool.entities.get(v.get("path_by") or "")
+            if not axis or cid not in axis["values"]:
+                continue
+            tree = scopes.get(vid)
+            def depth(c, trail=()):
+                ups = [to for _, to in tree["up"].get(c, [])] if tree and c not in trail else []
+                return 1 + min(depth(to, trail + (c,)) for to in ups) if ups else 0
+            groups: dict[str, list[dict]] = defaultdict(list)
+            for sid, m in memberships[vid].items():
+                if m["type"] == "statement" and cid in fillers(m, axis["slot"], pool.slots_of(m)):
+                    groups[(m.get("slots") or {}).get("population")].append(m)
+            named = lambda c: {"id": c, "label": pool.entities[c].get("short_label") or pool.entities[c]["label"], "lang": pool.entities[c]["lang"]}
+            def entry(st):
+                c = card_of(st)
+                at = c["citation"]["sources"][0]["claims"][0] if c["citation"]["sources"] else None
+                return {"id": st["id"], "label": c["title"], "lang": st["lang"], "glyph": c["judgement"]["glyph"], "direction": c["judgement"]["direction"],
+                        "condition": (c["applies"] or {}).get("condition") or [], "timing": c.get("timing") or [],
+                        "others": [r for k, r in (c["applies"] or {}).items() if r and k in dimension_axes and k != axis["slot"]],
+                        "notes": [{"kind": k, **b} for k in BODY_TEXT for b in c["body_text"][k]], "at": at}
+            rows.append({"slot": axis["slot"], "view": vid, "n": sum(len(g) for g in groups.values()),
+                         "groups": [{"group": named(p) if p in pool.entities else None, "statements": [entry(st) for st in sorted(groups[p], key=pool.first_place)]}
+                                    for p in sorted(groups, key=lambda p: (depth(p), -len(groups[p]), p or ""))]})
+        return rows
 
     def placements_of(axis: dict) -> dict:
         """What an axis's page shows of its placements (spec §4.1, docs/publication.md §4), grouped by where they
