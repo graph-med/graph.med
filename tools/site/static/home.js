@@ -1,9 +1,10 @@
 /* graph.med index: where the graphs meet, drawn as they are (docs/publication.md §2) — a tree from graph.med through
-   the language of each view's sources and their kind ("Leitlinien") to one box per view, each naming its source,
+   the kind of each view's sources ("Leitlinien") to one box per view, each naming its source: first the country its
+   document comes from and the language it is written in, then its title, then the rest,
    drawn by the view page's renderer (Cytoscape.js with the dagre layout, self-hosted, see
    assets/vendor/LICENSES.md). Nothing is written here: the graph is read from the page, where the build rendered
    one entry per view in the sheet's home — each box from an entry (its data-ref), the levels it hangs under from
-   its data-path, its lines the entry's [data-box] parts in their order, the first set apart — so that the page
+   its data-path, its lines the entry's [data-box] parts in their order, the first in capitals over the title, the rest set apart — so that the page
    reads the same without this script and with a screen reader. Tapping a box, or the line leading to it, opens
    its graph at once: the box goes where its entry's link goes. A box is selected — the rest fades, and its entry
    opens alone in the sheet beside or below the graph (on a phone, a peek strip at the bottom edge that carries the
@@ -12,9 +13,7 @@
    home, as tapping the canvas or a level does. The tree is small and always whole, so it is drawn at a size a
    phone reads: left to right where the canvas leaves a box its least width beside the levels, else as an indented
    tree, each level under its parent and set in by a step, a box taking the width left; the fit never zooms far
-   past that size. Beside the levels, graph.med has one more child, the about page, a node of its label's width
-   read from the link the sheet's home carries for it (its data-node): tapped, it opens the page; it is no view, so
-   nothing selects it. */
+   past that size. */
 (function () {
   "use strict";
   var canvas = document.getElementById("graph"), sheet = document.getElementById("sheet"), main = canvas.closest("main");
@@ -34,7 +33,7 @@
           "label": "data(label)", "color": css("--fg"), "font-family": css("--font"), "font-size": 13, "line-height": 1.3,
           "text-wrap": "wrap", "text-max-width": w - 24, "text-valign": "center", "text-halign": "center", "text-justification": "left",
           "width": w, "height": "label", "padding": 12 } },
-      { selector: "node[type = 'root'], node[type = 'level'], node[type = 'page']", style: { "width": "label", "padding": 8, "text-max-width": 200,
+      { selector: "node[type = 'root'], node[type = 'level']", style: { "width": "label", "padding": 8, "text-max-width": 200,
           "text-justification": "center" } },
       { selector: "node[type = 'root']", style: { "font-weight": 700 } },
       { selector: "edge", style: {
@@ -75,6 +74,7 @@
     boxW = Math.max(wide ? BOX.min : 120, Math.min(BOX.max, wide ? room - prefix : room - depth * INDENT));
     cy.style().fromJson(stylesheet()).update();
     if (wide) {
+      whole(null);
       var lay = cy.layout({ name: "dagre", rankDir: "LR", nodeSep: 20, rankSep: RANK, nodeDimensionsIncludeLabels: true, fit: false, animate: false });
       lay.one("layoutstop", fit);
       lay.run();
@@ -99,7 +99,22 @@
                 "segment-weights": (r.x * v.x + r.y * v.y) / (len * len), "segment-distances": (v.x * r.y - v.y * r.x) / len,
                 "source-endpoint": (bend.x - S.x) + "px " + (a.outerHeight() / 2) + "px", "target-endpoint": (-b.outerWidth() / 2) + "px 0px" });
     });
+    whole(cy.elements().boundingBox({ includeLabels: true }));
     fit();
+  }
+  /* the indented tree runs down a phone's page: the canvas takes the height the whole tree needs at the size it is
+     drawn, so that nothing is cut off, and a finger on it scrolls the page rather than panning the canvas: the library
+     never hears the touch start, which would hold the page still, and a tap reaches it as the browser's click; given
+     nothing — the tree left to right —, the canvas has the stylesheet's height again and pans and zooms */
+  var flowing = false;   /* the canvas is part of the page's own scroll */
+  canvas.addEventListener("touchstart", function (e) { if (flowing) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+  function whole(bb) {
+    flowing = !!bb;
+    var zoom = bb ? Math.max(ZOOM.min, Math.min((canvas.clientWidth - 2 * PAD) / bb.w, 1)) : 0;
+    canvas.style.height = bb ? Math.ceil(bb.h * zoom + 2 * PAD + Math.max(0, controls() - PAD)) + "px" : "";
+    canvas.style.touchAction = bb ? "pan-y" : "";
+    cy.userPanningEnabled(!bb).userZoomingEnabled(!bb);
+    cy.resize();
   }
 
   /* the sheet (graph.js): every fill starts at the top. Below 900 px an entry waits in a peek strip at the bottom
@@ -196,14 +211,19 @@
     if (typeof cytoscapeDagre === "function") cytoscape.use(cytoscapeDagre);
     var elements = [{ data: { id: "root", type: "root", label: "graph.med", depth: 0 } }], levels = {};
     sheet.querySelectorAll("[data-ref]").forEach(function (entry) {
-      var ref = entry.dataset.ref, lines = Array.prototype.slice.call(entry.querySelectorAll("[data-box]"))
+      var ref = entry.dataset.ref, parts = [[], []];   /* the origin over the title, and the rest a blank line below */
+      Array.prototype.slice.call(entry.querySelectorAll("[data-box]"))
         .sort(function (a, b) { return Number(a.dataset.box) - Number(b.dataset.box); })
-        .map(function (el) { return el.textContent.replace(/\s+/g, " ").trim(); });
+        .forEach(function (el) {
+          var text = el.textContent.replace(/\s+/g, " ").trim(), origin = el.classList.contains("entry-origin");
+          parts[origin || el.hasAttribute("data-title") ? 0 : 1].push(origin ? text.toLocaleUpperCase(document.documentElement.lang) : text);
+        });
+      var label = parts.filter(function (p) { return p.length; }).map(function (p) { return p.join("\n"); }).join("\n\n");
       var alone = entry.cloneNode(true), toggle = alone.querySelector(".entry-select");   /* alone in the sheet, its box is the one selected */
       if (toggle) toggle.setAttribute("aria-pressed", "true");
       entries[ref] = alone.outerHTML;
       var link = entry.querySelector(".entry-title a"); if (link) links[ref] = link.getAttribute("href");
-      /* the levels it hangs under, each once: its sources' kind, then their language, as far as they agree */
+      /* the levels it hangs under, each once: its sources' kind, where they agree */
       var parent = "root", path = [];
       try { path = JSON.parse(entry.dataset.path || "[]"); } catch (e) { path = []; }
       path.forEach(function (level, i) {
@@ -215,27 +235,20 @@
         }
         parent = id;
       });
-      elements.push({ data: { id: ref, type: "box", label: lines[0] + (lines.length > 1 ? "\n\n" + lines.slice(1).join("\n") : ""), depth: path.length + 1 } });
+      elements.push({ data: { id: ref, type: "box", label: label, depth: path.length + 1 } });
       elements.push({ data: { id: "a:" + ref, source: parent, target: ref } });
-    });
-    /* the pages under graph.med that are no view (the about page), after the views, each from its link */
-    sheet.querySelectorAll("a[data-node]").forEach(function (a) {
-      var id = "p:" + a.dataset.node;
-      links[id] = a.getAttribute("href");
-      elements.push({ data: { id: id, type: "page", label: a.textContent.trim(), depth: 1 } });
-      elements.push({ data: { id: "e:" + id, source: "root", target: id } });
     });
     cy = cytoscape({ container: canvas, elements: elements, minZoom: 0.3, maxZoom: 3, boxSelectionEnabled: false, autounselectify: true, autoungrabify: true,
                      style: stylesheet(), layout: { name: "preset" } });
     cy.nodes().panify();   /* static (graph.js): a drag that starts on a box pans */
     layout();
-    /* a box, or the answer leading to it, opens its graph, and the about node its page: no selection in between */
+    /* a box, or the answer leading to it, opens its graph: no selection in between */
     function go(ref) { if (links[ref]) location.href = links[ref]; else select(ref, true); }
-    function opens(n) { return n.data("type") === "box" || n.data("type") === "page"; }
-    cy.on("tap", "node[type = 'box'], node[type = 'page']", function (e) { go(e.target.id()); });
+    function opens(n) { return n.data("type") === "box"; }
+    cy.on("tap", "node[type = 'box']", function (e) { go(e.target.id()); });
     cy.on("tap", "edge", function (e) { if (opens(e.target.target())) go(e.target.target().id()); });
-    cy.on("mouseover", "node[type = 'box'], node[type = 'page']", function () { canvas.style.cursor = "pointer"; });
-    cy.on("mouseout", "node[type = 'box'], node[type = 'page']", function () { canvas.style.cursor = ""; });
+    cy.on("mouseover", "node[type = 'box']", function () { canvas.style.cursor = "pointer"; });
+    cy.on("mouseout", "node[type = 'box']", function () { canvas.style.cursor = ""; });
     cy.on("tap", function (e) { if (e.target === cy || (e.target.isNode() && !opens(e.target))) select(null, true); });
     /* a new width (a phone turned) gives the boxes another width: restyle, lay out and fit again */
     var width = canvas.clientWidth, pending = null;

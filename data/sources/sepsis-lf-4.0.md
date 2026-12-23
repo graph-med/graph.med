@@ -3,6 +3,7 @@ id: sources/sepsis-lf-4.0
 type: source
 lang: de
 kind: leitlinie
+country: DE
 title: "S3-Leitlinie: Sepsis – Prävention, Diagnose, Therapie und Nachsorge – Update 2025"   # the title proper, as the cover prints it
 short_label: S3 Sepsis 2025
 version: "4.0"

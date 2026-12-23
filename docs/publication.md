@@ -47,6 +47,7 @@ the pool resolves.
 ```
 graph.med/                          index: a graph with one answer per view — the only page where the views meet
 graph.med/about/                    the about page: what graph.med is for, and who makes it
+graph.med/en/, graph.med/en/about/  the same two pages in English (§3 "Language")
 graph.med/<view-id>                 a view, floating — the filter as of the last build
 graph.med/<view-id>@<n>             a cut of that view (deferred, §7)
 graph.med/<namespace>/<entity-id>   any entity: statements/…, concepts/…, claims/<source>/<hash>, sources/…
@@ -66,8 +67,8 @@ Views live at the root because they are the citable things and the pages people
 share. Entities live under their namespace exactly as in the pool. The one rule
 this adds to the data model: **a view id must not equal a namespace name**
 (`sources`, `claims`, `concepts`, `statements`, `pathways`, `views`, `agents`,
-`attestations`, `schema`, or a terminology namespace), nor `index` or `about`, which
-would shadow `index.json` and the about page. The validator enforces it.
+`attestations`, `schema`, or a terminology namespace), nor `index`, `about` or `en`, which
+would shadow `index.json`, the about page and the index in English. The validator enforces it.
 
 **Base path.** The site can also be served without the domain, at
 `graph-med.github.io/graph.med/`. The build takes the base path as a parameter and
@@ -89,14 +90,15 @@ views and their sources and names no guideline, so that a third guideline is a t
 box by a data change alone. **It is a graph like theirs**, a graph and a sheet (§3),
 drawn by the same renderer: a tree whose root is *graph.med*, under it one node per
 kind of source of the views (`kind`, its word from the view layer's table:
-*Leitlinien*, *Studienprotokolle*), under each one node per language of those sources
-(`lang`, named by the view layer's table, not by its tag: *Deutsch*, *Englisch*), and
-under each one box per view that names its source — a level only as far as all of a
-view's sources agree on it and record it, the box hanging from the last. Kind comes
-first because a reader looks for the kind of document before its language, and every
-word the page adds is the page language's whatever the source's (§3 "Language"), so
-that each kind appears once whatever languages it gains (the maintainer, 2026-12-15,
-card #492); a kind or a language the table does not name stops the build, naming it. The box gives its title as the source
+*Leitlinien*, *Studienprotokolle*; the kinds in the order the schema lists them), and
+under each one box per view that names its source — under *graph.med* itself where a
+view's sources do not agree on a kind or record none. A kind, a country or a language
+the table does not name stops the build, naming it. **A box's first line says where its
+document comes from and what language it is in** — *DEUTSCHLAND · DEUTSCH*, *UNITED
+KINGDOM · IN ENGLISH* —, the country of the body that issued it (`country`,
+`graph-representation.md` §6.1) and its language (`lang`), in words and never a flag,
+because its graph speaks that language and a reader should know it before opening it
+(2026-12-23; the language was a level of the tree before, #492). The box gives its title as the source
 prints it, in the source's language (`lang`); on a line of their own under it, its
 version and the date it prints for that version where the source records them
 (`version`, `date`; `graph-representation.md` §6.1), in the page chrome's words and
@@ -114,13 +116,13 @@ that none has been extracted, and while it holds claims but no statement, that n
 been linked yet. A source has no short title of its own, so the box shows the title as
 printed, as a view's root box does. Each guideline's patient groups are not drawn here:
 that would repeat the views outside them and begin a view combining two sources. The
-tree is small, so it is drawn at a size a phone reads, and always whole: left to right
+tree is small, so it is drawn at a size a phone reads, and always whole, a phone's page
+scrolling along it: left to right
 where the canvas leaves a box its least width beside the levels, else — on a phone —
 as an indented tree, each node under its parent and set in by a step, a box taking the
-width left. Beside the levels, *graph.med* has one more child, *About*, a node of its
-label's width that opens the about page (below) at once: it is no view and nothing
-selects it, and the sheet's home carries its link, out of sight where the node is drawn
-as the entries are, the page's own without the script.
+width left. The about page is no
+node of it: the header's right end links it, beside the switch between the page's
+languages, *DE | EN*.
 
 Tapping a box, or the line leading to it, **opens its graph at once**: one tap, no
 selection in between. A box is selected only by its deep link or from the keyboard:
@@ -139,7 +141,8 @@ it (§5); the entry is one link to the graph, its title stretched over it with
 the source's page can be reached and its licence read. The deep link is the view's id
 (`graph.med/#views/<view-id>`); a hash that names no view, or is no well-formed escape,
 selects nothing. The sheet's home is the page's text — what graph.med is, *an open collaborative
-medical knowledge graph*, in English and bound to no kind of source — and every entry,
+medical knowledge graph*, bound to no kind of source —, a line saying that each graph is
+in its document's language, and every entry,
 in the page's HTML: the graph is read from them, so that the page reads the same without
 the script and with a screen reader, and without the script the sheet is the page, the
 entries side by side where the width allows and one under the other on a phone. Where
@@ -170,8 +173,8 @@ Laermann, a contributor, each a portrait, the name, the role under it and, where
 are given, a short bio and an address at graph.med; and the project's AI agent, a
 robot holding the Rod of Asclepius, its head the mark turned a quarter to the left
 (three eyes and a mouth), its name, its role and a paragraph on what it does, naming
-no vendor and no model. Like the index's heading it is English and names no guideline;
-its words live in its template (`tools/site/templates/about.html`), and every image is
+no vendor and no model. Like the index it exists in each of the site's languages and names no guideline;
+its words live in the view layer's table (`about`), and every image is
 a file of the site. A photo is the maintainer's to add (2026-10-24: Anton's and
 Robert's), black and white, square and without its metadata; a person without one
 shows a silhouette.
@@ -1124,9 +1127,16 @@ the statement. When the question is settled, the page follows the schema.
 **Language.** Content is rendered in its source language with the `lang` attribute
 set; nothing is translated — a source's labels, quotes and sentences, the concepts
 and statements drawn from it, its grading scheme's words, its title and licence
-line. **Every word the build adds is the reader's, in the page language, whatever
-the source's** (the maintainer, 2026-11-27, card #447): an English source is shown
-inside German chrome. The chrome of the graph (its questions, the switch, the
+line. **A graph speaks its document's language**
+(2026-12-23, replacing the German chrome around every source of #447): every word the
+build adds to a graph's page, its path views and an entity's page is in the language of
+the document — of the view's sources, or the entity's `lang` —, so that an English
+protocol is English throughout and a German guideline German; a view of sources in
+several languages speaks the site's first. **The index and the about page are the
+reader's**: each exists once per language of the site (`SITE_LANGS`), German at the root
+and English under `en/`, switched in the header by a link, so that a choice is an
+address, nothing is remembered and no script reads the browser's language. "The page
+language" below is the one or the other. The chrome of the graph (its questions, the switch, the
 conjunction of an answer) and of the statement card (its headings, labels and
 buttons, its steps before and after) comes from per-language tables in the build
 (`WORDS`, `CARD_WORDS`), and so do the detail sections of a concept, a claim and a
@@ -1139,8 +1149,8 @@ title, the wording, a concept's label and definition, a claim's sentence and
 quote, a source's title and licence line, a grade, basis or consensus in its
 scheme's words —; a line the card frames around a source's word (the evidence line
 `moderat nach GRADE`, the verbs beside the direction word) stays in the card's.
-**The page's own chrome is the reader's, not the source's.** Every word a page adds
-outside the graph and the card is German, whatever the view's source language —
+**The page's own chrome** is every word a page adds
+outside the graph and the card, in the page language too —
 what is seen and what is heard: visible text, `title`, `aria-label`, `placeholder`,
 `alt` and the meta description. That is the legend; the controls; the search
 counter and the chapter panel, which the script reads from the page; the sheet's
@@ -1157,24 +1167,23 @@ view", below); the note beside every licence line that the
 document is linked at its public URL and never served here (§5), the project's rule
 said once and not part of the source's line; the preview strip, the footer, the
 share image's description, and an entity page's description by its type. The
-exceptions are what the index says about graph.med itself and the banner, which are
-English (§2), the ids, the name graph.med and the repository's licence name. Every
+exceptions are the banner, which is English (§2), the ids, the name graph.med and the repository's licence name. Every
 page declares the page language (`<html lang>`), and a part in another language
 carries its own. The words come from a table of the view layer — one file per
 language under `tools/site/words/`, read by the build, handed to every page and
 never published — and the build, the schema, the data and every identifier, key and
-comment behind them stay English: only what the viewer reads is German. Every key of
+comment behind them stay English. The tables have the same keys, or the build stops. Every key of
 the published JSON is English too, a statement's `card` included ("The card, one
 structure", above), whatever the language of the graph: a German graph's labels,
 quotes, direction words and card questions are German values under English keys,
-and an English site later changes values, never a key. The hint
+and an English graph changes values, never a key; the direction's four tokens (*für*,
+*gegen*, *abwägen*, *Lücke*) are the same in every JSON, their words on a page the table's
+(`legend.directions`). The hint
 names the reader's gesture: CSS shows *antippen* by default, the page being read
 on a phone first, and *anklicken* where a fine pointer can hover
 (`(hover: hover) and (pointer: fine)`); no script reads the device and nothing is
 remembered. The facet filter's entries are the facets' words in the page
-language, like the switch's — the card's table, not the page's. A German and an
-English site are a later phase; they will be a second table, not a second
-template. Translation of content is a build-layer concern and can be added without
+language, like the switch's — the card's table, not the page's. Translation of content is a build-layer concern and can be added without
 a data change (`graph-representation.md` §2).
 
 ### Where each part comes from
@@ -1289,8 +1298,7 @@ nothing in the build names a trial. Decided by the maintainer on 2026-11-27 (car
 build it, and none of it is built yet.
 
 - **On the index** the protocol hangs under the node of its kind, named in the page
-  chrome's words (*Studienprotokolle*), and under it the node of its language
-  (*Englisch*) (§2). Its box
+  chrome's words (*Studienprotokolle*) (§2). Its box
   carries its version and date as every source's does, and every register number it
   records, each with its register's name as printed (`graph-representation.md` §6.1),
   where a guideline's carries its AWMF number.
@@ -1306,9 +1314,7 @@ build it, and none of it is built yet.
   a phone, with a card per visit, is card #459, and a page of the relative timeline is
   card #460. A chain of steps — a dose reduced, a cycle delayed — is drawn on the path
   view, unchanged ("The path view", above).
-- **The page chrome stays German, the content English**: every word the page adds is
-  the page language's, the protocol's labels, quotes and concepts its own language's,
-  never translated (the maintainer's answer on card #447, which builds it).
+- **The page is in the protocol's language**, chrome and content (§3 "Language").
 - **The card** (card #452, which words it) keeps its zones and their order, with
   these differences, each computed from the data and none written per protocol:
   - **Judgement** (zone 2) gives the direction and the verb as printed — "must",
@@ -1483,7 +1489,7 @@ preview's its own (§6).
   as `{id, json}` (null for a view that declares none); `holds`, as the index page
   counts it — `statement`, `claim`, and `group`, the number of distinct concepts at the
   junctions of the view's first grouping, whatever that grouping groups by; and
-  `sources`, each with `id`, `title`, `lang`, `url` and `license` as recorded, its
+  `sources`, each with `id`, `title`, `lang`, `country`, `url` and `license` as recorded, its
   register number where recorded (`awmf_register`), and its `page` and `json` here.
 - A **grouping** in the index and in the per-view file: `axis` (its id as the view
   JSON gives it), `label`, `short_label` (the axis's, null for the chapters and for a
@@ -2484,12 +2490,8 @@ pull request (`CLAUDE.md` "Checks"), and a deploy started by hand can ask for it
   whether a cut has a PDF export.
 - **Branch guards** — yes/no and value-range branches come with authored pathways
   (`branch` edges carry a `guard`); the derived tree has only slot answers.
-- **The page language** — every word the build adds is German (§3 "Language"),
-  the page chrome from the view layer's table and the questions, the direction
-  words and the card's words from the build's, whatever the source's language, but
-  for what the index says about graph.med itself and the banner, which are English.
-  The maintainer decided on German now and a German and an English site in a later
-  phase; nothing selects a page language yet.
+- **The inline view's language** — the page an assistant shows (§8) is one page for every
+  graph, its own words German, whatever the graph's language.
 - **Translation** — a build-layer projection, not started.
 - **Other projections** — FHIR, RDF, diagram formats (`graph-representation.md` §13).
   The projections for programs and assistants — the machine-readable site, a

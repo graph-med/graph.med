@@ -15,10 +15,10 @@ of its `group_by` (spec §4.1), chosen by a switch on the page —, a chapter tr
 that filters it and a search that fades it (both from the sources' outline and the
 claims' sections, docs/publication.md §3), with a detail section beside or below it
 — plus <view-id>.json; the index is the only page where the views meet, a graph like
-theirs — one question, one answer per view, each a box naming its guideline (drawn in the
+theirs — a tree by kind of source, one box per view naming its document (drawn in the
 browser by assets/home.js) — over one entry per view in its sheet: its source's title,
-register number and licence line, and what it holds; the about page, about/index.html, reached from a node of the
-index under graph.med; every entity becomes
+register number and licence line, and what it holds; the about page, about/index.html, reached from the header of
+the index; both once per language of the site, English under en/; every entity becomes
 <namespace>/<entity-id>/index.html and <namespace>/<entity-id>.json; the schema is copied to schema/schema.yaml, and beside it
 schema/published.yaml, the schema of every JSON file the build writes, which it validates each against as it writes it. For
 programs (docs/publication.md §4 "Files for programs"): index.json and llms.txt at the root, and per view a tree file
@@ -49,7 +49,7 @@ import yaml
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 from referencing.jsonschema import DRAFT202012
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader, select_autoescape, pass_context
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bundle import as_tuple, covered, read, staleness, under   # noqa: E402 — the one reader of the pool's files (ADR-0011)
@@ -107,31 +107,36 @@ EVIDENCE_SCALES = {"grade": ("hoch", "moderat", "niedrig", "sehr niedrig")}
 # slug (`rating_systems`, spec §3.1), and Pool reads it from there (system_name()), as it reads the grading scheme.
 # The language of the page's own chrome — every word a page adds outside the graph and the card: the legend, the
 # controls, the sheet's home, the header and footer, the index's words, the note beside a licence line, `<html lang>`
-# — chosen for the reader, not by the data (docs/publication.md §3, "Language"). Its words are the view layer's: one
-# table per language under tools/site/words/, read here, handed to every page and never copied into assets/; this
-# file holds no word of it.
-PAGE_LANG = "de"
+# (docs/publication.md §3, "Language"). A graph's pages and an entity's follow the language of their document
+# (language_of(), an entity's `lang`); the index and the about page exist once per language of SITE_LANGS and are the
+# reader's to choose, the first at the site's root, each other below its tag (home_of()). Its words are the view
+# layer's: one table per language under tools/site/words/, read here, handed to every page and never copied into
+# assets/; this file holds no word of it.
+SITE_LANGS = ("de", "en")
+SITE_LANG = SITE_LANGS[0]   # what a page speaks where no single document gives it a language: a view of sources in several
 CARD_SLOTS = ("population", "condition", "action")   # the rows of zone 5 "Gilt für", in order; `outcome` is the dimension the certainty varies along (zone 4), not a row here
-# The only words the build adds inside the graph, in the page language (PAGE_LANG; docs/publication.md §3 "Language"):
+# The only words the build adds inside the graph, in the page language (docs/publication.md §3 "Language"):
 # the two questions whose answers are the population and condition slots, the question a dimension axis
 # adds where it declares none of its own (its short label filled in), the chapter question, the switch's
 # entries for the chapters and for the unfolded patient groups of a view with no hierarchy axis first in its
 # `group_by`, the one answer for what a grouping cannot place (spec §4.1 "4. Shown"), and the conjunction
 # that joins the conditions of one answer, which all hold at once (spec §3.2). Keyed by structural key,
-# never by an axis: the build knows no axis by name. They are the reader's, like the page chrome, whatever the
-# language of the view's source, whose labels stand beside them as stored and are never translated (the maintainer,
-# 2026-11-27, #447). Add a row per page language; a page language without one fails the build rather than falling
+# never by an axis: the build knows no axis by name. They speak the language of the view's document, like the page
+# chrome around them; its labels stand beside them as stored and are never translated. Add a row per page language; a page language without one fails the build rather than falling
 # back to another language (the maintainer, 2026-12-01, #447).
 WORDS = {"de": {"population": "Welche Population?", "condition": "Welche Bedingung?", "section": "Welches Kapitel?",
                 "axis": "Welche {label}?", "plain": "Population", "chapter": "Kapitel", "unplaced": "nicht zugeordnet",
-                "conjunction": "und"}}
+                "conjunction": "und"},
+         "en": {"population": "Which population?", "condition": "Which condition?", "section": "Which chapter?",
+                "axis": "Which {label}?", "plain": "Population", "chapter": "Chapters", "unplaced": "not assigned",
+                "conjunction": "and"}}
 # the claims an attestation may make (schema `attestation.claim`), in the order a review status names them
 REVIEW_CLAIMS = ("expert_reviewed", "validated", "disputed")
 CHAPTERS = "section"   # the URL token and grouping id of the built-in chapter grouping (`?by=section`)
 
 # The words of the statement card (docs/publication.md §3 "What the section shows"), and of the detail
 # sections of the other entities and the entity page (§4): every visible word of their chrome, in the
-# page language (PAGE_LANG) whatever the entity's source language — the entity's own words keep theirs —, keyed structurally — the zone, the slot, the entity type, the concept's facet
+# page language — the entity's own words keep theirs —, keyed structurally — the zone, the slot, the entity type, the concept's facet
 # and the claim's kind by the schema's own enum values, so that a new value is a missing key and never a
 # silent blank. A grade, a consensus class and a share are no keys: their words are the source's, from its
 # grading scheme, and the table holds only the frame they stand in (`grade`, `consensus.share`), so that no
@@ -257,14 +262,76 @@ CARD_WORDS = {"de": {
     "axis.placements": "Platzierungen", "placement.broader": "Sonderfall", "placement.in_scope_of": "im Geltungsbereich",
     "placement.none": "ohne Kante",
     "origin.modelling": "KI-erzeugt", "origin.sourced": "KI-erzeugt, mit Fundstelle", "origin.anchored": "Zitat aus der Quelle",
+}, "en": {
+    "zone.wording": "Wording of the recommendation", "zone.evidence": "Evidence", "zone.applies": "Applies to",
+    "zone.body_text": "Notes from the accompanying text", "zone.contested.one": "Conflicting recommendation",
+    "zone.contested.many": "Conflicting recommendations", "zone.citation": "Reference", "zone.more": "More on this statement",
+    "slot.population": "Patient group", "slot.condition": "Condition", "slot.action": "Intervention", "slot.count": "({n} recommendations)",
+    "slot.families": "belongs to:", "conjunction": "and",
+    "cite.open": "Open in the source", "cite.quote": "Copy search text",
+    "cite.no": "Rec. {no}", "cite.page": "p. {no}", "cite.section": "Section {no}",
+    "grade": "Grade {grade}", "consensus.share": "{name}, {share}", "consensus.unclassed": "Strength of consensus {share}",
+    "marker.contested": "contested", "body.limits": "Limits", "body.refines": "Refines", "body.supplements": "Supplements",
+    "body.empty": "The accompanying text does not limit, refine or supplement this recommendation.",
+    "evidence.single": "{value} by {system}", "evidence.by_outcome": "rated for {n} outcomes, {highest} to {lowest}",
+    "evidence.by_outcome.no_range.many": "rated for {n} outcomes",
+    "evidence.by_outcome.one_level.many": "rated for {n} outcomes, {value}",
+    "evidence.by_outcome.partial.many": "recorded for {k} of {n} outcomes",
+    "evidence.ek_only": "{description}, no evidence rating", "evidence.missing": "not recorded",
+    "evidence.table.outcome": "Outcome", "evidence.table.certainty": "Certainty", "evidence.row.missing": "not recorded",
+    "evidence.by_key": "broken down in {n} rows, {highest} to {lowest}",
+    "evidence.by_key.no_range.many": "broken down in {n} rows",
+    "evidence.by_key.one_level.many": "broken down in {n} rows, {value}",
+    "evidence.by_key.partial.many": "broken down in {n} rows, {k} of them recorded",
+    "evidence.one_row.outcome": "{value} by {system} · Outcome: {outcome}",
+    "evidence.one_row.key": "{value} by {system} · Refers to: {key}",
+    "evidence.one_row.key_outcome": "{value} by {system} · Refers to: {key} · Outcome: {outcome}",
+    "evidence.note_row.outcome": "{note} · Outcome: {outcome}", "evidence.note_row.key": "{note} · Refers to: {key}",
+    "evidence.note_row.key_outcome": "{note} · Refers to: {key} · Outcome: {outcome}", "evidence.table.note": "Note",
+    "body.more.one": "{n} more note", "body.more.many": "{n} more notes",
+    "slot.related": "Related",
+    "related.specializes.to": "more general recommendation", "related.specializes.from": "more specific recommendation",
+    "related.complements.to": "complementary recommendation", "related.complements.from": "complementary recommendation",
+    "related.conflicts.to": "opposing recommendation", "related.conflicts.from": "opposing recommendation",
+    "related.more.one": "{n} more related recommendation", "related.more.many": "{n} more related recommendations",
+    "related.why": "Why related", "related.as_of": "as of {date}",
+    "evidence.table.key": "Refers to",
+    "type.concept": "Concept", "type.claim": "Passage", "type.source": "Source", "type.axis": "Axis",
+    "facet.procedure": "Procedure", "facet.patient_state": "Patient state", "facet.medication": "Medication",
+    "facet.intervention": "Intervention", "facet.outcome": "Outcome", "facet.finding": "Finding", "facet.qualifier": "Qualifier",
+    "kind.recommendation": "Recommendation", "kind.criterion": "Criterion", "kind.definition": "Definition", "kind.fact": "Statement of fact",
+    "kind.gap_notice": "Gap",
+    "slot.outcome": "Outcome", "concept.uses": "Used in", "concept.codes": "Coded as", "claim.statements": "Relates to",
+    "edge.supports": "supports", "edge.contests": "contests",
+    "source.open": "Open the source", "source.claims.one": "{n} passage recorded", "source.claims.many": "{n} passages recorded", "page.json": "JSON",
+    "concept.general": "Generally applicable recommendations", "scope.general_for.one": "Also applies generally to {n} more group",
+    "scope.general_for.many": "Also applies generally to {n} more groups", "scope.condition": "Precondition",
+    "derivation.rule": "derived, by the rule", "derivation.rules": "derived; the source gives the rule differently in {n} places:",
+    "rule.claim": "Passage", "comparator.between": "between",
+    "disagrees.one": "The source gives a differing statement on this:", "disagrees.many": "The source gives differing statements on this:",
+    "disagrees.differ": "How the statements differ",
+    "op.all_of": "AND", "op.any_of": "OR", "op.at_least": "at least {n} of {m}", "op.none_of": "none of", "op.not_stated": "combination not stated",
+    "op.sum": "Sum of points",
+    "derivation.quantity.rule": "{quantity}: derived, by the rule",
+    "derivation.quantity.rules": "{quantity}: derived; the source gives the rule differently in {n} places:",
+    "carrier.dimension": "Dimension", "carrier.hierarchy": "Hierarchy", "axis.rule": "Rule", "axis.question": "Question",
+    "axis.views": "Views", "axis.since": "since {date}",
+    "status.proposed": "proposed", "status.asserted": "asserted", "status.withdrawn": "withdrawn",
+    "axis.placements": "Placements", "placement.broader": "special case", "placement.in_scope_of": "within the scope",
+    "placement.none": "without an edge",
+    "origin.modelling": "AI-generated", "origin.sourced": "AI-generated, with reference", "origin.anchored": "Quote from the source",
 }}
 # The five questions a physician brings to a recommendation, kept as the semantic mapping of the card's keys
 # — what each zone answers, read by an answering layer from the statement's JSON — and never rendered
 # (docs/publication.md §3 "The card").
-CARD_QUESTIONS = {"judgement": "Was soll ich tun, und wie verbindlich ist das?", "wording": "Was steht genau in der Leitlinie?",
+CARD_QUESTIONS = {"de": {"judgement": "Was soll ich tun, und wie verbindlich ist das?", "wording": "Was steht genau in der Leitlinie?",
                   "evidence": "Wie gut ist das belegt?", "applies": "Gilt das für meine Patientin oder meinen Patienten?",
                   "body_text": "Was ändert oder ergänzt der umgebende Leitlinientext?", "contested": "Gibt es eine gegenläufige Empfehlung?",
-                  "citation": "Wo steht es, und wie prüfe ich es nach?"}
+                  "citation": "Wo steht es, und wie prüfe ich es nach?"},
+                  "en": {"judgement": "What should I do, and how binding is it?", "wording": "What exactly does the source say?",
+                  "evidence": "How good is the evidence?", "applies": "Does this apply to my patient?",
+                  "body_text": "What does the surrounding text change or add?", "contested": "Is there an opposing recommendation?",
+                  "citation": "Where does it say so, and how do I check it?"}}
 
 
 def card_words(lang: str):
@@ -496,7 +563,32 @@ def page_words(lang: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def sequence_words(words: dict, schema: dict) -> None:
+def same_words() -> None:
+    """Every language's table of page words has the same keys, or the build stops naming what is missing where: a page
+    in one language never lacks a word the same page has in another, and nothing falls back."""
+    def keys(node, at=""):
+        return {k for key, value in node.items() for k in keys(value, f"{at}{key}.")} if isinstance(node, dict) else {at[:-1]}
+    have = {lang: keys(page_words(lang)) for lang in SITE_LANGS}
+    every = set().union(*have.values())
+    for lang, own in have.items():
+        if every - own:
+            raise SystemExit(f"tools/site/words/{lang}.json lacks {', '.join(sorted(every - own))}")
+
+
+def language_of(sources: list[dict]) -> str:
+    """The language a graph's pages speak around its content (docs/publication.md §3 "Language"): its document's, where
+    all of the view's sources share one; the site's first where they do not."""
+    langs = {s["lang"] for s in sources}
+    return langs.pop() if len(langs) == 1 else SITE_LANG
+
+
+def home_of(lang: str) -> str:
+    """Where the index in `lang` lies below the site's base: the first language at the root, another below its tag. The
+    about page lies below it. A page in a language the site has no index in leads to the first."""
+    return "" if lang == SITE_LANG or lang not in SITE_LANGS else f"{lang}/"
+
+
+def sequence_words(words: dict, schema: dict, lang: str) -> None:
     """The page chrome's words for the steps before and after a statement (spec §5 `follows`; docs/publication.md §3
     zone 5): the two rows, the transition read from either side — `before` from the later statement's card, its
     neighbour the earlier one, `after` from the earlier's —, and the trigger. The keys are the schema's closed lists
@@ -508,7 +600,7 @@ def sequence_words(words: dict, schema: dict) -> None:
         + [f"transitions.{side}.{t}" for side in ("before", "after") for t in props["transition"]["enum"] if not (w.get("transitions") or {}).get(side, {}).get(t)] \
         + [f"triggers.{t}" for t in props["trigger"]["enum"] if not (w.get("triggers") or {}).get(t)]
     if missing:
-        raise SystemExit(f"no page words for the steps of a sequence: missing sequence.{', sequence.'.join(missing)} — add them to tools/site/words/{PAGE_LANG}.json")
+        raise SystemExit(f"no page words for the steps of a sequence: missing sequence.{', sequence.'.join(missing)} — add them to tools/site/words/{lang}.json")
 
 
 @cache
@@ -533,7 +625,7 @@ def session_tools() -> dict:
     return {k: v for k, v in spec.items() if k != "_"}   # the file's own note stays in the repository
 
 
-def edition_of(source: dict) -> str | None:
+def edition_of(source: dict, lang: str) -> str | None:
     """A source's version and the date it prints for it, as the page says them wherever it names the source
     (docs/publication.md §2, §3): one line, each half only where the source records it, None where it records
     neither. The words are the page chrome's (tools/site/words/<lang>.json, `source`), and so is the date's
@@ -541,11 +633,11 @@ def edition_of(source: dict) -> str | None:
     order recorded — the pages that first print them —, each with the pages its quotes name, under the words that say
     the source gives it inconsistently: none is chosen, none is set below another. Nothing is parsed out of a title,
     and a date is shown, never compared or ranked by."""
-    words = page_words(PAGE_LANG).get("source")
+    words = page_words(lang).get("source")
     if not words:
-        raise SystemExit(f"no page words for a source's version and date — add `source` to tools/site/words/{PAGE_LANG}.json")
+        raise SystemExit(f"no page words for a source's version and date — add `source` to tools/site/words/{lang}.json")
     parts = []
-    for field, shown in (("version", str), ("date", printed_date)):
+    for field, shown in (("version", str), ("date", lambda value: printed_date(value, lang))):
         value = source.get(field)
         if isinstance(value, list):   # printed two ways or more: each printing, with its own quotes
             several = words["printings"]
@@ -563,26 +655,26 @@ def edition_of(source: dict) -> str | None:
     return words["separator"].join(parts) or None
 
 
-def printed_date(value) -> str:
+def printed_date(value, lang: str) -> str:
     """A date as the page prints it, wherever it prints one (a source's date, the date of a reading): the page
     chrome's form (tools/site/words/<lang>.json, `source.dates`), read at the precision recorded (ISO 8601: a year,
     a month or a day; spec §6.1), the month's name from the table. Shown, never compared or ranked by."""
-    words = page_words(PAGE_LANG).get("source")
+    words = page_words(lang).get("source")
     if not words:
-        raise SystemExit(f"no page words for a date — add `source` to tools/site/words/{PAGE_LANG}.json")
+        raise SystemExit(f"no page words for a date — add `source` to tools/site/words/{lang}.json")
     year, month, day = (str(value).split("-") + [None, None])[:3]
     form = "day" if day else "month" if month else "year"
     named = words["months"][int(month) - 1] if month else None
-    return words["dates"][form].format(year=year, month=month, day=day, month_name=named)
+    return words["dates"][form].format(year=year, month=month, day=day, day_number=int(day) if day else None, month_name=named)
 
 
-def review_line(citation: dict) -> str:
+def review_line(citation: dict, lang: str) -> str:
     """The line at the foot of the card (docs/publication.md §3, zone 8; spec §8): pending where no attestation covers
     the statement; otherwise each one that does, in the order given — its claim, its section where it covers one, the
     role that gave it and its date —, a stale one so marked. One neutral line: no colour, no badge, no mark in the
     graph. The words are the page chrome's (tools/site/words/<lang>.json, `review`); a claim without its words stops
     the build, naming it."""
-    words = page_words(PAGE_LANG).get("review") or {}
+    words = page_words(lang).get("review") or {}
     rows = citation.get("attestations") or []
     if not rows:
         return words["pending"]
@@ -590,28 +682,37 @@ def review_line(citation: dict) -> str:
     for r in rows:
         key = r["claim"] + (".section" if r.get("section") else "")
         if key not in words.get("claims", {}):
-            raise SystemExit(f"no page words for an attestation's claim — add review.claims.{key} to tools/site/words/{PAGE_LANG}.json")
-        line = words["claims"][key].format(by=r["by_label"], date=printed_date(r["date"]), section=r.get("section"))
+            raise SystemExit(f"no page words for an attestation's claim — add review.claims.{key} to tools/site/words/{lang}.json")
+        line = words["claims"][key].format(by=r["by_label"], date=printed_date(r["date"], lang), section=r.get("section"))
         parts.append(words["stale"].format(line=line) if r["stale"] else line)
     return words["separator"].join(parts)
 
 
-def index_path(sources: list, page: dict) -> list[dict]:
-    """Where a view's box hangs in the index's tree (docs/publication.md §2): under graph.med, its sources' kind, then
-    their language — each level only as far as all of the view's sources agree on it, and only where they record it.
-    Both levels are named in the page chrome's words: the kind by `index.kinds`, the language by `index.langs` (its
-    recorded BCP 47 tag the key); a value without a word stops the build, as a missing card word does (#447, #492)."""
-    path = []
-    for field, table in (("kind", "kinds"), ("lang", "langs")):
-        values = {s.get(field) for s in sources}
-        if len(values) != 1 or None in values:
-            break
-        value = values.pop()
-        words = page["index"].get(table, {})
-        if value not in words:
-            raise SystemExit(f"no page word for source {field} {value!r} — add it to index.{table} in tools/site/words/{PAGE_LANG}.json")
-        path.append({"id": "/".join([p["value"] for p in path] + [value]), "value": value, "label": words[value]})
-    return path
+def shared(sources: list, field: str, table: str, page: dict, lang: str) -> dict | None:
+    """What all of a view's sources record in `field`, with its word in the page's language (`index.<table>`); None where
+    they differ or do not record it. A value without a word stops the build, as a missing card word does (#447, #492)."""
+    values = {s.get(field) for s in sources}
+    if len(values) != 1 or None in values:
+        return None
+    value = values.pop()
+    words = page["index"].get(table, {})
+    if value not in words:
+        raise SystemExit(f"no page word for source {field} {value!r} — add it to index.{table} in tools/site/words/{lang}.json")
+    return {"id": value, "value": value, "label": words[value]}
+
+
+def index_path(sources: list, page: dict, lang: str) -> list[dict]:
+    """Where a view's box hangs in the index's tree (docs/publication.md §2): under graph.med, the kind of its sources,
+    where all of them share one."""
+    kind = shared(sources, "kind", "kinds", page, lang)
+    return [kind] if kind else []
+
+
+def origin_line(sources: list, page: dict, lang: str) -> str | None:
+    """The first line of a view's box on the index (docs/publication.md §2): the country its document was issued in and
+    the language it is written in, which its graph speaks too — each only where all of the view's sources share it."""
+    parts = [(shared(sources, "country", "countries", page, lang), "{label}"), (shared(sources, "lang", "langs", page, lang), page["index"]["in_language"])]
+    return " · ".join(frame.format(label=v["label"], language=v["label"]) for v, frame in parts if v) or None
 
 
 def tokens(pairs) -> list[str]:
@@ -1366,9 +1467,10 @@ def groupings_of(view: dict, members: dict[str, dict], pool: Pool, scope: dict |
     (chapters, a dimension axis), or the placements the families come from (a hierarchy axis other than
     the first), or neither (the tree of patient groups)."""
     lang = members[view["filter"]["sources"][0]]["lang"]
-    if PAGE_LANG not in WORDS:
-        raise SystemExit(f"{view['id']}: no words for language {PAGE_LANG!r} — add a row to WORDS in tools/build.py")
-    words = WORDS[PAGE_LANG]   # the page language's, whatever the source's (docs/publication.md §3 "Language")
+    page_lang = language_of([members[s] for s in view["filter"]["sources"]])   # docs/publication.md §3 "Language"
+    if page_lang not in WORDS:
+        raise SystemExit(f"{view['id']}: no words for language {page_lang!r} — add a row to WORDS in tools/build.py")
+    words = WORDS[page_lang]
     statements = [m for m in members.values() if m["type"] == "statement"]
     short = lambda cid: members[cid].get("short_label") or members[cid]["label"] if cid in members else cid
     text_of = lambda cid: " ".join(filter(None, [members[cid]["label"], members[cid].get("short_label")])) if cid in members else cid
@@ -1400,14 +1502,14 @@ def groupings_of(view: dict, members: dict[str, dict], pool: Pool, scope: dict |
     # hierarchy code with nothing to fold (or the scope tree) — read by the files for programs, not by the page
     first = tree_axis(view, pool)
     head = {"axis": first["id"], "label": first["label"], "lang": first["lang"], "kind": first["carrier"], "short_label": first.get("short_label")} \
-        if first else {"axis": "", "label": words["plain"], "lang": PAGE_LANG, "kind": "hierarchy", "short_label": None}
+        if first else {"axis": "", "label": words["plain"], "lang": page_lang, "kind": "hierarchy", "short_label": None}
     rows = [{**head, **decision_tree_of(view, members, pool, scope=scope)},
-            {"axis": CHAPTERS, "label": words["chapter"], "lang": PAGE_LANG, "kind": "outline", "short_label": None,
-             **decision_tree_of(view, members, pool, question=(f"q:{view['id']}:{CHAPTERS}", words["section"], PAGE_LANG), partition=by_section(), scope=scope)}]
+            {"axis": CHAPTERS, "label": words["chapter"], "lang": page_lang, "kind": "outline", "short_label": None,
+             **decision_tree_of(view, members, pool, question=(f"q:{view['id']}:{CHAPTERS}", words["section"], page_lang), partition=by_section(), scope=scope)}]
     for aid in (view.get("group_by") or [])[1 if first else 0:]:
         axis = pool.entities[aid]
         asked = axis.get("question") or words["axis"].format(label=axis.get("short_label") or axis["label"])   # the axis's own, else the table's form
-        asked_lang = axis["lang"] if axis.get("question") else PAGE_LANG
+        asked_lang = axis["lang"] if axis.get("question") else page_lang
         tree = (decision_tree_of(view, members, pool, question=(f"q:{view['id']}:{axis['slot']}", asked, asked_lang), partition=by_slot(axis), scope=scope)
                 if axis["carrier"] == "dimension" else decision_tree_of(view, members, pool, hierarchy_axis=axis))
         rows.append({"axis": aid, "label": axis["label"], "lang": axis["lang"], "kind": axis["carrier"], "short_label": axis.get("short_label"), **tree})
@@ -1521,7 +1623,7 @@ def search_file(view_id: str, commit: str, statements: list[dict], filled_of, gr
 PATH_SEGMENT = "sequence"   # the path view's pages under their view: <view-id>/sequence/<statement>/ (docs/publication.md §2, §3)
 
 
-def path_of(statement_id: str, pool: Pool, page: dict) -> dict:
+def path_of(statement_id: str, pool: Pool, page: dict, page_lang: str) -> dict:
     """The path view of a statement (docs/publication.md §3 "The path view"): the chain it stands in, as Pool.chain_of
     walks it — the same from whichever member it is read, uncut — with what the page draws of it. `nodes`, a box per
     statement as the view's tree writes it (box_label), with its direction and whether it is contested, and the parts
@@ -1552,7 +1654,7 @@ def path_of(statement_id: str, pool: Pool, page: dict) -> dict:
         lang = later["lang"]
         short = lambda cid: (pool.entities[cid].get("short_label") or pool.entities[cid]["label"]) if cid in pool.entities else cid
         conds = [short(c) for c in fillers(later, "condition")]
-        lines = [page["path"]["condition"].format(condition=conds[0])] + [WORDS[PAGE_LANG]["conjunction"] + " " + c for c in conds[1:]] if conds else []
+        lines = [page["path"]["condition"].format(condition=conds[0])] + [WORDS[page_lang]["conjunction"] + " " + c for c in conds[1:]] if conds else []
         p = stored(e)
         words = {"transition": W["transitions"]["after"][e["transition"]], "trigger": W["triggers"][e["trigger"]]}
         steps.append({"id": f"step:{i}", "from": e["to"], "to": e["from"], "earlier": earlier, "later": at[e["from"]], "lang": lang,
@@ -1612,10 +1714,11 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
     first_no = pool.first_no
     sources = [members[s] for s in view["filter"]["sources"]]
     lang = sources[0]["lang"]
-    words = WORDS[PAGE_LANG]   # the questions and the unplaced answer are the reader's; the root and every label the source's
+    page_lang = language_of(sources)
+    words = WORDS[page_lang]   # the questions and the unplaced answer are the build's; the root and every label the source's
     # the root names the view's one source by its title, its version and date on a line of their own below it
     # (edition_of); a section view's root names the section, and the sheet beside it the source
-    edition = edition_of(sources[0]) if len(sources) == 1 and not view["filter"].get("section") else None
+    edition = edition_of(sources[0], page_lang) if len(sources) == 1 and not view["filter"].get("section") else None
     root = add(view["id"], ref=sources[0]["id"], type="root", lang=lang, label="\n".join(filter(None, [title_of(view, members, root=True), edition])))
     # the placements each hierarchy folds by: the view's first axis (None; nothing when it has none, and its
     # patient groups stay unfolded) and the axis chosen, when that is another hierarchy
@@ -1649,7 +1752,7 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
         if conds:  # a further question, asked within the patient group
             q = f"q:{at}:condition"
             if q not in seen:
-                add(q, type="question", lang=PAGE_LANG, label=words["condition"])
+                add(q, type="question", lang=page_lang, label=words["condition"])
                 edge(at, q, "flow")
             # one answer names every condition, as stored, so the box is reached once and never through one
             # of them alone (spec §3.2: they hold at once): each on its own line, every line after the first
@@ -1671,7 +1774,7 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
         """The one answer for what the axis cannot place: last among the answers of `q`, a junction the
         reader unfolds like any group, counting the statements behind it; what hangs below it is
         built by the same rules."""
-        j = add(f"j:{prefix}unplaced", ref="", type="junction", label=str(len(sts)), lang=PAGE_LANG, group=words["unplaced"], facets=[], text=words["unplaced"])
+        j = add(f"j:{prefix}unplaced", ref="", type="junction", label=str(len(sts)), lang=page_lang, group=words["unplaced"], facets=[], text=words["unplaced"])
         edge(q, j, "answer", words["unplaced"])
         return j
 
@@ -1708,7 +1811,7 @@ def decision_tree_of(view: dict, members: dict[str, dict], pool: Pool, question:
             """Every branching is a question (docs/publication.md §3): whatever forks into patient groups —
             the root into the families, a family into its members — asks "Welche Population?" first, and
             each answer leads to a group's junction. One rule for every level of the tree."""
-            q = add(f"q:{at}:population", type="question", lang=PAGE_LANG, label=words["population"])
+            q = add(f"q:{at}:population", type="question", lang=page_lang, label=words["population"])
             edge(at, q, "flow")
             # heaviest first, then by label with case folded: a label is in running-text case (spec §3.2), so
             # one that opens in lower case sorts among its siblings, not after every capitalised one
@@ -1792,17 +1895,19 @@ def main(argv=None) -> int:
     env.filters["lang_of"] = lambda eid: pool.entities[eid]["lang"]   # an entity's language, for the `lang` of its words where a row names it by id
     # the page chrome's words and their language, for every page — the index, each view and each entity page, and
     # the sections a view embeds — so that each declares its language and its chrome reads from the one table
-    words = page_words(PAGE_LANG)
-    sequence_words(words, schema)
-    env.globals.update(page=words, page_lang=PAGE_LANG)
+    same_words()
+    for lang in SITE_LANGS:
+        sequence_words(page_words(lang), schema, lang)
+    # handed to each page as it is rendered, never a global, so that no page falls back to another's language
+    chrome = lambda lang: {"page": page_words(lang), "page_lang": lang, "home": base + home_of(lang)}
     env.globals["badge_words"] = pool.badge_words   # a badge's words, from its source's grading scheme (spec §3.1)
     # the banner's text (docs/publication.md §3, §4), defined once in banner.html: the same string goes into
     # index.json, llms.txt and every entity JSON's meta as `disclaimer`
     disclaimer = str(env.get_template("banner.html").module.text).strip()
     # a source's version and date wherever a page names it, by its id, in the page chrome's words (edition_of)
-    env.globals["review_line"] = review_line
-    env.globals["edition"] = lambda sid: edition_of(pool.entities[sid]) if sid in pool.entities else None
-    env.filters["printed_date"] = printed_date      # a date in the page chrome's printed form (the date of a reading)
+    env.globals["review_line"] = pass_context(lambda ctx, citation: review_line(citation, ctx["page_lang"]))
+    env.globals["edition"] = pass_context(lambda ctx, sid: edition_of(pool.entities[sid], ctx["page_lang"]) if sid in pool.entities else None)
+    env.filters["printed_date"] = pass_context(lambda ctx, value: printed_date(value, ctx["page_lang"]))      # a date in the page chrome's printed form (the date of a reading)
     env.tests["numbered"] = numbered                 # a recommendation number the card cites after its word, else as printed
     env.tests["numeral"] = numeral                   # a threshold's value the card joins to its reference quantity by "×"
 
@@ -1884,18 +1989,18 @@ def main(argv=None) -> int:
         kinds = {kind_of(pool.entities[i].get("source")) for i in ids if i in pool.entities}
         return kinds.pop() if len(kinds) == 1 else None
 
-    def details(ent: dict, view: str | None = None, on_path: bool = False) -> dict:
+    def details(ent: dict, lang: str, view: str | None = None, on_path: bool = False) -> dict:
         """What the sheet and the entity page show for one entity (docs/publication.md §3, §4). Every word
-        of the chrome is W(key) from CARD_WORDS in the page language (PAGE_LANG), whatever the entity's; its own words
+        of the chrome is W(key) from CARD_WORDS in the page's language, `lang`; its own words
         carry its `lang`, and an entity without one has no language to mark them in, so the build stops there. `view` is the
         view whose page shows it (none on the entity's own page), `on_path` that the page is that view's path view:
         a statement on a `follows` edge links its path view from its card's steps — in the view shown, or on its own
         page in each view it belongs to —, and in the path view itself links back to the view's tree at itself."""
-        d = {"entity": ent}
+        d = {"entity": ent, **chrome(lang)}
         t = ent["type"]
         if not ent.get("lang"):
             raise SystemExit(f"{ent['id']}: no `lang` — its words on the page need one (docs/publication.md §3 \"Language\")")
-        W = d["W"] = card_words(PAGE_LANG)
+        W = d["W"] = card_words(lang)
         # where the entity's own words come from (docs/publication.md §3 "Where each part comes from"), by the kind
         # meta.provenance gives it: a claim is quoted from its passage, a statement or concept its stored `source`;
         # a list of statements (a concept's) is marked only where all of them share one kind
@@ -2020,7 +2125,7 @@ def main(argv=None) -> int:
                     "trigger": props.get("trigger"), **({"discriminator": props["discriminator"]} if props.get("discriminator") else {}), **why(props)}
         follows = [step(*s) for s in pool.steps_of(st["id"])]
         return {
-            "lang": st["lang"], "questions": CARD_QUESTIONS,
+            "lang": st["lang"], "questions": CARD_QUESTIONS[st["lang"]],
             "title": st.get("short_label") or st["label"], "label": st["label"],
             "judgement": {"direction": d["word"] if d else None, "glyph": d["glyph"] if d else None, "verbs": d["verbs"] if d else [],
                        "badges": d["badges"] if d else badges_of(claims), "contested": d["contested"] if d else any(c["edge"] == "contests" for c in claims)},
@@ -2130,7 +2235,7 @@ def main(argv=None) -> int:
     for eid, ent in sorted(pool.entities.items()):
         if ent["type"] in ("view", "agent", "attestation"):   # a view is its own page; an agent and an attestation have none yet
             continue
-        d = details(ent)
+        d = details(ent, ent.get("lang") or SITE_LANG)   # its own page speaks its document's language
         (out / eid).mkdir(parents=True, exist_ok=True)
         (out / eid / "index.html").write_text(entity_tpl.render(**d), encoding="utf-8")
         doc = {**ent, "edges": edges_json(eid), **({"card": d["card"]} if "card" in d else {}),
@@ -2151,6 +2256,7 @@ def main(argv=None) -> int:
         # every entity the page can select, each with its details: what a node stands for, and every concept an answer names
         refs = {n["ref"] for g in groupings for n in g["nodes"] if n.get("ref")} | {r for g in groupings for e in g["edges"] for r in e.get("refs", [])}
         sources = [members[s] for s in view["filter"]["sources"]]
+        view_lang = language_of(sources)   # the language its pages speak: its document's
         title = title_of(view, members)
         counts = {t: sum(1 for m in members.values() if m["type"] == t) for t in ("statement", "concept", "claim")}
         sec = view["filter"].get("section")   # a section view's chapter tree is that section and what lies beneath it
@@ -2159,7 +2265,7 @@ def main(argv=None) -> int:
         data = {"id": view["id"], "title": title, "sources": [s["id"] for s in sources], "commit": commit, "outline": outline,
                 "facets": sorted({f for g in groupings for n in g["nodes"] for f in n.get("facets", [])}),
                 "groupings": [{k: g[k] for k in DRAWN} for g in groupings],   # a grouping's kind and short label are the files' for programs
-                "html": {r: detail_tpl.render(**details(pool.entities[r], view=view["id"])) for r in sorted(refs) if r in pool.entities},
+                "html": {r: detail_tpl.render(**details(pool.entities[r], view_lang, view=view["id"])) for r in sorted(refs) if r in pool.entities},
                 # every concept the view's statements hold, derived or stated, with its rule — the keys of a card's row (zone 5)
                 "concepts": {cid: derivation_of(pool, cid) for m in members.values() if m["type"] == "statement"
                              for _, cid in pool.filled(m) if cid in pool.entities}}
@@ -2168,12 +2274,11 @@ def main(argv=None) -> int:
             data["scope"] = {k: scope[k] for k in ("anchor_slot", "root", "concepts")}
         # the facet filter's entries: each facet the view draws by its word in the page language, like the switch's
         # entries (docs/publication.md §3 "Language") — the card's table, which knows every facet of the schema
-        facet_word = card_words(PAGE_LANG)
-        view_lang = sources[0]["lang"]   # the language of the view's title and graph, its source's
-        facets = [{"value": f, "label": facet_word("facet." + f), "lang": PAGE_LANG} for f in data["facets"]]
+        facet_word = card_words(view_lang)
+        facets = [{"value": f, "label": facet_word("facet." + f), "lang": view_lang} for f in data["facets"]]
         (out / vid).mkdir(parents=True, exist_ok=True)
         (out / vid / "index.html").write_text(
-            view_tpl.render(view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
+            view_tpl.render(**chrome(view_lang), view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
                             graph_json=dumps(data).replace("</", "<\\/"),   # safe inside <script>
                             tools_json=dumps({k: v for k, v in session_tools().items() if k != "index"}).replace("</", "<\\/")), encoding="utf-8")
         published.write(out, vid + ".json", data, "view")
@@ -2183,11 +2288,11 @@ def main(argv=None) -> int:
         # what it draws (legend_of). The cards and the steps of one chain are rendered once for all its pages
         drawn: dict[tuple, dict] = {}
         for sid in sorted(on_chain[view["id"]]):
-            chain = path_of(sid, pool, words)
+            chain = path_of(sid, pool, page_words(view_lang), view_lang)
             key = tuple(n["id"] for n in chain["nodes"])
             if key not in drawn:
-                drawn[key] = {**{n["id"]: detail_tpl.render(**details(pool.entities[n["id"]], view=view["id"], on_path=True)) for n in chain["nodes"]},
-                              **{s["id"]: step_tpl.render(step=s, W=card_words(PAGE_LANG)) for s in chain["steps"]}}
+                drawn[key] = {**{n["id"]: detail_tpl.render(**details(pool.entities[n["id"]], view_lang, view=view["id"], on_path=True)) for n in chain["nodes"]},
+                              **{s["id"]: step_tpl.render(step=s, W=card_words(view_lang), **chrome(view_lang)) for s in chain["steps"]}}
             boxes = [{**n, "type": "statement", "entered": n["id"] == sid} for n in chain["nodes"]]
             legend = legend_of([pool.entities[n["id"]] for n in boxes], [{"nodes": boxes, "edges": [{"kind": "step"}] if chain["steps"] else []}],
                                pool, view["filter"]["sources"])
@@ -2196,8 +2301,8 @@ def main(argv=None) -> int:
                        "steps": [{k: s[k] for k in ("id", "from", "to", "trigger", "label")} for s in chain["steps"]]}
             slug = sid.split("/", 1)[1]
             (out / vid / PATH_SEGMENT / slug).mkdir(parents=True, exist_ok=True)
-            (out / vid / PATH_SEGMENT / slug / "index.html").write_text(path_tpl.render(
-                vid=vid, slug=slug, segment=PATH_SEGMENT, title=title, sources=sources, lang=view_lang, legend=legend,
+            (out / vid / PATH_SEGMENT / slug / "index.html").write_text(path_tpl.render(**chrome(view_lang),
+                vid=vid, slug=slug, segment=PATH_SEGMENT, title=title, sources=sources, lang=sources[0]["lang"], legend=legend,
                 entered=next(n for n in chain["nodes"] if n["id"] == sid), steps=chain["steps"],
                 path_json=dumps(drawing).replace("</", "<\\/")), encoding="utf-8")   # safe inside <script>
         # the view's entry on the index (docs/publication.md §2): what it holds — its recommendations, the patient
@@ -2211,7 +2316,7 @@ def main(argv=None) -> int:
         print(f"{view['id']}: {len(steps)} follows edge(s), {sum(1 for p in steps if p.get('trigger') == 'other')} with trigger: other")
         groups = len({n["ref"] for n in groupings[0]["nodes"] if n["type"] == "junction" and n.get("ref")})
         views.append({"id": view["id"], "vid": vid, "title": title, "lang": sources[0].get("lang") if len(sources) == 1 else None, "sources": sources,
-                      "holds": {"statement": counts["statement"], "group": groups, "claim": counts["claim"]}, "path": index_path(sources, words)})
+                      "holds": {"statement": counts["statement"], "group": groups, "claim": counts["claim"]}})
 
         # the files for programs (docs/publication.md §4 "Files for programs"): a tree file per grouping, the
         # per-view file — the view JSON minus content and minus its groupings, which it lists by their tree
@@ -2232,7 +2337,7 @@ def main(argv=None) -> int:
                         "lean": at(f"{vid}/view.json"), "search": at(f"{vid}/search.json"), "groupings": entries,
                         "root": {"id": scope["root"], "json": at(scope["root"] + ".json")} if scope else None,
                         "holds": views[-1]["holds"],
-                        "sources": [{**{k: s[k] for k in ("id", "title", "lang", "url", "license", *REGISTER_FIELDS) if k in s},
+                        "sources": [{**{k: s[k] for k in ("id", "title", "lang", "country", "url", "license", *REGISTER_FIELDS) if k in s},
                                      **({"register_numbers": [{k: r[k] for k in ("register", "number")} for r in s["register_numbers"]]}
                                         if s.get("register_numbers") else {}),
                                      "page": at(s["id"] + "/"), "json": at(s["id"] + ".json")} for s in sources]})
@@ -2242,10 +2347,18 @@ def main(argv=None) -> int:
     # and, for an assistant beside its reader, what its page function gives in place of tools: the words, the graphs
     # it reads from the entries (home.js)
     agent = {"version": session_tools()["version"], "about": session_tools()["index"]}
-    (out / "index.html").write_text(env.get_template("index.html").render(views=views, agent_json=dumps(agent).replace("</", "<\\/")), encoding="utf-8")
-    # the about page (docs/publication.md §2): what graph.med is for and who makes it, its words in its template
-    (out / "about").mkdir(exist_ok=True)
-    (out / "about" / "index.html").write_text(env.get_template("about.html").render(), encoding="utf-8")
+    # once per language of the site, the reader's to choose in the header (`switch`): the boxes in the order of their
+    # sources' kind, as the schema lists the kinds, then by id
+    kinds = schema["$defs"]["source_kind"]["enum"]
+    views.sort(key=lambda v: (min((kinds.index(s["kind"]) for s in v["sources"] if s.get("kind")), default=len(kinds)), v["id"]))
+    for lang in SITE_LANGS:
+        words, below = page_words(lang), home_of(lang)
+        entries = [{**v, "path": index_path(v["sources"], words, lang), "origin": origin_line(v["sources"], words, lang)} for v in views]
+        for name, page, more in (("index.html", "", {"views": entries, "agent_json": dumps(agent).replace("</", "<\\/")}),
+                                 ("about.html", "about/", {})):   # what graph.med is for and who makes it (§2)
+            switch = [{"lang": other, "name": page_words(other)["site"]["language"], "path": home_of(other) + page} for other in SITE_LANGS]
+            (out / below / page).mkdir(parents=True, exist_ok=True)
+            (out / below / page / "index.html").write_text(env.get_template(name).render(**chrome(lang), switch=switch, here=below + page, **more), encoding="utf-8")
     # the index for programs and its description (docs/publication.md §2, §4): every view with its files and groupings,
     # at the root of the site and of every preview; llms.txt describes, in English, and instructs nothing
     index = {"commit": commit, "schema": {"version": schema.get("x-version"), "url": at("schema/schema.yaml")},
@@ -2256,14 +2369,14 @@ def main(argv=None) -> int:
     app_page = env.get_template("mcp-app.html").render(
         ext_apps=module_as_object(SITE_SRC / "static" / "vendor" / EXT_APPS, "ExtApps"),
         site_css=themed_css((SITE_SRC / "static" / "site.css").read_text(encoding="utf-8")),
-        words={**env.globals["page"]["widget"], "card": {k: CARD_WORDS[PAGE_LANG][k] for k in WIDGET_CARD_KEYS}}, glyphs=DIRECTION_GLYPH, page_lang=PAGE_LANG,
+        words={**page_words(SITE_LANG)["widget"], "card": {k: CARD_WORDS[SITE_LANG][k] for k in WIDGET_CARD_KEYS}}, glyphs=DIRECTION_GLYPH, page_lang=SITE_LANG,
         # each source's consensus classes by the names its grading scheme prints (spec §3.1), as the card shows them
         consensus={sid: {k["class"]: k.get("name") or k["class"] for k in sch.get("consensus") or [] if k.get("class")} for sid, sch in pool.schemes.items()})
     (out / "mcp-app.html").write_text(app_page, encoding="utf-8")
     index["mcp_app"] = {"url": at("mcp-app.html"), "sha256": hashlib.sha256(app_page.encode("utf-8")).hexdigest()}
     published.write(out, "index.json", index, "index")
     (out / "llms.txt").write_text(env.get_template("llms.txt").render(
-        index=index, index_url=at("index.json"), site=at(""), cards=list(CARD_QUESTIONS), directions=list(DIRECTION_GLYPH),
+        index=index, index_url=at("index.json"), site=at(""), cards=list(CARD_QUESTIONS[SITE_LANG]), directions=list(DIRECTION_GLYPH),
         plain=PLAIN, chapters=CHAPTERS, lean_node=LEAN_NODE, lean_edge=LEAN_EDGE, tools=session_tools(), mcp=MCP,
         transitions=schema["$defs"]["edge_props"]["properties"]["transition"]["enum"],
         triggers=schema["$defs"]["edge_props"]["properties"]["trigger"]["enum"]), encoding="utf-8")

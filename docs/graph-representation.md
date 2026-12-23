@@ -1959,7 +1959,11 @@ the register's name and of the number lying in one of its quotes, which are the
 source's own (validator; schema 0.29.0, #446). `awmf_register`, a guideline's
 AWMF number recorded without a quote, stays as it is: recording the guidelines'
 numbers in `register_numbers`, quoted where they print them, is a data change of
-its own. A protocol's grading scheme declares wordings only, and it
+its own. **`country`** is where the body that issued the document sits — a BCP 47
+region: an ISO 3166-1 code (`DE`, `GB`), or a UN M.49 number for a body of several
+countries (`150` Europe, `001` the world) —, not where the document applies or a trial
+recruits; required, recorded without a quote like `lang` and `kind`, and shown with the
+language where a reader chooses a document (schema 0.31.0). A protocol's grading scheme declares wordings only, and it
 declares no rating systems (§5.2).
 
 ### 6.2 A reference is a locator plus a verbatim quote
@@ -2658,6 +2662,7 @@ POMGAT S3 guideline (AWMF 088-010OL), quotes verified against the document.
   type: source
   lang: de
   kind: leitlinie                                                           # what kind of document it is: the index groups by it
+  country: DE                                                               # where its issuing body sits (§6.1)
   title: "S3-Leitlinie Perioperatives Management bei gastrointestinalen Tumoren (POMGAT)"   # the title proper (§6.1)
   short_label: S3 POMGAT 2023                                               # one line on a card; the title stays the citation
   version: "1.0"                                                            # as printed, without the word for it

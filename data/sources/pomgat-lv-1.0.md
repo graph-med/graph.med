@@ -3,6 +3,7 @@ id: sources/pomgat-lv-1.0
 type: source
 lang: de
 kind: leitlinie
+country: DE
 title: S3-Leitlinie Perioperatives Management bei gastrointestinalen Tumoren (POMGAT)   # the title proper, as the cover prints it
 short_label: S3 POMGAT 2023
 version: "1.0"

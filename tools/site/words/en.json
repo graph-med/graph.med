@@ -1,0 +1,292 @@
+{
+  "legend": {
+    "toggle": "Legend",
+    "label": "Legend of the graph",
+    "groups": {
+      "form": "Type",
+      "direction": "Direction",
+      "grade": "Grade",
+      "state": "Border = state",
+      "edges": "Lines"
+    },
+    "forms": {
+      "question": "Question",
+      "junction": "Patient group (number: recommendations)",
+      "statement": "Recommendation",
+      "aim": "Aim"
+    },
+    "open": "opened",
+    "directions": {
+      "für": "for",
+      "gegen": "against",
+      "abwägen": "weigh",
+      "Lücke": "gap"
+    },
+    "undirected": "no direction",
+    "verb": "{grades} + verb as a word",
+    "states": {
+      "contested": "contested",
+      "related": "related to the selected one",
+      "general": "applies generally to the selected group",
+      "entered": "opened from here"
+    },
+    "edges": {
+      "answer": "Answer",
+      "flow": "next",
+      "aim": "Aim",
+      "step": "Step: transition, trigger, condition"
+    }
+  },
+  "sheet": {
+    "hint": {
+      "touch": "Tap a box in the graph: its details appear here.",
+      "pointer": "Click a box in the graph: its details appear here."
+    },
+    "close": "Close details"
+  },
+  "view": {
+    "kind": "Graph",
+    "counts": {
+      "statement": { "one": "recommendation", "many": "recommendations" },
+      "concept": { "one": "concept", "many": "concepts" },
+      "claim": { "one": "passage", "many": "passages" }
+    },
+    "source": "About the source",
+    "json": "JSON",
+    "failed": "The graph could not be drawn: {message}",
+    "missing": "A program library was not loaded."
+  },
+  "controls": {
+    "grouping": "Group by",
+    "facet": {
+      "label": "Only concepts of this kind",
+      "any": "All kinds"
+    },
+    "fit": "Fit everything opened",
+    "back": "Back to the previous view"
+  },
+  "agent": {
+    "who": "Assistant:",
+    "marked": { "one": "{n} box marked", "many": "{n} boxes marked" },
+    "unmark": "Clear the assistant's marking",
+    "note": "For assistants: this page offers AI assistants tools that read what is shown on it and change it as its controls do; nothing is stored. In the page's script they are under window.graphmed.agent: describe() describes them briefly, describe(name) describes one in full, call(name, args) runs one. Where the browser offers WebMCP, they are registered there too. Their identifiers are graph.med's entity ids, as they stand in the address after # and as graph.med's MCP server takes them. {llms} describes them in detail.",
+    "prompt": {
+      "label": "Copy a prompt for an AI assistant",
+      "text": "This page of graph.med offers you tools in the page's script. Call window.graphmed.agent.describe() once by JavaScript (describe(name) describes one tool in full), then work only with await window.graphmed.agent.call(name, args), without screenshots and without clicks. The ids are graph.med's entity ids, as in the address after # and in graph.med's MCP server."
+    },
+    "home": {
+      "note": "For assistants: this page leads to the graphs of graph.med and offers no tools for AI assistants itself; each graph's page offers them, in the page's script under window.graphmed.agent. Here window.graphmed.agent.describe() names the graphs with the addresses of their pages. {llms} describes the tools in detail.",
+      "prompt": "The pages of graph.med's graphs offer you tools in the page's script. Open the address of the graph you need (by JavaScript, window.graphmed.agent.describe() names them all here with their addresses), call window.graphmed.agent.describe() there once (describe(name) describes one tool in full), then work only with await window.graphmed.agent.call(name, args), without screenshots and without clicks. The ids are graph.med's entity ids, as in the address after # and in graph.med's MCP server."
+    }
+  },
+  "search": {
+    "placeholder": "Search",
+    "label": "Search the graph",
+    "back": {
+      "label": "Previous match",
+      "title": "Previous match (↑ in the search field)"
+    },
+    "next": {
+      "label": "Next match",
+      "title": "Next match (↓ in the search field)"
+    },
+    "counter": "{matches} in {sections}",
+    "matches": { "one": "{n} match", "many": "{n} matches" },
+    "at": { "one": "{i} of {n} match", "many": "{i} of {n} matches" },
+    "sections": { "one": "{k} section", "many": "{k} sections" }
+  },
+  "chapters": {
+    "label": "Chapters",
+    "all": "all",
+    "recommendations": { "one": "{n} recommendation", "many": "{n} recommendations" },
+    "empty": "No recommendation recorded from this section"
+  },
+  "sequence": {
+    "before": "Before",
+    "after": "After",
+    "transitions": {
+      "before": {
+        "replaces": "instead of",
+        "adds": "in addition to",
+        "follows": "after",
+        "concurrent": "concurrently with"
+      },
+      "after": {
+        "replaces": "replaced by",
+        "adds": "extended by",
+        "follows": "followed by",
+        "concurrent": "concurrently with"
+      }
+    },
+    "triggers": {
+      "target_missed": "Trigger: target not reached",
+      "intolerance": "Trigger: intolerance",
+      "contraindication": "Trigger: contraindication",
+      "target_reached": "Trigger: target reached",
+      "reevaluation": "Trigger: reassessment",
+      "finding": "Trigger: finding",
+      "other": "other trigger"
+    }
+  },
+  "path": {
+    "open": "Show path",
+    "tree": "Show in the decision tree",
+    "back": "Decision tree",
+    "kind": "Path",
+    "graph": "Path, opened from {title}",
+    "fit": "Fit the whole path",
+    "reading": "Each arrow is a step of its own: from one recommendation to the one the source has follow its outcome, with the transition, the trigger and the condition of the later one.",
+    "steps": "The steps",
+    "step": "Step",
+    "why": "Why this step",
+    "condition": "Condition: {condition}"
+  },
+  "source": {
+    "licence_note": "linked at its public URL, never served by graph.med; verbatim passages are excluded from graph.med's licences, and the rights remain with their holders",
+    "third_party": {
+      "title": "Third-party content",
+      "text": "The sources graph.med refers to are works of their authors and publishers. graph.med does not store or distribute these documents; it links to them at their public location. Only the original document is authoritative. All rights in it remain with its authors and publishers. So that every statement can be checked against its source, graph.med reproduces individual passages verbatim, each with its source, location and link. These passages are excluded from the Open Database License and the Database Contents License, and graph.med grants no rights in them. The reference serves traceability and does not mean that a passage may be reused. The terms of the respective source apply to that. Rights holders can reach us at info@graph.med."
+    },
+    "version": "Version {version}",
+    "date": "dated {date}",
+    "separator": ", ",
+    "printings": {
+      "version": "Version given inconsistently: {printings}",
+      "date": "Date given inconsistently: {printings}",
+      "at": "{value} (p.\u00a0{pages})",
+      "pages": ",\u00a0",
+      "list": ", ",
+      "last": " and "
+    },
+    "dates": {
+      "year": "{year}",
+      "month": "{month_name} {year}",
+      "day": "{day_number} {month_name} {year}"
+    },
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
+  "site": {
+    "quote": { "open": "“", "close": "”" },
+    "language": "English",
+    "languages": "Language of this page",
+    "about": "About",
+    "preview": "Preview of {link} · not the published website",
+    "preview_link": "pull request #{n}",
+    "share_alt": "graph.med: the mark with three branches on its black tile, beside the wordmark",
+    "copy_manual": "Selected for copying: Ctrl+C (Mac: ⌘C)",
+    "footer": {
+      "built": "Built from {commit} on {date}",
+      "schema": "Schema {version}",
+      "repository": "Repository",
+      "code": "Code",
+      "data": "Data",
+      "contents": "contents"
+    },
+    "types": {
+      "statement": "Recommendation",
+      "concept": "Concept",
+      "claim": "Passage",
+      "source": "Source",
+      "axis": "Axis"
+    }
+  },
+  "index": {
+    "heading": "An open collaborative medical knowledge graph",
+    "lead": "Passages from medical sources, anchored to the wording of their source, linked into recommendations and concepts, and drawn as graphs. Every identifier on this site resolves, and every quote leads to the page it was taken from.",
+    "choose": "Choose a document to open its graph. Each graph is in the language its document is written in.",
+    "kinds": {
+      "leitlinie": "Guidelines",
+      "studienprotokoll": "Study protocols"
+    },
+    "langs": {
+      "de": "German",
+      "en": "English"
+    },
+    "in_language": "in {language}",
+    "countries": {
+      "DE": "Germany",
+      "GB": "United Kingdom"
+    },
+    "graphs": "Graphs",
+    "holds": "{statements} for {groups}, based on {claims}.",
+    "unlinked": "{claims} recorded, no recommendation linked yet.",
+    "empty": "No passage recorded yet.",
+    "counts": {
+      "statement": { "one": "recommendation", "many": "recommendations" },
+      "group": { "one": "patient group", "many": "patient groups" },
+      "claim": { "one": "passage", "many": "passages" }
+    },
+    "open": "Open graph",
+    "select": "Show in the graph",
+    "awmf_register": "AWMF register number {no}",
+    "source": "About the source"
+  },
+  "about": {
+    "title": "About",
+    "heading": "About graph.med",
+    "contact": "Contact:",
+    "project": {
+      "role": "Project",
+      "text": "graph.med is an open medical knowledge graph for agentic collaboration: people and AI agents build it together and read it together, and every piece of knowledge in it is anchored to the wording of its source. It begins with clinical guidelines: taken apart into passages, linked into statements and concepts, and drawn as graphs a reader can walk from a question to the sentence that answers it.",
+      "format": "Its knowledge is kept in the {okf}: every claim, statement, concept and edge is {file}, linked to the others, that any person, tool or agent can read.",
+      "file": "one Markdown file"
+    },
+    "anton": {
+      "role": "Co-founder",
+      "text": "Anton Zolkin is a Berlin-based physician who trained at Charité. He battle-tests medical tools in real life, and with graph.med he co-develops one for physicians in everyday practice."
+    },
+    "robert": {
+      "role": "Co-founder",
+      "text": "Robert Schwarzenberg is a data scientist by training, with roots in explainability research. Having developed methods to inspect learning machines, he now develops methods to help inspect humans."
+    },
+    "jan": {
+      "role": "Contributor",
+      "text": ""
+    },
+    "agent": {
+      "name": "graph.med agent",
+      "role": "AI agent",
+      "text": "It does the heavy lifting on graph.med: it extracts the passages from the sources, links them into statements and concepts, and writes the code that builds this site. No physician reviews its work. Every change it makes is a pull request, and reaches the site only after the automated checks pass and a person approves it, for how it works, not for what it says medically. Instead, graph.med is built so that you can check it yourself: every statement leads to the passages of the guideline it rests on, quoted word for word, with their page."
+    }
+  },
+  "review": {
+    "pending": "Clinical review: pending",
+    "claims": {
+      "expert_reviewed": "Approved by {by}, {date}",
+      "expert_reviewed.section": "Section {section} approved by {by}, {date}",
+      "validated": "Validated by {by}, {date}",
+      "validated.section": "Section {section} validated by {by}, {date}",
+      "disputed": "Disputed by {by}, {date}",
+      "disputed.section": "Section {section} disputed by {by}, {date}"
+    },
+    "stale": "{line} – out of date, changed since",
+    "separator": " · "
+  },
+  "widget": {
+    "back": "Back",
+    "up": "Up",
+    "more": "Show more",
+    "loading": "Loading …",
+    "recommendations": "Recommendations",
+    "general": "Applies generally",
+    "below": { "one": "{n} recommendation below", "many": "{n} recommendations below" },
+    "places": "Stands in several places; choose one:",
+    "open": "Open on graph.med",
+    "footer": "As of {commit} · Review: {review}",
+    "error": "Could not be loaded: {message}",
+    "related": "Related recommendations",
+    "relation": {
+      "specializes": { "out": "refines", "in": "is refined by" },
+      "complements": { "out": "complements", "in": "is complemented by" },
+      "conflicts": { "out": "conflicts with", "in": "conflicts with" }
+    },
+    "claims": "In the source",
+    "open_page": "Open page",
+    "holds": "Recommendations with it",
+    "in_tree": "Show in the tree",
+    "ask": "Ask in the chat",
+    "ask_card": "Explain the recommendation “{label}” from graph.med ({id}) to me.",
+    "ask_node": "What does the source recommend for “{label}”? (graph.med, node {id})",
+    "fullscreen": "Full screen"
+  }
+}

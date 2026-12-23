@@ -25,7 +25,7 @@
 {%- endmacro %}
 {# a quote as an excerpt of its sentence (excerpt() in the build): an ellipsis where the sentence goes on #}
 {% macro excerpt_of(q) -%}
-{% if q %}„{% if q.lead %}… {% endif %}{{ q.text }}{% if q.tail %} …{% endif %}“{% endif %}
+{% if q %}{{ page.site.quote.open }}{% if q.lead %}… {% endif %}{{ q.text }}{% if q.tail %} …{% endif %}{{ page.site.quote.close }}{% endif %}
 {%- endmacro %}
 {% macro no_of(x) -%}
 {{ W("cite.no").format(no=x.recommendation_no) if x.recommendation_no is numbered else x.recommendation_no }}
@@ -88,7 +88,7 @@
 {% macro rule_node(r, seen, row=false) -%}
 {% if row %}<a class="rule" href="{{ base }}{{ r.id }}/" title="{{ W("rule.claim") }}" lang="{{ r.lang }}">{{ r.label }}</a>{{ cite_once(r, seen) }}
 {% if r.threshold or r.combination %}<div class="row-rule">{% endif %}{% endif %}
-{%- if r.combination %}{% set c = r.combination %}{% set claim_link = not row %}<p class="op"><strong>{{ W("op." ~ c.operator).format(n=c.n, m=c.of | length) }}</strong>{% if c.connective %} <span class="connective" lang="{{ r.lang }}">„{{ c.connective }}“</span>{% endif %}
+{%- if r.combination %}{% set c = r.combination %}{% set claim_link = not row %}<p class="op"><strong>{{ W("op." ~ c.operator).format(n=c.n, m=c.of | length) }}</strong>{% if c.connective %} <span class="connective" lang="{{ r.lang }}">{{ page.site.quote.open }}{{ c.connective }}{{ page.site.quote.close }}</span>{% endif %}
 {% if c.pages or claim_link %}    <span class="cite">{% if c.pages %}<a href="{{ c.link }}" target="_blank" rel="noopener">{{ W("cite.page").format(no=c.pages | join(", ")) }}</a>{% if claim_link %} · {% endif %}{% endif %}{% if claim_link %}<a href="{{ base }}{{ r.id }}/">{{ W("rule.claim") }}</a>{% endif %}</span>{% endif %}</p>
 {% if c.of %}<ul class="plain rule-list">
 {% for x in c.of %}  <li>{{ rule_node(x, seen, row=c.operator == "sum") }}</li>
@@ -134,7 +134,7 @@
    the grade and the consensus as chips on their own light fill (a fill means grade, the block means direction);
    only where a contesting claim exists, a third line with the contested marker, linking to zone 7 #}
 <section class="zone judgement{% if c.judgement.direction %} dir-{{ c.judgement.direction }}{% endif %}" aria-labelledby="zone-judgement-h">
-<p class="line1" id="zone-judgement-h"><span class="answer">{% if c.judgement.direction %}<span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ c.judgement.direction }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}{% endif %}</span></p>
+<p class="line1" id="zone-judgement-h"><span class="answer">{% if c.judgement.direction %}<span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ page.legend.directions[c.judgement.direction] }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}{% endif %}</span></p>
 {% if c.judgement.badges %}<p class="badges">{% for b in c.judgement.badges %}{{ badge(b, b.count) }} {% endfor %}</p>
 {% endif %}{% if c.judgement.contested %}<p class="contested-line"><a class="contested-mark" href="#zone-contested"><span class="glyph" aria-hidden="true">⚠&#xFE0E;</span> {{ W("marker.contested") }}</a></p>
 {% endif %}</section>
@@ -363,7 +363,7 @@
 <p class="kind">{{ W("type.claim") }} · {{ W("kind." ~ c.kind) }} {{ from_tag(origin_kind) }}</p>
 {% if c.judgement or c.grade or c.basis or c.consensus or c.consensus_share %}
 <section class="zone judgement{% if c.judgement %} dir-{{ c.judgement.direction }}{% endif %}">
-{% if c.judgement %}<p class="line1"><span class="answer"><span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ c.judgement.direction }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}</span></p>
+{% if c.judgement %}<p class="line1"><span class="answer"><span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ page.legend.directions[c.judgement.direction] }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}</span></p>
 {% endif %}{% if c.grade or c.basis or c.consensus or c.consensus_share %}<p class="badges">{{ badge({"source": c.source, "grade": c.grade, "basis": c.basis, "consensus": c.consensus, "share": c.consensus_share}) }}</p>
 {% endif %}</section>
 {% endif %}

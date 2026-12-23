@@ -1021,6 +1021,7 @@ $defs:
                   id:      {$ref: 'schema.yaml#/$defs/source_ref'}
                   title:   {$ref: '#/$defs/text'}
                   lang:    {$ref: '#/$defs/lang'}
+                  country: {$ref: 'schema.yaml#/$defs/region'}
                   url:     {$ref: '#/$defs/url'}
                   license: {$ref: '#/$defs/text'}
                   page:    {$ref: '#/$defs/url'}

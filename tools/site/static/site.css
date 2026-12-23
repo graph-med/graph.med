@@ -35,10 +35,19 @@ code { font-size: .9em; }
 .origin { display: inline-block; font-size: .72rem; font-weight: 400; font-style: normal; line-height: 1.5; padding: 0 .5rem; border: 1px solid var(--line);
   border-radius: 1rem; color: var(--mute); text-transform: none; letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
 .origin-anchored { border-style: dashed; }
-.top { display: flex; gap: .75rem; align-items: baseline; padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
+.top { display: flex; gap: .75rem; align-items: center; padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; text-decoration: none; color: var(--fg); }
 .brand-mark { width: 1.3em; height: 1.3em; border-radius: 22%; flex: none; }
 .crumb { color: var(--mute); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the header's right end on the index and the about page: the way to the about page and the language of the page */
+.site-nav { margin-left: auto; display: flex; align-items: center; gap: 1rem; font-size: .9rem; }
+.nav-about { display: inline-flex; align-items: center; min-height: 32px; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.nav-about:hover, .nav-about[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+.lang-switch { display: inline-flex; border: 1px solid var(--mute); border-radius: 1rem; overflow: hidden; }
+.lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 32px; color: var(--fg); text-decoration: none; font-weight: 600; }
+.lang-switch a[aria-current] { background: var(--fg); color: var(--bg); }
+.lang-switch a:not([aria-current]):hover { background: var(--surface); }
+.site-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 main { padding: 0 1rem 2rem; max-width: 52rem; margin: 0 auto; }
 h1 { font-size: 1.4rem; margin: 1rem 0 .5rem; }
 h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
@@ -80,12 +89,12 @@ main.home .sheet h1 { margin-top: .4rem; }
 :root:not(.js) main.home .sheet, main.home.flat .sheet { border: 0; padding: .6rem 0 0; }
 .home .lead { max-width: 42rem; }
 /* the entries' section where the graph is drawn: its boxes say it, so it is out of sight, still read by a screen
-   reader, and shown while the keyboard is in it; a box selected puts its entry alone in the sheet, outside it. The
-   link to the about page likewise, its node saying it */
-:root.js main.home:not(.flat) .graphs:not(:focus-within),
-:root.js main.home:not(.flat) .about-entry:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+   reader, and shown while the keyboard is in it; a box selected puts its entry alone in the sheet, outside it */
+:root.js main.home:not(.flat) .graphs:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ul.graph-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .graph-entry { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: .6rem; background: var(--bg); overflow: hidden; }
+.entry-origin { margin: 0; padding: 1rem 1rem 0; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+.entry-origin + .entry-title { padding-top: .35rem; }
 .entry-title { margin: 0; padding: 1rem 1rem .5rem; font-size: 1.1rem; line-height: 1.35; font-weight: 600; color: var(--fg); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; }
 .entry-title a { color: inherit; text-decoration: none; }
 .entry-title a::after { content: ""; position: absolute; inset: 0; }   /* the whole entry opens the graph */

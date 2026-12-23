@@ -570,6 +570,7 @@ export async function listGraphs(L, { offset = 0 } = {}) {
         id: s.id,
         title: s.title,
         lang: s.lang,
+        ...(s.country ? { country: s.country } : {}),
         page: s.page,
         document: s.url,
         ...(s.awmf_register ? { awmf_register: s.awmf_register } : {}),

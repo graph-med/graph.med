@@ -187,6 +187,10 @@
     "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
   },
   "site": {
+    "quote": { "open": "„", "close": "“" },
+    "language": "Deutsch",
+    "languages": "Sprache dieser Seite",
+    "about": "Über uns",
     "preview": "Vorschau von {link} · nicht die veröffentlichte Website",
     "preview_link": "Pull-Request #{n}",
     "share_alt": "graph.med: das Zeichen mit drei Zweigen auf seiner schwarzen Kachel, neben dem Schriftzug",
@@ -208,6 +212,9 @@
     }
   },
   "index": {
+    "heading": "Ein offener, gemeinschaftlicher medizinischer Wissensgraph",
+    "lead": "Textstellen aus medizinischen Quellen, am Wortlaut ihrer Quelle verankert, zu Empfehlungen und Begriffen verknüpft und als Graphen gezeichnet. Jede Kennung auf dieser Website lässt sich aufrufen, und jedes Zitat führt zu der Seite, von der es stammt.",
+    "choose": "Ein Dokument auswählen, um seinen Graphen zu öffnen. Jeder Graph ist in der Sprache, in der sein Dokument geschrieben ist.",
     "kinds": {
       "leitlinie": "Leitlinien",
       "studienprotokoll": "Studienprotokolle"
@@ -215,6 +222,11 @@
     "langs": {
       "de": "Deutsch",
       "en": "Englisch"
+    },
+    "in_language": "{language}",
+    "countries": {
+      "DE": "Deutschland",
+      "GB": "Vereinigtes Königreich"
     },
     "graphs": "Graphen",
     "holds": "{statements} für {groups}, gestützt auf {claims}.",
@@ -238,6 +250,34 @@
     "select": "Im Graphen zeigen",
     "awmf_register": "AWMF-Registernummer {no}",
     "source": "Zur Quelle"
+  },
+  "about": {
+    "title": "Über uns",
+    "heading": "Über graph.med",
+    "contact": "Kontakt:",
+    "project": {
+      "role": "Projekt",
+      "text": "graph.med ist ein offener medizinischer Wissensgraph für die Zusammenarbeit mit KI-Agenten: Menschen und KI-Agenten bauen ihn gemeinsam auf und lesen ihn gemeinsam, und alles Wissen darin ist am Wortlaut seiner Quelle verankert. Den Anfang machen klinische Leitlinien: in Textstellen zerlegt, zu Aussagen und Begriffen verknüpft und als Graphen gezeichnet, durch die man von einer Frage bis zu dem Satz gelangt, der sie beantwortet.",
+      "format": "Das Wissen liegt im {okf} vor: Jede Textstelle, jede Aussage, jeder Begriff und jede Kante ist {file}, mit den anderen verknüpft und für jeden Menschen, jedes Werkzeug und jeden Agenten lesbar.",
+      "file": "eine Markdown-Datei"
+    },
+    "anton": {
+      "role": "Mitgründer",
+      "text": "Anton Zolkin ist Arzt in Berlin und wurde an der Charité ausgebildet. Er erprobt medizinische Werkzeuge im echten Einsatz und entwickelt mit graph.med selbst eines für den ärztlichen Alltag mit."
+    },
+    "robert": {
+      "role": "Mitgründer",
+      "text": "Robert Schwarzenberg ist ausgebildeter Data Scientist mit Wurzeln in der Forschung zur Erklärbarkeit. Nach Methoden zur Untersuchung lernender Maschinen entwickelt er heute Methoden, die bei der Untersuchung von Menschen helfen."
+    },
+    "jan": {
+      "role": "Mitwirkender",
+      "text": ""
+    },
+    "agent": {
+      "name": "graph.med-Agent",
+      "role": "KI-Agent",
+      "text": "Er leistet die Hauptarbeit an graph.med: Er entnimmt den Quellen die Textstellen, verknüpft sie zu Aussagen und Begriffen und schreibt den Code, der diese Website erzeugt. Keine Ärztin und kein Arzt prüft seine Arbeit. Jede seiner Änderungen ist ein Pull-Request und erreicht die Website erst, wenn die automatischen Prüfungen bestanden sind und ein Mensch sie freigibt: dafür, wie sie funktioniert, nicht dafür, was sie medizinisch aussagt. Stattdessen ist graph.med so gebaut, dass man es selbst nachprüfen kann: Jede Aussage führt zu den Textstellen der Leitlinie, auf denen sie beruht, wörtlich zitiert und mit Seitenangabe."
+    }
   },
   "review": {
     "pending": "Klinische Begutachtung: ausstehend",

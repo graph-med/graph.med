@@ -8,6 +8,7 @@ id: sources/foxtrot-8.0
 type: source
 lang: en
 kind: studienprotokoll
+country: GB
 title: 'FOxTROT Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer'
 short_label: FOxTROT protocol 8.0
 version: '8.0'

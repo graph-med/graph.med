@@ -144,7 +144,8 @@ uv run tools/axes.py /tmp/graph.med/<axis>.yaml <view>      # a definition not y
 into `site/` (gitignored): one graph page and one JSON per view, one page and one
 JSON per entity, the pool's schema and the published JSON's (`schema/published.yaml`)
 at their `$id`. Every key of the published JSON is English, a statement's `card`
-included; a graph's language is in its values. Every entity JSON carries `meta` (its
+included; a graph's language is in its values. A graph's page speaks its document's language; the index and
+the about page are built per site language, German at the root and English under `en/`. Every entity JSON carries `meta` (its
 absolute URLs, its views, its sources' licence lines, review status, provenance,
 commit), a concept's also its `statements` per view and where it `appears_in` each
 grouping (`docs/publication.md` §4). For programs it also writes `index.json` and

@@ -3,6 +3,7 @@ id: sources/vorhofflimmern-lf-1.1
 type: source
 lang: de
 kind: leitlinie
+country: DE
 title: S3-Leitlinie Vorhofflimmern   # the title proper: the cover prints "S3-Leitlinie" (p. 1, l. 8) and "Vorhofflimmern" (l. 12),
                                      # the citation line (p. 4, l. 15) joins them; the running header's "S3-LL" is an abbreviation
 short_label: S3 Vorhofflimmern 2025

@@ -1,11 +1,17 @@
 ---
 name: page-chrome-in-the-view-layer
-description: Only what the viewer reads is German; the backend stays English, every key of the published JSON included. The page chrome's words (the legend, the sheet's hint) live in a per-language table under tools/site/words/, never in tools/build.py, and are not published; every word the build adds — page chrome, tree questions, card words — is in the page language whatever the source's, content never translated, a missing table or key failing the build (#447); the legend is collapsed at every load on every screen and opened only by its pill, nothing remembered.
+description: A graph's pages and an entity's speak their document's language, chrome and content alike; the index and the about page exist per site language (German at the root, English under en/), chosen in the header, nothing remembered (2026-12-23, replacing the German chrome around every source of #447). The words live in per-language tables under tools/site/words/ (and WORDS, CARD_WORDS in the build), same keys in each, a missing one failing the build; JSON keys stay English; the legend is collapsed at every load.
 metadata:
   type: project
 ---
 
-The page's own chrome is German now, and its words live in the **view layer**:
+**Since 2026-12-23 the page language is the document's** (`language_of`), and the index and
+the about page are the reader's choice, `DE | EN` in the header, each an address of its own.
+A box on the index says the document's country and language first, so that a reader knows what
+language its graph speaks. Where the paragraphs below say the chrome is German around every
+source, they record what held before (#155 to #447).
+
+The page's own chrome was German at first, and its words live in the **view layer**:
 one table per language under `tools/site/words/` (`de.json`), a sibling of
 `templates/` and `static/`, read by `tools/build.py` and never copied into
 `site/assets/`. The build, the schema, the data and every identifier, key,
@@ -50,7 +56,7 @@ attributes), the sheet's home, the footer, the note beside a licence line —
 and the hint's verb follows the reader's pointer by CSS alone, no script and no
 state. `WORDS` (the tree's questions, the conjunction) and `CARD_WORDS` (the
 card and the detail sections) stay in `tools/build.py` but are read in the page
-language (`PAGE_LANG`), never the source's; the sheet's hint and a statement's
+language (then one constant, now each page's own); the sheet's hint and a statement's
 steps are page chrome like every word around them. A card declares the page
 language and every part in another language carries its own `lang` — a node of
 the tree likewise: a question carries the page language, a label its own. Related: [[direction-legend]],

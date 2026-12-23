@@ -305,7 +305,7 @@ def main(argv=None) -> int:
     Draft202012Validator.check_schema(schema)
     terminologies = set(schema["x-namespaces"]["terminologies"])
     namespaces = set(schema["x-namespaces"]) - {"terminologies"}
-    reserved = namespaces | terminologies | {"schema", "index", "about"}   # a view is served at the site root, beside schema/, index.json and about/ (docs/publication.md §2)
+    reserved = namespaces | terminologies | {"schema", "index", "about", "en"}   # a view is served at the site root, beside schema/, index.json, about/ and the index in another language (en/) (docs/publication.md §2)
 
     # 1. each file against its definition ------------------------------------
     docs: list[tuple[str, object, bool]] = []   # (relative path, document, one_per_file)
@@ -340,7 +340,7 @@ def main(argv=None) -> int:
             if one_per_file and eid != entity_id(ROOT / rel):
                 errors.append(f"{rel}: id {eid} does not match the file's path")
             if ent.get("type") == "view" and eid.split("/", 1)[-1] in reserved:
-                errors.append(f"{rel}: view id {eid} collides with a reserved name (a namespace, schema, index or about); it would shadow that path on the site")
+                errors.append(f"{rel}: view id {eid} collides with a reserved name (a namespace, schema, index, about or a language of the site); it would shadow that path on the site")
             if ent.get("type") == "claim" and isinstance(ent.get("source"), dict):
                 at, quote = ent["source"].get("at", ""), ent["source"].get("quote", "")
                 digest = hashlib.sha256(f"{at}|{quote}".encode("utf-8")).hexdigest()[:8]
