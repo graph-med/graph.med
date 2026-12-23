@@ -44,11 +44,29 @@ Where it meets what the pool already has:
   the two. A trigger the page prints that the condition lacks is named in the
   linking pull request, never added by the edge.
 - **`complements`** (Decisions 1, 3). It stays, unchanged, for a measure that
-  adds to or stands beside another without a trigger (4.2 → 4.1); `follows`
+  adds to or stands beside another without a trigger (4.1 names the fluid whose amount 2.5
+  gives); `follows`
   with `transition: adds` adds a measure because of the earlier one's outcome.
   One relation, one edge: where a linking pass reads a sequence between two
   statements that `complements` joins, `follows` replaces it (4.6 → 4.5, in
-  #296).
+  #296; 4.2 → 4.1, on 2026-12-23).
+- **The second reading** (2026-12-23). A person read #296's twelve candidates
+  a second time: 8 of 12 agree with the agent's reading, Cohen's kappa 0.39
+  against the 0.6 fixed before the test, all four differences towards
+  "sequence". Discussed, two became sequences and two stayed conditions, and
+  test 2 was sharpened: a measure worded as given, in the box or its
+  background, is "after" it; a state said to be present, a study's arm and a
+  measure the page does not name are not.
+- **The whole sepsis guideline read** (2026-12-23). Sixteen candidate pairs
+  beyond the pilot; the five uncertain ones discussed with a person, the
+  agent's reading named first, so no agreement was measured. A finding that
+  is not a measure's own result triggers the next step only where the page makes the
+  measure last until it (3.8 → 3.4, „initial …, bis“). Conditions: a finding
+  not worded as the earlier measure's result (4.9, 2.12), a value whatever
+  raised it (8.13, 7.1), a failure given only as part of a background's example
+  (3.6, 3.4), „therapieresistent“ without its measure (6.2, 6.4). 2.8 → 2.5
+  reads as a sequence but is refused by the population check
+  (`docs/open-questions.md`, sequence-population-check).
 - **Wording** (Decision 4). The rationale quotes, as every modelling edge's
   does; there is no free-text wording field and no second reference to the
   claim, which already carries the sentence and is checked by
