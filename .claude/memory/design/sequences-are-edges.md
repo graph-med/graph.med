@@ -60,7 +60,7 @@ Where it meets what the pool already has:
 - **The whole sepsis guideline read** (2026-12-23). Sixteen candidate pairs
   beyond the pilot; the five uncertain ones discussed with a person, the
   agent's reading named first, so no agreement was measured. A finding that
-  arrives during a measure triggers the next step where the page makes the
+  is not a measure's own result triggers the next step only where the page makes the
   measure last until it (3.8 → 3.4, „initial …, bis“). Conditions: a finding
   not worded as the earlier measure's result (4.9, 2.12), a value whatever
   raised it (8.13, 7.1), a failure given only as part of a background's example

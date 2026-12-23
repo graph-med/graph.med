@@ -337,7 +337,7 @@ lower case.
      measure, or after one given, is a sequence only where that measure is the
      earlier statement's and the page names it, in the box or the
      recommendation's own background, never as a study's arm; a finding
-     during the earlier measure only where the page makes that measure last
+     that is not the earlier measure's own result only where the page makes that measure last
      until it; a contraindication only where it arises under the earlier
      measure, not one the patient had before; a value only where it measures
      the response to the earlier measure, not one that selects the patients.

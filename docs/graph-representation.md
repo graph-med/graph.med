@@ -1406,9 +1406,10 @@ the different jobs of edges apart:
     zu X“ in a trial) is no wording against X, and a measure the page does not
     name, in its own or a more general word, earns no edge, however plausible
     the order: a failure worded without its measure („therapieresistent“)
-    names none. A finding that arrives while the earlier measure runs is its
-    trigger where the page makes that measure last until the finding
-    („initial …, bis der Erreger bekannt ist“);
+    names none, and one given only within an example of the patients meant
+    earns none. A finding that is not the earlier measure's own result but
+    arrives while it runs is a trigger only where the page makes that measure
+    last until the finding („initial …, bis …“);
   - a contraindication the patient has before the first measure is a
     condition; one arising under the previous measure is a sequence;
   - a value that selects the patients is a condition; one that measures their
@@ -2490,7 +2491,7 @@ was left out:
   or on a state of the patient, which stays a condition — a state worded
   "despite", "under" or "after" a measure, or after one given, only where
   that measure is the earlier statement's and the page names it, in the box
-  or the recommendation's own background, never as a study's arm, a finding during the measure only where the page makes
+  or the recommendation's own background, never as a study's arm, a finding that is not the measure's own result only where the page makes
   the measure last until it, a contraindication only where it arises under it, a
   value only where it measures the response to it? Does the edge run the
   page's way, from the step that depends to the measure it depends on? Are
