@@ -124,7 +124,10 @@ async function walk(browser, { graph, grouping, node, size: [width, height], dev
     const last = (await page.evaluate(() => window.viewLog.toolCalls)).filter((c) => c.name === 'get_tree_node').pop();
     if (grouping && last?.arguments?.grouping !== grouping) run.failures.push(`in-tree: into grouping ${last?.arguments?.grouping ?? 'the first'}, not ${grouping}`);
     const marked = await frame().evaluate(() => !!document.querySelector('.mark'));
-    if (!marked) run.failures.push('in-tree: nothing marked');
+    // a recommendation hanging in several places (two chapters) shows its own node instead, its parents the choice
+    const places = await frame().evaluate(() => document.querySelectorAll('[data-act="up"]').length);
+    const own = last?.arguments?.node?.startsWith('statements/') && places > 1;
+    if (!marked && !own) run.failures.push('in-tree: nothing marked');
     const back = await frame().evaluate(() => { const e = document.querySelector('[data-act="back"]'); if (e) e.click(); return !!e; });
     if (!back) run.failures.push('back: no button');
     await step('back', (x) => x.h1 === card);

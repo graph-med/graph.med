@@ -34,8 +34,16 @@ export const about = {
   verbatim:
     "Holds no verbatim source text; the provenance tool returns it: each claim's sentence, and short quotes, with their links into the source.",
   graphProvenance: 'A graph is a view: a filter over the pool its authors write.',
-  searchProvenance: "Labels are the site's modelling words; grades and verbs are the guideline's own.",
+  searchProvenance: "Labels are the site's modelling words; grades and verbs are the source's own.",
+  delegation:
+    "The wording, as the source prints it, leaves the decision to someone rather than prescribing the action; the recommendation's wording and its placements name who decides where the source does. A delegation is not a gap: the source covers the question.",
+  gap: 'The source says that it does not cover this question; it leaves it open and hands it to no one.',
+  timeRules:
+    'Claims behind this entity print when something is done. The provenance tool returns those time rules as printed; no date is computed from them.',
+  times: 'Each time rule in the words the source prints, with the circumstance it holds under where it prints one. No date is computed from them.',
   places: 'The entity stands at several nodes of this grouping; each node id selects one.',
+  suspectedError:
+    "The place reads as printed in error in the source. It is recorded as printed, never corrected; graph.med cannot fully evaluate it, and it needs an expert's review. The reason is on the claim's page.",
   wordingWithheld: 'The wording carries source text word for word; the provenance tool returns source text.',
   verbatimProvenance:
     "Holds verbatim source text: each claim's sentence whole, as graph.med's pages show it, and quotes of at most the stated number of characters; each with its link into the source or its page.",
@@ -46,6 +54,13 @@ export const about = {
     "Each step's rationale quotes the trigger's wording as printed; it carries source text and is not returned here. It stands under the step on the recommendation's page.",
   sequenceCut: "The chain holds more recommendations than are returned: those nearest to this one, by steps along it; each node's own result gives its steps.",
   sequenceOutside: 'Steps to recommendations outside this graph are left out, and counted.',
+};
+
+// What a kind of source is, where that is not a guideline: said beside the source
+// wherever a result names it. A kind without words here gets none.
+export const kinds = {
+  studienprotokoll:
+    'A clinical trial protocol: it prescribes what is done inside one trial, in the version named, and is not a treatment recommendation. It prints no grades and no consensus; the strength of a sentence is its verb as printed.',
 };
 
 // The words of a step's transition and trigger, by the schema's keys (spec §5
@@ -87,7 +102,7 @@ export const tools = {
   list_graphs: {
     title: 'List graphs',
     description:
-      'Lists the graphs graph.med publishes. Each graph is one view of the pool: the recommendations of one guideline, the claims they rest on and the concepts they hold, as structure for professionals. For each graph: its id, title, language, page URL, what it holds, its sources with their licence lines, and its groupings with the one it opens with. Graphs are listed separately and never combined.',
+      'Lists the graphs graph.med publishes. Each graph is one view of the pool: the recommendations of one guideline, or what one clinical trial protocol prescribes inside its trial, the claims they rest on and the concepts they hold, as structure for professionals. For each graph: its id, title, language, page URL, what it holds, its sources with their kind, version and date as recorded and their licence lines, and its groupings with the one it opens with. Graphs are listed separately and never combined.',
     args: {
       offset: 'Where to continue a listing that returned a next offset.',
     },
@@ -116,7 +131,7 @@ export const tools = {
   get_entity: {
     title: 'Get an entity',
     description:
-      "Returns a recommendation, a concept or a claim by its id or URL. A recommendation: its wording (modelling, the project's own), grade, verb, consensus and direction as the guideline prints them, the claims it rests on by URL and page (without their text), each with its evidence rows, its related recommendations within its graph, and its steps: the recommendations before and after it in the order the guideline states, and the whole chain they form (up to 25 recommendations, the nearest), each with direction, grade, verb, recommendation number and pages, and each step's transition and trigger, as keys and in words; no certainty of evidence is composed for the recommendation itself. A concept: the recommendations that hold it, per graph and slot, and the nodes where it stands in each grouping of each graph, each with its page link; for a concept established by a rule, the claim giving it, or each where the source prints the rule differently. A claim: its kind, page, section, grade, verb and consensus, its evidence rows, without its text, and the claims where its source says otherwise, by URL. Evidence rows say how certain the evidence is, as the guideline prints it: one entry per printed row, in its order, each with the outcome it rates (a concept) or the row's key as printed, its value, a note where the row prints words instead of a level, and its rating system, by id and by the name the source declares for it; values are the source's own words, never mapped between systems and never reduced to one; an empty list where none is recorded. With a graph, the result keeps to that graph; without one, it is grouped per graph. Compact by default; with detail 'full', the URLs and short labels of the concepts it names, the languages, and a claim's source and section.",
+      "Returns a recommendation, a concept or a claim by its id or URL. A recommendation: its wording (modelling, the project's own), grade, verb, consensus and direction as the source prints them (a trial protocol prints a verb alone), whether that verb leaves the decision to someone, the value each further grouping gives it, whether time rules are printed for it (the provenance tool returns them), the claims it rests on by URL and page (without their text), each with its evidence rows, its related recommendations within its graph, and its steps: the recommendations before and after it in the order the guideline states, and the whole chain they form (up to 25 recommendations, the nearest), each with direction, grade, verb, recommendation number and pages, and each step's transition and trigger, as keys and in words; no certainty of evidence is composed for the recommendation itself. A concept: the recommendations that hold it, per graph and slot, and the nodes where it stands in each grouping of each graph, each with its page link; for a concept established by a rule, the claim giving it, or each where the source prints the rule differently. A claim: its kind, page, section, grade, verb and consensus, its evidence rows, without its text, and the claims where its source says otherwise, by URL. Evidence rows say how certain the evidence is, as the guideline prints it: one entry per printed row, in its order, each with the outcome it rates (a concept) or the row's key as printed, its value, a note where the row prints words instead of a level, and its rating system, by id and by the name the source declares for it; values are the source's own words, never mapped between systems and never reduced to one; an empty list where none is recorded. With a graph, the result keeps to that graph; without one, it is grouped per graph. Compact by default; with detail 'full', the URLs and short labels of the concepts it names, the languages, and a claim's source and section.",
     args: {
       entity: 'The id or URL of a recommendation (statements/…), a concept (concepts/…) or a claim (claims/…).',
       graph: 'Optional: the graph (id or page URL) to keep to.',
@@ -145,7 +160,7 @@ export const tools = {
   get_provenance: {
     title: 'Get provenance',
     description:
-      "Returns where a claim, a recommendation or a concept comes from in its source: the only tool that returns verbatim source text. The sentence of each claim involved, whole, as graph.med's pages show it; and the quotes that anchor them, each short (capped, marked when shortened). Each comes with its page and its link into the source document at its publisher, with the source's licence line. For a recommendation, the sentences and quotes of the claims it rests on.",
+      "Returns where a claim, a recommendation or a concept comes from in its source: the only tool that returns verbatim source text. The sentence of each claim involved, whole, as graph.med's pages show it; and the quotes that anchor them, each short (capped, marked when shortened) — for a claim read from one cell of a table, its row's head, with the cell's table, row, column and mark. Each comes with its page and its link into the source document at its publisher, with the source's licence line. For a recommendation, the sentences and quotes of the claims it rests on. Time rules the claims print come with them, in their printed words.",
     args: {
       entity: 'The id or URL of a claim, a recommendation or a concept.',
       graph: 'Optional: the graph (id or page URL) to keep to.',

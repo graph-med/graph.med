@@ -15,7 +15,8 @@ rules a document schema cannot state because they span files:
   - an edge's id is edges/<first 8 hex of sha256("<from>|<kind>|<to>|<discriminator>")>;
   - every entity reference in the data resolves (terminology codes excepted), each entry
     of a list on its own — a statement's conditions, say;
-  - a claim's id is claims/<source-id>/<first 8 hex of sha256("<at>|<quote>")>;
+  - a claim's id is claims/<source-id>/<first 8 hex of sha256("<at>|<quote>")>, or for a claim on a table's
+    cell of sha256("<at>|<table>|<row>|<column>") (spec §6.2);
   - edges are unique per (from, kind, to, discriminator);
   - a view id is not a namespace name, `schema` or `index` (views are served at the site root, beside
     schema/ and index.json);
@@ -29,7 +30,7 @@ rules a document schema cannot state because they span files:
     once an axis is asserted for any view, it places each statement or concept
     once (unless a hierarchy says `several`), and every hierarchy placement is a
     `broader` or `in_scope_of` edge the pool holds — the axis chooses, the pool
-    states; a view's `group_by` names axes asserted for that view;
+    states; a view's `group_by` names axes asserted for that view, its `path_by` a dimension among those;
   - a view that declares a scope tree holds together (spec §4, §5), the four rules
     of the scope tree: (1) its `anchor_slot` is one of the statement's own slots
     and every member statement fills it with exactly one concept; (2) the first
@@ -152,7 +153,10 @@ claim's quote lies there once, counted the way the link's search counts
 (`places`): pdf.js ignores case, matches inside a word too, and lands on the
 page's first match. Any other quote that lies on its page more than once is
 reported, not refused: a claim's grade, consensus or evidence row is fixed by
-its anchor (spec §6.2). Exit status 1 on any error.
+its anchor (spec §6.2). A claim anchored on a cell is checked against the
+page's ruled tables, read from its geometry (tools/tables.py): its table and its
+heads each named once, the cell where they cross holding the mark, and every
+footnote mark they print recorded. Exit status 1 on any error.
 """
 
 from __future__ import annotations
@@ -171,6 +175,8 @@ import yaml
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bundle   # noqa: E402
+import tables   # noqa: E402
 from bundle import FrontmatterError, as_tuple, edge_id, entity_id, read, staleness   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -342,11 +348,11 @@ def main(argv=None) -> int:
             if ent.get("type") == "view" and eid.split("/", 1)[-1] in reserved:
                 errors.append(f"{rel}: view id {eid} collides with a reserved name (a namespace, schema, index or about); it would shadow that path on the site")
             if ent.get("type") == "claim" and isinstance(ent.get("source"), dict):
-                at, quote = ent["source"].get("at", ""), ent["source"].get("quote", "")
-                digest = hashlib.sha256(f"{at}|{quote}".encode("utf-8")).hexdigest()[:8]
+                at = str(ent["source"].get("at", ""))
+                digest = hashlib.sha256(bundle.anchor_of(ent["source"]).encode("utf-8")).hexdigest()[:8]
                 expected = f"claims/{at.split('/', 1)[-1].split('#')[0]}/{digest}"
                 if eid != expected:
-                    errors.append(f"{rel}: claim {eid} should be {expected} (sha256 of locator|quote)")
+                    errors.append(f"{rel}: claim {eid} should be {expected} (sha256 of its anchor, spec §2)")
 
     # a claim's section must be a section of its source's outline (spec §6.7)
     outlines: dict[str, set[str]] = {}
@@ -526,6 +532,12 @@ def check_axes(schema: dict, ids: dict[str, str], entities: dict[str, dict],
             status = {e.get("view"): e.get("status") for e in axes[axis].get("views") or [] if isinstance(e, dict)}.get(vid)
             if status != "asserted":
                 errs.append(f"{ids[vid]}: group_by names {axis}, which is {status or 'not proposed'} for {vid}; only an asserted axis groups a view")
+        # the path inside its patient groups (spec §4.1 "4. Shown"): a dimension, asserted for it like any axis it draws
+        if view.get("path_by") in axes:
+            path = axes[view["path_by"]]
+            status = {e.get("view"): e.get("status") for e in path.get("views") or [] if isinstance(e, dict)}.get(vid)
+            if path.get("carrier") != "dimension" or status != "asserted":
+                errs.append(f"{ids[vid]}: path_by names {view['path_by']}, a {path.get('carrier')} axis {status or 'not proposed'} for {vid}; it takes a dimension axis asserted for the view")
     return errs
 
 
@@ -675,12 +687,29 @@ def check_disagreements(entities: dict[str, dict], disagree: list[tuple[str, int
     two sources the relation is `contests` (a claim against another source's statement), so an edge across sources
     is refused; a claim does not disagree with itself; and the edge is symmetric, so a pair is joined once, in
     either direction, and a second edge between the same two claims — reversed or with a discriminator — is
-    refused. That the rationale quotes both sides is the judge's to read (spec §8.1)."""
+    refused. A pair may carry the precedence the source itself gives (spec §5.2): `prevails` is one of its two claims and
+    `precedence_clause` a third claim of the same source, the one that prints the clause; without a clause it is allowed
+    in a trial protocol alone, whose main text prevails (memory source-disagreements-shown), and only while that
+    protocol prints no clause the pool holds. That the rationale quotes both sides is the judge's to read (spec §8.1)."""
+    clauses: dict[str, set[str]] = {}
+    for _, _, frm, _, props in disagree:
+        if props.get("precedence_clause"):
+            clauses.setdefault(str((entities.get(frm, {}).get("source") or {}).get("at", "")).split("#")[0], set()).add(props["precedence_clause"])
     errs: list[str] = []
     source_of = lambda cid: str((entities.get(cid, {}).get("source") or {}).get("at", "")).split("#")[0]
     seen: dict[frozenset, str] = {}
-    for rel, i, frm, to, _ in disagree:
+    for rel, i, frm, to, props in disagree:
         where = f"{rel} at {i}"
+        if props.get("prevails"):
+            clause, src = props.get("precedence_clause"), source_of(frm)
+            if props["prevails"] not in (frm, to):
+                errs.append(f"{where}: prevails names {props['prevails']}, which is neither end of the edge")
+            if clause and (clause in (frm, to) or source_of(clause) != src):
+                errs.append(f"{where}: precedence_clause names {clause}; it is another claim of the same source, the one printing the clause")
+            if not clause and entities.get(src, {}).get("kind") != "studienprotokoll":
+                errs.append(f"{where}: prevails without a precedence_clause; only a trial protocol's main text prevails without one (spec §5.2)")
+            if not clause and clauses.get(src):
+                errs.append(f"{where}: prevails without a precedence_clause, but {src} prints one ({', '.join(sorted(clauses[src]))})")
         if frm == to:
             errs.append(f"{where}: {frm} disagrees_with itself; a disagreement joins two places of the source")
             continue
@@ -1068,7 +1097,7 @@ def check_timing(ids: dict[str, str], entities: dict[str, dict]) -> list[str]:
             continue
         rel, own = ids[cid], claim.get("source") or {}
         own_source = str(own.get("at", "")).split("#")[0]
-        own_quote = flat(own.get("quote"))
+        own_quote = flat(bundle.printed_at(own)) if own else ""
         given = as_refs((claim.get("provenance") or {}).get("timing"))
         for other in sorted({str(r.get("at", "")).split("#")[0] for r in given} - {own_source}):
             errs.append(f"{rel}: the time rule of {cid} is quoted from {other}; a claim's time rule is read off its own "
@@ -1255,7 +1284,25 @@ def verify_quotes(docs, sources: dict[str, dict], cache: Path) -> tuple[list[str
             pages[(source_id, page)] = page_reading(out.stdout)
         return pages[(source_id, page)]
 
+    ruled: dict[tuple[str, int], tuple] = {}   # a page's words and its ruled tables (tools/tables.py)
+
+    def cell_error(ref: dict) -> str | None:
+        """What is wrong with a reference to a table's cell (spec §6.2), read from the page's geometry."""
+        source_id, _, page = str(ref["at"]).partition("#page=")
+        pdf = pdf_for(source_id) if source_id in sources else None
+        if pdf is None:
+            return None   # an unknown source, or one that cannot be read, is reported once elsewhere
+        key = (source_id, int(page))
+        if key not in ruled:
+            words = tables.page_words(pdf, key[1])
+            ruled[key] = words, tables.page_tables(words, *tables.page_rules(pdf, key[1]))
+        return tables.check_cell(ref, *ruled[key], reads)
+
     for rel, doc, _ in docs:
+        if doc.get("type") == "claim" and bundle.is_cell(doc.get("source")):
+            wrong = cell_error(doc["source"])
+            if wrong:
+                errors.append(f"{rel} at source: {wrong} (page {str(doc['source']['at']).partition('=')[2]}, spec §6.2)")
         for path, value in walk(doc):
             if not (isinstance(value, dict) and "at" in value and "quote" in value):
                 continue
@@ -1374,6 +1421,12 @@ def quote_pattern(quote: str) -> re.Pattern:
         if ch == "-" and i < len(quote) - 1:
             out.append(f"{BREAK}?")
     return re.compile(f"(?=({''.join(out)}))")
+
+
+def reads(text: str, reading: str) -> bool:
+    """Whether a text is a reading, whole, a line-end hyphen read either way (`quote_pattern`)."""
+    m = quote_pattern(text).match(reading)
+    return m is not None and m.end(1) == len(reading)
 
 
 def places(quote: str, reading: str) -> int:

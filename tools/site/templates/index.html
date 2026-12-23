@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {# The index (docs/publication.md §2): where the views meet, and the only page where they do — no view links another.
-   A graph like theirs, a graph and a sheet: a tree from graph.med through each kind of source and language to one
+   A graph like theirs, a graph and a sheet: a tree from graph.med through each language and kind of source to one
    box per view naming its source, drawn by assets/home.js with the view page's renderer. The graph is read from this
    page: the sheet's home holds one entry per view (its `data-ref` the box, its `data-path` the levels the box hangs
    under, its `data-box` parts the box's lines in their order), so the page reads the
    same without the script and with a screen reader, and a tapped box shows its entry alone; each entry's toggle
    selects its box from the keyboard (shown only where the graph is drawn). What the page says about graph.med
    itself — its title, heading and lead — is English, like the banner, and bound to no kind of source; every other
-   word the page adds is the page chrome's, from the view layer's table (tools/site/words/) — the note beside each
+   word the page adds is the page chrome's, from the view layer's tables (tools/site/words/) — an entry's, and its
+   levels', from the table of its branch's language (#504), the rest from the page language's — the note beside each
    licence line among them, and those that say a source's version and the date it prints for it, on a line of their
    own under the title (edition_of); every other word is the data's, in its own language: the source's title as
    printed, its register number, its licence. #}
@@ -20,8 +21,9 @@
 {# a page that can run the script says so before it is painted: without it there is no graph, and the sheet is the
    page (site.css, `:root:not(.js) main.home`) #}
 {% block head %}<script>document.documentElement.classList.add("js");</script>{% endblock %}
-{# a count and its word, the pair chosen by the count (`one` for 1, else `many`) #}
-{% macro n(key, count) %}<b>{{ count }}</b> {{ W.counts[key].one if count == 1 else W.counts[key].many }}{% endmacro %}
+{# a count and its word, the pair chosen by the count (`one` for 1, else `many`), from a table's `counts` — an entry's are
+   its branch's language's, worded for the kind of its sources (#504, #452) #}
+{% macro n(key, count, T=W) %}<b>{{ count }}</b> {{ T.counts[key].one if count == 1 else T.counts[key].many }}{% endmacro %}
 {% block main %}
 {# for whoever reads the page's text — a screen reader, an assistant — first in <main>, in the page chrome's words: that
    this page offers no session tools, and that each graph's page does (§8), a fact and no request #}
@@ -45,30 +47,33 @@
 <h2 id="graphs">{{ W.graphs }}</h2>
 <ul class="graph-list" aria-labelledby="graphs">
 {% for v in views %}
-  <li class="graph-entry" data-ref="{{ v.id }}" data-path='{{ v.path | tojson }}'>
+  {# an entry is worded in its branch's language — the language its sources agree on, else the page's (#504) — and
+     so is everything beneath it in the graph: its levels and its box #}
+  {% set VW = page_words(v.words_lang) %}{% set EW = VW.index %}
+  <li class="graph-entry" data-ref="{{ v.id }}" data-path='{{ v.path | tojson }}' lang="{{ v.words_lang }}">
     {# the title is the entry's one link to its graph, stretched over the entry; the source's lines and the toggle
        that selects the entry's box in the graph lie above it #}
     <h3 class="entry-title"><a id="entry-{{ v.vid }}" href="{{ base }}{{ v.vid }}/"{% if v.lang %} lang="{{ v.lang }}"{% endif %} data-box="1">{{ v.title }}</a></h3>
     <p class="entry-holds" data-box="4">
-    {%- if not v.holds.claim %}{{ W.empty }}
-    {%- elif not v.holds.statement %}{{ W.unlinked | e | replace("{claims}", n("claim", v.holds.claim)) }}
-    {%- else %}{{ W.holds | e | replace("{statements}", n("statement", v.holds.statement)) | replace("{groups}", n("group", v.holds.group)) | replace("{claims}", n("claim", v.holds.claim)) }}
+    {%- if not v.holds.claim %}{{ EW.empty }}
+    {%- elif not v.holds.statement %}{{ v.unlinked | e | replace("{claims}", n("claim", v.holds.claim, v)) }}
+    {%- else %}{{ EW.holds | e | replace("{statements}", n("statement", v.holds.statement, v)) | replace("{groups}", n("group", v.holds.group, v)) | replace("{claims}", n("claim", v.holds.claim, v)) }}
     {%- endif %}</p>
     <div class="entry-actions">
-      <span class="entry-open" aria-hidden="true">{{ W.open }}</span>
-      <button type="button" class="entry-select" aria-pressed="false" aria-describedby="entry-{{ v.vid }}">{{ W.select }}</button>
+      <span class="entry-open" aria-hidden="true">{{ EW.open }}</span>
+      <button type="button" class="entry-select" aria-pressed="false" aria-describedby="entry-{{ v.vid }}">{{ EW.select }}</button>
     </div>
     <div class="entry-source">
     {% for s in v.sources %}
       <p class="entry-meta">
         {% if v.sources | length > 1 %}<span class="entry-source-title" lang="{{ s.lang }}">{{ s.title }}</span>{% endif %}
-        {% set ed = edition(s.id) %}
+        {% set ed = edition(s.id, v.words_lang) %}
         {% if ed %}<span class="entry-edition" data-box="2">{{ ed }}</span>{% endif %}
-        {% if s.awmf_register %}<span data-box="3">{{ W.awmf_register | replace("{no}", s.awmf_register) }}</span>{% endif %}
+        {% if s.awmf_register %}<span data-box="3">{{ EW.awmf_register | replace("{no}", s.awmf_register) }}</span>{% endif %}
         {% if s.register_numbers %}<span data-box="3" lang="{{ s.lang }}">{% for r in s.register_numbers %}{{ r.register }} {{ r.number }}{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}
-        <a href="{{ base }}{{ s.id }}/">{{ W.source }}</a>
+        <a href="{{ base }}{{ s.id }}/">{{ EW.source }}</a>
       </p>
-      <p class="entry-licence"><span lang="{{ s.lang }}">{{ s.license }}</span> — <span class="licence-note" lang="{{ page_lang }}">{{ page.source.licence_note }}</span></p>
+      <p class="entry-licence"><span lang="{{ s.lang }}">{{ s.license }}</span> — <span class="licence-note" lang="{{ v.words_lang }}">{{ VW.source.licence_note }}</span></p>
     {% endfor %}
     </div>
   </li>

@@ -24,9 +24,10 @@
 > being built to, not behaviour anyone can rely on today. How a clinical trial
 > protocol is read (§5.2) is in the schema and the validator (0.29.0, #446), and
 > the build reads a scheme of wordings; its time rules are in the schema and the
-> validator (`timing`, 0.30.0, #450), which no claim carries yet; its view,
-> precedence, cell locator and data are cards of their own (#452, #453, #463 and
-> the FOxTROT parts), and no protocol is in the pool yet.
+> validator (`timing`, 0.30.0, #450); its view,
+> precedence and remaining data are cards of their own (#452, #453 and
+> the FOxTROT parts); a claim's anchor on a table's cell is in the schema and
+> the validator (§6.2, 0.31.0, #463).
 
 This file explains the approach behind the knowledge in this repository. It is
 written for humans who review changes and for AI agents that read or write graph
@@ -131,7 +132,8 @@ impossible by construction, while minted identity requires judgment and review:
 2. **Claims** derive their id from what anchors them:
    `claims/<source-id>/<hash>` where the hash is computed (by the validator, never
    by hand) over the locator and the verbatim quote. Two agents extracting the
-   same passage produce the same claim.
+   same passage produce the same claim. A claim on one cell of a table hashes
+   the cell's names in place of a quote (§6.2, "A cell").
 3. **Edges** derive their id from `(from, kind, to)` plus an explicit
    discriminator only when parallel edges of the same kind exist:
    `edges/<hash>`, the first 8 hex of the sha256 of
@@ -198,8 +200,8 @@ The pool separates *what sources say* from *what we hold to be the knowledge*.
 ### 3.1 Claims — the evidence layer
 
 A **claim** is a source-anchored extraction unit: one place in one source,
-carrying the locator, the verbatim quote, and the structured content readable at
-that place — a recommendation's grade, verb and direction, a criterion's
+carrying the locator, the verbatim quote (for one cell of a table its row, its
+column and its mark, §6.2), and the structured content readable at that place — a recommendation's grade, verb and direction, a criterion's
 threshold, a definition. Claims are **immutable** once extracted (a correction
 is an edit with history, §7; the source said what it said), their identity is
 deterministic (§2), and they are **never merged**. A claim asserts nothing on
@@ -212,8 +214,9 @@ clinical trial protocol — is read by the same order, without grades, and which
 of its places are claims at all is the rule of §5.2.
 
 A claim's **`label`** is the sentence at its quote as printed — for a table,
-the row or group §5.1 K reads ("Kopf: Zelle; …") — with its **reference marks
-left out**, and an evidence `key` (below) is read the same way. A reference
+the row or group §5.1 K reads ("Kopf: Zelle; …"), for one cell its row's head,
+its column's and its mark ("Vital signs × Prior to patient entry: X", §6.2) —
+with its **reference marks left out**, and an evidence `key` (below) is read the same way. A reference
 mark is a number, or a range of numbers, that the source prints to point into
 its own reference list: glued to a word ("erfolgen55", "Caironi et al.249"),
 set in brackets ("[274]", "[14,15]", "[73–75]") or in parentheses ("(19)").
@@ -667,7 +670,8 @@ Each part has a **`kind`**, from a set closed because it is the logic of
 time: `offset` from an anchor, `window`, `minimum`, `maximum`, `duration` and
 `recurrence` ("every 6 months"), a recurrence's end ("for the first 3
 years") a duration of its own. It has the words as **`printed`**, lying whole
-in the claim's quote; the **`relation`** to its anchor (`before`, `after`)
+in the claim's quote, or for a table's cell in one of its heads or its mark
+(§6.2, "A cell"); the **`relation`** to its anchor (`before`, `after`)
 where the page says it; the **`anchor`** it counts from as printed — "the
 start of treatment", "randomisation", "surgery", "the last dose", an event
 — never a concept; and the numbers it prints, parsed: a **`value`**, several
@@ -1162,8 +1166,15 @@ one and otherwise the per-language form filled with its short label; the
 chapter question, "not placed" and the word for unfolded patient groups come
 from the per-language table like the questions.
 
+A view may also declare **`path_by`**, one dimension axis asserted for it: its
+first tree then asks that axis's question inside every patient group, the
+group's own statements under its values in the declared order — the way through
+the source, a trial's visits and phases (§5.2). It adds a question to that one
+tree and changes no other grouping (`docs/publication.md` §3, "The patient path";
+schema 0.33.0, card #459).
+
 The validator holds this together: a `group_by` entry names an existing axis
-asserted for that view; an axis asserted for any view places each statement or
+asserted for that view, `path_by` a dimension among those; an axis asserted for any view places each statement or
 concept once (unless a hierarchy says `several`), a dimension's placements are
 statements holding one of its `values`, and a hierarchy's are edges the pool
 holds; a statement has no slot beyond its own; a placement references entities
@@ -1659,10 +1670,13 @@ place is a claim**:
   ("Patients in Arms A and B receive neoadjuvant treatment for six weeks",
   p. 15), an imperative ("Delay 1 week if …", p. 35);
 - **each bullet of a criteria list**, inclusion and exclusion alike;
-- **each footnote**, with the mark that ties it to its place;
+- **each footnote**, with the mark that ties it to its place — in the quote,
+  not in the label —, except one that only refers to another place ("See
+  section 5, Safety Monitoring Procedures.", p. 17), which stays on the page
+  while the cell's anchor records its mark;
 - **each cell of a schedule that prints a mark** — the row's activity at the
-  column's visit —, anchored by row and column rather than by a passage (card
-  #463, which specifies the reference and how it is verified); a row whose
+  column's visit —, anchored by row and column rather than by a passage (§6.2, "A
+  cell"); a row whose
   mark spans the columns ("Monitor throughout the course of the study",
   p. 17) is one cell.
 
@@ -1764,8 +1778,16 @@ parts (card #445, decision 4). Schema and validator: 0.29.0 (#446).
 another covers, takes cases out of it or adds a step to it, without
 instructing an action of its own, is joined to it by the first of D, R, L, S
 that holds (§5.1), as body text is joined to a box — a footnote to each claim
-whose place prints its mark, a mark on a column's head to each cell of the
-column. Footnote d of p. 18, "In women of childbearing potential, urine or
+whose place prints its mark, a mark on a row's or a column's head to each cell of
+that row or column, less a cell its words do not speak of: footnote g of p. 18
+has a sentence on the scans "annually for the first 3 years" and one on "The
+pre-randomisation CT scan", and each is joined to the cells of its own time. A
+footnote instructs an action of its own only where the action is not its row's: one
+that says how, when, on whom or by whom the row's activity is done, or what it
+includes, is joined even where it is a full sentence with a verb ("Performance
+status (WHO criteria) will be assessed", on the clinical evaluations); one that
+prescribes something else ("Blood samples … will be analysed for biomarkers", on
+the histopathology) supports a statement. Footnote d of p. 18, "In women of childbearing potential, urine or
 serum pregnancy test within 72 hrs before initiating treatment", refines the
 cell that marks the pregnancy test. A place that instructs an action of its
 own supports a statement of its own, and what it says of another's statement
@@ -1774,7 +1796,14 @@ triggers the other (below), `complements` otherwise.
 
 **Statements.** A directive supports a statement of its own, one per action
 (§3.1); a cell's claim the statement of its row's activity at its column's
-visit. The statement's `population` is the arm or the trial population the
+visit. Where the text around a schedule — not its footnotes, which are joined as
+above — prints a schedule's activity at a visit the schedule marks
+("Quality of life forms will be completed prior to surgery, …", p. 17), its
+sentence supports that cell's statement, each of them where it names several,
+rather than one of its own, so that one visit's activity is one statement with
+both printings; a sentence that gives the activity a time no column names
+("every 6 months", p. 18; "intra-operatively", p. 17) supports a statement of its
+own (card #455). The statement's `population` is the arm or the trial population the
 place names — every patient of the trial where it names none —, its
 `condition` the circumstance it prints, its `action` what it prescribes. A
 dose, a duration or a time stays in the label, as in a guideline (§3.1,
@@ -1788,8 +1817,15 @@ initiating treatment") — carries it on its claim as data, the way a criterion
 carries a `threshold`: each part as printed, its anchor named as printed
 (randomisation, the start of treatment, surgery, the last dose, an event),
 parsed into numbers and units where the text gives them, quoted and never
-from the extractor: the claim's `timing` (§3.1; schema 0.30.0, #450). It is no
-statement slot and no axis, and nothing computes with it.
+from the extractor: the claim's `timing` (§3.1; schema 0.30.0, #450). A cell's
+claim carries one where its column's head prints a measured time ("2 yrs post
+rand", "After each 6-week treatment cycle"). A sentence that instructs two actions with
+a time each ("CEA should be assessed every 6 months and abdominal CT scans annually
+for the first 3 years", p. 18) is a claim per action, each with its own time, so that
+no action shows the other's; what follows both and may reach either stays with the
+half it is printed in, the claim's comment saying so. A head that only names the visit
+("Before surgery") is the visit itself, which the visit axis holds (below). It
+is no statement slot and no axis, and nothing computes with it.
 
 **The tree.** A protocol's view is a decision tree like a guideline's
 (`docs/publication.md` §3), its patient path a grouping, never a view kind of
@@ -1821,7 +1857,8 @@ its own and never a `pathways/` entity (card #443, decision 8):
   points the schedules and the text print ("Prior to patient entry", "Before
   surgery"), concepts of facet `qualifier`, listed in the order the protocol
   runs through them; a value for what holds throughout is a declared value
-  (§4.1). **Roles** are a dimension axis whose values are the roles the
+  (§4.1); the view names it in `path_by`, so that its tree runs through them
+  inside every arm. **Roles** are a dimension axis whose values are the roles the
   protocol names as acting — a role, never a person —, a statement placed
   where its place names who acts and unplaced where it names none, which
   means "not distinguished". Both are proposed, tested and asserted per
@@ -1843,10 +1880,18 @@ designates is marked as valid on its card, citing the clause, the other
 stays visible as subordinate, and the `disagrees_with` edges between them
 stay as they are: the source picks the side, graph.med does not. Where a trial
 protocol prints no such clause, its main text prevails, the maintainer's
-explicit exception for trial protocols (card #443, decision 4). How the clause
-reaches what it ranks, the exception's record and the card's words are card
-#453's, which amends memory `source-disagreements-shown`. Recency still
-resolves nothing (§3.4).
+explicit exception for trial protocols (card #443, decision 4). The ranking is
+data on the `disagrees_with` edge of the pair, never on a claim, since one
+printing may prevail over one place and be subordinate to another (schema
+0.34.0, card #453): **`prevails`** names the end that takes precedence,
+**`precedence_clause`** the claim printing the clause, and
+**`precedence_reason`** says which part of the document each printing stands
+in, so that a reader can check that the clause reaches the pair. The clause's
+claim is a `definition` and supports no statement. Without a clause,
+`prevails` is allowed in a source of kind `studienprotokoll` alone, and only
+where one end is the main text and the other a synopsis or summary of it; two
+places of the main text, a figure or a schedule are ranked by nothing. A clause
+is the source's in any kind of source. Recency still resolves nothing (§3.4).
 
 **Errors the protocol prints** — an inverted criterion (an exclusion list
 printing "Serum magnesium levels within the normal range at trial entry",
@@ -1855,9 +1900,16 @@ appendix or a criterion the protocol does not print — are recorded as printed
 and never corrected: the claim says what the page says. The judge (§8.1)
 reports each in the pull request that adds it. A place that answers one term
 otherwise than another place is a disagreement (§5.1 D), whatever error it
-looks like; a place that only names what nothing prints is none. Whether the
-card shows a notice that a place is printed so in the protocol is open (open
-question printed-error-notice).
+looks like; a place that only names what nothing prints is none. Where
+the place reads as an error by itself, its claim may carry **`suspected_error`**:
+the project's reading that the source printed it in error, always `modelling`,
+with a `rationale` that quotes the place and says why it reads so, its date and
+its language (schema 0.32.0, card #500; the maintainer, 2026-12-18). A linking
+pass writes it and its pull request reviews it; the judge's report alone never
+does. It is a call for an expert's review, not a finding: it changes neither
+label, quote, kind nor combination, no statement follows from it, and nothing is
+computed with it. The card and the claim's page show it beside the sentence
+(`docs/publication.md` §3). It holds for any source, a guideline's claim as well.
 
 **Intended use, as for the guidelines** (card #443, decision 3). A view of a
 protocol answers what the protocol prescribes, for a described patient as a
@@ -2044,6 +2096,45 @@ is the sentence as printed, whole, its reference marks left out (§3.1), and is
 no quote. Since a claim's id is derived from its quote (§2), re-cutting an
 existing quote renames the claim and every reference to it: an edit with
 history (§7), never a silent one.
+
+**A cell.** A schedule prints an activity's mark where a row meets a column, and
+no passage of the text holds the three: the extracted text sets heads and marks
+apart, a head recurs on its page, and a row with several marks would give its
+claims one quote and one id. A claim on such a place is therefore anchored on the
+**cell**:
+
+```yaml
+source:
+  at: sources/foxtrot-8.0#page=18
+  table: Clinical follow-up          # a passage naming the table: in it, or the nearest above it
+  row: CT scan
+  column: 2 yrs post rand
+  mark: X
+  notes: {row: [g], mark: [h]}       # the footnote marks printed there, each at its place
+```
+
+`row` and `column` are the heads as printed, whole, line breaks read as in a
+quote. Where one head stands over several, the path is a list, outermost first
+(`[Treatment, Week 2]`); so is it where a head recurs under different ones. A
+cell that spans several columns or rows names the first and the last
+(`to_column`, `to_row`): "Monitor throughout the course of the study" runs from
+"Prior to patient entry" to "2+ years post rand". The **footnote marks** are left
+out of the heads and of `mark` and recorded in `notes` under the place that prints
+them, because a footnote is joined to its claims by that place (§5.2). The
+claim's id hashes `"<at>|<table>|<row>|<column>"`, a path joined by " / ".
+
+`--verify-quotes` reads the table from the page's geometry (`tools/tables.py`):
+the rules the page draws bound its cells, and the words lie in them, so nothing is
+guessed from spacing. It refuses a passage that names no table or several, a head
+that is no cell of the table or more than one, a footnote mark not recorded or
+not printed, a cell that is empty, one wider or higher than the heads named, and
+another mark than the one given. A table drawn without rules is not read, and a
+reference to one is refused; a table printed as an image is a figure without text
+(§5.1 F). A table read in rows is quoted as before (§5.1 K): the cell is for a
+claim one row and one column make. Only a claim's own `source` takes this form.
+The link into the source opens the page and searches for the row's head, which may
+find an earlier place of it: the claim's page and its card name the cell beside
+the link. (Schema 0.31.0, card #463.)
 
 ### 6.3 Two kinds of provenance value
 

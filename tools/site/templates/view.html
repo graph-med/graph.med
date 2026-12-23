@@ -48,12 +48,14 @@
   <p class="label" lang="{{ sources[0].lang }}">{{ title }}</p>
   {# each source's version and date under the title, in the page chrome's words; a view of several names each by its id #}
   {% for s in sources %}{% set ed = edition(s.id) %}{% if ed %}<p class="edition" lang="{{ page_lang }}">{% if sources | length > 1 %}{{ s.id | short }}: {% endif %}{{ ed }}</p>{% endif %}{% endfor %}
-  {# the hint in the reader's verb: the touch sentence by default, the pointer one where a fine pointer hovers (site.css) #}
+  {% for s in sources %}{% set note = notice(s.id) %}{% if note %}<p class="notice" lang="{{ page_lang }}">{{ note }}</p>
+  {% endif %}{% endfor %}{# the hint in the reader's verb: the touch sentence by default, the pointer one where a fine pointer hovers (site.css) #}
   <p class="hint touch" lang="{{ page_lang }}">{{ page.sheet.hint.touch }}</p>
   <p class="hint pointer" lang="{{ page_lang }}">{{ page.sheet.hint.pointer }}</p>
   <p class="cite">{{ counted }}</p>
   {% for s in sources %}<p class="cite"><a href="{{ s.url }}" rel="noopener">{{ s.id | short }}</a> · <a href="{{ base }}{{ s.id }}/">{{ page.view.source }}</a> · <small><span lang="{{ s.lang }}">{{ s.license }}</span> — <span class="licence-note" lang="{{ page_lang }}">{{ page.source.licence_note }}</span></small></p>{% endfor %}
-  <p class="cite"><a href="{{ base }}{{ vid }}.json">{{ page.view.json }}</a></p>
+  {% if timeline %}<p class="cite"><a href="{{ base }}{{ vid }}/timeline/">{{ page.timeline.open }}</a></p>
+  {% endif %}<p class="cite"><a href="{{ base }}{{ vid }}.json">{{ page.view.json }}</a></p>
 </section>
 <script type="application/json" id="graph-data">{{ graph_json | safe }}</script>
 {# the session tools' names, the words a model reads about them, and their arguments (tools/site/session-tools.json) #}
@@ -64,4 +66,5 @@
 <script src="{{ base }}assets/vendor/dagre-0.8.5.min.js?v={{ commit }}"></script>
 <script src="{{ base }}assets/vendor/cytoscape-dagre-2.5.0.js?v={{ commit }}"></script>
 <script src="{{ base }}assets/graph.js?v={{ commit }}"></script>
+<script src="{{ base }}assets/checklist.js?v={{ commit }}"></script>
 {% endblock %}

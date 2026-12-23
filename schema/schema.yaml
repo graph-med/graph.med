@@ -75,7 +75,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://graph.med/schema/schema.yaml
 title: graph.med pool
-x-version: 0.30.0
+x-version: 0.34.0
 
 # ── layout: which definition each data file validates against ────────────────
 # (data/README.md). Globs are relative to the repository root. The pool is an
@@ -100,7 +100,7 @@ x-layout:
 # terminology codes are ids by construction and are not checked for existence.
 x-namespaces:
   sources:      slug-with-version          # e.g. pomgat-lv-1.0
-  claims:       derived                    # claims/<source-id>/<hash8>, hash8 = sha256("<at>|<quote>")[:8]
+  claims:       derived                    # claims/<source-id>/<hash8>, hash8 = sha256("<at>|<quote>")[:8]; a cell's: spec §6.2
   edges:        derived                    # edges/<hash8>, hash8 = sha256("<from>|<kind>|<to>|<discriminator>")[:8] (ADR-0011)
   concepts:     minted                     # search before minting; code if possible
   statements:   minted
@@ -270,7 +270,7 @@ $defs:
     additionalProperties: false
     properties:
       kind:       {enum: [offset, window, minimum, maximum, duration, recurrence]}
-      printed:    {$ref: '#/$defs/text'}   # the part's words as printed ("certainly before 70 days"), lying whole in the claim's own quote (validator)
+      printed:    {$ref: '#/$defs/text'}   # the part's words as printed ("certainly before 70 days"), lying whole in the claim's own quote, or a cell's heads and mark (validator)
       relation:   {enum: [before, after]}  # which side of its anchor the part lies, where the passage says ("after", "prior to"); absent where it does not
       anchor:     {$ref: '#/$defs/text'}   # what the part counts from, as printed ("the start of treatment", "randomisation"); absent where none is printed.
                                            # In the claim's own quote, or else in a quote of the claim's `provenance.timing`, from its own
@@ -543,6 +543,34 @@ $defs:
     properties:
       at:    {$ref: '#/$defs/locator'}
       quote: {type: string, minLength: 1, pattern: '^[^\n]+$'}
+  head:   # what names a row or a column of a table, as printed: its head, or the heads that name it one inside the other, outermost first
+    anyOf:
+      - {type: string, minLength: 1, pattern: '^[^\n"]+$'}
+      - {type: array, minItems: 2, items: {type: string, minLength: 1, pattern: '^[^\n"]+$'}}
+  cell_reference:
+    description: >
+      A claim's anchor on one cell of a ruled table (spec §6.2, "A cell"): the mark printed where a row meets a column.
+      `table` is a passage naming the table — in it, or the nearest above it; `row` and `column` are its heads as
+      printed, without their footnote marks, which `notes` records by the place that prints them. A cell that spans
+      several columns or rows names the first and the last (`to_column`, `to_row`). --verify-quotes reads the table
+      from the page's geometry and refuses a head that is not one cell of it, an empty cell and another mark.
+    type: object
+    required: [at, table, row, column, mark]
+    additionalProperties: false
+    properties:
+      at:        {type: string, pattern: '^sources/[A-Za-z0-9._-]+#page=[1-9][0-9]*$'}
+      table:     {type: string, minLength: 1, pattern: '^[^\n]+$'}
+      row:       {$ref: '#/$defs/head'}
+      to_row:    {$ref: '#/$defs/head'}
+      column:    {$ref: '#/$defs/head'}
+      to_column: {$ref: '#/$defs/head'}
+      mark:      {type: string, minLength: 1, pattern: '^[^\n]+$'}   # what the cell prints ("X"), its footnote marks left out
+      notes:     # the footnote marks printed raised beside a head or the mark, each at the place that prints it
+        type: object
+        additionalProperties: false
+        minProperties: 1
+        patternProperties:
+          '^(row|to_row|column|to_column|mark)$': {type: array, minItems: 1, items: {type: string, minLength: 1}}
   references:
     description: A reference, or a non-empty list of them (a single one is shorthand for a list of one).
     anyOf:
@@ -638,9 +666,10 @@ $defs:
   claim:
     description: >
       Immutable, source-anchored extraction unit (spec §3.1). `source` is the
-      anchor — always one passage, never `modelling` — and the id derives from
-      it: claims/<source-id>/<hash8>, hash8 = first 8 hex of
-      sha256("<at>|<quote>"), computed by tooling, checked by the validator.
+      anchor — always one passage or one table cell, never `modelling` — and the id
+      derives from it: claims/<source-id>/<hash8>, hash8 = first 8 hex of
+      sha256("<at>|<quote>"), or for a cell sha256("<at>|<table>|<row>|<column>"),
+      a head path joined by " / ", computed by tooling, checked by the validator.
     type: object
     required: [id, type, order, lang, label, kind, source]
     additionalProperties: false
@@ -707,7 +736,22 @@ $defs:
         items: {$ref: '#/$defs/timing_part'}
         x-provenance: required   # the time on the page, like a threshold; never from the extractor. Its own quotes
                                  # (`provenance.timing`) give an anchor printed outside the claim's quote
-      source: {$ref: '#/$defs/reference'}
+      suspected_error:   # the project's reading that the source printed this place in error (spec §5.2 "Errors the protocol prints"):
+                         # shown on the claim's card as a call for expert review. It corrects nothing and decides nothing — not the
+                         # kind, the combination or a statement —, and is written by a linking pass, never from the judge's report alone
+        type: object
+        required: [source, rationale, as_of, lang]
+        additionalProperties: false
+        properties:
+          source:    {const: modelling}
+          rationale: {$ref: '#/$defs/text'}   # quotes the place and says why it reads as an error, and what the pool cannot tell
+          as_of:     {$ref: '#/$defs/date'}
+          lang:      {$ref: '#/$defs/lang'}
+        x-provenance: optional   # carries its own
+      source:   # a passage, or the cell of a table (spec §6.2)
+        if: {required: [row]}
+        then: {$ref: '#/$defs/cell_reference'}
+        else: {$ref: '#/$defs/reference'}
       provenance:
         description: Per-property overrides. A `required`-provenance property may only be overridden with a passage.
         type: object
@@ -914,6 +958,9 @@ $defs:
       scope_root:   # the concept at the top of the view's scope tree — the guideline's own scope,
                     # declared, never inferred (spec §4, §5 `in_scope_of`); every anchor reaches it (validator)
         $ref: '#/$defs/uncoded_concept_ref'
+      path_by:      # a dimension axis asserted for this view whose values, in their declared order, the view's tree of
+                    # patient groups asks inside every group: the path through the source (spec §4.1 "4. Shown")
+        $ref: '#/$defs/axis_ref'
     dependentRequired:   # a scope tree is declared whole: the slot it is read over and its root
       anchor_slot: [scope_root]
       scope_root:  [anchor_slot]
@@ -1035,8 +1082,16 @@ $defs:
                        # disagrees_with only: whether the two printings lead, for the same patient, to another
                        # decision — who, what, when or how (critical), or not (minor) (spec §5, §5.1 D)
       severity_reason: {$ref: '#/$defs/text'}   # disagrees_with only: why, in one line, in the edge's `lang`
+      prevails:      {$ref: '#/$defs/claim_ref'}   # disagrees_with only: the end of the edge whose printing takes precedence, by the clause the
+                       # source prints; the other end is subordinate and stays shown (spec §5.2 "A precedence clause"). Never ours to pick
+      precedence_clause: {$ref: '#/$defs/claim_ref'}   # disagrees_with only: the claim that prints the clause. Absent with `prevails` only for a
+                       # trial protocol that prints none, whose main text prevails (the maintainer's exception, card #443; validator)
+      precedence_reason: {$ref: '#/$defs/text'}    # disagrees_with only: how the clause reaches this pair — which printing is which part of the document
     dependentRequired:
       rationale: [lang]
+      prevails: [precedence_reason]
+      precedence_clause: [prevails]
+      precedence_reason: [prevails]
   modelling_edge_props:
     description: 'Cross-source semantics are our assertions (spec §5) — always modelling, with rationale and date.'
     allOf:
@@ -1082,7 +1137,7 @@ $defs:
         then:
           allOf: [{properties: {from: {$ref: '#/$defs/claim_ref'}, to: {$ref: '#/$defs/claim_ref'}}}, {$ref: '#/$defs/modelling_edge_props'},
                   {required: [severity, severity_reason]}]
-      - if: {anyOf: [{required: [severity]}, {required: [severity_reason]}]}
+      - if: {anyOf: [{required: [severity]}, {required: [severity_reason]}, {required: [prevails]}, {required: [precedence_clause]}, {required: [precedence_reason]}]}
         then: {properties: {kind: {const: disagrees_with}}}
       # coding — a code is a node, coding is an edge
       - if: {properties: {kind: {const: codes_as}}}

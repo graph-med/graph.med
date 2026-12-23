@@ -56,6 +56,7 @@ graph.med/<view-id>/trees/<axis>.json    one grouping's tree file, without conte
 graph.med/<view-id>/view.json       the view without content: its groupings by their tree files (§4)
 graph.med/<view-id>/search.json     the view's search file (§4)
 graph.med/<view-id>/sequence/<statement>/   the path view: the chain a statement stands in (§3)
+graph.med/<view-id>/timeline/        the view's time rules on a relative timeline, where it has any (§3)
 graph.med/index.json                every view, its groupings and its files, for programs (§4)
 graph.med/llms.txt                  what the files for programs hold, in English (§4)
 graph.med/schema/schema.yaml        the pool's schema, at its $id: what is stored
@@ -88,15 +89,18 @@ separate: no view links another, and the index combines nothing — it is built 
 views and their sources and names no guideline, so that a third guideline is a third
 box by a data change alone. **It is a graph like theirs**, a graph and a sheet (§3),
 drawn by the same renderer: a tree whose root is *graph.med*, under it one node per
-kind of source of the views (`kind`, its word from the view layer's table:
-*Leitlinien*, *Studienprotokolle*), under each one node per language of those sources
-(`lang`, named by the view layer's table, not by its tag: *Deutsch*, *Englisch*), and
-under each one box per view that names its source — a level only as far as all of a
-view's sources agree on it and record it, the box hanging from the last. Kind comes
-first because a reader looks for the kind of document before its language, and every
-word the page adds is the page language's whatever the source's (§3 "Language"), so
-that each kind appears once whatever languages it gains (the maintainer, 2026-12-15,
-card #492); a kind or a language the table does not name stops the build, naming it. The box gives its title as the source
+language of the views' sources (`lang`, named in its own language by that language's
+table of the view layer, not by its tag: *Deutsch*, *English*), under each one node per
+kind of source (`kind`, its word from the same table: *Leitlinien*; *Trial protocols*),
+and under each one box per view that names its source — a level only as far as all of
+a view's sources agree on it and record it, the box hanging from the last. **Beneath a
+language every word is that language's**: the kind's node, and the box's and the
+entry's words — what the graph holds, its version and date line, its links, the note
+beside its licence line — come from that language's table (`tools/site/words/<lang>.json`),
+a view whose sources agree on no language from the page language's; the words about
+graph.med itself above the languages — its heading, its lead, *About* — are not under
+a language (the maintainer, 2026-12-22, card #504, replacing kind first, then language,
+of card #492); a kind or a language the table does not name stops the build, naming it. The box gives its title as the source
 prints it, in the source's language (`lang`); on a line of their own under it, its
 version and the date it prints for that version where the source records them
 (`version`, `date`; `graph-representation.md` §6.1), in the page chrome's words and
@@ -213,7 +217,7 @@ decision-graph-derivation):
 
 - **The questions are ours; every answer is data.** "Welche Population?" and
   "Welche Bedingung?" are the only text the build adds, with the conjunction
-  below, in the page language whatever the view's source language (a page language
+  below, in the page language, the view's (a page language
   the build has no words for fails the build; nothing falls back to another language;
   "Language" below); the words of the root's line
   for its source's version and date are the page chrome's (below). Each answer on an edge is a
@@ -620,8 +624,8 @@ verbs ("The view of a trial protocol", below).
   | 1 | Title | none | `short_label`, else `label` | never |
   | 2 | Judgement | none | supporting claims; whether a contesting claim exists | never |
   | 3 | Wording | `Wortlaut der Empfehlung` | `claim.label` per supporting claim | never |
-  | 4 | Evidence | `Evidenz` | the supporting claims' `evidence`, per row; else `nicht erfasst` | never |
-  | 5 | Applies to | `Gilt für` | the `population`, `condition`, `action` slots, then the value of every dimension axis that places the statement, named by that axis's `short_label` (else `label`); then the steps before and after it, `follows` (`Davor`, `Danach`), and the statements related to it, `specializes`, `complements`, `conflicts` (`Verwandt`), each row absent without an edge | no slot filled, no step and no related statement |
+  | 4 | Evidence | `Evidenz` | the supporting claims' `evidence`, per row; else `nicht erfasst` | no source of a supporting claim declares grades or rating systems |
+  | 5 | Applies to | `Gilt für` | the `population`, `condition`, `action` slots, then the value of every dimension axis that places the statement, named by that axis's `short_label` (else `label`); then the steps before and after it, `follows` (`Davor`, `Danach`), and the statements related to it, `specializes`, `complements`, `conflicts` (`Verwandt`), each row absent without an edge | no slot filled, no time rule, no step and no related statement |
   | 6 | Body text | `Hinweise aus dem Begleittext` | `limits`, `refines`, `supplements` | never (empty state) |
   | 7 | Contradiction | `Widersprechende Empfehlung(en)` | `contests` | no contesting claim |
   | 8 | Citation | `Beleg` | the supporting claims' `source`, the source's title, `version` and `date` | never |
@@ -700,6 +704,17 @@ verbs ("The view of a trial protocol", below).
      each with `id`, `kind`, `label`, `lang`, `source`, `recommendation_no`,
      `page`, `section`, `quote`, `link`, `rationale`, `rationale_lang`,
      `severity` and `severity_reason`, only where there is one.
+
+     **Where a place reads as printed in error.** A claim that carries a
+     `suspected_error` (`graph-representation.md` §5.2) shows, wherever its
+     sentence stands — here, under a node of a rule in zone 5, under a passage
+     of zone 6, on its own page —, `? Expertenprüfung nötig`: that the place
+     reads as an error of the source document, that it is given unchanged and
+     that graph.med cannot fully evaluate it, and closed, under `Warum`, the
+     reason, tagged *KI-erzeugt*. The sentence itself is never changed. The
+     JSON carries the entry as stored beside the claim (`suspected_error`),
+     only where there is one; the read-only server says that there is one and
+     leaves the reason, which quotes the page, to the claim's page.
   4. **Evidence.** How certain the evidence is, separately from how binding
      the recommendation is (zone 2), from the supporting claims' `evidence`
      entries. The heading says `Evidenz` once, and no line under it starts
@@ -1044,7 +1059,10 @@ verbs ("The view of a trial protocol", below).
      text that finds the passage, often a sentence's head cut where a line
      breaks it, so the card drops a word the line break cut with its hyphen
      and sets `…` where the sentence goes on, before or after; the quote copied
-     and linked is never changed —, and two
+     and linked is never changed; a claim anchored on one cell of a table
+     (`graph-representation.md` §6.2) shows, under `Tabellenzelle, Zeile × Spalte`,
+     the row's head, the column's and the mark, and its search text is the row's
+     head —, and two
      actions that do not look alike — `In der Leitlinie öffnen`, the primary
      one (the link into the cited page, §5), opening in a new tab and marked
      `↗`, so that following the citation keeps the reader's open groups,
@@ -1124,14 +1142,17 @@ the statement. When the question is settled, the page follows the schema.
 **Language.** Content is rendered in its source language with the `lang` attribute
 set; nothing is translated — a source's labels, quotes and sentences, the concepts
 and statements drawn from it, its grading scheme's words, its title and licence
-line. **Every word the build adds is the reader's, in the page language, whatever
-the source's** (the maintainer, 2026-11-27, card #447): an English source is shown
-inside German chrome. The chrome of the graph (its questions, the switch, the
+line. **Every word the build adds is in the page language, and the page language
+is the graph's**: beneath `en` everything is English, beneath `de` everything German
+(the maintainer, 2026-12-22, card #505, replacing German chrome around an English
+source, card #447). A view's page, its sections and its path views speak the
+language its sources agree on; an entity's own page speaks the entity's `lang`; the
+pages above every graph — the index's own words (§2), the about page — and a view
+whose sources agree on no language speak German. The chrome of the graph (its questions, the switch, the
 conjunction of an answer) and of the statement card (its headings, labels and
 buttons, its steps before and after) comes from per-language tables in the build
 (`WORDS`, `CARD_WORDS`), and so do the detail sections of a concept, a claim and a
-source and the entity page's link to its JSON (§4) — all in the page language,
-never chosen by the data. There is no fallback (the maintainer, 2026-12-01, #447):
+source and the entity page's link to its JSON (§4) — all in the page language. There is no fallback (the maintainer, 2026-12-01, #447):
 a page language a table does not cover, or a key it lacks, fails the build, naming
 the language and the missing words, so that a gap is seen at once. A card declares
 the page language and each part of it in another language carries its own — the
@@ -1139,8 +1160,8 @@ title, the wording, a concept's label and definition, a claim's sentence and
 quote, a source's title and licence line, a grade, basis or consensus in its
 scheme's words —; a line the card frames around a source's word (the evidence line
 `moderat nach GRADE`, the verbs beside the direction word) stays in the card's.
-**The page's own chrome is the reader's, not the source's.** Every word a page adds
-outside the graph and the card is German, whatever the view's source language —
+**The page's own chrome is in the page language.** Every word a page adds
+outside the graph and the card comes from that language's table (`tools/site/words/<lang>.json`) —
 what is seen and what is heard: visible text, `title`, `aria-label`, `placeholder`,
 `alt` and the meta description. That is the legend; the controls; the search
 counter and the chapter panel, which the script reads from the page; the sheet's
@@ -1285,12 +1306,14 @@ the same renderer, the same switch, nothing built for one trial. What differs fo
 from the data — a source of kind `studienprotokoll` (§6.1 there), claims without
 grades, a scope tree of arms — and from the words the page chrome gives a protocol;
 nothing in the build names a trial. Decided by the maintainer on 2026-11-27 (card
-#443, decisions 3, 5, 7, 8 and 9) and written here by card #445; the cards named below
-build it, and none of it is built yet.
+#443, decisions 3, 5, 7, 8 and 9) and written here by card #445. Built are the index's
+levels (#447), the card with its words and its notice (#452), the tree of arms with the
+visit and role axes (#458), the patient path with its visit card (#459), the timeline
+(#460), the checklist (#461) and the server's words (#462).
 
-- **On the index** the protocol hangs under the node of its kind, named in the page
-  chrome's words (*Studienprotokolle*), and under it the node of its language
-  (*Englisch*) (§2). Its box
+- **On the index** the protocol hangs under the node of its language, named in that
+  language (*English*), and under it the node of its kind in that language's words
+  (*Trial protocols*) (§2). Its box
   carries its version and date as every source's does, and every register number it
   records, each with its register's name as printed (`graph-representation.md` §6.1),
   where a guideline's carries its AWMF number.
@@ -1302,15 +1325,19 @@ build it, and none of it is built yet.
   randomised comparison is the arms side by side: the page draws no edge between
   them, ranks none and says nothing about which is better. The visit axis and the
   role axis, once asserted, are entries of the switch like any declared axis (§3, "The
-  axis is the reader's choice"); the patient path as a grouping read top to bottom on
-  a phone, with a card per visit, is card #459, and a page of the relative timeline is
-  card #460. A chain of steps — a dose reduced, a cycle delayed — is drawn on the path
+  axis is the reader's choice"); inside each group the tree runs through the visits ("The
+  patient path", below), and the time rules have a page ("The timeline"). A chain of steps — a dose reduced, a cycle delayed — is drawn on the path
   view, unchanged ("The path view", above).
-- **The page chrome stays German, the content English**: every word the page adds is
-  the page language's, the protocol's labels, quotes and concepts its own language's,
-  never translated (the maintainer's answer on card #447, which builds it).
-- **The card** (card #452, which words it) keeps its zones and their order, with
-  these differences, each computed from the data and none written per protocol:
+- **The page speaks the protocol's language**, as every graph's does ("Language"
+  above; card #505), its labels, quotes and concepts never translated.
+- **The card** (card #452) keeps its zones and their order. Its words that name the
+  kind of document are chosen by the `kind` the sources of its supporting claims share
+  (`CARD_WORDS_OF_KIND` in `tools/build.py`, and `by_kind` in the page chrome's table),
+  each only where it differs from a guideline's: *Vorgabe* for *Empfehlung*, *Im
+  Protokoll öffnen* for *In der Leitlinie öffnen*. A concept, a claim and a view choose
+  theirs the same way, and a set of sources of several kinds reads the general words.
+  Beyond the words it has these differences, each computed from the data and none
+  written per protocol:
   - **Judgement** (zone 2) gives the direction and the verb as printed — "must",
     "should", "may", "at the discretion of the treating oncologist" — with no grade:
     the verb is the strength (decision 7). A delegation names who decides; a gap says
@@ -1318,17 +1345,22 @@ build it, and none of it is built yet.
     (decision 9).
   - **Evidence** (zone 4) is left out, not shown empty: a source that declares no
     grades and no rating systems rates no evidence, so *nicht erfasst* would say
-    something false. No field marks this.
+    something false. No field marks this; the card's JSON carries `evidence: null`.
   - **Applies to** (zone 5) names the arm, the condition and the action as for a
-    guideline, the visit and the role where those axes place the statement, and the
-    time rule its claims print, as printed (their `timing`, `graph-representation.md`
-    §3.1 and §5.2, "Time rules").
+    guideline, the visit and the role where those axes place the statement, and in a
+    row *Zeitangabe* the time rule its supporting claims print, as printed (their
+    `timing`, `graph-representation.md` §3.1 and §5.2, "Time rules"): each claim's parts
+    on a line, a part's circumstance in parentheses after it, no parsed number and
+    nothing computed. The row shows wherever a claim carries `timing`, a guideline's too.
   - **Body text** (zone 6) is a protocol's footnotes and remarks, under a
     heading worded for the source's kind, since a protocol has no guideline text.
   - **Citation** (zone 8) gives section, table, footnote and page and the passage,
     and a cell of a schedule by its row and column (card #463).
   - **A notice** on every view and every card of a protocol says that it shows a trial
-    protocol, of its version and date, not a treatment recommendation.
+    protocol, of its version and date, not a treatment recommendation — on the view
+    under the title, on the card under its source line, on a claim's page above its
+    sentence. Its words are the page chrome's, by the source's kind
+    (`source.notices`); a kind without words there shows none.
   - **The review line** at the foot reads pending until a study team attests a
     section (`graph-representation.md` §8; card #443, decision 5); no attestation is
     set in the pilot.
@@ -1344,13 +1376,110 @@ build it, and none of it is built yet.
   compares a patient's value with a threshold or computes a date; a time rule and a
   threshold are shown as printed.
 - **The read-only server** serves a protocol's view as it serves a guideline's, from
-  the same files (§8; card #462).
+  the same files (§8; card #462). Every result that rests on one names its kind, its
+  version and date (`index.json` gives them per source) and says that it is a trial
+  protocol, not a treatment recommendation. A recommendation carries the verb as
+  printed; `delegation` where that verb leaves the decision to someone — the card's
+  `judgement.delegated`, never shown as a gap, which a claim says in words of its own —;
+  and `placements`, the visit and the role the axes give it. Its time rules come from
+  the provenance tool alone, in their printed words: they are source text, and no
+  parsed number and no date is given.
 
 What a protocol that is not publicly available may show — on the site, in the files
 for programs, through the server — is not decided here (`open-questions.md` →
 protocol-not-public).
 
 ---
+
+### The patient path
+
+*(card #459; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #459)*
+
+A view may declare **`path_by`** (`graph-representation.md` §4.1, "4. Shown"): one
+dimension axis asserted for it, whose values the source runs through in order —
+a protocol's visits and phases. The view's first tree then reads as the way
+through the source: under each patient group its own recommendations hang below
+that axis's question ("At which point of the trial?"), one answer per point that
+holds any, in the axis's declared order, each with its count, what the axis
+places nowhere last. The member groups below a group keep their own population
+question beside it. The answers stand in a column, first point at the top, so
+the path is read downwards, on a phone too; what one point holds is listed in the
+order the source prints it. It is no view kind and no exception to Option B ("The
+path view"): it adds one question to the tree the page opens with, folds like
+every question, and leaves the switch, the other groupings and every view that
+declares no `path_by` as they are. Any view with an ordered dimension may
+declare it; the build names no axis and no source.
+
+**The visit card.** Tapping a point selects the axis's value, whose section is
+that point's card: "Due at this point", every recommendation placed there, by
+patient group, the scope root first. Each entry carries its direction's glyph, its
+short label, the page linked into the source, its conditions, the times as its
+claims print them, the values other dimension axes give it (the role that acts),
+and the passages that limit, refine or supplement it — a schedule's footnotes —,
+each linked to its claim. Nothing in it is new: it is what the statements' own
+cards say, gathered. The value's own page shows the same card for each view whose
+path it lies on. No date is computed and no patient is known to it.
+
+### A printing the source ranks
+
+*(card #453; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #453)*
+
+Where a source prints which of its own printings prevails, the `disagrees_with`
+edge of the pair says so (`graph-representation.md` §5.2, "A precedence clause").
+Under each side's sentence, where the other printing is shown, a line then names
+this side — "Valid version" or "Subordinate version by the source's precedence
+clause" —, with the clause as printed, its page and its claim. Both stay shown and
+the subordinate one keeps its statement, its box and its colour. A trial protocol
+that prints no clause names graph.med's own rule instead, in words that say it is
+not the source's. A ranked pair is shown on the card even where its severity is
+minor. Nothing is ranked without the edge.
+
+### The timeline
+
+*(card #460; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #460)*
+
+A view whose claims carry a time rule that can stand on a scale has a page of its
+own, **`<view-id>/timeline/`**, linked from the sheet's home ("Time rules on a
+timeline") and leading back to the tree; a view without one has neither page nor
+link. It is read off the claims' `timing` alone (`graph-representation.md` §3.1), by
+one code path and with nothing named after a source.
+
+- **One scale per anchor.** The rules are grouped by the event they count from, as
+  printed — "Counted from: randomisation" —, because the time between two events is
+  no rule of the source's. An article, the case and a one-word abbreviation ("rand"
+  for "randomisation") make no other anchor; two other wordings stay two.
+- **A row per rule**, its printed words linked to the claim, the recommendation it
+  bears on (the claim's own sentence where it bears on several or none) and its page
+  in the source; beside it the drawing, linked to the claim too: a point in time is a
+  mark, "at most" a bar from the anchor to its end, "at least" a bar open to the far
+  side, a window a bar between its bounds, a preference dashed. What lies before the
+  anchor is drawn to its left.
+- **What cannot be placed is listed, never guessed**: durations, recurrences and rules
+  that name no event, no side of it or no number stand under "Other time rules" in
+  their printed words.
+- **The scale only serves the drawing** (a month 30 days, a year 365), and the page
+  says so. There is no patient, no calendar date, nothing about today and nothing due
+  next (card #443, decision 3). It needs no script and has no file for programs of its
+  own: each claim's JSON carries its `timing`.
+
+### The checklist
+
+*(card #461; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #461)*
+
+The card of a derived concept whose rule combines criteria offers that rule **as a
+checklist**, closed under the rule: the combinations as headed groups with their
+operator in words, each single criterion its claim's sentence as printed — the
+threshold in it —, linked, with its page, and three settings, *met*, *not met* and
+*unknown*, the last until the reader sets another. Its summary counts what is still
+open ("12 of 27 open") and nothing else: no verdict, no comparison of a value with a
+threshold, no field for a patient's value (card #443, decision 3). An exclusion is
+set as printed, under its group's "none of": *met* means that the excluding
+circumstance is there. The settings are a variable of the open page: they survive
+going to another card and back, never a reload, and are neither stored nor sent.
+
+It is one rule for every source, so a guideline's derived concept with a combined
+rule shows it too. A rule that adds points (a `sum`) or names a combination without
+its parts has none: setting its rows would not be the rule.
 
 ## 4. Entity pages and JSON
 
@@ -1362,7 +1491,8 @@ on. Both are generated; neither is authored. A derived concept's page shows its
 rule under its label — every printing, where the source prints it differently —
 as zone 5 of the card does (§3), and its JSON carries `derivation` and `rules`.
 A claim's page shows, under its quote, the claims where the source says
-otherwise, as zone 3 does. An axis's page is where a grouping shows as data, since
+otherwise, as zone 3 does, and before them, where the claim carries a
+`suspected_error` (`graph-representation.md` §5.2), the call for expert review. An axis's page is where a grouping shows as data, since
 an axis lies over the pool rather than in it (`graph-representation.md` §4.1): its
 carrier, its rule, its own question where it declares one, its status and date per
 view, and its placements grouped by where they place — a dimension's statements
@@ -1561,8 +1691,8 @@ the same commit.
 
 The site never hosts a source document
 (`.claude/memory/design/sources-referenced-never-rehosted.md`). A claim's locator
-becomes a link to the source's public URL with the page fragment and the quote as
-a search, `<url>#page=<N>&search=<quote>&phrase=true`. Every PDF viewer lands on
+becomes a link to the source's public URL with the page fragment and the quote —
+for a table's cell, the row's head — as a search, `<url>#page=<N>&search=<quote>&phrase=true`. Every PDF viewer lands on
 the cited physical page; those that understand the search highlight the passage —
 Firefox's pdf.js and Acrobat do, Chrome, Edge and Safari do not. No link form
 highlights in every browser and the document is never rehosted in a viewer of our
@@ -2484,12 +2614,12 @@ pull request (`CLAUDE.md` "Checks"), and a deploy started by hand can ask for it
   whether a cut has a PDF export.
 - **Branch guards** — yes/no and value-range branches come with authored pathways
   (`branch` edges carry a `guard`); the derived tree has only slot answers.
-- **The page language** — every word the build adds is German (§3 "Language"),
-  the page chrome from the view layer's table and the questions, the direction
-  words and the card's words from the build's, whatever the source's language, but
-  for what the index says about graph.med itself and the banner, which are English.
-  The maintainer decided on German now and a German and an English site in a later
-  phase; nothing selects a page language yet.
+- **The page language** — a graph's pages speak its language (§3 "Language", card
+  #505): German and English today, the page chrome from the view layer's tables and
+  the questions and the card's words from the build's. Still German whatever the
+  graph: the pages above every graph, and the inline view (§8), whose words are one
+  table for every graph; what the index says about graph.med itself and the banner
+  are English. Nothing lets a reader choose another language than the graph's.
 - **Translation** — a build-layer projection, not started.
 - **Other projections** — FHIR, RDF, diagram formats (`graph-representation.md` §13).
   The projections for programs and assistants — the machine-readable site, a

@@ -99,6 +99,21 @@ $defs:
       lang:  {$ref: '#/$defs/maybe_lang'}
 
   # ── a claim as a card names it, and what the source says otherwise ─────────
+  cell:
+    description: >
+      Beside a claim's `quote` where the claim is anchored on one cell of a table (spec §6.2): the passage that names
+      the table, the heads as printed — a path of heads one text —, the last head where the cell spans several, and the
+      mark the cell prints. The claim's `quote` is then the row's head, which its link searches for.
+    type: object
+    required: [table, row, column, mark]
+    additionalProperties: false
+    properties:
+      table:     {$ref: '#/$defs/text'}
+      row:       {$ref: '#/$defs/text'}
+      to_row:    {$ref: '#/$defs/text'}
+      column:    {$ref: '#/$defs/text'}
+      to_column: {$ref: '#/$defs/text'}
+      mark:      {$ref: '#/$defs/text'}
   passage:
     description: A claim as a card names it beside another (Pool.passage_of) — its sentence, where it stands and the link into its source, searching its quote.
     type: object
@@ -113,6 +128,7 @@ $defs:
       page:              {$ref: '#/$defs/maybe_text'}
       section:           {$ref: '#/$defs/maybe_text'}
       quote:             {$ref: '#/$defs/text'}
+      cell:              {$ref: '#/$defs/cell'}
       link:              {$ref: '#/$defs/text'}
   disagreement:
     description: >
@@ -128,6 +144,15 @@ $defs:
       rationale_lang:  {$ref: '#/$defs/maybe_lang'}
       severity:        {enum: [critical, minor]}
       severity_reason: {$ref: '#/$defs/text'}
+      precedence:   # where the source ranks the two (spec §5.2 "A precedence clause"): whether the claim this row stands under prevails or
+                    # is subordinate, why, and the clause's claim — null where a trial protocol prints none and its main text prevails
+        type: object
+        required: [side, reason, clause]
+        additionalProperties: false
+        properties:
+          side:   {enum: [prevails, subordinate]}
+          reason: {$ref: '#/$defs/text'}
+          clause: {}
   disagreements: {type: array, items: {$ref: '#/$defs/disagreement'}}
 
   # ── a derived concept's rule (spec §3.2; docs/publication.md §3 zone 5) ────
@@ -152,7 +177,9 @@ $defs:
       section:        {$ref: '#/$defs/maybe_text'}
       link:           {$ref: '#/$defs/text'}
       quote:          {$ref: '#/$defs/text'}
+      cell:           {$ref: '#/$defs/cell'}
       disagrees_with: {$ref: '#/$defs/disagreements'}
+      suspected_error: {$ref: 'schema.yaml#/$defs/claim/properties/suspected_error'}
       threshold:
         oneOf:
           - type: 'null'
@@ -288,6 +315,7 @@ $defs:
           verbs:     {type: array, items: {type: string}}
           badges:    {type: array, items: {$ref: '#/$defs/badge'}}
           contested: {type: boolean}
+          delegated: {type: array, minItems: 1, items: {type: string}}   # the verbs as printed that leave the decision to someone (spec §5.2, "A delegation is not a gap"); absent where none does
       wording:
         description: Zone 3 — the supporting claims' sentences, with the printings they disagree with.
         type: array
@@ -300,9 +328,10 @@ $defs:
             label:          {$ref: '#/$defs/text'}
             lang:           {$ref: '#/$defs/lang'}
             disagrees_with: {$ref: '#/$defs/disagreements'}
+            suspected_error: {$ref: 'schema.yaml#/$defs/claim/properties/suspected_error'}
       evidence:
-        description: Zone 4 — how certain the evidence is, in one of four states; a group per rating system, its rows the claims' entries in their order.
-        type: object
+        description: Zone 4 — how certain the evidence is, in one of four states; a group per rating system, its rows the claims' entries in their order. Null where the sources of the supporting claims declare neither grades nor rating systems, a trial protocol's (spec §5.2).
+        type: [object, 'null']
         required: [state, groups]
         additionalProperties: false
         properties:
@@ -341,6 +370,27 @@ $defs:
                 - type: 'null'
                 - $ref: '#/$defs/slot_row'
                 - {type: array, items: {$ref: '#/$defs/slot_row'}}
+      timing:
+        description: Zone 5 — when it is done, as the supporting claims print it (spec §3.1 `timing`), each part's words and the circumstance it holds under; absent where none prints a time. The parse is on the claim.
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required: [claim, lang, parts]
+          additionalProperties: false
+          properties:
+            claim: {$ref: 'schema.yaml#/$defs/claim_ref'}
+            lang:  {$ref: '#/$defs/lang'}
+            parts:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                required: [printed]
+                additionalProperties: false
+                properties:
+                  printed:    {$ref: '#/$defs/text'}
+                  applies_if: {$ref: '#/$defs/text'}
       body_text:
         description: Zone 6 — what the surrounding text adds to the supporting claims, by the kind of its edge.
         type: object
@@ -367,6 +417,7 @@ $defs:
             section:           {$ref: '#/$defs/maybe_text'}
             link:              {$ref: '#/$defs/text'}
             quote:             {$ref: '#/$defs/text'}
+            cell:              {$ref: '#/$defs/cell'}
       citation:
         description: Zone 8 — each source named once, its supporting claims under it, and the review status.
         type: object
@@ -403,6 +454,7 @@ $defs:
                       section:           {$ref: '#/$defs/maybe_text'}
                       link:              {$ref: '#/$defs/maybe_text'}
                       quote:             {$ref: '#/$defs/maybe_text'}
+                      cell:              {$ref: '#/$defs/cell'}
                       lang:              {$ref: '#/$defs/maybe_lang'}
                       excerpt:
                         oneOf:
@@ -451,7 +503,9 @@ $defs:
         section:        {$ref: '#/$defs/maybe_text'}
         link:           {$ref: '#/$defs/text'}
         quote:          {$ref: '#/$defs/text'}
+        cell:           {$ref: '#/$defs/cell'}
         disagrees_with: {$ref: '#/$defs/disagreements'}
+        suspected_error: {$ref: 'schema.yaml#/$defs/claim/properties/suspected_error'}
   related:
     description: A statement related to this one along `specializes`, `complements` or `conflicts` — `to` where the edge runs from this one, `from` where it runs to it —, with the edge's rationale, its language and date.
     type: object
@@ -1023,6 +1077,9 @@ $defs:
                   lang:    {$ref: '#/$defs/lang'}
                   url:     {$ref: '#/$defs/url'}
                   license: {$ref: '#/$defs/text'}
+                  kind:    {$ref: '#/$defs/text'}   # the kind of document (schema.yaml `source_kind`)
+                  version: {$ref: '#/$defs/text'}   # its version as printed, and the date it prints for it; absent where it prints several or none
+                  date:    {$ref: '#/$defs/text'}
                   page:    {$ref: '#/$defs/url'}
                   json:    {$ref: '#/$defs/url'}
                   register_numbers:   # the source's register numbers (schema.yaml `register_number`), without their quotes

@@ -14,7 +14,9 @@ columns, pdf.js along its rows. Such a head is quoted from the table's
 caption, or from the sentence that introduces the table. `--verify-quotes`
 counts a quote's places in its reading of the page, ignoring case, whether
 inside a word or not. It refuses a claim's anchor that lies there more than
-once. Any other quote that recurs, it reports and does not refuse: a grade, a
+once. A cell of a schedule is no passage and has no quote: its claim is anchored by
+row, column and mark (spec §6.2, "A cell"; #463), read from the page's ruled
+table, each head once in it. Any other quote that recurs, it reports and does not refuse: a grade, a
 consensus, an evidence row or a grading scheme's word. Written into
 `docs/graph-representation.md` §6.2, §3.1 and §5.1 K, and into
 `tools/validate.py` (`places`). Of the other options on the card, card #347

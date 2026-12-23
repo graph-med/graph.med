@@ -23,9 +23,10 @@
 {% macro from_tag(kind) -%}
 {% if kind %}<span class="origin origin-{{ kind }}">{{ W("origin." ~ kind) }}</span>{% endif %}
 {%- endmacro %}
-{# a quote as an excerpt of its sentence (excerpt() in the build): an ellipsis where the sentence goes on #}
+{# a quote as an excerpt of its sentence (excerpt() in the build): an ellipsis where the sentence goes on;
+   a table's cell by its heads and its mark #}
 {% macro excerpt_of(q) -%}
-{% if q %}„{% if q.lead %}… {% endif %}{{ q.text }}{% if q.tail %} …{% endif %}“{% endif %}
+{% if q %}{{ page.sheet.quotes.open }}{% if q.lead %}… {% endif %}{{ q.text }}{% if q.tail %} …{% endif %}{{ page.sheet.quotes.close }}{% endif %}
 {%- endmacro %}
 {% macro no_of(x) -%}
 {{ W("cite.no").format(no=x.recommendation_no) if x.recommendation_no is numbered else x.recommendation_no }}
@@ -41,13 +42,24 @@
    right one; the same macro on each side's card. A card and a concept's rule show the critical disagreements, those
    that lead to another decision for the same patient; the passage's own page (`every`) shows every one (#480). #}
 {% macro disagreements(x, every=false) -%}
-{% set shown = (x.disagrees_with or []) if every else (x.disagrees_with or []) | selectattr("severity", "equalto", "critical") | list %}
+{% set shown = (x.disagrees_with or []) if every else ((x.disagrees_with or []) | selectattr("severity", "equalto", "critical") | list + (x.disagrees_with or []) | rejectattr("severity", "equalto", "critical") | selectattr("precedence") | list) %}
 {% if shown %}<div class="disagrees">
 <p class="disagrees-head"><span class="glyph" aria-hidden="true">≠</span> {{ W("disagrees", shown | length) }}</p>
 <ul class="plain">
-{% for d in shown %}  <li><p lang="{{ d.lang }}">{{ d.label }}</p><p class="cite">{{ where(d, no=true) }} · <a href="{{ base }}{{ d.id }}/">{{ W("rule.claim") }}</a></p>
+{% for d in shown %}  <li>{% if d.precedence %}{# the source ranks the two: this card's sentence is the valid or the subordinate printing #}<p class="precedence {{ d.precedence.side }}"><strong>{% if d.precedence.clause %}{{ W("precedence." ~ d.precedence.side) }}{% else %}{{ W("precedence.valid" if d.precedence.side == "prevails" else "precedence.lower") }}{% endif %}</strong>{% if not d.precedence.clause %}: {{ W("precedence.exception") }}{% endif %}{% if d.precedence.clause %}: <span lang="{{ d.precedence.clause.lang }}">{{ d.precedence.clause.label }}</span> <span class="cite">{{ where(d.precedence.clause) }} · <a href="{{ base }}{{ d.precedence.clause.id }}/">{{ W("precedence.clause") }}</a></span>{% endif %}</p>
+{% endif %}<p lang="{{ d.lang }}">{{ d.label }}</p><p class="cite">{{ where(d, no=true) }} · <a href="{{ base }}{{ d.id }}/">{{ W("rule.claim") }}</a></p>
 {% if d.rationale %}<details class="differ"><summary>{{ W("disagrees.differ") }} {{ from_tag("modelling") }}</summary><p lang="{{ d.rationale_lang }}">{{ d.rationale }}</p></details>{% endif %}</li>
 {% endfor %}</ul>
+</div>{% endif %}
+{%- endmacro %}
+{# a claim whose place the project reads as printed in error (spec §5.2 "Errors the protocol prints"): that it needs an
+   expert's review, that it stands as printed, and, closed, why it reads so — modelling, tagged. Beside the claim's
+   sentence wherever a card or a page shows it, before what the source says otherwise; it corrects nothing #}
+{% macro suspected(x) -%}
+{% if x.suspected_error %}<div class="disagrees suspected">
+<p class="disagrees-head"><span class="glyph" aria-hidden="true">?</span> {{ W("suspected.head") }}</p>
+<p>{{ W("suspected.text") }}</p>
+<details class="differ"><summary>{{ W("suspected.why") }} {{ from_tag("modelling") }}</summary><p lang="{{ x.suspected_error.lang }}">{{ x.suspected_error.rationale }}</p></details>
 </div>{% endif %}
 {%- endmacro %}
 {# a derived concept's rule (docs/publication.md §3 zone 5, §4): one line saying it is derived, then the rule its
@@ -88,7 +100,7 @@
 {% macro rule_node(r, seen, row=false) -%}
 {% if row %}<a class="rule" href="{{ base }}{{ r.id }}/" title="{{ W("rule.claim") }}" lang="{{ r.lang }}">{{ r.label }}</a>{{ cite_once(r, seen) }}
 {% if r.threshold or r.combination %}<div class="row-rule">{% endif %}{% endif %}
-{%- if r.combination %}{% set c = r.combination %}{% set claim_link = not row %}<p class="op"><strong>{{ W("op." ~ c.operator).format(n=c.n, m=c.of | length) }}</strong>{% if c.connective %} <span class="connective" lang="{{ r.lang }}">„{{ c.connective }}“</span>{% endif %}
+{%- if r.combination %}{% set c = r.combination %}{% set claim_link = not row %}<p class="op"><strong>{{ W("op." ~ c.operator).format(n=c.n, m=c.of | length) }}</strong>{% if c.connective %} <span class="connective" lang="{{ r.lang }}">{{ page.sheet.quotes.open }}{{ c.connective }}{{ page.sheet.quotes.close }}</span>{% endif %}
 {% if c.pages or claim_link %}    <span class="cite">{% if c.pages %}<a href="{{ c.link }}" target="_blank" rel="noopener">{{ W("cite.page").format(no=c.pages | join(", ")) }}</a>{% if claim_link %} · {% endif %}{% endif %}{% if claim_link %}<a href="{{ base }}{{ r.id }}/">{{ W("rule.claim") }}</a>{% endif %}</span>{% endif %}</p>
 {% if c.of %}<ul class="plain rule-list">
 {% for x in c.of %}  <li>{{ rule_node(x, seen, row=c.operator == "sum") }}</li>
@@ -96,7 +108,7 @@
 {%- elif row %}{% if r.threshold %}{{ threshold(r.threshold) }}{{ quantity_rules(r.threshold, seen) }}{% endif %}
 {%- else %}<a class="rule" href="{{ base }}{{ r.id }}/" title="{{ W("rule.claim") }}" lang="{{ r.lang }}">{{ r.label }}</a>{{ cite_once(r, seen) }}{% endif %}
 {%- if row and (r.threshold or r.combination) %}</div>{% endif %}
-{{ disagreements(r) }}
+{{ suspected(r) }}{{ disagreements(r) }}
 {%- if r.threshold and not row %}{{ quantity_rules(r.threshold, seen) }}{% endif %}
 {%- endmacro %}
 {# concepts that hold at once (spec §3.2) — a statement's conditions, the conditions of a scope path: each entry once, in
@@ -124,26 +136,29 @@
    vocabulary (ids, edge names) only in zone 9. #}
 {% set c = card %}
 <div class="card" lang="{{ page_lang }}">
+{# the kind of document, where its source's kind needs saying (notice_of: a trial protocol, not a recommendation) #}
+{% macro notices(ids) %}{% for sid in ids %}{% set note = notice(sid) %}{% if note %}<p class="notice" lang="{{ page_lang }}">{{ note }}</p>
+{% endif %}{% endfor %}{% endmacro %}
 {# zone 1: the title, and under it each source by its short label with the recommendation numbers of its supporting
    claims, each number once — the sentences of one box (its recommendation and its fact) name one box (#384) #}
 <section class="zone title" aria-labelledby="zone-title-h">
 <h2 class="title" id="zone-title-h"><span lang="{{ c.lang }}">{{ c.title }}</span> {{ from_tag(origin_kind) }}</h2>
 {% if c.citation.sources %}<p class="source-line">{% for s in c.citation.sources %}<span lang="{{ s.lang }}">{{ s.short_label or s.title }}{% set nos = s.claims | selectattr("recommendation_no") | unique(case_sensitive=true, attribute="recommendation_no") | list %}{% if nos %} · {% for x in nos %}{{ no_of(x) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</span>{% if not loop.last %}; {% endif %}{% endfor %}</p>
-{% endif %}</section>
+{% endif %}{{ notices(c.citation.sources | map(attribute="id")) }}</section>
 {# zone 2, the band: one block in the direction colour — line 1 the glyph, the direction word and the verbs; line 2
    the grade and the consensus as chips on their own light fill (a fill means grade, the block means direction);
    only where a contesting claim exists, a third line with the contested marker, linking to zone 7 #}
 <section class="zone judgement{% if c.judgement.direction %} dir-{{ c.judgement.direction }}{% endif %}" aria-labelledby="zone-judgement-h">
-<p class="line1" id="zone-judgement-h"><span class="answer">{% if c.judgement.direction %}<span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ c.judgement.direction }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}{% endif %}</span></p>
+<p class="line1" id="zone-judgement-h"><span class="answer">{% if c.judgement.direction %}<span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ page.legend.directions[c.judgement.direction] }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}{% endif %}</span></p>
 {% if c.judgement.badges %}<p class="badges">{% for b in c.judgement.badges %}{{ badge(b, b.count) }} {% endfor %}</p>
 {% endif %}{% if c.judgement.contested %}<p class="contested-line"><a class="contested-mark" href="#zone-contested"><span class="glyph" aria-hidden="true">⚠&#xFE0E;</span> {{ W("marker.contested") }}</a></p>
 {% endif %}</section>
 <section class="zone wording" aria-labelledby="zone-wording-h">
 <h3 id="zone-wording-h">{{ W("zone.wording") }}{% if c.wording %} {{ from_tag("anchored") }}{% endif %}</h3>
 {% if c.wording | length == 1 %}<div class="surface"><p lang="{{ c.wording[0].lang }}">{{ c.wording[0].label }}</p></div>
-{{ disagreements(c.wording[0]) }}
+{{ suspected(c.wording[0]) }}{{ disagreements(c.wording[0]) }}
 {% elif c.wording %}<ol class="surfaces">
-{% for s in c.wording %}<li><div class="surface"><p lang="{{ s.lang }}">{{ s.label }}</p></div>{{ disagreements(s) }}</li>
+{% for s in c.wording %}<li><div class="surface"><p lang="{{ s.lang }}">{{ s.label }}</p></div>{{ suspected(s) }}{{ disagreements(s) }}</li>
 {% endfor %}</ol>
 {% endif %}</section>
 {# zone 4: how certain the evidence is (docs/publication.md §3), one group per system, never merged. A group of one
@@ -169,9 +184,9 @@
 {% if r.value or not r.note %}{% set value = r.value or W("evidence.row.missing") %}{% if r.key and r.outcome %}{{ W("evidence.one_row.key_outcome").format(value=value, system=g.system_name, key=r.key, outcome=r.outcome.label) }}{% elif r.key %}{{ W("evidence.one_row.key").format(value=value, system=g.system_name, key=r.key) }}{% elif r.outcome %}{{ W("evidence.one_row.outcome").format(value=value, system=g.system_name, outcome=r.outcome.label) }}{% else %}{{ W("evidence.single").format(value=value, system=g.system_name) }}{% endif %}{% if r.note %} · {{ r.note }}{% endif %}
 {%- elif r.key and r.outcome %}{{ W("evidence.note_row.key_outcome").format(note=r.note, key=r.key, outcome=r.outcome.label) }}{% elif r.key %}{{ W("evidence.note_row.key").format(note=r.note, key=r.key) }}{% elif r.outcome %}{{ W("evidence.note_row.outcome").format(note=r.note, outcome=r.outcome.label) }}{% else %}{{ r.note }}{% endif %}
 {%- endmacro %}
-<section class="zone evidence" aria-labelledby="zone-evidence-h">
+{# left out, not empty, where the source rates no evidence at all (Pool.rates_evidence): "nicht erfasst" would be false #}
+{% if c.evidence %}{% set ev = c.evidence %}<section class="zone evidence" aria-labelledby="zone-evidence-h">
 <h3 id="zone-evidence-h">{{ W("zone.evidence") }}</h3>
-{% set ev = c.evidence %}
 {% if ev.state in ("single", "by_outcome") %}
 {% for g in ev.groups %}
 {% for r in g.box %}<p class="value">{{ rated(r, g) }}</p>
@@ -201,7 +216,8 @@
 <p class="none">{{ W("evidence.missing") }}</p>
 {% endif %}
 </section>
-{% if c.applies or c.more.follows or c.more.related %}
+{% endif %}
+{% if c.applies or c.timing or c.more.follows or c.more.related %}
 <section class="zone applies" aria-labelledby="zone-applies-h">
 <h3 id="zone-applies-h">{{ W("zone.applies") }} {{ from_tag(origin_kind) }}</h3>
 <dl class="slots">
@@ -225,7 +241,10 @@
 </table></div>
 </details></dd>
 {% endif %}{% endif %}{% endif %}{% endfor %}
-{# the steps before and after (spec §5 `follows`; docs/publication.md §3 zone 5): a row `Davor` for the statements this
+{# when it is done, in the words its supporting claims print (spec §3.1 `timing`), a claim's parts on one line; nothing is
+   computed, and an anchor or a parse is not shown #}
+{% if c.timing %}  <dt>{{ W("slot.timing") }}</dt><dd class="timing">{% for x in c.timing %}<div lang="{{ x.lang }}">{% for p in x.parts %}{{ W("timing.applies_if").format(printed=p.printed, applies_if=p.applies_if) if p.applies_if and p.applies_if not in p.printed else p.printed }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endfor %} {{ from_tag("anchored") }}</dd>
+{% endif %}{# the steps before and after (spec §5 `follows`; docs/publication.md §3 zone 5): a row `Davor` for the statements this
    one follows and a row `Danach` for those that follow it, each absent without such an edge, as `Verwandt` is — one
    neighbour to a line, every one shown: the transition as a word, read from this card's side ("anstelle von", "ersetzt
    durch"), then the neighbour as its box names it — the chip of its direction, the grade and basis as printed and the
@@ -259,12 +278,12 @@
 <h4>{{ W("body." ~ kind) }}</h4>
 {% set shown = c.body_text[kind][:3] %}{% set rest = c.body_text[kind][3:] %}
 <ul class="plain body">
-{% for b in shown %}<li><p lang="{{ b.lang }}">{{ b.label }}</p><p class="cite">{{ where(b) }}</p>{{ disagreements(b) }}</li>
+{% for b in shown %}<li><p lang="{{ b.lang }}">{{ b.label }}</p><p class="cite">{{ where(b) }}</p>{{ suspected(b) }}{{ disagreements(b) }}</li>
 {% endfor %}</ul>
 {% if rest %}<details class="body-more" data-keep="body-more">
 <summary>{{ W("body.more", rest | length).format(n=rest | length) }}</summary>
 <ul class="plain body">
-{% for b in rest %}<li><p lang="{{ b.lang }}">{{ b.label }}</p><p class="cite">{{ where(b) }}</p>{{ disagreements(b) }}</li>
+{% for b in rest %}<li><p lang="{{ b.lang }}">{{ b.label }}</p><p class="cite">{{ where(b) }}</p>{{ suspected(b) }}{{ disagreements(b) }}</li>
 {% endfor %}</ul>
 </details>
 {% endif %}
@@ -296,6 +315,7 @@
 {% endif %}<ol class="claims">
 {% for x in s.claims %}  <li>
 {% set at = where(x, no=true, link=false) %}{% if at %}    <p class="cite">{{ at }}</p>
+{% endif %}{% if x.cell %}    <p class="cite">{{ W("cite.cell") }}</p>
 {% endif %}    <blockquote lang="{{ x.lang }}">{{ excerpt_of(x.excerpt) }}</blockquote>
     <p class="actions"><a class="btn" href="{{ x.link }}" target="_blank" rel="noopener">{{ W("cite.open") }}<span class="ext" aria-hidden="true">↗</span></a> <button type="button" class="copy" data-copy="{{ x.quote }}">{{ W("cite.quote") }}</button></p>
   </li>
@@ -318,6 +338,21 @@
 </section>
 </div>
 {% elif e.type == "concept" %}
+{# a rule as a checklist (docs/publication.md §3 "The checklist"): the tree's combinations as headed groups, each single
+   criterion its claim's sentence with its page and three settings, "unknown" until the reader sets another. The settings
+   live in the page's memory alone (checklist.js), which also counts what is open; nothing here compares or concludes.
+   `autocomplete="off"` keeps a browser from bringing the settings back after a reload #}
+{% macro check_node(r, name, n) %}{% if r.combination %}<fieldset><legend><a class="rule" href="{{ base }}{{ r.id }}/" lang="{{ r.lang }}">{{ r.label }}</a></legend>
+<p class="op"><strong>{{ W("op." ~ r.combination.operator).format(n=r.combination.n, m=r.combination.of | length) }}</strong></p>
+{% for x in r.combination.of %}{{ check_node(x, name, n) }}{% endfor %}</fieldset>
+{% else %}{% set n.i = n.i + 1 %}<div class="check" role="radiogroup" aria-labelledby="{{ name }}-{{ n.i }}"><p id="{{ name }}-{{ n.i }}"><a class="rule" href="{{ base }}{{ r.id }}/" lang="{{ r.lang }}">{{ r.label }}</a>{% if r.page %} <span class="cite">{{ where(r) }}</span>{% endif %}</p>
+{% for v in ("met", "unmet", "unknown") %}<label><input type="radio" autocomplete="off" name="{{ name }}-{{ n.i }}" value="{{ v }}"{% if v == "unknown" %} checked{% endif %}> {{ W("check." ~ v) }}</label>
+{% endfor %}{{ suspected(r) }}</div>
+{% endif %}{% endmacro %}
+{% macro checklist(r, id) %}{% set name = "check-" ~ id | replace("/", "-") %}<details class="checklist" data-keep="{{ name }}"><summary>{{ W("check.title") }} <span class="count" data-open="{{ W("check.open") }}" role="status"></span></summary>
+<p class="cite">{{ W("check.note") }}</p>
+{{ check_node(r, name, namespace(i=0)) }}</details>
+{% endmacro %}
 {# a concept: what it is, the statements that hold it and in which slot (a labelled list like zone 5), its codes #}
 <div class="card" lang="{{ page_lang }}">
 <p class="kind">{{ W("type.concept") }}{% if e.facet %} · {{ W("facet." ~ e.facet) }}{% endif %} {{ from_tag(origin_kind) }}</p>
@@ -325,7 +360,25 @@
 {% if e.definition %}<p lang="{{ e.lang }}">{{ e.definition }}</p>{% endif %}
 {% if codes %}<p>{{ W("concept.codes") }} {% for c in codes %}<code>{{ c }}</code> {% endfor %}</p>{% endif %}
 {% if derivation == "derived" %}{{ rules_of({"derivation": derivation, "rules": rules}) }}
-{% endif %}{% if uses %}
+{% endif %}{% for r in checklists %}{{ checklist(r, e.id ~ "-" ~ loop.index) }}{% endfor %}{# a station on a view's path (docs/publication.md §3 "The patient path"): what is due there, by patient group, each
+   entry with its conditions, the times as printed, who acts, the notes that bear on it, and its place in the source #}
+{% for v in stations %}
+<section class="zone station" aria-labelledby="zone-station-h{{ loop.index }}">
+<h3 id="zone-station-h{{ loop.index }}">{{ W("station.due") }} <span class="count">({{ v.n }})</span></h3>
+{% for g in v.groups %}<div class="grouped">
+{% if g.group %}<p class="from"><a class="node-link" data-node="{{ g.group.id }}" href="{{ base }}{{ g.group.id }}/" lang="{{ g.group.lang }}">{{ g.group.label }}</a> <span class="count">({{ g.statements | length }})</span></p>
+{% endif %}<ul class="plain grouped">
+{% for s in g.statements %}  <li>{% if s.direction %}<span class="chip d-{{ s.direction }}" role="img" aria-label="{{ page.legend.directions[s.direction] }}">{{ s.glyph }}</span> {% endif %}<a class="node-link" data-node="{{ s.id }}" href="{{ base }}{{ s.id }}/" lang="{{ s.lang }}">{{ s.label }}</a>
+{%- if s.at %} <span class="cite"><a href="{{ s.at.link }}" target="_blank" rel="noopener">{{ W("cite.page").format(no=s.at.page) }}<span class="ext" aria-hidden="true">↗</span></a></span>{% endif %}
+{%- if s.condition %}<small>{{ W("slot.condition") }}: {% call(x) all_of(s.condition) %}<span lang="{{ x.lang }}">{{ x.label }}</span>{% endcall %}</small>{% endif %}
+{%- for t in s.timing %}<small lang="{{ t.lang }}">{{ W("slot.timing") }}: {% for p in t.parts %}{{ W("timing.applies_if").format(printed=p.printed, applies_if=p.applies_if) if p.applies_if and p.applies_if not in p.printed else p.printed }}{% if not loop.last %} · {% endif %}{% endfor %}</small>{% endfor %}
+{%- for o in s.others %}<small><span lang="{{ o.axis.lang }}">{{ o.axis.label }}</span>: <span lang="{{ o.lang }}">{{ o.label }}</span></small>{% endfor %}
+{%- for b in s.notes %}<small>{{ W("body." ~ b.kind) }}: <a class="node-link" data-node="{{ b.id }}" href="{{ base }}{{ b.id }}/" lang="{{ b.lang }}">{{ b.label }}</a></small>{% endfor %}</li>
+{% endfor %}</ul>
+</div>
+{% endfor %}
+</section>
+{% endfor %}{% if uses %}
 <section class="zone" aria-labelledby="zone-uses-h">
 <h3 id="zone-uses-h">{{ W("concept.uses") }} {{ from_tag(origin_of_all(uses | map(attribute="id"))) }}</h3>
 {# one group per slot, its statements listed under it — as an axis's placements are: a labelled list of one term
@@ -361,17 +414,19 @@
 {% set c = claim %}
 <div class="card" lang="{{ page_lang }}">
 <p class="kind">{{ W("type.claim") }} · {{ W("kind." ~ c.kind) }} {{ from_tag(origin_kind) }}</p>
-{% if c.judgement or c.grade or c.basis or c.consensus or c.consensus_share %}
+{% set note = notice(c.source) %}{% if note %}<p class="notice" lang="{{ page_lang }}">{{ note }}</p>
+{% endif %}{% if c.judgement or c.grade or c.basis or c.consensus or c.consensus_share %}
 <section class="zone judgement{% if c.judgement %} dir-{{ c.judgement.direction }}{% endif %}">
-{% if c.judgement %}<p class="line1"><span class="answer"><span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ c.judgement.direction }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}</span></p>
+{% if c.judgement %}<p class="line1"><span class="answer"><span class="glyph" aria-hidden="true">{{ c.judgement.glyph }}</span> {{ page.legend.directions[c.judgement.direction] }}{% if c.judgement.verbs %} <span class="verbs">{{ c.judgement.verbs | join(" · ") }}</span>{% endif %}</span></p>
 {% endif %}{% if c.grade or c.basis or c.consensus or c.consensus_share %}<p class="badges">{{ badge({"source": c.source, "grade": c.grade, "basis": c.basis, "consensus": c.consensus, "share": c.consensus_share}) }}</p>
 {% endif %}</section>
 {% endif %}
 <p class="label" lang="{{ c.lang }}">{{ c.label }}</p>
 {% set ed = edition(c.source) %}<p class="cite"><span lang="{{ c.source_lang }}">{{ c.source_title }}</span>{% if ed %} · <span lang="{{ page_lang }}">{{ ed }}</span>{% endif %}{% if c.recommendation_no %} · {{ no_of(c) }}{% endif %}{% if c.page %} · {{ W("cite.page").format(no=c.page) }}{% endif %}{% if c.section %} · {{ W("cite.section").format(no=c.section) }}{% endif %}</p>
-<blockquote lang="{{ c.lang }}">{{ excerpt_of(c.excerpt) }}</blockquote>
+{% if c.cell %}<p class="cite">{{ W("cite.cell") }}</p>
+{% endif %}<blockquote lang="{{ c.lang }}">{{ excerpt_of(c.excerpt) }}</blockquote>
 <p class="actions"><a class="btn" href="{{ c.link }}" target="_blank" rel="noopener">{{ W("cite.open") }}<span class="ext" aria-hidden="true">↗</span></a> <button type="button" class="copy" data-copy="{{ c.quote }}">{{ W("cite.quote") }}</button></p>
-{{ disagreements(c, every=true) }}
+{{ suspected(c) }}{{ disagreements(c, every=true) }}
 {% if c.statements %}
 <section class="zone" aria-labelledby="zone-statements-h">
 <h3 id="zone-statements-h">{{ W("claim.statements") }}</h3>

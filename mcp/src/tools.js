@@ -40,13 +40,25 @@ const limitOf = (form) => (form === 'full' ? MAX_CHARS : COMPACT_MAX_CHARS);
 
 // --- metadata carried by every result -------------------------------------
 
-function about({ commit, meta, sources, licenses, provenance, verbatim = false }) {
+// A source as the index records it beyond its licence: its kind, version and
+// date, and what such a document is where the words say so (descriptions.js,
+// `kinds`). `known` is the index's sources by id; {} for a source it lacks.
+const sourcesOf = (index) => new Map((index?.views ?? []).flatMap((v) => v.sources.map((s) => [s.id, s])));
+const documentKind = (s) => ({
+  ...(s?.kind ? { kind: s.kind } : {}),
+  ...(s?.version ? { version: s.version } : {}),
+  ...(s?.date ? { date: s.date } : {}),
+  ...(words.kinds[s?.kind] ? { kind_note: words.kinds[s.kind] } : {}),
+});
+
+function about({ commit, meta, sources, licenses, provenance, verbatim = false, index = null }) {
+  const known = sourcesOf(index);
   const out = {
     commit: commit ?? meta?.commit ?? null,
     review: meta?.review ?? null,
     review_note: words.about.review,
     licenses: licenses ?? meta?.licenses ?? null,
-    sources: (sources ?? meta?.sources ?? []).map((s) => ({ id: s.id, license: s.license ?? null })),
+    sources: (sources ?? meta?.sources ?? []).map((s) => ({ id: s.id, license: s.license ?? null, ...(words.kinds[(known.get(s.id) ?? s).kind] ? documentKind(known.get(s.id) ?? s) : {}) })),
     license_note: words.about.license,
     provenance: provenance ?? meta?.provenance ?? null,
     disclaimer: words.disclaimer,
@@ -574,6 +586,7 @@ export async function listGraphs(L, { offset = 0 } = {}) {
         document: s.url,
         ...(s.awmf_register ? { awmf_register: s.awmf_register } : {}),
         license: s.license ?? null,
+        ...documentKind(s),
       })),
       groupings: v.groupings.map((g, k) => ({ axis: g.axis, label: g.label, kind: g.kind, default: k === 0 })),
       review: leans[i].meta?.review ?? null,
@@ -634,7 +647,7 @@ export async function getEntity(L, { entity, graph, offset = 0, detail }) {
   // of the recommendations it supports (evidenceWords).
   const claimWords = e.type === 'claim' ? evidenceWords(L, [e], supportedCards(L, e)) : null;
   const searches = await Promise.all(views.map((v) => L.get(v.search)));
-  const meta = about({ meta: e.meta, licenses: index.licenses });
+  const meta = about({ meta: e.meta, licenses: index.licenses, index });
 
   if (e.type === 'statement') {
     // The claims behind it, read for the quote gate (statementEntity), and
@@ -774,6 +787,9 @@ function statementEntity(L, e, views, searches, meta, claimDocs, ev, form = 'ful
       return { id: cid, label: slotLabels[slot]?.id === cid ? slotLabels[slot].label : (found?.label ?? null), url: L.entityUrl(cid) };
     });
   }
+  const placed = Object.values(card.applies || {})
+    .filter((x) => x?.axis)
+    .map((x) => ({ axis: x.axis.id, label: x.axis.label, value: { id: x.id, label: x.label, ...(form === 'full' ? { url: L.entityUrl(x.id) } : {}) } }));
   // The claims behind it: by URL and page; compact, without the section, and
   // without the source where it is the only one (the metadata names it).
   const claims = [];
@@ -821,8 +837,12 @@ function statementEntity(L, e, views, searches, meta, claimDocs, ev, form = 'ful
       direction: u.direction ?? null,
       verbs: u.verbs ?? [],
       grades: (u.badges || []).map((b) => ({ source: b.source, grade: b.grade ?? null, consensus: b.consensus ?? null, share: b.share ?? null, claims: b.count ?? null })),
+      ...(u.delegated?.length ? { delegation: { verbs: u.delegated, note: words.about.delegation } } : {}),
       contested: u.contested ?? false,
       slots,
+      // the value each dimension axis gives it (card zone 5): no slot of its own
+      ...(placed.length ? { placements: placed } : {}),
+      ...(card.timing?.length ? { time_rules: { claims: card.timing.length, note: words.about.timeRules } } : {}),
       claims,
       questions: card.questions ?? null,
     },
@@ -1042,8 +1062,8 @@ function claimEntity(L, e, views, searches, meta, ev, form = 'full') {
   // so both directions, each other claim once, by URL — its text is provenance's —
   // with the edge's severity: critical where the two lead to another decision (#480)
   const others = [
-    ...(e.edges?.out || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.to, x.severity]),
-    ...(e.edges?.in || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.from, x.severity]),
+    ...(e.edges?.out || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.to, x.severity, x]),
+    ...(e.edges?.in || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.from, x.severity, x]),
   ].filter(([id], i, all) => id !== e.id && all.findIndex(([o]) => o === id) === i);
   return {
     entity: {
@@ -1060,10 +1080,21 @@ function claimEntity(L, e, views, searches, meta, ev, form = 'full') {
       verb: e.verb ?? null,
       consensus: e.consensus ?? null,
       direction: e.direction ?? null,
+      ...(e.kind === 'gap_notice' ? { gap_note: words.about.gap } : {}),
+      ...(e.timing?.length ? { time_rules: { claims: 1, note: words.about.timeRules } } : {}),
       evidence: evidenceOf(L, e, searches, ev, form),
       text: null,
       text_note: words.about.verbatim,
-      ...(others.length ? { disagrees_with: others.map(([id, severity]) => ({ claim: id, url: L.entityUrl(id), severity: severity ?? null })) } : {}),
+      // the project's reading that the source printed this place in error (spec §5.2):
+      // said here, its reason quotes the page and stays on the claim's page
+      ...(e.suspected_error ? { suspected_error: { as_of: e.suspected_error.as_of, note: words.about.suspectedError } } : {}),
+      ...(others.length ? { disagrees_with: others.map(([id, severity, x]) => ({
+              claim: id,
+              url: L.entityUrl(id),
+              severity: severity ?? null,
+              // the source's own ranking of the two (spec §5.2): which claim prevails, and the claim printing the clause
+              ...(x.prevails ? { prevails: x.prevails, precedence_clause: x.precedence_clause ?? null } : {}),
+            })) } : {}),
     },
     graphs: views.map((v, i) => {
       const S = searchIndex(searches[i]);
@@ -1222,12 +1253,15 @@ function cap(q) {
 }
 
 // Every object with a `quote` in an entity, outside its `meta` and `edges`,
-// with the path of keys that leads to it.
+// with the path of keys that leads to it. A claim's own anchor on a table's cell
+// has no quote: it is read as the site's rows give one, its quote the row's head,
+// which the link searches for, beside the `cell`.
 function quotesIn(obj, path = []) {
   const out = [];
   if (Array.isArray(obj)) obj.forEach((x, i) => out.push(...quotesIn(x, [...path, i])));
   else if (obj && typeof obj === 'object') {
     if (typeof obj.quote === 'string' && obj.quote) out.push({ path, o: obj });
+    else if (path.length === 1 && path[0] === 'source' && obj.row && obj.mark) out.push({ path, o: cellAnchor(obj) });
     for (const [k, v] of Object.entries(obj)) {
       if (path.length === 0 && (k === 'meta' || k === 'edges')) continue;
       if (k === 'quote') continue;
@@ -1235,6 +1269,14 @@ function quotesIn(obj, path = []) {
     }
   }
   return out;
+}
+
+function cellAnchor(source) {
+  const text = (head) => (Array.isArray(head) ? head.join(' / ') : head);
+  const cell = { table: source.table };
+  for (const k of ['row', 'to_row', 'column', 'to_column']) if (source[k]) cell[k] = text(source[k]);
+  cell.mark = source.mark;
+  return { at: source.at, quote: [].concat(source.row).at(-1), cell, own: true };
 }
 
 // Every claim sentence an entity carries, as the site shows it: each object
@@ -1277,13 +1319,14 @@ export async function getProvenance(L, { entity, graph }) {
     const at = o.at ?? null;
     const pg = o.page ?? pageOf(at);
     let link = o.link ?? null;
-    if (!link && e.type === 'claim' && o === e.source) link = e.meta?.provenance?.link ?? null;
-    const key = o.quote + '|' + pg;
+    if (!link && e.type === 'claim' && (o === e.source || o.own)) link = e.meta?.provenance?.link ?? null;
+    const key = o.quote + '|' + pg + (o.cell ? '|' + o.cell.column : '');
     if (seen.has(key)) continue;
     seen.add(key);
     const src = (at || '').split('#')[0] || null;
     quotes.push({
       ...cap(o.quote),
+      ...(o.cell ? { cell: o.cell } : {}),
       of: path.filter((p) => typeof p === 'string').join('.') || 'source',
       ...(o.id ? { claim: o.id, claim_url: L.entityUrl(o.id) } : {}),
       page: pg ?? null,
@@ -1304,13 +1347,21 @@ export async function getProvenance(L, { entity, graph }) {
       ...(!f.link && src && documents.has(src) ? { document: documents.get(src) } : {}),
     };
   });
+  // The time rules a claim prints (spec §3.1 `timing`), its own or those a
+  // recommendation's card carries of its claims: the printed words, no parse.
+  const times = (e.type === 'claim' ? (e.timing?.length ? [{ claim: e.id, parts: e.timing }] : []) : (e.card?.timing ?? [])).map((t) => ({
+    claim: t.claim,
+    claim_url: L.entityUrl(t.claim),
+    rules: t.parts.map((p) => ({ printed: p.printed, ...(p.applies_if ? { applies_if: p.applies_if } : {}) })),
+  }));
   return {
     entity: { id: e.id, type: e.type, url: e.meta?.url ?? L.entityUrl(e.id) },
     graphs: views.map(graphRef),
     ...(e.type === 'claim' ? { anchored_at: e.meta?.provenance?.at ?? e.source?.at ?? null } : {}),
     sentences,
     quotes,
-    about: about({ meta: e.meta, licenses: index.licenses, verbatim: true }),
+    ...(times.length ? { times, times_note: words.about.times } : {}),
+    about: about({ meta: e.meta, licenses: index.licenses, verbatim: true, index }),
   };
 }
 

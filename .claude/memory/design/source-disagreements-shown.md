@@ -47,6 +47,17 @@ delegation:
    too noisy when it showed all of them: of about 84, some 30 were
    differences in an evidence rating.
 
+5. **The source may rank its own printings** (the maintainer, 2026-11-27, card
+   #443, decision 4; built by #453, 2026-12-23). Where it prints a precedence clause
+   ("in case of discrepancies the protocol main text prevails over the synopsis"),
+   the clause is a claim and the pair's edge carries `prevails`,
+   `precedence_clause` and `precedence_reason`: one printing is marked valid, the
+   other subordinate, both shown, the edge as it was. graph.med picks no side; the
+   source does. One explicit exception, for trial protocols only: where the
+   protocol prints no clause, its main text prevails over its synopsis — `prevails`
+   without a clause, the card saying that this is graph.med's rule. It reaches no
+   other pair: not two places of the main text, not a schedule or a figure.
+
 How the rules read it (spec §3.1, §5, §5.1):
 
 - **Body text, D before R.** A place that answers a recommendation's term,

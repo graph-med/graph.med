@@ -74,8 +74,9 @@ function parseArgs(argv) {
   return targets;
 }
 
+// No host: Node binds `::` where the machine has IPv6, and 0.0.0.0 where it has none.
 function listen(server, port = 0) {
-  return new Promise((resolve) => server.listen(port, '::', () => resolve(server.address().port)));
+  return new Promise((resolve) => server.listen(port, () => resolve(server.address().port)));
 }
 
 // Every URL the static server is asked for, for the request log of a Worker
@@ -602,6 +603,12 @@ async function runTarget(target) {
     offset = r.next_offset;
   }
   C.ok(eq(lg.map((g) => g.id), views.map((v) => v.id)), 'list_graphs: not every view of the index');
+  // each source's kind, version and date as the index records them, and what the kind is where the words say so
+  for (const [i, v] of views.entries())
+    v.sources.forEach((s, k) => {
+      const got = lg[i]?.sources[k] ?? {};
+      C.ok(['kind', 'version', 'date'].every((f) => (got[f] ?? null) === (s[f] ?? null)) && (got.kind_note ?? null) === (words.kinds[s.kind] ?? null), `list_graphs: ${s.id}: its kind, version or date ≠ the index`);
+    });
 
   const quotes = new Set(); // the pool's quoted strings, collected below
   const claimsRead = new Set(); // `<view> <claim>`, each claim read once per graph
@@ -730,8 +737,15 @@ async function runTarget(target) {
       // which may stand in no graph's filter (#330).
       const claimJsons = e.kind === 'statement' ? await Promise.all((r.entity.claims || []).map((c) => raw(base + c.id + '.json'))) : [];
       const rowOutcomes = new Set(claimJsons.flatMap(outcomesOf));
-      checkIds(C, `get_entity ${e.id}`, r, (id) => isMember(id) || rowOutcomes.has(id));
       const j = await raw(base + e.id + '.json');
+      // the values dimension axes give a recommendation, as its card has them (an axis asserted for the graph need not be one of its groupings)
+      const placed = Object.values((e.kind === 'statement' && j.card?.applies) || {}).filter((x) => x?.axis).map((x) => [x.axis.id, x.id]);
+      checkIds(C, `get_entity ${e.id}`, r, (id) => isMember(id) || rowOutcomes.has(id) || placed.flat().includes(id));
+      if (e.kind === 'statement') {
+        C.ok(eq((r.entity.placements ?? []).map((x) => [x.axis, x.value.id]), placed), `get_entity ${e.id}: placements ≠ the card's`);
+        C.ok(eq(r.entity.delegation?.verbs ?? [], j.card?.judgement?.delegated ?? []), `get_entity ${e.id}: delegation ≠ the card's`);
+        C.ok((r.entity.time_rules?.claims ?? 0) === (j.card?.timing?.length ?? 0), `get_entity ${e.id}: time rules ≠ the card's`);
+      }
       collectQuotes(j, quotes);
       if (j.type === 'concept') [j.label, j.short_label].filter(Boolean).forEach((x) => leanStrings.add(x));
       C.ok(r.graphs.length === 1 && r.graphs[0].graph.id === v.id, `get_entity ${e.id}: not kept to ${v.id}`);
@@ -778,6 +792,11 @@ async function runTarget(target) {
           const cc = await call('get_entity', { entity: c.id, graph: v.id });
           compareCompactEntity(C, `get_entity ${c.id}`, cc, cf);
           checkAbout(C, 'get_entity', cf.about);
+          // a place that reads as printed in error: said, its date with it, its reason left to the claim's page
+          const doubt = cj.suspected_error;
+          C.ok(doubt ? cf.entity.suspected_error?.as_of === doubt.as_of && !!cf.entity.suspected_error.note && !JSON.stringify(cf).includes(doubt.rationale) : !('suspected_error' in cf.entity),
+            `get_entity ${c.id}: its suspected error is not said as the claim records it`);
+          if (doubt) C.count('claims that read as printed in error');
           const own = new Set(outcomesOf(cj));
           checkIds(C, `get_entity ${c.id}`, cf, (id) => isMember(id) || own.has(id));
           C.ok(cf.graphs.length === 1 && cf.graphs[0].graph.id === v.id, `get_entity ${c.id}: not kept to ${v.id}`);
@@ -804,6 +823,17 @@ async function runTarget(target) {
           C.ok(!pc.error && pc.quotes.every((q) => q.quote.length <= QUOTE_CAP), `get_provenance ${c.id}`);
           if (pc.error) continue;
           C.ok(pc.sentences.length >= 1 && pc.sentences[0].claim === c.id, `get_provenance ${c.id}: its own sentence missing`);
+          // a claim anchored on a table's cell: the cell named by its heads and its mark, its quote the row's head
+          const anchor = (await raw(base + c.id + '.json')).source;
+          if (anchor.row) {
+            const text = (h) => [].concat(h).join(' / ');
+            const q = pc.quotes.find((x) => x.of === 'source');
+            C.ok(q?.cell && q.cell.table === anchor.table && q.cell.mark === anchor.mark && q.quote === [].concat(anchor.row).at(-1) &&
+              ['row', 'to_row', 'column', 'to_column'].every((k) => (anchor[k] ? q.cell[k] === text(anchor[k]) : !(k in q.cell))),
+              `get_provenance ${c.id}: its table cell is not named as the claim records it`);
+            C.ok(!!q?.link && q.link.includes('search=' + encodeURIComponent(q.quote)), `get_provenance ${c.id}: the cell's link does not search its row`);
+            C.count('claims anchored on a table cell');
+          }
           await checkSentences(C, `get_provenance ${c.id}`, pc, raw, base);
         }
       }
@@ -883,9 +913,10 @@ async function runTarget(target) {
   for (const [key, text] of resultTexts) {
     let result = JSON.parse(text);
     if (key.startsWith('get_provenance')) {
-      const bare = (list) => (list || []).map(({ quote, sentence, link, ...rest }) => rest);
+      const bare = (list) => (list || []).map(({ quote, cell, sentence, link, ...rest }) => rest);
       const { link, ...provenance } = result.about?.provenance || {};
-      result = { ...result, quotes: bare(result.quotes), sentences: bare(result.sentences), about: { ...result.about, provenance } };
+      const { times, ...untimed } = result; // the printed time rules, compared with the entity's own (checkTimes)
+      result = { ...untimed, quotes: bare(result.quotes), sentences: bare(result.sentences), about: { ...result.about, provenance } };
     } else {
       C.ok(!text.includes('"sentences"'), `quote gate: ${key} carries claim sentences`);
       // A claim's own result carries its anchor link in its metadata, as
@@ -1377,9 +1408,23 @@ function checkLink(C, v, axis, link, isMember, anyGrouping = false) {
   if (m[2]) for (const id of m[2].split(',')) C.ok(isMember(id) && !/^[qj]:/.test(id), `link ${link}: ${id} is no entity of ${v.id}`);
 }
 
+// The time rules provenance returns are the entity's own, as printed: a claim's
+// `timing`, or its card's for a recommendation — words and circumstance alone,
+// no parsed number, none left out (card #462).
+async function checkTimes(C, name, p, raw, base) {
+  const e = await raw(base + p.entity.id + '.json');
+  const own = e.type === 'claim' ? (e.timing?.length ? [{ claim: e.id, parts: e.timing }] : []) : (e.card?.timing ?? []);
+  const want = own.map((t) => [t.claim, t.parts.map((x) => [x.printed, x.applies_if ?? null])]);
+  const got = (p.times ?? []).map((t) => [t.claim, t.rules.map((x) => [x.printed, x.applies_if ?? null])]);
+  C.ok(eq(got, want), `${name}: time rules ≠ the entity's`);
+  C.ok((p.times ?? []).every((t) => t.rules.every((x) => Object.keys(x).every((k) => k === 'printed' || k === 'applies_if'))), `${name}: a time rule carries more than its words`);
+  C.count('time rules compared', want.length);
+}
+
 // Each claim sentence provenance returns is its claim's `label`, whole, with
 // a link into the source or a page, and each claim once.
 async function checkSentences(C, name, p, raw, base) {
+  await checkTimes(C, name, p, raw, base);
   C.ok(Array.isArray(p.sentences), `${name}: no sentences`);
   C.ok(new Set(p.sentences.map((x) => x.claim)).size === p.sentences.length, `${name}: a claim's sentence twice`);
   for (const x of p.sentences) {

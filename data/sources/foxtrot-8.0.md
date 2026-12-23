@@ -104,6 +104,96 @@ grading_scheme:
     provenance:
       open: modelling
     rationale: The wording leaves the decision to the role it names, so a directive printing it hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: will
+    negated: will not
+    source:
+    - at: sources/foxtrot-8.0#page=17
+      quote: Surgical morbidity will be recorded intra-operatively
+    - at: sources/foxtrot-8.0#page=14
+      quote: they will not receive panitumumab regardless of RAS status
+  - verb: as per usual practice
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: Follow-up after surgery will include regular clinical follow-up as per usual practice
+    provenance:
+      open: modelling
+    rationale: The wording leaves the decision to the practice of whoever follows the patient up, so a directive printing it
+      hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: as per standard clinical practice
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: CT scans will be performed as per standard clinical practice
+    provenance:
+      open: modelling
+    rationale: The wording leaves the decision to the practice of whoever orders the scan, so a directive printing it hands
+      over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: left to clinical discretion
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: The use of investigations after 3 years is left to clinical discretion
+    provenance:
+      open: modelling
+    rationale: The wording leaves the decision to the clinicians, so a directive printing it hands over the weighing rather
+      than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: optional
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: colonoscopy for metachronous disease is optional as long as full bowel examination was performed prior to surgery
+  - verb: mandatory
+    negated: not mandatory
+    source:
+      at: sources/foxtrot-8.0#page=18
+      quote: 2 year colonoscopy is not mandatory if full bowel examination has been performed prior to surgery
+  - verb: recommended
+    negated: not recommended
+    source:
+      at: sources/foxtrot-8.0#page=15
+      quote: It is not recommended to cross over regimens
+  - verb: can opt to
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=10
+      quote: Clinicians can opt to use a shorter 12-week course of chemotherapy
+    provenance:
+      open: modelling
+    rationale: The wording hands the choice to the clinicians it names, so a directive printing it leaves the weighing to them rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: with a choice
+    open: true
+    source:
+      at: sources/foxtrot-8.0#page=14
+      quote: with a choice (not randomisation) between two alternative regimens
+    provenance:
+      open: modelling
+    rationale: The wording leaves the choice between the options open, so a directive printing it hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
+  - verb: may
+    source:
+      at: sources/foxtrot-8.0#page=14
+      quote: patients may be randomised either by the surgeon or by the oncologist or the nurse
+  - verb: can
+    source:
+      at: sources/foxtrot-8.0#page=13
+      quote: RAS testing can be initiated immediately the patient is introduced to the trial concept
+  - verb: required
+    negated: not required
+    source:
+      at: sources/foxtrot-8.0#page=13
+      quote: oral contrast not required in obstructed patients
+  - verb: need to
+    negated: do not need to
+    source:
+      at: sources/foxtrot-8.0#page=20
+      quote: do not need to inform MHRA or main REC
+  - verb: it is better to
+    source:
+      at: sources/foxtrot-8.0#page=15
+      quote: it is better to administer the first cycle as an in-patient
+  - verb: it is possible to
+    source:
+      at: sources/foxtrot-8.0#page=16
+      quote: it is possible to send 20 unstained tumour sections
 ---
 
 # FOxTROT Fluoropyrimidine, Oxaliplatin & Targeted Receptor pre-Operative Therapy for colon cancer
