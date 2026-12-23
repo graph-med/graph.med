@@ -220,6 +220,8 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              "slot.timing", "timing.applies_if",
              # a value of a view's path, as a station on it: the heading over what is due there
              "station.due",
+             # a derived concept's rule as a checklist the reader sets: its summary, what it is, the three settings, what is still open
+             "check.title", "check.note", "check.met", "check.unmet", "check.unknown", "check.open",
              # the lean of an open recommendation (abwägen) whose claims share one direction, after its verbs
              "lean.for", "lean.against")
 CARD_WORDS = {"de": {
@@ -283,6 +285,9 @@ CARD_WORDS = {"de": {
     "placement.none": "ohne Kante",
     "origin.modelling": "KI-erzeugt", "origin.sourced": "KI-erzeugt, mit Fundstelle", "origin.anchored": "Zitat aus der Quelle",
     "slot.timing": "Zeitangabe", "timing.applies_if": "{printed} ({applies_if})", "station.due": "An dieser Stelle vorgesehen",
+    "check.title": "Als Checkliste", "check.met": "erfüllt", "check.unmet": "nicht erfüllt", "check.unknown": "unbekannt",
+    "check.note": "Zum Selbstsetzen: Nichts wird gespeichert, gesendet oder ausgewertet. Die Beurteilung liegt bei Ihnen.",
+    "check.open": "{n} von {m} offen",
     "lean.for": "eher für", "lean.against": "eher gegen",
 }, "en": {
     "zone.wording": "Wording of the recommendation", "zone.evidence": "Evidence", "zone.applies": "Applies to",
@@ -344,6 +349,9 @@ CARD_WORDS = {"de": {
     "origin.modelling": "AI-generated", "origin.sourced": "AI-generated, with its place", "origin.anchored": "Quoted from the source",
     "lean.for": "leaning for", "lean.against": "leaning against",
     "slot.timing": "Timing", "timing.applies_if": "{printed} ({applies_if})", "station.due": "Due at this point",
+    "check.title": "As a checklist", "check.met": "met", "check.unmet": "not met", "check.unknown": "unknown",
+    "check.note": "For you to set: nothing is stored, sent or evaluated. The judgment is yours.",
+    "check.open": "{n} of {m} open",
     "suspected.head": "Expert review needed", "suspected.why": "Why",
     "suspected.text": "This place reads like an error in the source document. It is shown here unchanged; graph.med cannot judge it conclusively.",
 }}
@@ -1360,6 +1368,19 @@ def derivation_of(pool: "Pool", cid: str) -> dict:
             "rules": [node(to, printings, frozenset({cid})) for to in dict.fromkeys(printings)]}
 
 
+def criteria_of(rule: dict) -> list[dict]:
+    """The single criteria of a rule's tree (derivation_of), in its order: what a reader sets one by one
+    (docs/publication.md §3 "The checklist"). None where the tree adds points up (a `sum`) or leaves a combination's
+    parts unnamed: then setting criteria would not be the rule."""
+    comb = rule.get("combination")
+    if not comb:
+        return [rule]
+    if comb["operator"] == "sum" or not comb["of"]:
+        return []
+    parts = [criteria_of(p) for p in comb["of"]]
+    return [c for p in parts for c in p] if all(parts) else []
+
+
 def source_link(url: str, page: str | None, quote: str) -> str:
     """The link into a PDF source (docs/publication.md §5, spec §6.1): the physical page, and the
     quote as a search so that viewers which understand it highlight the passage — Firefox's
@@ -2254,6 +2275,7 @@ def main(argv=None) -> int:
             shown = {(v["slot"], ent["id"]) for v in d["stations"]}
             d["uses"] = [u for u in d["uses"] if (u["slot"], ent["id"]) not in shown]   # listed there, with what each says
             d.update(derivation_of(pool, ent["id"]))   # its rule, when it is derived (spec §3.2)
+            d["checklists"] = [r for r in d["rules"] if r["combination"] and criteria_of(r)]
         elif t == "claim":
             d["claim"] = pool.claim_view(ent)
             d["claim"]["excerpt"] = excerpt(d["claim"].get("quote"), d["claim"].get("label"), d["claim"].get("cell"))

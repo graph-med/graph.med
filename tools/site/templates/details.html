@@ -337,6 +337,21 @@
 </section>
 </div>
 {% elif e.type == "concept" %}
+{# a rule as a checklist (docs/publication.md §3 "The checklist"): the tree's combinations as headed groups, each single
+   criterion its claim's sentence with its page and three settings, "unknown" until the reader sets another. The settings
+   live in the page's memory alone (checklist.js), which also counts what is open; nothing here compares or concludes.
+   `autocomplete="off"` keeps a browser from bringing the settings back after a reload #}
+{% macro check_node(r, name, n) %}{% if r.combination %}<fieldset><legend><a class="rule" href="{{ base }}{{ r.id }}/" lang="{{ r.lang }}">{{ r.label }}</a></legend>
+<p class="op"><strong>{{ W("op." ~ r.combination.operator).format(n=r.combination.n, m=r.combination.of | length) }}</strong></p>
+{% for x in r.combination.of %}{{ check_node(x, name, n) }}{% endfor %}</fieldset>
+{% else %}{% set n.i = n.i + 1 %}<div class="check" role="radiogroup" aria-labelledby="{{ name }}-{{ n.i }}"><p id="{{ name }}-{{ n.i }}"><a class="rule" href="{{ base }}{{ r.id }}/" lang="{{ r.lang }}">{{ r.label }}</a>{% if r.page %} <span class="cite">{{ where(r) }}</span>{% endif %}</p>
+{% for v in ("met", "unmet", "unknown") %}<label><input type="radio" autocomplete="off" name="{{ name }}-{{ n.i }}" value="{{ v }}"{% if v == "unknown" %} checked{% endif %}> {{ W("check." ~ v) }}</label>
+{% endfor %}{{ suspected(r) }}</div>
+{% endif %}{% endmacro %}
+{% macro checklist(r, id) %}{% set name = "check-" ~ id | replace("/", "-") %}<details class="checklist" data-keep="{{ name }}"><summary>{{ W("check.title") }} <span class="count" data-open="{{ W("check.open") }}" role="status"></span></summary>
+<p class="cite">{{ W("check.note") }}</p>
+{{ check_node(r, name, namespace(i=0)) }}</details>
+{% endmacro %}
 {# a concept: what it is, the statements that hold it and in which slot (a labelled list like zone 5), its codes #}
 <div class="card" lang="{{ page_lang }}">
 <p class="kind">{{ W("type.concept") }}{% if e.facet %} · {{ W("facet." ~ e.facet) }}{% endif %} {{ from_tag(origin_kind) }}</p>
@@ -344,7 +359,7 @@
 {% if e.definition %}<p lang="{{ e.lang }}">{{ e.definition }}</p>{% endif %}
 {% if codes %}<p>{{ W("concept.codes") }} {% for c in codes %}<code>{{ c }}</code> {% endfor %}</p>{% endif %}
 {% if derivation == "derived" %}{{ rules_of({"derivation": derivation, "rules": rules}) }}
-{% endif %}{# a station on a view's path (docs/publication.md §3 "The patient path"): what is due there, by patient group, each
+{% endif %}{% for r in checklists %}{{ checklist(r, e.id ~ "-" ~ loop.index) }}{% endfor %}{# a station on a view's path (docs/publication.md §3 "The patient path"): what is due there, by patient group, each
    entry with its conditions, the times as printed, who acts, the notes that bear on it, and its place in the source #}
 {% for v in stations %}
 <section class="zone station" aria-labelledby="zone-station-h{{ loop.index }}">
