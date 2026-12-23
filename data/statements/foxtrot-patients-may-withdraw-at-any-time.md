@@ -8,6 +8,8 @@ short_label: Patients may withdraw at any time
 slots:
   population: concepts/patients-eligible-for-foxtrot
   action: concepts/withdrawal-from-the-trial
+  condition:
+  - concepts/patient-or-clinical-team-against-continuing
 source: modelling
 ---
 
@@ -17,3 +19,4 @@ statement `statements/foxtrot-patients-may-withdraw-at-any-time`
 
 - slots.population: [patients eligible for FOxTROT](../concepts/patients-eligible-for-foxtrot.md)
 - slots.action: [withdrawal from the trial](../concepts/withdrawal-from-the-trial.md)
+- slots.condition: [patient or clinical team against continuing](../concepts/patient-or-clinical-team-against-continuing.md)

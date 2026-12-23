@@ -6,7 +6,7 @@ label: According to local preference, patients may be randomised by the surgeon,
 short_label: Surgeon, oncologist or nurse may randomise
 slots:
   population: concepts/patients-eligible-for-foxtrot
-  action: concepts/entry-by-telephone-or-internet
+  action: concepts/randomisation-by-surgeon-oncologist-or-nurse
 source: modelling
 ---
 
@@ -15,4 +15,4 @@ source: modelling
 statement `statements/foxtrot-surgeon-oncologist-or-nurse-may-randomise`
 
 - slots.population: [patients eligible for FOxTROT](../concepts/patients-eligible-for-foxtrot.md)
-- slots.action: [entry in the trial by telephone or internet](../concepts/entry-by-telephone-or-internet.md)
+- slots.action: [randomisation by the surgeon, the oncologist or the nurse](../concepts/randomisation-by-surgeon-oncologist-or-nurse.md)

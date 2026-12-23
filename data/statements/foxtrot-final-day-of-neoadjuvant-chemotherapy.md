@@ -3,7 +3,7 @@ id: statements/foxtrot-final-day-of-neoadjuvant-chemotherapy
 type: statement
 lang: en
 label: The final day of chemotherapy is 31 days after the start of treatment for OxMdG and 37 days for OxCap.
-short_label: 'Final day of chemotherapy: day 31 (OxMdG), 37 (OxCap)'
+short_label: 'Last chemotherapy: 31 days after start, OxCap 37'
 slots:
   population: concepts/foxtrot-patients-in-arms-a-and-b
   action: concepts/final-day-of-neoadjuvant-chemotherapy

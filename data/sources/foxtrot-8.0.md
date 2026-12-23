@@ -105,9 +105,12 @@ grading_scheme:
       open: modelling
     rationale: The wording leaves the decision to the role it names, so a directive printing it hands over the weighing rather than prescribing the action (spec §5.2, a delegation is not a gap).
   - verb: will
+    negated: will not
     source:
-      at: sources/foxtrot-8.0#page=17
+    - at: sources/foxtrot-8.0#page=17
       quote: Surgical morbidity will be recorded intra-operatively
+    - at: sources/foxtrot-8.0#page=14
+      quote: they will not receive panitumumab regardless of RAS status
   - verb: as per usual practice
     open: true
     source:

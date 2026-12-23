@@ -2,8 +2,7 @@
 id: statements/foxtrot-request-follow-up-information-on-a-susar
 type: statement
 lang: en
-label: If information is incomplete or the event is ongoing, the BCTU requests follow-up information from the local investigator
-  and sends it on.
+label: If information is incomplete or the event is ongoing, the BCTU requests follow-up information from the local investigator.
 short_label: 'SUSAR incomplete: BCTU asks the local investigator'
 slots:
   population: concepts/patients-eligible-for-foxtrot
@@ -14,7 +13,7 @@ slots:
 source: modelling
 ---
 
-# If information is incomplete or the event is ongoing, the BCTU requests follow-up information from the local investigator and sends it on.
+# If information is incomplete or the event is ongoing, the BCTU requests follow-up information from the local investigator.
 
 statement `statements/foxtrot-request-follow-up-information-on-a-susar`
 

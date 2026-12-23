@@ -9,6 +9,7 @@ slots:
   population: concepts/patients-eligible-for-foxtrot
   action: concepts/referral-to-the-oncology-clinic
   condition:
+  - concepts/meeting-the-radiological-selection-criteria
   - concepts/potentially-suitable-for-foxtrot
 source: modelling
 ---
@@ -19,4 +20,4 @@ statement `statements/foxtrot-refer-to-the-oncology-clinic`
 
 - slots.population: [patients eligible for FOxTROT](../concepts/patients-eligible-for-foxtrot.md)
 - slots.action: [referral to the oncology clinic](../concepts/referral-to-the-oncology-clinic.md)
-- slots.condition: [considered potentially suitable for FOxTROT](../concepts/potentially-suitable-for-foxtrot.md)
+- slots.condition: [meeting the radiological selection criteria](../concepts/meeting-the-radiological-selection-criteria.md), [considered potentially suitable for FOxTROT](../concepts/potentially-suitable-for-foxtrot.md)

@@ -4,7 +4,7 @@ type: statement
 lang: en
 label: At the time of starting treatment, the patient should be booked for the resection surgery to take place 52 days after
   the start of treatment, certainly before 70 days.
-short_label: Book surgery for day 52, certainly before day 70
+short_label: Book surgery 52 days after start, before 70 days
 slots:
   population: concepts/foxtrot-patients-in-arms-a-and-b
   action: concepts/booking-of-the-resection-surgery
