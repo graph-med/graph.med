@@ -297,6 +297,31 @@
     "ask_node": "Was empfiehlt die Leitlinie für „{label}“? (graph.med, Knoten {id})",
     "fullscreen": "Vollbild"
   },
+  "timeline": {
+    "kind": "Zeitachse",
+    "open": "Zeitangaben auf einer Zeitachse",
+    "back": "Zum Entscheidungsbaum",
+    "from": "Gezählt ab:",
+    "reading": "Die Zeitangaben der Quelle, gezählt ab dem Ereignis, das sie nennen. Der Maßstab dient nur der Zeichnung (ein Monat als 30, ein Jahr als 365 Tage gezeichnet); maßgeblich sind die gedruckten Worte. Die Seite kennt keine Patientin, keinen Patienten und kein Datum.",
+    "others": "Weitere Zeitangaben",
+    "others_why": "Dauern, Wiederholungen und Angaben, die kein Ereignis oder keine Zahl nennen, stehen in ihren gedruckten Worten.",
+    "page": "S. {no}",
+    "key": {
+      "label": "Zeichen",
+      "offset": "Zeitpunkt",
+      "maximum": "höchstens, spätestens",
+      "minimum": "mindestens, frühestens",
+      "window": "Zeitfenster"
+    },
+    "units": {
+      "minute": ["{n} Minute", "{n} Minuten"],
+      "hour": ["{n} Stunde", "{n} Stunden"],
+      "day": ["{n} Tag", "{n} Tage"],
+      "week": ["{n} Woche", "{n} Wochen"],
+      "month": ["{n} Monat", "{n} Monate"],
+      "year": ["{n} Jahr", "{n} Jahre"]
+    }
+  },
   "by_kind": {
     "studienprotokoll": {
       "legend": {

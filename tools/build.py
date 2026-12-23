@@ -1718,6 +1718,61 @@ def search_file(view_id: str, commit: str, statements: list[dict], filled_of, gr
     return {"view": view_id, "commit": commit, "entries": entries}
 
 
+TIMELINE_SEGMENT = "timeline"   # a view's time rules on a page of their own: <view-id>/timeline/ (docs/publication.md §2, §3)
+UNIT_DAYS = {"minute": 1 / 1440, "hour": 1 / 24, "day": 1, "week": 7, "month": 30, "year": 365}   # the drawing's scale, never a deadline
+
+
+def timeline_of(members: dict[str, dict], pool: "Pool") -> tuple[list[dict], list[dict]]:
+    """A view's time rules (spec §3.1 `timing`) as its timeline draws them (docs/publication.md §3 "The timeline"): the
+    rules that name an anchor and a number, by anchor as printed, each placed on that anchor's scale in percent of its
+    width; and the rest, in their words. An article before an anchor and its case make no other anchor, nor does an
+    abbreviation (a single word that begins another single one, "rand" of "randomisation"); nothing else is merged,
+    since two wordings may mean two events. One code path, read off the claims alone."""
+    rules = []
+    for c in (m for m in members.values() if m["type"] == "claim"):
+        view = pool.claim_view(c)
+        held = sorted(to for k, to, _ in pool.out.get(c["id"], []) if k == "supports" and to in members)
+        st = members[held[0]] if len(held) == 1 else None   # a rule several statements share is named by its own sentence
+        for p in c.get("timing") or []:
+            rules.append({**p, "claim": c["id"], "lang": c["lang"], "page": view["page"], "link": view["link"], "statement": st["id"] if st else None,
+                          "applies_if": p["applies_if"] if p.get("applies_if") and p["applies_if"] not in p["printed"] else None,
+                          "label": (st.get("short_label") or st["label"]) if st else c["label"], "place": (page_number(c), c.get("order") or 0)})
+    bare = lambda a: re.sub(r"^(the|a|an|der|die|das|dem|den|des) ", "", a.strip().lower())
+    names = {bare(r["anchor"]) for r in rules if r.get("anchor")}
+    whole = lambda n: next((m for m in sorted(names) if m != n and m.startswith(n) and " " not in m + n), n)
+    def numbers(r):
+        return [r[k] for k in ("lower", "upper", "value") if k in r] + list(r.get("values") or [])
+    drawn: dict[str, list[dict]] = defaultdict(list)
+    others = []
+    for r in sorted(rules, key=lambda r: r["place"]):
+        if r.get("anchor") and r.get("relation") and numbers(r) and r["kind"] in ("offset", "maximum", "minimum", "window"):
+            drawn[whole(bare(r["anchor"]))].append(r)
+        else:
+            others.append(r)
+    scales = []
+    for anchor, rows in drawn.items():
+        sign = lambda r: -1 if r["relation"] == "before" else 1
+        at = lambda r, v: sign(r) * v * UNIT_DAYS[r["unit"]]
+        points = [(at(r, v), v, r["unit"]) for r in rows for v in numbers(r)]
+        lo, hi = min(0, min(points)[0]), max(0, max(points)[0])
+        span = (hi - lo) / 0.92   # a margin at the far end, where a minimum stays open
+        left = lo - (span - (hi - lo) if lo and not hi else 0)
+        pct = lambda d: round((d - left) / span * 100, 2)
+        for r in rows:
+            ds = sorted(at(r, v) for v in numbers(r))
+            end = 100 if sign(r) > 0 else 0
+            stretch = {"offset": [(d, None) for d in ds], "window": [(ds[0], ds[-1])], "maximum": [tuple(sorted((0, d))) for d in ds]}.get(r["kind"])
+            r["before"] = sign(r) < 0
+            r["bars"] = [{"left": pct(a), "width": round(pct(b) - pct(a), 2) if b is not None else None} for a, b in stretch] if stretch else \
+                [{"left": min(pct(d), end), "width": round(abs(end - pct(d)), 2)} for d in ds]
+        rows.sort(key=lambda r: (min(abs(at(r, v)) for v in numbers(r)), r["place"]))
+        ends = [p for p in (min(points), max(points)) if p[0] in (lo, hi) and p[0]]
+        scales.append({"anchor": max((r["anchor"] for r in rows), key=lambda a: (len(bare(a)), a)), "rules": rows, "zero": pct(0),
+                       "ends": [{"at": pct(d), "value": v, "unit": u} for d, v, u in dict.fromkeys(ends)]})
+    scales.sort(key=lambda g: (-len(g["rules"]), g["rules"][0]["place"]))
+    return scales, others
+
+
 PATH_SEGMENT = "sequence"   # the path view's pages under their view: <view-id>/sequence/<statement>/ (docs/publication.md §2, §3)
 
 
@@ -2495,8 +2550,13 @@ def main(argv=None) -> int:
             view_lang = sources[0]["lang"]   # the language of the view's title and graph, its source's
             facets = [{"value": f, "label": facet_word("facet." + f), "lang": lang_now()} for f in data["facets"]]
             (out / vid).mkdir(parents=True, exist_ok=True)
+            scales, others = timeline_of(members, pool)   # a page of its own where a claim's time rule can stand on a scale
+            if scales:
+                (out / vid / TIMELINE_SEGMENT).mkdir(exist_ok=True)
+                (out / vid / TIMELINE_SEGMENT / "index.html").write_text(env.get_template("timeline.html").render(
+                    page=own_words, vid=vid, title=title, sources=sources, lang=view_lang, scales=scales, others=others), encoding="utf-8")
             (out / vid / "index.html").write_text(
-                view_tpl.render(page=own_words, view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
+                view_tpl.render(page=own_words, timeline=bool(scales), view=view, vid=vid, title=title, sources=sources, counts=counts, legend=data["legend"], facets=facets,
                                 graph_json=dumps(data).replace("</", "<\\/"),   # safe inside <script>
                                 tools_json=dumps({k: v for k, v in session_tools().items() if k != "index"}).replace("</", "<\\/")), encoding="utf-8")
             published.write(out, vid + ".json", data, "view")

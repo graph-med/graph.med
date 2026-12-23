@@ -313,6 +313,31 @@
     "ask_node": "What does the source recommend for “{label}”? (graph.med, node {id})",
     "fullscreen": "Full screen"
   },
+  "timeline": {
+    "kind": "Timeline",
+    "open": "Time rules on a timeline",
+    "back": "To the decision tree",
+    "from": "Counted from:",
+    "reading": "The source's time rules, counted from the event each names. The scale only serves the drawing (a month drawn as 30 days, a year as 365); the printed words are what counts. The page knows no patient and no date.",
+    "others": "Other time rules",
+    "others_why": "Durations, recurrences and rules that name no event or no number stand in their printed words.",
+    "page": "p. {no}",
+    "key": {
+      "label": "Key",
+      "offset": "point in time",
+      "maximum": "at most, at the latest",
+      "minimum": "at least, at the earliest",
+      "window": "window"
+    },
+    "units": {
+      "minute": ["{n} minute", "{n} minutes"],
+      "hour": ["{n} hour", "{n} hours"],
+      "day": ["{n} day", "{n} days"],
+      "week": ["{n} week", "{n} weeks"],
+      "month": ["{n} month", "{n} months"],
+      "year": ["{n} year", "{n} years"]
+    }
+  },
   "by_kind": {
     "studienprotokoll": {
       "legend": {

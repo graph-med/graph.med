@@ -618,3 +618,26 @@ button.copy.done { color: var(--fg); border-color: var(--fg); background: var(--
 .card .station ul.grouped li > small { display: block; color: var(--mute); font-size: .85rem; margin-left: 1.4rem; }
 .card .station a { display: inline; min-height: 0; padding: 0; }
 .card .station ul.grouped li { padding: .45rem 0; }
+/* the timeline of a view (docs/publication.md §3 "The timeline"): a rule per row, its words beside its bar, one scale per anchor */
+main.timeline { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+main.timeline .rules { list-style: none; margin: 0; padding: 0; }
+main.timeline .rules li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--line); }
+main.timeline .rules.plain li { display: block; }
+main.timeline .rule { font-weight: 600; }
+main.timeline .track { position: relative; display: block; height: 1.5rem; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+main.timeline .zero { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); }
+main.timeline .bar { position: absolute; top: .35rem; height: .8rem; min-width: 4px; background: var(--accent); border-radius: 2px; }
+main.timeline .bar.offset { width: .8rem; margin-left: -.4rem; border-radius: 50%; }
+main.timeline .bar.maximum { opacity: .75; border-right: 4px solid var(--fg); }
+main.timeline .bar.maximum.before { border-right: 0; border-left: 4px solid var(--fg); }
+main.timeline .bar.minimum { background: linear-gradient(to right, var(--accent), transparent); border-left: 4px solid var(--fg); }
+main.timeline .bar.minimum.before { background: linear-gradient(to left, var(--accent), transparent); border-left: 0; border-right: 4px solid var(--fg); }
+main.timeline .bar.preferred { outline: 1px dashed var(--fg); outline-offset: 2px; }
+main.timeline .scale { position: relative; height: 1.4rem; margin: 0 0 1.5rem calc(40% + .4rem); color: var(--mute); font-size: .85rem; }
+main.timeline .scale span { position: absolute; white-space: nowrap; }
+main.timeline .scale span.end { transform: translateX(-100%); }
+main.timeline .key { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; padding: 0; font-size: .9rem; }
+main.timeline .key .track { display: inline-block; width: 3rem; vertical-align: middle; }
+main.timeline .key .bar { left: .4rem; width: 2.2rem; }
+main.timeline .key .bar.offset { left: 1.5rem; width: .8rem; }
+@media (max-width: 40rem) { main.timeline .rules li { grid-template-columns: minmax(0, 1fr); gap: .2rem; } main.timeline .scale { margin-left: 0; } }

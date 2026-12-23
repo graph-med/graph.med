@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{# The relative timeline of a view (docs/publication.md §3 "The timeline"): `<view-id>/timeline/`, for a view whose claims
+   carry a time rule that can stand on a scale. A section per anchor as printed, its rules on one scale of days from
+   it: an offset a mark, a maximum a bar from the anchor to its end, a minimum a bar open to the far side, a window a bar
+   between its bounds. What names no anchor or no number is listed in its printed words. It shows no patient, no date,
+   nothing about today, and works without a script. Its chrome is the page chrome's (tools/site/words/). #}
+{% set P = page.timeline %}
+{% block title %}{{ P.kind }} · {{ vid }} — graph.med{% endblock %}
+{% block description %}{{ P.kind }} · {{ title }}{% endblock %}
+{% block path %}{{ vid }}/timeline/{% endblock %}
+{% block mainclass %}timeline{% endblock %}
+{% block crumbs %}<a class="crumb" href="{{ base }}{{ vid }}/">{{ vid }}</a><span class="crumb" lang="{{ page_lang }}">{{ P.kind }}</span>{% endblock %}
+{% macro words(r) %}<a class="rule" href="{{ base }}{{ r.claim }}/" lang="{{ r.lang }}">{{ r.printed }}</a>{% if r.applies_if %} <span lang="{{ r.lang }}">({{ r.applies_if }})</span>{% endif %}{% endmacro %}
+{% macro about(r) %}<span class="what" lang="{{ r.lang }}">{% if r.statement %}<a href="{{ base }}{{ vid }}/#{{ r.statement }}">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}</span> <small class="cite"><a href="{{ r.link }}" target="_blank" rel="noopener">{{ P.page.format(no=r.page) }}<span class="ext" aria-hidden="true">↗</span></a></small>{% endmacro %}
+{% block main %}
+<h1>{{ P.kind }}</h1>
+<p class="label" lang="{{ lang }}">{{ title }}</p>
+{% for s in sources %}{% set ed = edition(s.id) %}{% if ed %}<p class="edition" lang="{{ page_lang }}">{{ ed }}</p>{% endif %}{% set note = notice(s.id) %}{% if note %}<p class="notice" lang="{{ page_lang }}">{{ note }}</p>{% endif %}{% endfor %}
+<p>{{ P.reading }}</p>
+<ul class="key" aria-label="{{ P.key.label }}">
+{% for k in ("offset", "maximum", "minimum", "window") %}  <li><span class="track" aria-hidden="true"><span class="bar {{ k }}"></span></span> {{ P.key[k] }}</li>
+{% endfor %}</ul>
+{% for g in scales %}
+<section aria-labelledby="t{{ loop.index }}">
+<h2 id="t{{ loop.index }}">{{ P.from }} <span lang="{{ lang }}">{{ g.anchor }}</span></h2>
+<ol class="rules">
+{% for r in g.rules %}  <li>
+    <div class="text">{{ words(r) }}<br>{{ about(r) }}</div>
+    <div class="track"><span class="zero" style="left:{{ g.zero }}%"></span>{% for b in r.bars %}<a class="bar {{ r.kind }}{% if r.before %} before{% endif %}{% if r.preferred %} preferred{% endif %}" href="{{ base }}{{ r.claim }}/" style="left:{{ b.left }}%{% if b.width %};width:{{ b.width }}%{% endif %}" aria-label="{{ r.printed }}" title="{{ r.printed }}" tabindex="-1"></a>{% endfor %}</div>
+  </li>
+{% endfor %}</ol>
+<p class="scale" aria-hidden="true"><span style="left:{{ g.zero }}%"{% if g.zero > 80 %} class="end"{% endif %}>0</span>{% for e in g.ends %}<span style="left:{{ e.at }}%" class="{{ 'end' if e.at > 50 else '' }}">{{ P.units[e.unit][0 if e.value == 1 else 1].format(n=e.value) }}</span>{% endfor %}</p>
+</section>
+{% endfor %}
+{% if others %}
+<section aria-labelledby="t-others">
+<h2 id="t-others">{{ P.others }}</h2>
+<p>{{ P.others_why }}</p>
+<ul class="rules plain">
+{% for r in others %}  <li><div class="text">{{ words(r) }}<br>{{ about(r) }}</div></li>
+{% endfor %}</ul>
+</section>
+{% endif %}
+<p class="cite"><a href="{{ base }}{{ vid }}/">{{ P.back }}</a></p>
+{% endblock %}
