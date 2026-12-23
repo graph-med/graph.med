@@ -2385,6 +2385,7 @@ def main(argv=None) -> int:
             parts = [{k: p[k] for k in ("printed", "applies_if") if k in p} for p in pool.entities[c["id"]].get("timing") or []]
             if parts and parts not in [x["parts"] for x in times]:
                 times.append({"claim": c["id"], "lang": c["lang"], "parts": parts})
+        handed = list(dict.fromkeys(c["verb"] for c in sup if c.get("open") and c.get("verb") and not pool.schemes.get(c["source"], {}).get("grades")))
         cited = []   # zone 8: each source named once, its supporting claims' entries under it, in `sup`'s order
         for c in sup:
             if not cited or cited[-1]["id"] != c["source"]:
@@ -2415,7 +2416,9 @@ def main(argv=None) -> int:
             "lang": st["lang"], "questions": {**CARD_QUESTIONS, **CARD_QUESTIONS_OF_KIND.get(kind_of_sources([pool.entities[s] for s in sources_of(st)]), {})},
             "title": st.get("short_label") or st["label"], "label": st["label"],
             "judgement": {"direction": d["word"] if d else None, "glyph": d["glyph"] if d else None, "verbs": d["verbs"] if d else [],
-                       "badges": d["badges"] if d else badges_of(claims), "contested": d["contested"] if d else any(c["edge"] == "contests" for c in claims)},
+                       "badges": d["badges"] if d else badges_of(claims), "contested": d["contested"] if d else any(c["edge"] == "contests" for c in claims),
+                       # the wordings that leave the decision to someone (spec §5.2, a delegation): open in a scheme of wordings only
+                       **({"delegated": handed} if handed else {})},
             "wording": [{k: c[k] for k in ("id", "label", "lang", "suspected_error", "disagrees_with") if k in c} for c in sup],
             # a source that declares neither grades nor rating systems rates no evidence: the zone is left out, not empty
             "evidence": evidence_of(claims, concept, pool.system_name) if not sup or any(pool.rates_evidence(c["source"]) for c in sup) else None,
@@ -2643,6 +2646,8 @@ def main(argv=None) -> int:
                             "root": {"id": scope["root"], "json": at(scope["root"] + ".json")} if scope else None,
                             "holds": views[-1]["holds"],
                             "sources": [{**{k: s[k] for k in ("id", "title", "lang", "url", "license", *REGISTER_FIELDS) if k in s},
+                                          # what kind of document it is, and its version and date where it prints one of each
+                                          **{k: str(s[k]) for k in ("kind", "version", "date") if s.get(k) and not isinstance(s[k], list)},
                                          **({"register_numbers": [{k: r[k] for k in ("register", "number")} for r in s["register_numbers"]]}
                                             if s.get("register_numbers") else {}),
                                          "page": at(s["id"] + "/"), "json": at(s["id"] + ".json")} for s in sources]})

@@ -38,12 +38,15 @@ export function files(base) {
   const V = 'fx-guide';
   const commit = 'fixture';
   const srcA = { id: 'sources/fx-a', title: 'Example guideline A', lang: 'en', url: 'https://example.org/guideline-a.pdf', license: 'Example licence line A' };
-  const srcB = { id: 'sources/fx-b', title: 'Beispielleitlinie B', lang: 'de', url: 'https://example.org/leitlinie-b.pdf', license: 'Beispiel-Lizenzzeile B' };
+  const srcB = { id: 'sources/fx-b', title: 'Beispielleitlinie B', lang: 'de', url: 'https://example.org/leitlinie-b.pdf', license: 'Beispiel-Lizenzzeile B', kind: 'studienprotokoll', version: '2.0', date: '2020-01-31' };
   // The rating systems each source declares (`rating_systems`): a slug, the name as printed, its line.
   const ratingSystems = {
     'sources/fx-a': [{ system: 'fx_grade', name: 'Example GRADE', source: { at: 'sources/fx-a#page=2', quote: 'Table 1: certainty after Example GRADE' } }],
     'sources/fx-b': [{ system: 'fx_stufen', name: 'Beispielstufen 2020', source: { at: 'sources/fx-b#page=2', quote: 'Evidenzstufen nach Beispielstufen 2020' } }],
   };
+  // Source B stands for a trial protocol (card #462): its recommendation's verb is
+  // served as a delegation, and its claim prints a time rule.
+  const FX_TIME = [{ printed: 'binnen 3 Tagen', applies_if: 'falls vorgesehen' }];
   const sources = [srcA, srcB];
   const metaSources = sources.map((s) => ({ id: s.id, json: B + s.id + '.json', license: s.license }));
   const viewRef = { id: VIEW, url: B + V + '/', json: B + V + '.json' };
@@ -295,7 +298,8 @@ export function files(base) {
         title: s.short_label,
         wording: [{ id: s.claim, label: claimLabel[s.claim], lang: s.lang }],
         citation: { review: 'pending', sources: [{ id: s.src.id, lang: s.src.lang, title: s.src.title, claims: [{ id: s.claim, lang: s.lang, page: s.page, section: s.section, recommendation_no: s.section, quote: claimQuote[s.claim], ...cellRow(s.claim), link: `${s.src.url}#page=${s.page}&search=${encodeURIComponent(claimQuote[s.claim])}&phrase=true` }] }] },
-        judgement: { badges: [{ consensus: 'konsens', count: 1, grade: s.grade, share: null, source: s.src.id }], direction: s.direction, glyph: glyph[s.direction], contested: false, verbs: [s.verb] },
+        judgement: { badges: [{ consensus: 'konsens', count: 1, grade: s.grade, share: null, source: s.src.id }], direction: s.direction, glyph: glyph[s.direction], contested: false, verbs: [s.verb], ...(s.src === srcB ? { delegated: [s.verb] } : {}) },
+        ...(s.src === srcB ? { timing: [{ claim: s.claim, lang: s.lang, parts: FX_TIME }] } : {}),
         ...(id === 'statements/fx-s3' ? {} : { evidence: zone4(s.claim, s.src) }),
         more: { slots: Object.fromEntries(Object.entries(s.slots).map(([k, v]) => [k, { id: v, label: concepts[v].label, lang: concepts[v].lang }])) },
         questions: { judgement: 'What should I do?' },

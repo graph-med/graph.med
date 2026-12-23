@@ -1307,9 +1307,9 @@ from the data — a source of kind `studienprotokoll` (§6.1 there), claims with
 grades, a scope tree of arms — and from the words the page chrome gives a protocol;
 nothing in the build names a trial. Decided by the maintainer on 2026-11-27 (card
 #443, decisions 3, 5, 7, 8 and 9) and written here by card #445. Built are the index's
-levels (#447) and the card with its words and its notice (#452); the tree of arms and
-the visit and role axes wait for their data (#458), the visit view and the timeline for
-their cards (#459, #460).
+levels (#447), the card with its words and its notice (#452), the tree of arms with the
+visit and role axes (#458), the patient path with its visit card (#459), the timeline
+(#460), the checklist (#461) and the server's words (#462).
 
 - **On the index** the protocol hangs under the node of its language, named in that
   language (*English*), and under it the node of its kind in that language's words
@@ -1325,13 +1325,11 @@ their cards (#459, #460).
   randomised comparison is the arms side by side: the page draws no edge between
   them, ranks none and says nothing about which is better. The visit axis and the
   role axis, once asserted, are entries of the switch like any declared axis (§3, "The
-  axis is the reader's choice"); the patient path as a grouping read top to bottom on
-  a phone, with a card per visit, is card #459, and a page of the relative timeline is
-  card #460. A chain of steps — a dose reduced, a cycle delayed — is drawn on the path
+  axis is the reader's choice"); inside each group the tree runs through the visits ("The
+  patient path", below), and the time rules have a page ("The timeline"). A chain of steps — a dose reduced, a cycle delayed — is drawn on the path
   view, unchanged ("The path view", above).
-- **The page chrome stays German, the content English**: every word the page adds is
-  the page language's, the protocol's labels, quotes and concepts its own language's,
-  never translated (the maintainer's answer on card #447, which builds it).
+- **The page speaks the protocol's language**, as every graph's does ("Language"
+  above; card #505), its labels, quotes and concepts never translated.
 - **The card** (card #452) keeps its zones and their order. Its words that name the
   kind of document are chosen by the `kind` the sources of its supporting claims share
   (`CARD_WORDS_OF_KIND` in `tools/build.py`, and `by_kind` in the page chrome's table),
@@ -1378,7 +1376,14 @@ their cards (#459, #460).
   compares a patient's value with a threshold or computes a date; a time rule and a
   threshold are shown as printed.
 - **The read-only server** serves a protocol's view as it serves a guideline's, from
-  the same files (§8; card #462).
+  the same files (§8; card #462). Every result that rests on one names its kind, its
+  version and date (`index.json` gives them per source) and says that it is a trial
+  protocol, not a treatment recommendation. A recommendation carries the verb as
+  printed; `delegation` where that verb leaves the decision to someone — the card's
+  `judgement.delegated`, never shown as a gap, which a claim says in words of its own —;
+  and `placements`, the visit and the role the axes give it. Its time rules come from
+  the provenance tool alone, in their printed words: they are source text, and no
+  parsed number and no date is given.
 
 What a protocol that is not publicly available may show — on the site, in the files
 for programs, through the server — is not decided here (`open-questions.md` →
