@@ -8,10 +8,10 @@ license: ODbL-1.0
 # Subdirectories
 
 * [agents](agents/index.md) - 1 entity
-* [axes](axes/index.md) - 6 entities
+* [axes](axes/index.md) - 9 entities
 * [claims](claims/index.md) - 1202 entities
-* [concepts](concepts/index.md) - 791 entities
-* [edges](edges/index.md) - 1328 entities
+* [concepts](concepts/index.md) - 812 entities
+* [edges](edges/index.md) - 1333 entities
 * [sources](sources/index.md) - 4 entities
 * [statements](statements/index.md) - 436 entities
 * [views](views/index.md) - 4 entities
