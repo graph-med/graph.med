@@ -641,3 +641,11 @@ main.timeline .key .track { display: inline-block; width: 3rem; vertical-align: 
 main.timeline .key .bar { left: .4rem; width: 2.2rem; }
 main.timeline .key .bar.offset { left: 1.5rem; width: .8rem; }
 @media (max-width: 40rem) { main.timeline .rules li { grid-template-columns: minmax(0, 1fr); gap: .2rem; } main.timeline .scale { margin-left: 0; } }
+/* a rule as a checklist (docs/publication.md §3 "The checklist") */
+.card .checklist { margin: .8rem 0; border: 1px solid var(--line); border-radius: 8px; padding: 0 .8rem; }
+.card .checklist > summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; cursor: pointer; font-weight: 600; }
+.card .checklist fieldset { border: 0; border-left: 2px solid var(--line); margin: .6rem 0; padding: 0 0 0 .7rem; min-width: 0; }
+.card .checklist legend { padding: 0; font-weight: 600; }
+.card .checklist .check { padding: .5rem 0; border-top: 1px solid var(--line); }
+.card .checklist .check p { margin: 0 0 .2rem; }
+.card .checklist label { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; gap: .35rem; }

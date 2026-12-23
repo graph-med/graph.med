@@ -11,3 +11,4 @@
 <p class="cite"><a href="{{ base }}{{ e.id }}.json">{{ W("page.json") }}</a></p>
 </article>
 {% endblock %}
+{% block scripts %}{% if checklists %}<script src="{{ base }}assets/checklist.js?v={{ commit }}"></script>{% endif %}{% endblock %}

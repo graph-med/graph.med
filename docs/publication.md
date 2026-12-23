@@ -1443,6 +1443,25 @@ one code path and with nothing named after a source.
   next (card #443, decision 3). It needs no script and has no file for programs of its
   own: each claim's JSON carries its `timing`.
 
+### The checklist
+
+*(card #461; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #461)*
+
+The card of a derived concept whose rule combines criteria offers that rule **as a
+checklist**, closed under the rule: the combinations as headed groups with their
+operator in words, each single criterion its claim's sentence as printed — the
+threshold in it —, linked, with its page, and three settings, *met*, *not met* and
+*unknown*, the last until the reader sets another. Its summary counts what is still
+open ("12 of 27 open") and nothing else: no verdict, no comparison of a value with a
+threshold, no field for a patient's value (card #443, decision 3). An exclusion is
+set as printed, under its group's "none of": *met* means that the excluding
+circumstance is there. The settings are a variable of the open page: they survive
+going to another card and back, never a reload, and are neither stored nor sent.
+
+It is one rule for every source, so a guideline's derived concept with a combined
+rule shows it too. A rule that adds points (a `sum`) or names a combination without
+its parts has none: setting its rows would not be the rule.
+
 ## 4. Entity pages and JSON
 
 Every entity gets a page whose content is the same as its sheet section, so that
