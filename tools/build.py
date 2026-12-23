@@ -202,6 +202,8 @@ CARD_KEYS = ("zone.wording", "zone.evidence", "zone.applies", "zone.body_text", 
              # the other side of a disagreement the source has with itself (spec §5 `disagrees_with`), under a claim
              # wherever the card or a page shows it: a counting pair, one other printing or several
              "disagrees.one", "disagrees.many", "disagrees.differ",
+             # the side the source's own precedence clause gives a printing (spec §5.2), and where the clause stands
+             "precedence.prevails", "precedence.subordinate", "precedence.clause", "precedence.valid", "precedence.lower", "precedence.exception",
              # a claim whose place reads as printed in error (spec §5.2): the call for expert review, and its reason
              "suspected.head", "suspected.text", "suspected.why",
              # how a rule's parts combine (spec §3.1), by the schema's operators: the word the card says for each
@@ -285,6 +287,8 @@ CARD_WORDS = {"de": {
     "placement.none": "ohne Kante",
     "origin.modelling": "KI-erzeugt", "origin.sourced": "KI-erzeugt, mit Fundstelle", "origin.anchored": "Zitat aus der Quelle",
     "slot.timing": "Zeitangabe", "timing.applies_if": "{printed} ({applies_if})", "station.due": "An dieser Stelle vorgesehen",
+    "precedence.prevails": "Gültige Fassung nach der Vorrangregel der Quelle", "precedence.subordinate": "Nachrangige Fassung nach der Vorrangregel der Quelle",
+    "precedence.clause": "Vorrangregel", "precedence.valid": "Gültige Fassung", "precedence.lower": "Nachrangige Fassung", "precedence.exception": "Das Protokoll druckt keine Vorrangregel; bei Studienprotokollen geht der Haupttext vor (Festlegung von graph.med).",
     "check.title": "Als Checkliste", "check.met": "erfüllt", "check.unmet": "nicht erfüllt", "check.unknown": "unbekannt",
     "check.note": "Zum Selbstsetzen: Nichts wird gespeichert, gesendet oder ausgewertet. Die Beurteilung liegt bei Ihnen.",
     "check.open": "{n} von {m} offen",
@@ -349,6 +353,8 @@ CARD_WORDS = {"de": {
     "origin.modelling": "AI-generated", "origin.sourced": "AI-generated, with its place", "origin.anchored": "Quoted from the source",
     "lean.for": "leaning for", "lean.against": "leaning against",
     "slot.timing": "Timing", "timing.applies_if": "{printed} ({applies_if})", "station.due": "Due at this point",
+    "precedence.prevails": "Valid version by the source's precedence clause", "precedence.subordinate": "Subordinate version by the source's precedence clause",
+    "precedence.clause": "Precedence clause", "precedence.valid": "Valid version", "precedence.lower": "Subordinate version", "precedence.exception": "The protocol prints no precedence clause; in a trial protocol the main text prevails (a rule of graph.med).",
     "check.title": "As a checklist", "check.met": "met", "check.unmet": "not met", "check.unknown": "unknown",
     "check.note": "For you to set: nothing is stored, sent or evaluated. The judgment is yours.",
     "check.open": "{n} of {m} open",
@@ -1239,7 +1245,11 @@ class Pool:
         edges = {to: props for kind, to, props in self.out.get(claim_id, []) if kind == "disagrees_with"}
         edges.update({frm: props for kind, frm, props in self.inc.get(claim_id, []) if kind == "disagrees_with"})
         rows = [{**self.passage_of(self.entities[o]), "rationale": edges[o].get("rationale"), "rationale_lang": edges[o].get("lang"),
-                 "severity": edges[o].get("severity"), "severity_reason": edges[o].get("severity_reason")}
+                 "severity": edges[o].get("severity"), "severity_reason": edges[o].get("severity_reason"),
+                 # the source's own ranking of the two, read from this claim's side (spec §5.2 "A precedence clause")
+                 **({"precedence": {"side": "prevails" if edges[o]["prevails"] == claim_id else "subordinate", "reason": edges[o]["precedence_reason"],
+                                    "clause": self.passage_of(self.entities[edges[o]["precedence_clause"]]) if edges[o].get("precedence_clause") else None}}
+                    if edges[o].get("prevails") else {})}
                 for o in set(edges) - set(besides) - {claim_id} if o in self.entities]
         return sorted(rows, key=lambda r: (int(r["page"]) if r["page"] else 0, self.no_key(r), r["id"]))
 

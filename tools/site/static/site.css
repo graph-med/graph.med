@@ -649,3 +649,6 @@ main.timeline .key .bar.offset { left: 1.5rem; width: .8rem; }
 .card .checklist .check { padding: .5rem 0; border-top: 1px solid var(--line); }
 .card .checklist .check p { margin: 0 0 .2rem; }
 .card .checklist label { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; gap: .35rem; }
+/* the side the source's own precedence clause gives a printing: words, no colour of a judgement */
+.card .disagrees .precedence { border-left: 3px solid var(--fg); padding-left: .5rem; }
+.card .disagrees .precedence.subordinate { border-left-color: var(--mute); }

@@ -1420,6 +1420,20 @@ each linked to its claim. Nothing in it is new: it is what the statements' own
 cards say, gathered. The value's own page shows the same card for each view whose
 path it lies on. No date is computed and no patient is known to it.
 
+### A printing the source ranks
+
+*(card #453; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #453)*
+
+Where a source prints which of its own printings prevails, the `disagrees_with`
+edge of the pair says so (`graph-representation.md` §5.2, "A precedence clause").
+Under each side's sentence, where the other printing is shown, a line then names
+this side — "Valid version" or "Subordinate version by the source's precedence
+clause" —, with the clause as printed, its page and its claim. Both stay shown and
+the subordinate one keeps its statement, its box and its colour. A trial protocol
+that prints no clause names graph.med's own rule instead, in words that say it is
+not the source's. A ranked pair is shown on the card even where its severity is
+minor. Nothing is ranked without the edge.
+
 ### The timeline
 
 *(card #460; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #460)*

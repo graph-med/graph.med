@@ -1880,10 +1880,18 @@ designates is marked as valid on its card, citing the clause, the other
 stays visible as subordinate, and the `disagrees_with` edges between them
 stay as they are: the source picks the side, graph.med does not. Where a trial
 protocol prints no such clause, its main text prevails, the maintainer's
-explicit exception for trial protocols (card #443, decision 4). How the clause
-reaches what it ranks, the exception's record and the card's words are card
-#453's, which amends memory `source-disagreements-shown`. Recency still
-resolves nothing (§3.4).
+explicit exception for trial protocols (card #443, decision 4). The ranking is
+data on the `disagrees_with` edge of the pair, never on a claim, since one
+printing may prevail over one place and be subordinate to another (schema
+0.34.0, card #453): **`prevails`** names the end that takes precedence,
+**`precedence_clause`** the claim printing the clause, and
+**`precedence_reason`** says which part of the document each printing stands
+in, so that a reader can check that the clause reaches the pair. The clause's
+claim is a `definition` and supports no statement. Without a clause,
+`prevails` is allowed in a source of kind `studienprotokoll` alone, and only
+where one end is the main text and the other a synopsis or summary of it; two
+places of the main text, a figure or a schedule are ranked by nothing. A clause
+is the source's in any kind of source. Recency still resolves nothing (§3.4).
 
 **Errors the protocol prints** — an inverted criterion (an exclusion list
 printing "Serum magnesium levels within the normal range at trial entry",

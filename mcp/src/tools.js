@@ -1062,8 +1062,8 @@ function claimEntity(L, e, views, searches, meta, ev, form = 'full') {
   // so both directions, each other claim once, by URL — its text is provenance's —
   // with the edge's severity: critical where the two lead to another decision (#480)
   const others = [
-    ...(e.edges?.out || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.to, x.severity]),
-    ...(e.edges?.in || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.from, x.severity]),
+    ...(e.edges?.out || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.to, x.severity, x]),
+    ...(e.edges?.in || []).filter((x) => x.kind === 'disagrees_with').map((x) => [x.from, x.severity, x]),
   ].filter(([id], i, all) => id !== e.id && all.findIndex(([o]) => o === id) === i);
   return {
     entity: {
@@ -1088,7 +1088,13 @@ function claimEntity(L, e, views, searches, meta, ev, form = 'full') {
       // the project's reading that the source printed this place in error (spec §5.2):
       // said here, its reason quotes the page and stays on the claim's page
       ...(e.suspected_error ? { suspected_error: { as_of: e.suspected_error.as_of, note: words.about.suspectedError } } : {}),
-      ...(others.length ? { disagrees_with: others.map(([id, severity]) => ({ claim: id, url: L.entityUrl(id), severity: severity ?? null })) } : {}),
+      ...(others.length ? { disagrees_with: others.map(([id, severity, x]) => ({
+              claim: id,
+              url: L.entityUrl(id),
+              severity: severity ?? null,
+              // the source's own ranking of the two (spec §5.2): which claim prevails, and the claim printing the clause
+              ...(x.prevails ? { prevails: x.prevails, precedence_clause: x.precedence_clause ?? null } : {}),
+            })) } : {}),
     },
     graphs: views.map((v, i) => {
       const S = searchIndex(searches[i]);

@@ -144,6 +144,15 @@ $defs:
       rationale_lang:  {$ref: '#/$defs/maybe_lang'}
       severity:        {enum: [critical, minor]}
       severity_reason: {$ref: '#/$defs/text'}
+      precedence:   # where the source ranks the two (spec §5.2 "A precedence clause"): whether the claim this row stands under prevails or
+                    # is subordinate, why, and the clause's claim — null where a trial protocol prints none and its main text prevails
+        type: object
+        required: [side, reason, clause]
+        additionalProperties: false
+        properties:
+          side:   {enum: [prevails, subordinate]}
+          reason: {$ref: '#/$defs/text'}
+          clause: {}
   disagreements: {type: array, items: {$ref: '#/$defs/disagreement'}}
 
   # ── a derived concept's rule (spec §3.2; docs/publication.md §3 zone 5) ────

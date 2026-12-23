@@ -42,11 +42,12 @@
    right one; the same macro on each side's card. A card and a concept's rule show the critical disagreements, those
    that lead to another decision for the same patient; the passage's own page (`every`) shows every one (#480). #}
 {% macro disagreements(x, every=false) -%}
-{% set shown = (x.disagrees_with or []) if every else (x.disagrees_with or []) | selectattr("severity", "equalto", "critical") | list %}
+{% set shown = (x.disagrees_with or []) if every else ((x.disagrees_with or []) | selectattr("severity", "equalto", "critical") | list + (x.disagrees_with or []) | rejectattr("severity", "equalto", "critical") | selectattr("precedence") | list) %}
 {% if shown %}<div class="disagrees">
 <p class="disagrees-head"><span class="glyph" aria-hidden="true">≠</span> {{ W("disagrees", shown | length) }}</p>
 <ul class="plain">
-{% for d in shown %}  <li><p lang="{{ d.lang }}">{{ d.label }}</p><p class="cite">{{ where(d, no=true) }} · <a href="{{ base }}{{ d.id }}/">{{ W("rule.claim") }}</a></p>
+{% for d in shown %}  <li>{% if d.precedence %}{# the source ranks the two: this card's sentence is the valid or the subordinate printing #}<p class="precedence {{ d.precedence.side }}"><strong>{% if d.precedence.clause %}{{ W("precedence." ~ d.precedence.side) }}{% else %}{{ W("precedence.valid" if d.precedence.side == "prevails" else "precedence.lower") }}{% endif %}</strong>{% if not d.precedence.clause %}: {{ W("precedence.exception") }}{% endif %}{% if d.precedence.clause %}: <span lang="{{ d.precedence.clause.lang }}">{{ d.precedence.clause.label }}</span> <span class="cite">{{ where(d.precedence.clause) }} · <a href="{{ base }}{{ d.precedence.clause.id }}/">{{ W("precedence.clause") }}</a></span>{% endif %}</p>
+{% endif %}<p lang="{{ d.lang }}">{{ d.label }}</p><p class="cite">{{ where(d, no=true) }} · <a href="{{ base }}{{ d.id }}/">{{ W("rule.claim") }}</a></p>
 {% if d.rationale %}<details class="differ"><summary>{{ W("disagrees.differ") }} {{ from_tag("modelling") }}</summary><p lang="{{ d.rationale_lang }}">{{ d.rationale }}</p></details>{% endif %}</li>
 {% endfor %}</ul>
 </div>{% endif %}

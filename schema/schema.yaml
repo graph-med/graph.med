@@ -75,7 +75,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://graph.med/schema/schema.yaml
 title: graph.med pool
-x-version: 0.33.0
+x-version: 0.34.0
 
 # ── layout: which definition each data file validates against ────────────────
 # (data/README.md). Globs are relative to the repository root. The pool is an
@@ -1082,8 +1082,16 @@ $defs:
                        # disagrees_with only: whether the two printings lead, for the same patient, to another
                        # decision — who, what, when or how (critical), or not (minor) (spec §5, §5.1 D)
       severity_reason: {$ref: '#/$defs/text'}   # disagrees_with only: why, in one line, in the edge's `lang`
+      prevails:      {$ref: '#/$defs/claim_ref'}   # disagrees_with only: the end of the edge whose printing takes precedence, by the clause the
+                       # source prints; the other end is subordinate and stays shown (spec §5.2 "A precedence clause"). Never ours to pick
+      precedence_clause: {$ref: '#/$defs/claim_ref'}   # disagrees_with only: the claim that prints the clause. Absent with `prevails` only for a
+                       # trial protocol that prints none, whose main text prevails (the maintainer's exception, card #443; validator)
+      precedence_reason: {$ref: '#/$defs/text'}    # disagrees_with only: how the clause reaches this pair — which printing is which part of the document
     dependentRequired:
       rationale: [lang]
+      prevails: [precedence_reason]
+      precedence_clause: [prevails]
+      precedence_reason: [prevails]
   modelling_edge_props:
     description: 'Cross-source semantics are our assertions (spec §5) — always modelling, with rationale and date.'
     allOf:
@@ -1129,7 +1137,7 @@ $defs:
         then:
           allOf: [{properties: {from: {$ref: '#/$defs/claim_ref'}, to: {$ref: '#/$defs/claim_ref'}}}, {$ref: '#/$defs/modelling_edge_props'},
                   {required: [severity, severity_reason]}]
-      - if: {anyOf: [{required: [severity]}, {required: [severity_reason]}]}
+      - if: {anyOf: [{required: [severity]}, {required: [severity_reason]}, {required: [prevails]}, {required: [precedence_clause]}, {required: [precedence_reason]}]}
         then: {properties: {kind: {const: disagrees_with}}}
       # coding — a code is a node, coding is an edge
       - if: {properties: {kind: {const: codes_as}}}

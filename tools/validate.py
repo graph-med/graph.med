@@ -687,12 +687,29 @@ def check_disagreements(entities: dict[str, dict], disagree: list[tuple[str, int
     two sources the relation is `contests` (a claim against another source's statement), so an edge across sources
     is refused; a claim does not disagree with itself; and the edge is symmetric, so a pair is joined once, in
     either direction, and a second edge between the same two claims — reversed or with a discriminator — is
-    refused. That the rationale quotes both sides is the judge's to read (spec §8.1)."""
+    refused. A pair may carry the precedence the source itself gives (spec §5.2): `prevails` is one of its two claims and
+    `precedence_clause` a third claim of the same source, the one that prints the clause; without a clause it is allowed
+    in a trial protocol alone, whose main text prevails (memory source-disagreements-shown), and only while that
+    protocol prints no clause the pool holds. That the rationale quotes both sides is the judge's to read (spec §8.1)."""
+    clauses: dict[str, set[str]] = {}
+    for _, _, frm, _, props in disagree:
+        if props.get("precedence_clause"):
+            clauses.setdefault(str((entities.get(frm, {}).get("source") or {}).get("at", "")).split("#")[0], set()).add(props["precedence_clause"])
     errs: list[str] = []
     source_of = lambda cid: str((entities.get(cid, {}).get("source") or {}).get("at", "")).split("#")[0]
     seen: dict[frozenset, str] = {}
-    for rel, i, frm, to, _ in disagree:
+    for rel, i, frm, to, props in disagree:
         where = f"{rel} at {i}"
+        if props.get("prevails"):
+            clause, src = props.get("precedence_clause"), source_of(frm)
+            if props["prevails"] not in (frm, to):
+                errs.append(f"{where}: prevails names {props['prevails']}, which is neither end of the edge")
+            if clause and (clause in (frm, to) or source_of(clause) != src):
+                errs.append(f"{where}: precedence_clause names {clause}; it is another claim of the same source, the one printing the clause")
+            if not clause and entities.get(src, {}).get("kind") != "studienprotokoll":
+                errs.append(f"{where}: prevails without a precedence_clause; only a trial protocol's main text prevails without one (spec §5.2)")
+            if not clause and clauses.get(src):
+                errs.append(f"{where}: prevails without a precedence_clause, but {src} prints one ({', '.join(sorted(clauses[src]))})")
         if frm == to:
             errs.append(f"{where}: {frm} disagrees_with itself; a disagreement joins two places of the source")
             continue
