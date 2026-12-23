@@ -4,7 +4,7 @@ type: statement
 lang: en
 label: The BCTU sends the follow-up information on a SUSAR to the MHRA and main REC, within an additional 8 days if fatal
   or life-threatening.
-short_label: 'SUSAR follow-up: BCTU sends it on within 8 days'
+short_label: 'SUSAR follow-up: BCTU sends it to MHRA and main REC'
 slots:
   population: concepts/patients-eligible-for-foxtrot
   action: concepts/sending-susar-follow-up-information

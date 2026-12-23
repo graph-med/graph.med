@@ -14,9 +14,10 @@ timing:
 - kind: minimum
   printed: at least until the final outcome is determined
   anchor: the final outcome is determined
-- kind: offset
+- kind: maximum
   printed: until the end of the planned period of follow-up
   anchor: the end of the planned period of follow-up
+  applies_if: when appropriate
 source:
   at: sources/foxtrot-8.0#page=20
   quote: SAEs still present at the end of the study must be followed up at least until the final outcome is determined,
