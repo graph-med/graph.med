@@ -54,7 +54,8 @@
   <p class="hint pointer" lang="{{ page_lang }}">{{ page.sheet.hint.pointer }}</p>
   <p class="cite">{{ counted }}</p>
   {% for s in sources %}<p class="cite"><a href="{{ s.url }}" rel="noopener">{{ s.id | short }}</a> · <a href="{{ base }}{{ s.id }}/">{{ page.view.source }}</a> · <small><span lang="{{ s.lang }}">{{ s.license }}</span> — <span class="licence-note" lang="{{ page_lang }}">{{ page.source.licence_note }}</span></small></p>{% endfor %}
-  <p class="cite"><a href="{{ base }}{{ vid }}.json">{{ page.view.json }}</a></p>
+  {% if timeline %}<p class="cite"><a href="{{ base }}{{ vid }}/timeline/">{{ page.timeline.open }}</a></p>
+  {% endif %}<p class="cite"><a href="{{ base }}{{ vid }}.json">{{ page.view.json }}</a></p>
 </section>
 <script type="application/json" id="graph-data">{{ graph_json | safe }}</script>
 {# the session tools' names, the words a model reads about them, and their arguments (tools/site/session-tools.json) #}

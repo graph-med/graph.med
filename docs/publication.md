@@ -56,6 +56,7 @@ graph.med/<view-id>/trees/<axis>.json    one grouping's tree file, without conte
 graph.med/<view-id>/view.json       the view without content: its groupings by their tree files (§4)
 graph.med/<view-id>/search.json     the view's search file (§4)
 graph.med/<view-id>/sequence/<statement>/   the path view: the chain a statement stands in (§3)
+graph.med/<view-id>/timeline/        the view's time rules on a relative timeline, where it has any (§3)
 graph.med/index.json                every view, its groupings and its files, for programs (§4)
 graph.med/llms.txt                  what the files for programs hold, in English (§4)
 graph.med/schema/schema.yaml        the pool's schema, at its $id: what is stored
@@ -1413,6 +1414,34 @@ and the passages that limit, refine or supplement it — a schedule's footnotes 
 each linked to its claim. Nothing in it is new: it is what the statements' own
 cards say, gathered. The value's own page shows the same card for each view whose
 path it lies on. No date is computed and no patient is known to it.
+
+### The timeline
+
+*(card #460; decided by the agent on the maintainer's delegation, 2026-12-23, for review on #460)*
+
+A view whose claims carry a time rule that can stand on a scale has a page of its
+own, **`<view-id>/timeline/`**, linked from the sheet's home ("Time rules on a
+timeline") and leading back to the tree; a view without one has neither page nor
+link. It is read off the claims' `timing` alone (`graph-representation.md` §3.1), by
+one code path and with nothing named after a source.
+
+- **One scale per anchor.** The rules are grouped by the event they count from, as
+  printed — "Counted from: randomisation" —, because the time between two events is
+  no rule of the source's. An article, the case and a one-word abbreviation ("rand"
+  for "randomisation") make no other anchor; two other wordings stay two.
+- **A row per rule**, its printed words linked to the claim, the recommendation it
+  bears on (the claim's own sentence where it bears on several or none) and its page
+  in the source; beside it the drawing, linked to the claim too: a point in time is a
+  mark, "at most" a bar from the anchor to its end, "at least" a bar open to the far
+  side, a window a bar between its bounds, a preference dashed. What lies before the
+  anchor is drawn to its left.
+- **What cannot be placed is listed, never guessed**: durations, recurrences and rules
+  that name no event, no side of it or no number stand under "Other time rules" in
+  their printed words.
+- **The scale only serves the drawing** (a month 30 days, a year 365), and the page
+  says so. There is no patient, no calendar date, nothing about today and nothing due
+  next (card #443, decision 3). It needs no script and has no file for programs of its
+  own: each claim's JSON carries its `timing`.
 
 ## 4. Entity pages and JSON
 
