@@ -54,8 +54,9 @@ Where it meets what the pool already has:
   a second time: 8 of 12 agree with the agent's reading, Cohen's kappa 0.39
   against the 0.6 fixed before the test, all four differences towards
   "sequence". Discussed, two became sequences and two stayed conditions, and
-  test 2 was sharpened: a measure worded as given or completed is "after" it;
-  a study's arm, and a measure the page does not name, are not.
+  test 2 was sharpened: a measure worded as given, in the box or its
+  background, is "after" it; a state said to be present, a study's arm and a
+  measure the page does not name are not.
 - **Wording** (Decision 4). The rationale quotes, as every modelling edge's
   does; there is no free-text wording field and no second reference to the
   claim, which already carries the sentence and is checked by

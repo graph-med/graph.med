@@ -1397,12 +1397,15 @@ the different jobs of edges apart:
   - a state worded against a measure — "despite", "under" or "after" X
     („trotz X“, „unter X“, „nach X“) — is a sequence only where X is the
     measure of a statement of the same guideline; a state worded without
-    reference to a measure earns no edge. A measure worded as given or
-    completed („X erhalten haben“, „X hergestellt“) is "after" X, also where
-    the box words only the need and the recommendation's own background
-    states it so. A study's arm („zusätzlich zu X“ in a trial) is not, and a
-    measure the page does not name earns no edge, however plausible the
-    order;
+    reference to a measure earns no edge. A measure worded as given („X erhalten
+    haben“) is "after" X. Where the box words only the need, the
+    recommendation's own background may name the measure, provided the passages
+    together also give the outcome (the need persists after X); the step itself
+    is still the box's. A state said to be present („angemessen“, „liegt
+    vor“) stays a state whatever brought it about. A study's arm („zusätzlich
+    zu X“ in a trial) is no wording against X, and a measure the page does not
+    name, in its own or a more general word, earns no edge, however plausible
+    the order;
   - a contraindication the patient has before the first measure is a
     condition; one arising under the previous measure is a sequence;
   - a value that selects the patients is a condition; one that measures their
@@ -2482,8 +2485,9 @@ was left out:
   page, and asks the four tests of §5: does the page make the later
   recommendation's step depend on the outcome of the earlier one's measure,
   or on a state of the patient, which stays a condition — a state worded
-  "despite", "under" or "after" a measure, or after one given or completed,
-  only where that measure is the earlier statement's, a contraindication only where it arises under it, a
+  "despite", "under" or "after" a measure, or after one given, only where
+  that measure is the earlier statement's and the page names it, in the box
+  or the recommendation's own background, never as a study's arm, a contraindication only where it arises under it, a
   value only where it measures the response to it? Does the edge run the
   page's way, from the step that depends to the measure it depends on? Are
   `transition` and `trigger` the ones the passage bears — `concurrent` only
